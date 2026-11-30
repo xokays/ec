@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>StandBy Flip Clock</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --card-bg-top: #1d1d1f;
+      --card-bg-bottom: #161618;
+      --text-color: #f5f5f7;
+      --subtext-color: #86868b;
+      --divider-color: #000000;
+      --card-border: rgba(255, 255, 255, 0.06);
+      --pill-bg: rgba(44, 44, 46, 0.72);
+      --pill-active: rgba(255, 255, 255, 0.22);
+      --flip-speed: 0.28s;
+    }
+
+    /* 琥珀暖橘夜間模式 */
+    body.night-mode {
+      --card-bg-top: #160d04;
+      --card-bg-bottom: #0f0802;
+      --text-color: #ff9a14;
+      --subtext-color: #a85e08;
+      --card-border: rgba(255, 154, 20, 0.16);
+      --pill-bg: rgba(46, 26, 6, 0.78);
+      --pill-active: rgba(255, 154, 20, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* 主容器：根據螢幕方向動態放大至約螢幕 4/5 以上 */
+    .standby-container {
+      --gap: clamp(10px, 2vw, 34px);
+      --card-w: min(44vw, 92vh);
+      --card-h: calc(var(--card-w) * 0.86);
+
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      position: relative;
+    }
+
+    /* 橫向開啟秒數（三張卡片） */
+    body.show-seconds .standby-container {
+      --gap: clamp(8px, 1.6vw, 26px);
+      --card-w: min(29.5vw, 92vh);
+      --card-h: calc(var(--card-w) * 0.86);
+    }
+
+    /* 直向螢幕（手機直拿 / 窄視窗） */
+    @media (orientation: portrait) {
+      .standby-container {
+        --gap: clamp(10px, 2vh, 26px);
+        --card-w: min(88vw, 45vh);
+        --card-h: min(82vw, 40vh);
+      }
+
+      body.show-seconds .standby-container {
+        --gap: clamp(8px, 1.5vh, 18px);
+        --card-w: min(80vw, 29vh);
+        --card-h: min(76vw, 26vh);
+      }
+    }
+
+    /* 頂部極簡日期顯示 */
+    .date-bar {
+      position: absolute;
+      top: max(8px, 1.8vh);
+      font-size: clamp(11px, 1.6vmin, 22px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--subtext-color);
+      transition: color 0.4s ease;
+    }
+
+    /* 時鐘主區塊 */
+    .clock-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gap);
+    }
+
+    @media (orientation: portrait) {
+      .clock-wrapper {
+        flex-direction: column;
+      }
+    }
+
+    /* 單張翻頁卡片 */
+    .flip-card {
+      --radius: calc(var(--card-w) * 0.105);
+      position: relative;
+      width: var(--card-w);
+      height: var(--card-h);
+      perspective: 2200px;
+      border-radius: var(--radius);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 0 1px var(--card-border);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .flip-card.hidden {
+      display: none;
+    }
+
+    /* 卡片上下半部共用樣式 */
+    .half {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .half-inner {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 200%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* 保持寬度不變，僅透過 scaleY 拉高數字高度 */
+      font-size: min(calc(var(--card-w) * 0.83), calc(var(--card-h) * 0.96));
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      transform: scaleY(1.22);
+      transform-origin: center center;
+      color: var(--text-color);
+      transition: color 0.4s ease;
+    }
+
+    /* 上半部 */
+    .top {
+      top: 0;
+      background: linear-gradient(180deg, var(--card-bg-top) 0%, #151517 100%);
+      border-top-left-radius: var(--radius);
+      border-top-right-radius: var(--radius);
+      z-index: 1;
+    }
+
+    body.night-mode .top {
+      background: linear-gradient(180deg, var(--card-bg-top) 0%, #0e0802 100%);
+    }
+
+    .top .half-inner {
+      top: 0;
+    }
+
+    /* 下半部 */
+    .bottom {
+      bottom: 0;
+      background: linear-gradient(180deg, #141416 0%, var(--card-bg-bottom) 100%);
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      z-index: 1;
+    }
+
+    body.night-mode .bottom {
+      background: linear-gradient(180deg, #0b0601 0%, var(--card-bg-bottom) 100%);
+    }
+
+    .bottom .half-inner {
+      top: -100%;
+    }
+
+    /* 翻頁動畫層 */
+    .flip-top {
+      transform-origin: bottom center;
+      z-index: 3;
+      transform: rotateX(0deg);
+    }
+
+    .flip-bottom {
+      transform-origin: top center;
+      z-index: 2;
+      transform: rotateX(90deg);
+    }
+
+    /* 光影遮罩層 */
+    .flip-top::after,
+    .flip-bottom::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .flip-top::after {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.75));
+    }
+
+    .flip-bottom::after {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+    }
+
+    /* 觸發翻頁動畫 */
+    .flip-card.flipping .flip-top {
+      animation: flipDownTop var(--flip-speed) ease-in forwards;
+    }
+
+    .flip-card.flipping .flip-top::after {
+      animation: shadowTop var(--flip-speed) ease-in forwards;
+    }
+
+    .flip-card.flipping .flip-bottom {
+      animation: flipDownBottom var(--flip-speed) ease-out var(--flip-speed) forwards;
+    }
+
+    .flip-card.flipping .flip-bottom::after {
+      animation: shadowBottom var(--flip-speed) ease-out var(--flip-speed) forwards;
+    }
+
+    @keyframes flipDownTop {
+      0% { transform: rotateX(0deg); }
+      100% { transform: rotateX(-90deg); }
+    }
+
+    @keyframes flipDownBottom {
+      0% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0deg); }
+    }
+
+    @keyframes shadowTop {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes shadowBottom {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 中央水平切割縫隙 */
+    .divider {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: max(2px, calc(var(--card-h) * 0.008));
+      background-color: var(--divider-color);
+      transform: translateY(-50%);
+      z-index: 10;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* AM / PM 標記 */
+    .ampm-badge {
+      position: absolute;
+      bottom: calc(var(--card-h) * 0.032);
+      left: calc(var(--card-w) * 0.048);
+      font-size: clamp(10px, calc(var(--card-w) * 0.046), 30px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--subtext-color);
+      z-index: 11;
+      transition: opacity 0.2s ease, color 0.4s ease;
+    }
+
+    .ampm-badge.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 底部懸浮膠囊控制列 */
+    .controls {
+      position: absolute;
+      bottom: max(10px, 2vh);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 50;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease;
+    }
+
+    body.idle .controls {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn.active {
+      background-color: var(--pill-active);
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <div class="standby-container" id="app">
+    <div class="date-bar" id="dateDisplay">---</div>
+
+    <main class="clock-wrapper">
+      <!-- 小時卡 -->
+      <div class="flip-card" id="hourCard">
+        <div class="half top"><div class="half-inner">00</div></div>
+        <div class="half bottom"><div class="half-inner">00</div></div>
+        <div class="half top flip-top"><div class="half-inner">00</div></div>
+        <div class="half bottom flip-bottom"><div class="half-inner">00</div></div>
+        <div class="divider"></div>
+        <span class="ampm-badge" id="ampmBadge">AM</span>
+      </div>
+
+      <!-- 分鐘卡 -->
+      <div class="flip-card" id="minuteCard">
+        <div class="half top"><div class="half-inner">00</div></div>
+        <div class="half bottom"><div class="half-inner">00</div></div>
+        <div class="half top flip-top"><div class="half-inner">00</div></div>
+        <div class="half bottom flip-bottom"><div class="half-inner">00</div></div>
+        <div class="divider"></div>
+      </div>
+
+      <!-- 秒數卡 -->
+      <div class="flip-card hidden" id="secondCard">
+        <div class="half top"><div class="half-inner">00</div></div>
+        <div class="half bottom"><div class="half-inner">00</div></div>
+        <div class="half top flip-top"><div class="half-inner">00</div></div>
+        <div class="half bottom flip-bottom"><div class="half-inner">00</div></div>
+        <div class="divider"></div>
+      </div>
+    </main>
+
+    <!-- 底部控制列 -->
+    <nav class="controls" id="controls">
+      <button class="ctrl-btn" id="btnFormat" title="切換 12/24 小時制">12H</button>
+      <button class="ctrl-btn" id="btnSeconds" title="顯示/隱藏秒數">秒數</button>
+      <button class="ctrl-btn" id="btnNight" title="琥珀暖橘夜間模式">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        夜間
+      </button>
+      <button class="ctrl-btn" id="btnFullscreen" title="全螢幕模式">
+        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const state = {
+      is24Hour: localStorage.getItem('clock_24h') === 'true',
+      showSeconds: localStorage.getItem('clock_sec') === 'true',
+      nightMode: localStorage.getItem('clock_night') === 'true',
+    };
+
+    const hourCard = document.getElementById('hourCard');
+    const minuteCard = document.getElementById('minuteCard');
+    const secondCard = document.getElementById('secondCard');
+    const ampmBadge = document.getElementById('ampmBadge');
+    const dateDisplay = document.getElementById('dateDisplay');
+
+    const btnFormat = document.getElementById('btnFormat');
+    const btnSeconds = document.getElementById('btnSeconds');
+    const btnNight = document.getElementById('btnNight');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+
+    function initCard(card, initialVal) {
+      card.dataset.value = initialVal;
+      card.querySelectorAll('.half-inner').forEach(el => {
+        el.textContent = initialVal;
+      });
+    }
+
+    function flipCardTo(card, newVal) {
+      const oldVal = card.dataset.value;
+      if (oldVal === newVal) return;
+
+      if (card._flipTimer) {
+        clearTimeout(card._flipTimer);
+        card.classList.remove('flipping');
+        void card.offsetWidth;
+      }
+
+      const topStatic = card.querySelector('.top:not(.flip-top) .half-inner');
+      const bottomStatic = card.querySelector('.bottom:not(.flip-bottom) .half-inner');
+      const topFlip = card.querySelector('.flip-top .half-inner');
+      const bottomFlip = card.querySelector('.flip-bottom .half-inner');
+
+      topStatic.textContent = newVal;
+      topFlip.textContent = oldVal;
+      bottomStatic.textContent = oldVal;
+      bottomFlip.textContent = newVal;
+
+      card.dataset.value = newVal;
+      card.classList.add('flipping');
+
+      card._flipTimer = setTimeout(() => {
+        bottomStatic.textContent = newVal;
+        topFlip.textContent = newVal;
+        card.classList.remove('flipping');
+        card._flipTimer = null;
+      }, 570);
+    }
+
+    function updateClock(forceInit = false) {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      if (!state.is24Hour) {
+        hours = hours % 12 || 12;
+        ampmBadge.textContent = ampm;
+        ampmBadge.classList.remove('hidden');
+      } else {
+        ampmBadge.classList.add('hidden');
+      }
+
+      const hStr = String(hours).padStart(2, '0');
+      const mStr = String(minutes).padStart(2, '0');
+      const sStr = String(seconds).padStart(2, '0');
+
+      if (forceInit) {
+        initCard(hourCard, hStr);
+        initCard(minuteCard, mStr);
+        initCard(secondCard, sStr);
+      } else {
+        flipCardTo(hourCard, hStr);
+        flipCardTo(minuteCard, mStr);
+        if (state.showSeconds) {
+          flipCardTo(secondCard, sStr);
+        } else {
+          initCard(secondCard, sStr);
+        }
+      }
+
+      const options = { weekday: 'short', month: 'short', day: 'numeric' };
+      dateDisplay.textContent = now.toLocaleDateString('en-US', options);
+    }
+
+    function applyPreferences() {
+      btnFormat.textContent = state.is24Hour ? '24H' : '12H';
+      btnFormat.classList.toggle('active', state.is24Hour);
+
+      document.body.classList.toggle('show-seconds', state.showSeconds);
+      secondCard.classList.toggle('hidden', !state.showSeconds);
+      btnSeconds.classList.toggle('active', state.showSeconds);
+
+      document.body.classList.toggle('night-mode', state.nightMode);
+      btnNight.classList.toggle('active', state.nightMode);
+
+      localStorage.setItem('clock_24h', state.is24Hour);
+      localStorage.setItem('clock_sec', state.showSeconds);
+      localStorage.setItem('clock_night', state.nightMode);
+    }
+
+    btnFormat.addEventListener('click', () => {
+      state.is24Hour = !state.is24Hour;
+      applyPreferences();
+      updateClock(false);
+    });
+
+    btnSeconds.addEventListener('click', () => {
+      state.showSeconds = !state.showSeconds;
+      applyPreferences();
+      updateClock(true);
+    });
+
+    btnNight.addEventListener('click', () => {
+      state.nightMode = !state.nightMode;
+      applyPreferences();
+    });
+
+    btnFullscreen.addEventListener('click', async () => {
+      if (!document.fullscreenElement) {
+        try {
+          await document.documentElement.requestFullscreen();
+          btnFullscreen.classList.add('active');
+        } catch (err) {
+          console.warn('無法進入全螢幕:', err);
+        }
+      } else {
+        await document.exitFullscreen();
+        btnFullscreen.classList.remove('active');
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      btnFullscreen.classList.toggle('active', !!document.fullscreenElement);
+    });
+
+    let idleTimer;
+    function resetIdleTimer() {
+      document.body.classList.remove('idle');
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        document.body.classList.add('idle');
+      }, 3000);
+    }
+
+    ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
+
+    let wakeLock = null;
+    async function requestWakeLock() {
+      if ('wakeLock' in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+        } catch (err) {}
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        requestWakeLock();
+        updateClock(true);
+      }
+    });
+
+    applyPreferences();
+    updateClock(true);
+    resetIdleTimer();
+    requestWakeLock();
+
+    function tick() {
+      updateClock(false);
+      const msUntilNextSecond = 1000 - new Date().getMilliseconds();
+      setTimeout(tick, msUntilNextSecond + 10);
+    }
+    setTimeout(tick, 1000 - new Date().getMilliseconds() + 10);
+  </script>
+</body>
+</html>
