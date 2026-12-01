@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 檔案列表</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 20px;
+        min-height: 100vh;
+        transition: background-color 0.4s ease, color 0.4s ease;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 36px;
+        position: relative;
+        transition: all 0.4s ease;
+      }
+
+      /* 頂部工具列 */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 32px;
+      }
+
+      .system-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 6px 13px;
+        border-radius: 999px;
+        transition: all 0.3s ease;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      /* 主題切換器 */
+      .theme-switcher {
+        display: inline-flex;
+        flex-wrap: wrap;
+        padding: 4px;
+        gap: 4px;
+        transition: all 0.3s ease;
+      }
+
+      .theme-btn {
+        border: none;
+        cursor: pointer;
+        padding: 8px 15px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* 頁面標題 */
+      .header-wrap {
+        margin-bottom: 34px;
+      }
+
+      .header {
+        margin: 0;
+        line-height: 1.25;
+        transition: all 0.3s ease;
+      }
+
+      .sub-header {
+        margin: 8px 0 0;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      /* 資料夾區塊 */
+      .folder-section {
+        margin-bottom: 24px;
+        padding: 24px;
+        transition: all 0.35s ease;
+      }
+
+      .folder-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .folder-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+      }
+
+      .folder-title {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .folder-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .file-count {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 11px;
+        white-space: nowrap;
+      }
+
+      /* 按鈕網格 */
+      .buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 20px 12px;
+        }
+        .main-container {
+          padding: 22px 16px;
+        }
+        .folder-section {
+          padding: 18px 14px;
+        }
+        .buttons-grid {
+          grid-template-columns: 1fr;
+        }
+        .theme-btn {
+          padding: 7px 11px;
+          font-size: 12px;
+        }
+      }
+
+      .fancy-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .btn-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .button-text {
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .btn-arrow {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+        transition: all 0.25s ease;
+      }
+
+      .empty-state, .loading-state {
+        text-align: center;
+        padding: 48px 20px;
+        font-size: 15px;
+      }
+
+      .spinner {
+        width: 34px;
+        height: 34px;
+        margin: 0 auto 16px;
+        border: 3px solid rgba(255, 255, 255, 0.14);
+        border-top-color: #a855f7;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* 錯誤頁面卡片 */
+      .error-wrap {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .error-card {
+        background: rgba(20, 20, 26, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        padding: 40px 32px;
+        max-width: 460px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .error-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 20px;
+        border-radius: 16px;
+        background: rgba(244, 63, 94, 0.12);
+        border: 1px solid rgba(244, 63, 94, 0.25);
+        color: #fb7185;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .error-card h1 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fafafa;
+      }
+
+      .error-card p {
+        margin: 0 0 28px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #a1a1aa;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 24px;
+        background: #6366f1;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+      }
+
+      .back-button:hover {
+        background: #4f46e5;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(99, 102, 241, 0.45);
+      }
+
+      /* =========================================================
+         主題 1：現代精緻（深色模式 Dark Mode）
+         ========================================================= */
+      body.theme1 {
+        font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #09090b;
+        background-image:
+          radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+          radial-gradient(at 85% 90%, rgba(56, 189, 248, 0.08) 0px, transparent 50%);
+        color: #f4f4f5;
+      }
+
+      .theme1 .main-container {
+        background: rgba(18, 18, 23, 0.88);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 25px 60px -15px rgba(0, 0, 0, 0.7),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .theme1 .system-badge {
+        background: rgba(99, 102, 241, 0.12);
+        color: #a5b4fc;
+        border: 1px solid rgba(99, 102, 241, 0.28);
+      }
+
+      .theme1 .status-dot {
+        background: #818cf8;
+        box-shadow: 0 0 8px rgba(129, 140, 248, 0.8);
+      }
+
+      .theme1 .theme-switcher {
+        background: #0f0f14;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .theme1 .theme-btn {
+        background: transparent;
+        color: #71717a;
+        border-radius: 8px;
+        font-family: inherit;
+      }
+
+      .theme1 .theme-btn:hover { color: #e4e4e7; }
+
+      .theme1 .theme-btn.active {
+        background: #27272a;
+        color: #fafafa;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .theme1 .header {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #fafafa;
+      }
+
+      .theme1 .sub-header { color: #a1a1aa; }
+
+      .theme1 .folder-section {
+        background: rgba(255, 255, 255, 0.025);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .theme1 .folder-header { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+      .theme1 .folder-title { color: #f4f4f5; }
+      .theme1 .folder-icon { color: #818cf8; }
+
+      .theme1 .file-count {
+        background: rgba(255, 255, 255, 0.05);
+        color: #a1a1aa;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+      }
+
+      .theme1 .fancy-button {
+        background: rgba(24, 24, 31, 0.92);
+        color: #e4e4e7;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+
+      .theme1 .fancy-button:hover {
+        background: rgba(32, 32, 42, 0.98);
+        border-color: rgba(129, 140, 248, 0.55);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .theme1 .btn-icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(99, 102, 241, 0.14);
+        border: 1px solid rgba(99, 102, 241, 0.22);
+        color: #818cf8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.22s ease;
+      }
+
+      .theme1 .fancy-button:hover .btn-icon-box {
+        background: #6366f1;
+        border-color: #818cf8;
+        color: #ffffff;
+        box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+      }
+
+      .theme1 .btn-prefix-hacker { display: none; }
+      .theme1 .btn-arrow { color: #71717a; }
+      .theme1 .fancy-button:hover .btn-arrow { color: #a5b4fc; transform: translate(2px, -2px); }
+      .theme1 .btn-exec-tag { display: none; }
+
+      .theme1 .empty-state, .theme1 .loading-state {
+        color: #a1a1aa;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 16px;
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+      }
+
+      .theme1 .spinner { border-top-color: #818cf8; }
+
+      /* =========================================================
+         主題 2：專業駭客玩家風格（Pro Hacker Terminal）
+         ========================================================= */
+      body.theme2 {
+        font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+        background-color: #05080b;
+        background-image:
+          linear-gradient(rgba(0, 255, 136, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 136, 0.035) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: #d1fae5;
+      }
+
+      body.theme2::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 255, 136, 0.025) 3px);
+        z-index: 999;
+      }
+
+      .theme2 .main-container {
+        background: rgba(9, 14, 19, 0.94);
+        border-radius: 6px;
+        border: 1px solid rgba(0, 255, 136, 0.3);
+        box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.08), 0 0 40px rgba(0, 255, 136, 0.08), inset 0 0 30px rgba(0, 255, 136, 0.03);
+      }
+
+      .theme2 .main-container::before, .theme2 .main-container::after {
+        content: '';
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        pointer-events: none;
+      }
+
+      .theme2 .main-container::before { top: -1px; left: -1px; border-top: 2px solid #00ff88; border-left: 2px solid #00ff88; }
+      .theme2 .main-container::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00ff88; border-right: 2px solid #00ff88; }
+
+      .theme2 .system-badge {
+        background: rgba(0, 255, 136, 0.08);
+        color: #00ff88;
+        border: 1px solid rgba(0, 255, 136, 0.35);
+        border-radius: 3px;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .theme2 .status-dot {
+        background: #00ff88;
+        box-shadow: 0 0 8px #00ff88;
+        animation: hackerPulse 1.8s infinite;
+      }
+
+      @keyframes hackerPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+      .theme2 .theme-switcher {
+        background: #060a0e;
+        border: 1px solid rgba(0, 255, 136, 0.25);
+        border-radius: 4px;
+      }
+
+      .theme2 .theme-btn {
+        background: transparent;
+        color: #6ee7b7;
+        opacity: 0.65;
+        border-radius: 2px;
+        font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+        letter-spacing: 0.03em;
+      }
+
+      .theme2 .theme-btn:hover { opacity: 1; color: #00ff88; }
+
+      .theme2 .theme-btn.active {
+        opacity: 1;
+        background: rgba(0, 255, 136, 0.14);
+        color: #00ff88;
+        box-shadow: inset 0 0 0 1px rgba(0, 255, 136, 0.5);
+      }
+
+      .theme2 .header {
+        font-size: 26px;
+        font-weight: 700;
+        color: #00ff88;
+        letter-spacing: 0.02em;
+        text-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
+      }
+
+      .theme2 .header::before {
+        content: 'root@drive-fs:~$ ls ';
+        color: #00e5ff;
+        font-weight: 500;
+        font-size: 0.78em;
+      }
+
+      .theme2 .sub-header { color: #64748b; font-size: 13px; }
+      .theme2 .sub-header::before { content: '// '; color: #00ff88; }
+
+      .theme2 .folder-section {
+        background: rgba(12, 19, 26, 0.9);
+        border-radius: 4px;
+        border: 1px solid rgba(0, 255, 136, 0.18);
+        border-left: 3px solid #00ff88;
+      }
+
+      .theme2 .folder-header { border-bottom: 1px dashed rgba(0, 255, 136, 0.22); }
+      .theme2 .folder-title { color: #ecfdf5; font-size: 16px; }
+      .theme2 .folder-icon { color: #00e5ff; }
+      .theme2 .folder-name-text::before { content: 'DIR://'; color: #00e5ff; margin-right: 4px; font-size: 13px; }
+
+      .theme2 .file-count {
+        background: rgba(0, 229, 255, 0.08);
+        color: #00e5ff;
+        border: 1px solid rgba(0, 229, 255, 0.28);
+        border-radius: 2px;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .theme2 .fancy-button {
+        background: #0b1219;
+        color: #d1fae5;
+        border-radius: 3px;
+        border: 1px solid rgba(0, 255, 136, 0.22);
+      }
+
+      .theme2 .fancy-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.12), transparent);
+        transition: left 0.45s ease;
+      }
+
+      .theme2 .fancy-button:hover::before { left: 140%; }
+
+      .theme2 .fancy-button:hover {
+        background: #0f1b24;
+        border-color: #00ff88;
+        color: #ffffff;
+        box-shadow: 0 0 18px rgba(0, 255, 136, 0.18);
+        transform: translateX(2px);
+      }
+
+      .theme2 .btn-icon-box { display: none; }
+
+      .theme2 .btn-prefix-hacker {
+        display: inline-flex;
+        align-items: center;
+        color: #00ff88;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .theme2 .btn-arrow { display: none; }
+
+      .theme2 .btn-exec-tag {
+        display: inline-block;
+        font-size: 11px;
+        color: #00e5ff;
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        padding: 2px 6px;
+        border-radius: 2px;
+        opacity: 0.75;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+
+      .theme2 .fancy-button:hover .btn-exec-tag {
+        opacity: 1;
+        background: rgba(0, 255, 136, 0.15);
+        border-color: #00ff88;
+        color: #00ff88;
+      }
+
+      .theme2 .empty-state, .theme2 .loading-state {
+        color: #6ee7b7;
+        border: 1px dashed rgba(0, 255, 136, 0.3);
+        border-radius: 4px;
+        background: rgba(0, 255, 136, 0.03);
+      }
+
+      .theme2 .spinner { border-top-color: #00ff88; }
+
+      /* =========================================================
+         主題 3：時尚質感（鐵灰立體果凍選單 Iron Gray 3D Jelly）
+         ========================================================= */
+      body.theme3 {
+        font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #252830;
+        background-image:
+          radial-gradient(at 12% 12%, rgba(244, 114, 182, 0.12) 0px, transparent 48%),
+          radial-gradient(at 88% 15%, rgba(167, 139, 250, 0.14) 0px, transparent 46%),
+          radial-gradient(at 50% 92%, rgba(255, 255, 255, 0.05) 0px, transparent 55%);
+        color: #f1f5f9;
+      }
+
+      .theme3 .main-container {
+        background: linear-gradient(165deg, rgba(56, 61, 72, 0.92) 0%, rgba(40, 44, 52, 0.94) 100%);
+        backdrop-filter: blur(26px) saturate(135%);
+        -webkit-backdrop-filter: blur(26px) saturate(135%);
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-top-color: rgba(255, 255, 255, 0.24);
+        border-bottom: 3px solid #181a20;
+        box-shadow:
+          0 30px 70px -15px rgba(0, 0, 0, 0.65),
+          inset 0 2px 4px rgba(255, 255, 255, 0.14),
+          inset 0 -8px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      .theme3 .system-badge {
+        background: linear-gradient(180deg, #434854 0%, #323640 100%);
+        color: #f5d0fe;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-bottom: 2px solid #1c1e24;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.22);
+      }
+
+      .theme3 .status-dot {
+        background: linear-gradient(135deg, #f472b6, #c084fc);
+        box-shadow: 0 0 10px rgba(244, 114, 182, 0.75);
+      }
+
+      .theme3 .theme-switcher {
+        background: rgba(24, 26, 32, 0.72);
+        border-radius: 999px;
+        padding: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(255, 255, 255, 0.05);
+      }
+
+      .theme3 .theme-btn {
+        background: transparent;
+        color: #9ca3af;
+        border-radius: 999px;
+        font-family: inherit;
+      }
+
+      .theme3 .theme-btn:hover { color: #f8fafc; transform: scale(1.05); }
+      .theme3 .theme-btn:active { transform: scale(0.94, 1.04); }
+
+      .theme3 .theme-btn.active {
+        background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);
+        color: #ffffff;
+        border-bottom: 2px solid rgba(88, 28, 135, 0.75);
+        box-shadow:
+          0 6px 16px rgba(168, 85, 247, 0.4),
+          inset 0 2px 3px rgba(255, 255, 255, 0.6),
+          inset 0 -3px 6px rgba(88, 28, 135, 0.35);
+      }
+
+      .theme3 .header {
+        font-size: 31px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 55%, #f5d0fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      }
+
+      .theme3 .sub-header { color: #a8b0be; }
+
+      .theme3 .folder-section {
+        background: rgba(31, 34, 41, 0.72);
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top-color: rgba(255, 255, 255, 0.16);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.28),
+          inset 0 1px 2px rgba(255, 255, 255, 0.08),
+          inset 0 -4px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      .theme3 .folder-header { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+      .theme3 .folder-title { color: #f8fafc; }
+      .theme3 .folder-icon { color: #f472b6; }
+
+      .theme3 .file-count {
+        background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-bottom: 2px solid #1a1c22;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      }
+
+      .theme3 .fancy-button {
+        background: linear-gradient(180deg, #474d5b 0%, #363b47 55%, #2f333e 100%);
+        color: #f8fafc;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-top-color: rgba(255, 255, 255, 0.28);
+        border-bottom: 4px solid #1b1d24;
+        padding: 15px 18px;
+        box-shadow:
+          0 12px 24px -6px rgba(0, 0, 0, 0.5),
+          0 4px 10px rgba(0, 0, 0, 0.3),
+          inset 0 2px 3px rgba(255, 255, 255, 0.2),
+          inset 0 -4px 8px rgba(0, 0, 0, 0.28);
+        transition:
+          transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.3s ease,
+          background 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .theme3 .fancy-button::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 12px;
+        right: 12px;
+        height: 44%;
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .theme3 .button-text { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+
+      .theme3 .fancy-button:hover {
+        animation: jellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        background: linear-gradient(180deg, #525969 0%, #3d4351 55%, #343945 100%);
+        border-top-color: rgba(255, 255, 255, 0.38);
+        border-bottom-color: #16181e;
+        box-shadow:
+          0 20px 34px -6px rgba(0, 0, 0, 0.6),
+          0 8px 18px rgba(244, 114, 182, 0.14),
+          inset 0 2px 4px rgba(255, 255, 255, 0.28),
+          inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+      }
+
+      .theme3 .fancy-button:active {
+        animation: none;
+        transform: translateY(2px) scale(0.985, 0.975);
+        border-bottom-width: 2px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.35);
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+
+      @keyframes jellyBounce {
+        0%   { transform: scale(1, 1) translateY(0); }
+        30%  { transform: scale(1.04, 0.95) translateY(-3px); }
+        55%  { transform: scale(0.98, 1.025) translateY(-5px); }
+        78%  { transform: scale(1.015, 0.99) translateY(-4px); }
+        100% { transform: scale(1.02, 1.02) translateY(-4px); }
+      }
+
+      .theme3 .btn-icon-box {
+        width: 39px;
+        height: 39px;
+        border-radius: 14px;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        background: linear-gradient(135deg, #fb7185 0%, #db2777 100%);
+        box-shadow: 0 6px 14px rgba(219, 39, 119, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(131, 24, 67, 0.35);
+      }
+
+      .theme3 .fancy-button:nth-child(4n+2) .btn-icon-box {
+        background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+        box-shadow: 0 6px 14px rgba(124, 58, 237, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(76, 29, 149, 0.35);
+      }
+
+      .theme3 .fancy-button:nth-child(4n+3) .btn-icon-box {
+        background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+        box-shadow: 0 6px 14px rgba(13, 148, 136, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(19, 78, 74, 0.35);
+      }
+
+      .theme3 .fancy-button:nth-child(4n+4) .btn-icon-box {
+        background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+        box-shadow: 0 6px 14px rgba(234, 88, 12, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.68), inset 0 -3px 5px rgba(124, 45, 18, 0.35);
+      }
+
+      .theme3 .fancy-button:hover .btn-icon-box { transform: scale(1.12) rotate(-6deg); }
+      .theme3 .btn-prefix-hacker { display: none; }
+
+      .theme3 .btn-arrow {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #525866 0%, #3a3f4b 100%);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-bottom: 2px solid #1b1e24;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      }
+
+      .theme3 .fancy-button:hover .btn-arrow {
+        background: linear-gradient(135deg, #ec4899, #9333ea);
+        border-color: rgba(255, 255, 255, 0.35);
+        border-bottom-color: rgba(88, 28, 135, 0.8);
+        color: #ffffff;
+        transform: scale(1.12) translate(1px, -1px);
+        box-shadow: 0 6px 14px rgba(168, 85, 247, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      }
+
+      .theme3 .btn-exec-tag { display: none; }
+
+      .theme3 .empty-state, .theme3 .loading-state {
+        color: #cbd5e1;
+        background: rgba(31, 34, 41, 0.65);
+        border-radius: 26px;
+        border: 1.5px dashed rgba(255, 255, 255, 0.16);
+      }
+
+      .theme3 .spinner { border-top-color: #ec4899; }
+    </style>
+  </head>
+  <body class="theme3">
+    <!-- 主列表視圖 -->
+    <div id="appView" class="main-container">
+      <div class="top-bar">
+        <div class="system-badge">
+          <span class="status-dot"></span>
+          <span id="badgeText">JELLY STUDIO • IRON EDITION</span>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="版面風格切換">
+          <button id="theme1" class="theme-btn" type="button">現代精緻</button>
+          <button id="theme2" class="theme-btn" type="button">駭客玩家</button>
+          <button id="theme3" class="theme-btn active" type="button">時尚質感</button>
+        </div>
+      </div>
+
+      <div class="header-wrap">
+        <h1 class="header">HTML 檔案列表</h1>
+        <p id="subHeader" class="sub-header">雲端硬碟同步資料夾網頁資源索引（載入中...）</p>
+      </div>
+
+      <div id="contentArea">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <div>正在從雲端硬碟讀取檔案列表...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 讀取單一檔案時的過渡畫面 -->
+    <div id="viewerLoadingView" class="main-container hidden">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <div id="viewerLoadingText">正在開啟網頁檔案...</div>
+      </div>
+    </div>
+
+    <!-- 錯誤提示視圖 -->
+    <div id="errorView" class="error-wrap hidden">
+      <div class="error-card">
+        <div class="error-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h1 id="errorTitle">發生錯誤</h1>
+        <p id="errorMessage"></p>
+        <a id="backBtn" href="./" class="back-button">返回檔案列表</a>
+      </div>
+    </div>
+
+    <script>
+      var GAS_API_URL = "https://script.google.com/macros/s/AKfycbw_CdSl6lWL_6CgcKuYaSctlYiGsCO3WYq1mHNi84MfcH3R1nzMdxY4qfbaWDq8jcMs/exec";
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function switchTheme(themeName) {
+        document.body.classList.remove("theme1", "theme2", "theme3");
+        document.body.classList.add(themeName);
+
+        var buttons = document.querySelectorAll(".theme-btn");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].classList.remove("active");
+        }
+
+        var activeBtn = document.getElementById(themeName);
+        if (activeBtn) {
+          activeBtn.classList.add("active");
+        }
+
+        var badgeText = document.getElementById("badgeText");
+        if (badgeText) {
+          if (themeName === "theme2") {
+            badgeText.textContent = "SYS://ONLINE • ROOT_INDEX";
+          } else if (themeName === "theme3") {
+            badgeText.textContent = "JELLY STUDIO • IRON EDITION";
+          } else {
+            badgeText.textContent = "DRIVE HTML WORKSPACE";
+          }
+        }
+      }
+
+      function saveThemePreference(themeName) {
+        try {
+          localStorage.setItem("preferredTheme", themeName);
+        } catch (err) {}
+      }
+
+      function initTheme() {
+        var btn1 = document.getElementById("theme1");
+        var btn2 = document.getElementById("theme2");
+        var btn3 = document.getElementById("theme3");
+
+        if (btn1) btn1.addEventListener("click", function() { switchTheme("theme1"); saveThemePreference("theme1"); });
+        if (btn2) btn2.addEventListener("click", function() { switchTheme("theme2"); saveThemePreference("theme2"); });
+        if (btn3) btn3.addEventListener("click", function() { switchTheme("theme3"); saveThemePreference("theme3"); });
+
+        var savedTheme = "theme3";
+        try {
+          var stored = localStorage.getItem("preferredTheme");
+          if (stored === "theme1" || stored === "theme2" || stored === "theme3") {
+            savedTheme = stored;
+          }
+        } catch (err) {}
+
+        switchTheme(savedTheme);
+      }
+
+      function showErrorView(title, message) {
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("viewerLoadingView").classList.add("hidden");
+        document.getElementById("errorTitle").textContent = title || "發生錯誤";
+        document.getElementById("errorMessage").textContent = message || "無法載入內容。";
+        document.getElementById("backBtn").setAttribute("href", window.location.pathname);
+        document.getElementById("errorView").classList.remove("hidden");
+        document.title = title || "錯誤";
+      }
+
+      function generateButtonsHtml(files, folderName) {
+        var html = "";
+        files.forEach(function(file) {
+          var safeDisplayName = escapeHtml(file.displayName);
+          var safeFileName = escapeHtml(file.name);
+          var targetUrl = folderName
+            ? "?folder=" + encodeURIComponent(folderName) + "&file=" + encodeURIComponent(file.name)
+            : "?file=" + encodeURIComponent(file.name);
+
+          html +=
+            '<a href="' + targetUrl + '" target="_blank" rel="noopener noreferrer" class="fancy-button" data-filename="' + safeFileName + '">' +
+              '<span class="btn-left">' +
+                '<span class="btn-icon-box" aria-hidden="true">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<polyline points="16 18 22 12 16 6"></polyline>' +
+                    '<polyline points="8 6 2 12 8 18"></polyline>' +
+                  '</svg>' +
+                '</span>' +
+                '<span class="btn-prefix-hacker" aria-hidden="true">&gt;_</span>' +
+                '<span class="button-text" title="' + safeDisplayName + '">' + safeDisplayName + '</span>' +
+              '</span>' +
+              '<span class="btn-arrow" aria-hidden="true">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<line x1="7" y1="17" x2="17" y2="7"></line>' +
+                  '<polyline points="7 7 17 7 17 17"></polyline>' +
+                '</svg>' +
+              '</span>' +
+              '<span class="btn-exec-tag">EXEC</span>' +
+            '</a>';
+        });
+        return html;
+      }
+
+      function renderFolderSection(title, files, folderName, isRoot) {
+        return (
+          '<section class="folder-section' + (isRoot ? ' root-section' : '') + '">' +
+            '<div class="folder-header">' +
+              '<h2 class="folder-title">' +
+                '<span class="folder-icon" aria-hidden="true">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>' +
+                  '</svg>' +
+                '</span>' +
+                '<span class="folder-name-text">' + escapeHtml(title) + '</span>' +
+              '</h2>' +
+              '<span class="file-count">' + files.length + ' 個檔案</span>' +
+            '</div>' +
+            '<div class="buttons-grid">' +
+              generateButtonsHtml(files, folderName) +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function loadFileList() {
+        fetch(GAS_API_URL)
+          .then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function(data) {
+            if (!data.ok) {
+              document.getElementById("contentArea").innerHTML =
+                '<div class="empty-state"><p>' + escapeHtml(data.errorMessage || "讀取失敗") + '</p></div>';
+              document.getElementById("subHeader").textContent = "無法載入資料夾索引";
+              return;
+            }
+
+            var rootFiles = data.rootFiles || [];
+            var folders = data.folders || [];
+            var totalFiles = rootFiles.length;
+            var html = "";
+
+            if (rootFiles.length > 0) {
+              html += renderFolderSection("主資料夾", rootFiles, "", true);
+            }
+
+            folders.forEach(function(folder) {
+              totalFiles += folder.files.length;
+              html += renderFolderSection(folder.name, folder.files, folder.name, false);
+            });
+
+            if (totalFiles === 0) {
+              html = '<div class="empty-state"><p>目前資料夾及子資料夾中尚未找到任何 <code>.html</code> 檔案。</p></div>';
+            }
+
+            document.getElementById("subHeader").textContent =
+              "雲端硬碟同步資料夾網頁資源索引（共 " + totalFiles + " 個檔案）";
+            document.getElementById("contentArea").innerHTML = html;
+          })
+          .catch(function(err) {
+            document.getElementById("subHeader").textContent = "連線失敗";
+            document.getElementById("contentArea").innerHTML =
+              '<div class="empty-state"><p>無法連線至 Google Apps Script API（' + escapeHtml(err.message) + '）。請確認 GAS_API_URL 是否正確，以及部署權限是否設為「所有人」。</p></div>';
+          });
+      }
+
+      function loadSingleFile(fileName, folderName) {
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("viewerLoadingView").classList.remove("hidden");
+        document.getElementById("viewerLoadingText").textContent = "正在載入「" + fileName + "」...";
+
+        var apiUrl = GAS_API_URL + "?file=" + encodeURIComponent(fileName);
+        if (folderName) {
+          apiUrl += "&folder=" + encodeURIComponent(folderName);
+        }
+
+        fetch(apiUrl)
+          .then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function(data) {
+            if (!data.ok) {
+              showErrorView(data.errorTitle || "找不到檔案", data.errorMessage);
+              return;
+            }
+
+            document.open();
+            document.write(data.content);
+            document.close();
+          })
+          .catch(function(err) {
+            showErrorView("載入失敗", "無法讀取檔案內容：" + err.message);
+          });
+      }
+
+      window.onload = function() {
+        initTheme();
+
+        var params = new URLSearchParams(window.location.search);
+        var fileName = params.get("file");
+        var folderName = params.get("folder");
+
+        if (fileName) {
+          loadSingleFile(fileName, folderName);
+        } else {
+          loadFileList();
+        }
+      };
+    </script>
+  </body>
+</html>
