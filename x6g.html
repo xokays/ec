@@ -46,13 +46,14 @@
           inset 0 -8px 20px rgba(0, 0, 0, 0.25);
       }
 
-      /* 頁面標題：立體鐵灰底圖卡片 */
       .header-wrap {
         position: relative;
         overflow: hidden;
-        margin-bottom: 18px;
-        padding: 16px 22px;
-        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+        padding: 13px 22px;
+        border-radius: 18px;
         background: linear-gradient(180deg, #4b5261 0%, #383d49 55%, #2d313b 100%);
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-top-color: rgba(255, 255, 255, 0.3);
@@ -68,10 +69,10 @@
         content: '';
         position: absolute;
         top: 2px;
-        left: 14px;
-        right: 14px;
-        height: 44%;
-        border-radius: 16px;
+        left: 12px;
+        right: 12px;
+        height: 46%;
+        border-radius: 14px;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%);
         pointer-events: none;
       }
@@ -81,7 +82,7 @@
         position: relative;
         z-index: 1;
         line-height: 1.25;
-        font-size: 24px;
+        font-size: 22px;
         font-weight: 700;
         letter-spacing: -0.02em;
         background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%);
@@ -90,16 +91,6 @@
         filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
       }
 
-      .sub-header {
-        margin: 5px 0 0;
-        position: relative;
-        z-index: 1;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-      }
-
-      /* 分類篩選列（ALL / HTML / Download / Document / Photo / Video / Audio） */
       .category-bar {
         display: flex;
         align-items: center;
@@ -148,7 +139,6 @@
         transform: scale(0.95, 1.03);
       }
 
-      /* 七大分類選用時對應的果凍色 */
       .cat-btn.active {
         color: #ffffff;
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -231,7 +221,6 @@
         color: #ffffff;
       }
 
-      /* 資料夾區塊 */
       .folder-section {
         margin-bottom: 24px;
         padding: 24px;
@@ -290,7 +279,6 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.18);
       }
 
-      /* 資料夾內分類子區塊 */
       .category-group {
         margin-bottom: 22px;
       }
@@ -364,14 +352,12 @@
         white-space: nowrap;
       }
 
-      /* 按鈕網格 */
       .buttons-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
       }
 
-      /* 平板尺寸：分類列改圓角方框，避免換行時變成大圓形 */
       @media (max-width: 840px) {
         .category-tabs {
           width: 100%;
@@ -381,7 +367,6 @@
         }
       }
 
-      /* 手機尺寸：整體上移，分類列改為「ALL 滿版 + 下方 2×3 整齊網格」 */
       @media (max-width: 640px) {
         body {
           padding: 12px 10px 64px;
@@ -391,15 +376,12 @@
           border-radius: 26px;
         }
         .header-wrap {
-          padding: 13px 16px;
-          border-radius: 18px;
+          padding: 11px 16px;
+          border-radius: 16px;
           margin-bottom: 14px;
         }
         .header {
-          font-size: 21px;
-        }
-        .sub-header {
-          font-size: 12px;
+          font-size: 20px;
         }
         .category-bar {
           margin-bottom: 16px;
@@ -434,7 +416,6 @@
         }
       }
 
-      /* 鐵灰立體果凍按鈕 */
       .fancy-button {
         display: flex;
         align-items: center;
@@ -669,7 +650,6 @@
         to { transform: rotate(360deg); }
       }
 
-      /* 浮動返回最上層按鈕 */
       .back-to-top {
         position: fixed;
         right: 26px;
@@ -727,7 +707,6 @@
         }
       }
 
-      /* 檔案預覽檢視器（圖片 / PDF / TXT / MS Office / Google 文件・試算表・簡報 / 影片 / 音訊） */
       .preview-toolbar {
         display: flex;
         align-items: center;
@@ -882,7 +861,6 @@
         overflow: auto;
       }
 
-      /* 錯誤頁面卡片 */
       .error-wrap {
         min-height: calc(100vh - 80px);
         display: flex;
@@ -952,14 +930,11 @@
     </style>
   </head>
   <body>
-    <!-- 主列表視圖 -->
     <div id="appView" class="main-container">
       <div class="header-wrap">
         <h1 class="header">X Google D</h1>
-        <p id="subHeader" class="sub-header">Google Drive Synced Files（Loading...）</p>
       </div>
 
-      <!-- 分頁篩選列（ALL / HTML / Download / Document / Photo / Video / Audio） -->
       <div id="categoryBar" class="category-bar hidden">
         <div class="category-tabs" role="group" aria-label="檔案類型分類">
           <button id="catAll" class="cat-btn active" type="button">
@@ -1001,7 +976,6 @@
       </div>
     </div>
 
-    <!-- 讀取單一檔案時的過渡畫面 -->
     <div id="viewerLoadingView" class="main-container hidden">
       <div class="loading-state">
         <div class="spinner"></div>
@@ -1009,7 +983,6 @@
       </div>
     </div>
 
-    <!-- 單一檔案線上預覽視圖（圖片 / PDF / TXT / MS Office / Google 文件・試算表・簡報 / 影片 / 音訊） -->
     <div id="previewView" class="main-container hidden">
       <div class="preview-toolbar">
         <div class="preview-title-wrap">
@@ -1024,7 +997,6 @@
       <div id="previewBody" class="preview-body"></div>
     </div>
 
-    <!-- 錯誤提示視圖 -->
     <div id="errorView" class="error-wrap hidden">
       <div class="error-card">
         <div class="error-icon">
@@ -1040,7 +1012,6 @@
       </div>
     </div>
 
-    <!-- 浮動返回最上層按鈕 -->
     <button id="backToTopBtn" class="back-to-top" type="button" aria-label="返回最上層" title="返回最上層">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="18 15 12 9 6 15"></polyline>
@@ -1050,7 +1021,7 @@
     <script>
       var GAS_API_URL = "https://script.google.com/macros/s/AKfycbwEKN6wBAaXcYKcjE2U-4XRczIplEdQsONVE-y6_kNg_PdpSe4NTLTacZlTTqC4YBkv/exec";
       var cachedDriveData = null;
-      var currentCategory = "all"; // "all" | "html" | "download" | "document" | "photo" | "video" | "audio"
+      var currentCategory = "all";
 
       function escapeHtml(str) {
         if (!str) return "";
@@ -1476,8 +1447,6 @@
           html = '<div class="empty-state"><p>' + (emptyMsgMap[currentCategory] || "目前沒有符合條件的檔案。") + '</p></div>';
         }
 
-        document.getElementById("subHeader").textContent =
-          "雲端硬碟同步資料夾資源索引（ALL " + totalFiles + "：HTML " + counts.html + " / Download " + counts.download + " / Document " + counts.document + " / Photo " + counts.photo + " / Video " + counts.video + " / Audio " + counts.audio + "）";
         document.getElementById("contentArea").innerHTML = html;
       }
 
@@ -1485,13 +1454,19 @@
         fetch(GAS_API_URL)
           .then(function(res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
+            return res.text();
           })
-          .then(function(data) {
+          .then(function(text) {
+            var data;
+            try {
+              data = JSON.parse(text);
+            } catch (e) {
+              throw new Error("後端回傳的不是 JSON 資料（請確認 GAS_API_URL 指向純 JSON API 版本，且部署權限為「所有人」）");
+            }
+
             if (!data.ok) {
               document.getElementById("contentArea").innerHTML =
                 '<div class="empty-state"><p>' + escapeHtml(data.errorMessage || "讀取失敗") + '</p></div>';
-              document.getElementById("subHeader").textContent = "無法載入資料夾索引";
               return;
             }
 
@@ -1499,9 +1474,8 @@
             renderFileList(data);
           })
           .catch(function(err) {
-            document.getElementById("subHeader").textContent = "連線失敗";
             document.getElementById("contentArea").innerHTML =
-              '<div class="empty-state"><p>無法連線至 Google Apps Script API（' + escapeHtml(err.message) + '）。請確認 GAS_API_URL 是否正確，以及部署權限是否設為「所有人」。</p></div>';
+              '<div class="empty-state"><p>無法連線至 Google Apps Script API（' + escapeHtml(err.message) + '）。</p></div>';
           });
       }
 
@@ -1714,20 +1688,31 @@
           });
       }
 
-      window.onload = function() {
-        initCategoryFilter();
-        initBackToTop();
+      function startApp() {
+        try {
+          initCategoryFilter();
+          initBackToTop();
 
-        var params = new URLSearchParams(window.location.search);
-        var fileName = params.get("file");
-        var folderName = params.get("folder");
+          var params = new URLSearchParams(window.location.search);
+          var fileName = params.get("file");
+          var folderName = params.get("folder");
 
-        if (fileName) {
-          loadSingleFile(fileName, folderName);
-        } else {
-          loadFileList();
+          if (fileName) {
+            loadSingleFile(fileName, folderName);
+          } else {
+            loadFileList();
+          }
+        } catch (err) {
+          document.getElementById("contentArea").innerHTML =
+            '<div class="empty-state"><p>初始化失敗：' + escapeHtml(err && err.message ? err.message : String(err)) + '</p></div>';
         }
-      };
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startApp);
+      } else {
+        startApp();
+      }
     </script>
   </body>
 </html>
