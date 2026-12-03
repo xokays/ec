@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MQxGoogle</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { max-width: 100%; overflow-x: hidden; }
+      body { margin: 0; padding: 24px 20px 48px; min-height: 100vh; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #252830; background-image: radial-gradient(at 12% 12%, rgba(244, 114, 182, 0.12) 0px, transparent 48%), radial-gradient(at 88% 15%, rgba(167, 139, 250, 0.14) 0px, transparent 46%), radial-gradient(at 50% 92%, rgba(255, 255, 255, 0.05) 0px, transparent 55%); color: #f1f5f9; transition: padding-bottom 0.25s ease; }
+      body.has-audio-player { padding-bottom: 180px; }
+      .hidden { display: none !important; }
+      .main-container { max-width: 980px; margin: 0 auto; padding: 24px 32px 34px; position: relative; background: linear-gradient(165deg, rgba(56, 61, 72, 0.92) 0%, rgba(40, 44, 52, 0.94) 100%); backdrop-filter: blur(26px) saturate(135%); -webkit-backdrop-filter: blur(26px) saturate(135%); border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.24); border-bottom: 3px solid #181a20; box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.14), inset 0 -8px 20px rgba(0, 0, 0, 0.25); }
+      .header-wrap { position: relative; overflow: hidden; display: flex; align-items: center; margin-bottom: 16px; padding: 13px 22px; border-radius: 18px; background: linear-gradient(180deg, #4b5261 0%, #383d49 55%, #2d313b 100%); border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.3); border-bottom: 4px solid #181a20; box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.22), inset 0 -4px 8px rgba(0, 0, 0, 0.3); }
+      .header-wrap::before { content: ''; position: absolute; top: 2px; left: 12px; right: 12px; height: 46%; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; }
+      .header { margin: 0; position: relative; z-index: 1; line-height: 1.25; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
+      .category-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; width: 100%; }
+      .category-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; background: rgba(24, 26, 32, 0.72); border-radius: 999px; padding: 5px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(255, 255, 255, 0.05); }
+      .cat-btn { border: none; cursor: pointer; padding: 8px 14px; font-size: 13px; font-weight: 600; font-family: inherit; background: transparent; color: #9ca3af; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .cat-btn:hover { color: #f8fafc; transform: scale(1.04); }
+      .cat-btn:active { transform: scale(0.95, 1.03); }
+      .cat-btn.active { color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+      #catAll.active { background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); border-bottom: 2px solid rgba(88, 28, 135, 0.8); box-shadow: 0 6px 16px rgba(168, 85, 247, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(88, 28, 135, 0.35); }
+      #catAudio.active { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); border-bottom: 2px solid rgba(76, 29, 149, 0.85); box-shadow: 0 6px 16px rgba(124, 58, 237, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(76, 29, 149, 0.35); }
+      #catVideo.active { background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); border-bottom: 2px solid rgba(136, 19, 55, 0.85); box-shadow: 0 6px 16px rgba(225, 29, 72, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(136, 19, 55, 0.35); }
+      #catPhoto.active { background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%); border-bottom: 2px solid rgba(19, 78, 74, 0.85); box-shadow: 0 6px 16px rgba(13, 148, 136, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(19, 78, 74, 0.35); }
+      #catHtml.active { background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #18181b; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); border-bottom: 2px solid rgba(161, 98, 7, 0.9); box-shadow: 0 6px 16px rgba(255, 215, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.78), inset 0 -3px 6px rgba(180, 83, 9, 0.32); }
+      #catHtml.active .cat-count { background: rgba(24, 24, 27, 0.16); color: #18181b; }
+      #catDownload.active { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); border-bottom: 2px solid rgba(12, 74, 110, 0.85); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(12, 74, 110, 0.35); }
+      #catDocument.active { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); border-bottom: 2px solid rgba(124, 45, 18, 0.85); box-shadow: 0 6px 16px rgba(234, 88, 12, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.62), inset 0 -3px 6px rgba(124, 45, 18, 0.35); }
+      .cat-count { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
+      .cat-btn.active .cat-count { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+      .set-default-btn { border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #181a20; background: linear-gradient(180deg, #434957 0%, #303540 100%); color: #ef4444; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; min-width: 48px; height: 32px; padding: 0 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.18); }
+      .set-default-btn:hover { background: linear-gradient(180deg, #525969 0%, #3a404d 100%); transform: translateY(-1px); }
+      .set-default-btn:active { transform: translateY(1px); border-bottom-width: 1px; }
+      .set-default-btn.is-default { color: #FFD700; text-shadow: 0 1px 4px rgba(255, 215, 0, 0.45); }
+      .set-default-btn.is-pin { color: #ef4444; text-shadow: 0 1px 3px rgba(239, 68, 68, 0.35); }
+      .set-default-btn.is-saved { color: #38bdf8; text-shadow: 0 1px 4px rgba(56, 189, 248, 0.45); }
+      .set-default-btn.is-saving { color: #cbd5e1; letter-spacing: 0.08em; }
+      .folder-section { margin-bottom: 18px; padding: 20px 22px; background: rgba(31, 34, 41, 0.72); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); border-top-color: rgba(255, 255, 255, 0.16); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.08), inset 0 -4px 12px rgba(0, 0, 0, 0.25); transition: all 0.25s ease; }
+      .folder-section.is-folder-selected { border-color: rgba(192, 132, 252, 0.45); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 18px rgba(124, 58, 237, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.12); }
+      .folder-section.is-collapsed .folder-header { margin-bottom: 0; padding-bottom: 0; border-bottom-color: transparent; }
+      .folder-section.is-collapsed .folder-body { display: none; }
+      .folder-section:last-child { margin-bottom: 0; }
+      .folder-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+      .folder-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+      .folder-check-btn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 3px solid #181a20; background: linear-gradient(180deg, #4b5261 0%, #343945 100%); color: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.2); transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .folder-check-btn:hover { border-color: rgba(192, 132, 252, 0.6); transform: translateY(-1px); }
+      .folder-check-btn .folder-check-box { width: 18px; height: 18px; border-radius: 6px; border: 2px solid rgba(203, 213, 225, 0.5); background: rgba(24, 26, 32, 0.55); display: inline-flex; align-items: center; justify-content: center; }
+      .folder-check-btn.is-selected, .folder-check-btn.is-partial { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); border-color: rgba(255, 255, 255, 0.35); border-bottom-color: rgba(76, 29, 149, 0.85); box-shadow: 0 6px 14px rgba(124, 58, 237, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.45); }
+      .folder-check-btn.is-selected .folder-check-box, .folder-check-btn.is-partial .folder-check-box { border-color: #ffffff; background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+      .folder-check-btn .icon-dash { display: none; }
+      .folder-check-btn.is-partial .icon-check { display: none; }
+      .folder-check-btn.is-partial .icon-dash { display: block; }
+      .folder-header-right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+      .folder-title { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #f8fafc; min-width: 0; cursor: pointer; user-select: none; }
+      .folder-title:hover .folder-name-text { color: #e9d5ff; }
+      .folder-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .folder-icon { display: inline-flex; align-items: center; justify-content: center; color: #f472b6; flex-shrink: 0; }
+      .folder-toggle-btn { width: 30px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #1a1c22; background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%); color: #cbd5e1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background 0.2s ease; }
+      .folder-toggle-btn:hover { color: #ffffff; background: linear-gradient(180deg, #4b5261 0%, #363b47 100%); }
+      .folder-section.is-collapsed .folder-toggle-btn svg { transform: rotate(-90deg); }
+      .file-count { font-size: 12px; font-weight: 600; padding: 4px 11px; white-space: nowrap; background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #1a1c22; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.18); }
+      .audio-select-all-btn { border: 1px solid rgba(192, 132, 252, 0.36); border-bottom: 2px solid rgba(76, 29, 149, 0.85); background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(124, 58, 237, 0.26)); color: #e9d5ff; font-family: inherit; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.22); }
+      .audio-select-all-btn:hover, .audio-select-all-btn.is-all-selected { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); color: #ffffff; transform: translateY(-1px); }
+      .category-group { margin-bottom: 22px; }
+      .category-group:last-child { margin-bottom: 0; }
+      .category-sub-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 0 2px; }
+      .category-sub-right { display: inline-flex; align-items: center; gap: 10px; }
+      .category-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2); }
+      .category-pill.pill-html { background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(234, 179, 8, 0.26)); color: #fde047; border: 1px solid rgba(255, 215, 0, 0.45); }
+      .category-pill.pill-download { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(2, 132, 199, 0.26)); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
+      .category-pill.pill-document { background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(234, 88, 12, 0.24)); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+      .category-pill.pill-photo { background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(13, 148, 136, 0.26)); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.35); }
+      .category-pill.pill-video { background: linear-gradient(135deg, rgba(251, 113, 133, 0.26), rgba(225, 29, 72, 0.26)); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.35); }
+      .category-pill.pill-audio { background: linear-gradient(135deg, rgba(192, 132, 252, 0.26), rgba(124, 58, 237, 0.26)); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.35); }
+      .category-group-count { font-size: 12px; font-weight: 600; color: #a8b0be; opacity: 0.85; white-space: nowrap; }
+      .buttons-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .audio-item-row { display: flex; align-items: stretch; gap: 10px; min-width: 0; }
+      .audio-item-row .fancy-button { flex: 1; min-width: 0; }
+      .audio-check-btn { width: 48px; flex-shrink: 0; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.26); border-bottom: 4px solid #1b1d24; background: linear-gradient(180deg, #474d5b 0%, #363b47 55%, #2f333e 100%); color: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.25); transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .audio-check-btn:hover { border-color: rgba(192, 132, 252, 0.5); transform: translateY(-2px); }
+      .audio-check-btn:active { transform: translateY(1px) scale(0.95); }
+      .audio-check-box { width: 22px; height: 22px; border-radius: 8px; border: 2px solid rgba(203, 213, 225, 0.45); background: rgba(24, 26, 32, 0.55); display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+      .audio-item-row.is-selected .audio-check-btn { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); border-color: rgba(255, 255, 255, 0.35); border-bottom-color: rgba(76, 29, 149, 0.85); box-shadow: 0 10px 22px rgba(124, 58, 237, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.5); }
+      .audio-item-row.is-selected .audio-check-box { border-color: #ffffff; background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+      .audio-item-row.is-playing .fancy-button { border-color: rgba(192, 132, 252, 0.72); box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.45), 0 14px 28px rgba(124, 58, 237, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.26); }
+      @media (max-width: 840px) { .category-tabs { width: 100%; border-radius: 22px; padding: 8px; gap: 8px; } }
+      @media (max-width: 640px) {
+        body { padding: 12px 10px 64px; }
+        body.has-audio-player { padding-bottom: 220px; }
+        .main-container { padding: 16px 14px 22px; border-radius: 26px; }
+        .header-wrap { padding: 11px 16px; border-radius: 16px; margin-bottom: 14px; }
+        .header { font-size: 20px; }
+        .category-bar { margin-bottom: 16px; }
+        .category-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 20px; padding: 8px; gap: 8px; }
+        .cat-btn { width: 100%; justify-content: space-between; padding: 9px 12px; font-size: 13px; border-radius: 14px; }
+        .cat-btn:hover { transform: none; }
+        #catAll { grid-column: 1 / -1; justify-content: center; }
+        .set-default-btn { margin-left: auto; }
+        .folder-section { padding: 16px 14px; }
+        .buttons-grid { grid-template-columns: 1fr; }
+        .audio-check-btn { width: 44px; }
+      }
+      .fancy-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; text-decoration: none; position: relative; overflow: hidden; background: linear-gradient(180deg, #474d5b 0%, #363b47 55%, #2f333e 100%); color: #f8fafc; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.28); border-bottom: 4px solid #1b1d24; box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.2), inset 0 -4px 8px rgba(0, 0, 0, 0.28); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
+      .fancy-button::before { content: ''; position: absolute; top: 2px; left: 12px; right: 12px; height: 44%; border-radius: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; z-index: 1; }
+      .fancy-button:hover { animation: jellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; background: linear-gradient(180deg, #525969 0%, #3d4351 55%, #343945 100%); border-top-color: rgba(255, 255, 255, 0.38); border-bottom-color: #16181e; box-shadow: 0 20px 34px -6px rgba(0, 0, 0, 0.6), 0 8px 18px rgba(244, 114, 182, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.28), inset 0 -4px 8px rgba(0, 0, 0, 0.25); }
+      .fancy-button:active { animation: none; transform: translateY(2px) scale(0.985, 0.975); border-bottom-width: 2px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.35); transition: transform 0.08s ease, box-shadow 0.08s ease; }
+      @keyframes jellyBounce { 0% { transform: scale(1, 1) translateY(0); } 30% { transform: scale(1.04, 0.95) translateY(-3px); } 55% { transform: scale(0.98, 1.025) translateY(-5px); } 78% { transform: scale(1.015, 0.99) translateY(-4px); } 100% { transform: scale(1.02, 1.02) translateY(-4px); } }
+      .btn-left { display: flex; align-items: center; gap: 12px; min-width: 0; position: relative; z-index: 2; }
+      .btn-icon-box { width: 39px; height: 39px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; border-bottom: 2px solid rgba(0, 0, 0, 0.28); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #18181b; box-shadow: 0 6px 14px rgba(255, 215, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.78), inset 0 -3px 5px rgba(161, 98, 7, 0.35); }
+      .fancy-button.is-download .btn-icon-box { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(2, 132, 199, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(12, 74, 110, 0.35); }
+      .fancy-button.is-document .btn-icon-box { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(234, 88, 12, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.68), inset 0 -3px 5px rgba(124, 45, 18, 0.35); }
+      .fancy-button.is-photo .btn-icon-box { background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(13, 148, 136, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(19, 78, 74, 0.35); }
+      .fancy-button.is-video .btn-icon-box { background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(225, 29, 72, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(136, 19, 55, 0.35); }
+      .fancy-button.is-audio .btn-icon-box { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(124, 58, 237, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 5px rgba(76, 29, 149, 0.35); }
+      .fancy-button:hover .btn-icon-box { transform: scale(1.12) rotate(-6deg); }
+      .button-text { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+      .btn-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; z-index: 2; }
+      .btn-arrow { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 2; background: linear-gradient(180deg, #525866 0%, #3a3f4b 100%); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #1b1e24; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.25); transition: all 0.25s ease; }
+      .fancy-button:hover .btn-arrow { background: linear-gradient(135deg, #ffe44d, #FFD700); border-color: rgba(255, 255, 255, 0.45); border-bottom-color: rgba(161, 98, 7, 0.85); color: #18181b; transform: scale(1.12) translate(1px, -1px); box-shadow: 0 6px 14px rgba(255, 215, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.65); }
+      .fancy-button.is-download:hover .btn-arrow { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; border-bottom-color: rgba(12, 74, 110, 0.85); box-shadow: 0 6px 14px rgba(14, 165, 233, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); transform: scale(1.12) translateY(1px); }
+      .fancy-button.is-document:hover .btn-arrow { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; border-bottom-color: rgba(124, 45, 18, 0.85); box-shadow: 0 6px 14px rgba(234, 88, 12, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+      .fancy-button.is-photo:hover .btn-arrow { background: linear-gradient(135deg, #14b8a6, #0f766e); color: #ffffff; border-bottom-color: rgba(19, 78, 74, 0.85); box-shadow: 0 6px 14px rgba(13, 148, 136, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+      .fancy-button.is-video:hover .btn-arrow { background: linear-gradient(135deg, #fb7185, #e11d48); color: #ffffff; border-bottom-color: rgba(136, 19, 55, 0.85); box-shadow: 0 6px 14px rgba(225, 29, 72, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+      .fancy-button.is-audio:hover .btn-arrow { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #ffffff; border-bottom-color: rgba(76, 29, 149, 0.85); box-shadow: 0 6px 14px rgba(124, 58, 237, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+      .empty-state, .loading-state { text-align: center; padding: 48px 20px; font-size: 15px; color: #cbd5e1; background: rgba(31, 34, 41, 0.65); border-radius: 26px; border: 1.5px dashed rgba(255, 255, 255, 0.16); }
+      .spinner { width: 34px; height: 34px; margin: 0 auto 16px; border: 3px solid rgba(255, 255, 255, 0.14); border-top-color: #ec4899; border-radius: 50%; animation: spin 0.8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .back-to-top { position: fixed; right: 26px; bottom: 26px; z-index: 900; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); border-bottom: 3px solid #181a20; background: linear-gradient(180deg, #525969 0%, #363b47 60%, #2c303a 100%); color: #f8fafc; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -3px 6px rgba(0, 0, 0, 0.3); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(16px) scale(0.88); transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      body.has-audio-player .back-to-top { bottom: 162px; }
+      .back-to-top.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+      .back-to-top:hover { background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(88, 28, 135, 0.85); transform: translateY(-3px) scale(1.08); box-shadow: 0 14px 28px rgba(168, 85, 247, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.55); }
+      .back-to-top:active { transform: translateY(1px) scale(0.95); }
+      @media (max-width: 640px) { .back-to-top { right: 16px; bottom: 18px; width: 44px; height: 44px; } body.has-audio-player .back-to-top { bottom: 196px; } }
+      .audio-player-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: calc(100% - 28px); max-width: 940px; z-index: 950; padding: 14px 18px; border-radius: 24px; background: linear-gradient(165deg, rgba(50, 55, 66, 0.96) 0%, rgba(30, 33, 40, 0.98) 100%); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgba(192, 132, 252, 0.35); border-bottom: 4px solid #14161b; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(124, 58, 237, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2); overflow: hidden; }
+      .audio-player-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 10px; max-width: 100%; }
+      .audio-now-playing { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 260px; max-width: 100%; }
+      .audio-playlist-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); color: #ffffff; white-space: nowrap; flex-shrink: 0; }
+      .audio-folder-tag { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.3); white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+      .audio-track-title { font-size: 14px; font-weight: 600; color: #f8fafc; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .audio-controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+      .player-ctrl-btn { border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #181a20; background: linear-gradient(180deg, #4b5261 0%, #343945 100%); color: #f1f5f9; font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; transition: all 0.2s ease; }
+      .player-ctrl-btn:hover:not(:disabled) { background: linear-gradient(180deg, #5a6273 0%, #3f4554 100%); transform: translateY(-1px); }
+      .player-ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .player-ctrl-btn.primary { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); border-color: rgba(255, 255, 255, 0.28); border-bottom-color: rgba(76, 29, 149, 0.85); color: #ffffff; }
+      .player-ctrl-btn.active { background: linear-gradient(135deg, rgba(192, 132, 252, 0.35), rgba(124, 58, 237, 0.45)); border-color: rgba(192, 132, 252, 0.7); color: #ffffff; }
+      .playlist-audio-el { width: 100%; height: 40px; border-radius: 10px; }
+      .playlist-iframe-fallback { width: 100%; height: 84px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; background: #18181b; }
+      .playlist-status-note { font-size: 12px; color: #cbd5e1; margin-top: 6px; word-break: break-word; }
+      @media (max-width: 640px) {
+        .audio-player-bar { left: 8px; right: 8px; bottom: 10px; width: auto; max-width: none; transform: none; padding: 12px; border-radius: 20px; }
+        .audio-player-top { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+        .audio-now-playing { flex: none; flex-wrap: wrap; gap: 6px 8px; width: 100%; }
+        .audio-folder-tag { max-width: 100%; }
+        .audio-track-title { flex: 1 1 160px; font-size: 13px; line-height: 1.4; white-space: normal; word-break: break-word; overflow-wrap: anywhere; overflow: visible; text-overflow: clip; }
+        .audio-controls-row { width: 100%; gap: 6px; }
+        .player-ctrl-btn { flex: 1 1 auto; padding: 7px 10px; font-size: 12px; }
+      }
+      .preview-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+      .preview-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .preview-title { margin: 0; font-size: 18px; font-weight: 700; word-break: break-all; }
+      .preview-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .preview-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #1b1d24; background: linear-gradient(180deg, #474d5b 0%, #343945 100%); color: #f8fafc; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.2); transition: all 0.2s ease; }
+      .preview-action-btn:hover { transform: translateY(-1px); background: linear-gradient(180deg, #525969 0%, #3d4351 100%); }
+      .preview-action-btn.primary { background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); border-color: rgba(255, 255, 255, 0.25); border-bottom-color: rgba(88, 28, 135, 0.8); color: #ffffff; }
+      .preview-action-btn.primary:hover { box-shadow: 0 8px 18px rgba(168, 85, 247, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45); }
+      .preview-body { width: 100%; }
+      .preview-media-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; border-radius: 20px; background: rgba(24, 26, 32, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); }
+      .preview-image { max-width: 100%; max-height: 78vh; border-radius: 12px; object-fit: contain; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45); }
+      .preview-video { width: 100%; max-height: 76vh; border-radius: 12px; background: #000000; outline: none; }
+      .preview-audio-wrap { width: 100%; padding: 36px 24px; border-radius: 20px; background: rgba(24, 26, 32, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      .preview-audio-name { font-size: 16px; font-weight: 600; text-align: center; word-break: break-all; }
+      .preview-audio { width: 100%; max-width: 560px; }
+      .preview-pdf { width: 100%; height: 78vh; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: #18181b; }
+      .preview-audio-iframe { width: 100%; height: 240px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: #18181b; }
+      .preview-text { margin: 0; padding: 24px; border-radius: 20px; background: rgba(24, 26, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); color: #e4e4e7; font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-wrap: break-word; max-height: 76vh; overflow: auto; }
+      .error-wrap { min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; }
+      .error-card { background: linear-gradient(165deg, rgba(56, 61, 72, 0.92) 0%, rgba(40, 44, 52, 0.94) 100%); border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 3px solid #181a20; border-radius: 28px; padding: 40px 32px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+      .error-icon { width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 16px; background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.32); color: #fb7185; display: flex; align-items: center; justify-content: center; }
+      .error-card h1 { margin: 0 0 10px; font-size: 22px; font-weight: 700; color: #fafafa; }
+      .error-card p { margin: 0 0 28px; font-size: 15px; line-height: 1.6; color: #cbd5e1; }
+      .back-button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 26px; background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); color: #ffffff; text-decoration: none; border-radius: 999px; font-size: 14px; font-weight: 600; border-bottom: 2px solid rgba(88, 28, 135, 0.8); transition: all 0.2s ease; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.45); }
+      .back-button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(168, 85, 247, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+    </style>
+  </head>
+  <body>
+    <div id="appView" class="main-container">
+      <div class="header-wrap"><h1 class="header">MQxGoogle</h1></div>
+      <div id="categoryBar" class="category-bar hidden">
+        <div class="category-tabs" role="group" aria-label="檔案類型分類">
+          <button id="catAll" class="cat-btn active" type="button"><span>ALL</span><span id="countAll" class="cat-count">0</span></button>
+          <button id="catAudio" class="cat-btn" type="button"><span>Audio</span><span id="countAudio" class="cat-count">0</span></button>
+          <button id="catVideo" class="cat-btn" type="button"><span>Video</span><span id="countVideo" class="cat-count">0</span></button>
+          <button id="catPhoto" class="cat-btn" type="button"><span>Photo</span><span id="countPhoto" class="cat-count">0</span></button>
+          <button id="catHtml" class="cat-btn" type="button"><span>HTML</span><span id="countHtml" class="cat-count">0</span></button>
+          <button id="catDownload" class="cat-btn" type="button"><span>Download</span><span id="countDownload" class="cat-count">0</span></button>
+          <button id="catDocument" class="cat-btn" type="button"><span>Document</span><span id="countDocument" class="cat-count">0</span></button>
+        </div>
+        <button id="setDefaultCatBtn" class="set-default-btn is-pin" type="button" title="將目前選取的分類設為每次開啟網頁的預設分類" aria-label="設為預設分類">📌</button>
+      </div>
+      <div id="contentArea"><div class="loading-state"><div class="spinner"></div><div>Loading list...</div></div></div>
+    </div>
+
+    <div id="viewerLoadingView" class="main-container hidden"><div class="loading-state"><div class="spinner"></div><div id="viewerLoadingText">正在開啟檔案...</div></div></div>
+
+    <div id="previewView" class="main-container hidden">
+      <div class="preview-toolbar">
+        <div class="preview-title-wrap"><span id="previewBadge" class="category-pill pill-document">DOC</span><h1 id="previewTitle" class="preview-title">檔案預覽</h1></div>
+        <div class="preview-actions">
+          <a id="previewDownloadBtn" href="#" class="preview-action-btn primary hidden" target="_blank" rel="noopener noreferrer">下載 / 開啟原檔</a>
+          <a id="previewBackBtn" href="#" class="preview-action-btn">返回列表</a>
+        </div>
+      </div>
+      <div id="previewBody" class="preview-body"></div>
+    </div>
+
+    <div id="errorView" class="error-wrap hidden">
+      <div class="error-card">
+        <div class="error-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+        <h1 id="errorTitle">發生錯誤</h1><p id="errorMessage"></p>
+        <a id="backBtn" href="#" class="back-button">返回檔案列表</a>
+      </div>
+    </div>
+
+    <div id="audioPlayerBar" class="audio-player-bar hidden">
+      <div class="audio-player-top">
+        <div class="audio-now-playing">
+          <span id="audioPlaylistBadge" class="audio-playlist-badge">已選 0 首</span>
+          <span id="audioFolderTag" class="audio-folder-tag hidden"></span>
+          <span id="audioTrackTitle" class="audio-track-title">請點擊「播放已選」開始連續播放</span>
+        </div>
+        <div class="audio-controls-row">
+          <button id="audioPlaySelectedBtn" class="player-ctrl-btn primary" type="button">▶ 播放已選</button>
+          <button id="audioPrevBtn" class="player-ctrl-btn" type="button" disabled>⏮ 上一首</button>
+          <button id="audioNextBtn" class="player-ctrl-btn" type="button" disabled>⏭ 下一首</button>
+          <button id="audioModeBtn" class="player-ctrl-btn active" type="button" title="點擊切換：列表循環 / 單曲循環 / 隨機播放 / 順序播放">🔁 列表循環</button>
+          <button id="audioClearBtn" class="player-ctrl-btn" type="button" title="取消全部勾選並關閉">✕ 清除</button>
+        </div>
+      </div>
+      <audio id="playlistAudioEl" class="playlist-audio-el hidden" controls></audio>
+      <iframe id="playlistIframeEl" class="playlist-iframe-fallback hidden" allow="autoplay" title="音訊預覽"></iframe>
+      <div id="playlistStatusNote" class="playlist-status-note hidden"></div>
+    </div>
+
+    <button id="backToTopBtn" class="back-to-top" type="button" aria-label="返回最上層" title="返回最上層"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+
+    <script>
+      // 請將此處替換為您部署完成的 Google Apps Script Web App 網址（結尾為 /exec）
+      var API_URL = "https://script.google.com/macros/s/AKfycbzPKZKn0yoeh27I6bCr5IiZZ51kKBRoXStHk9IRVRctC9uBzu0sAATSbHs9w9dcpoDK/exec";
+
+      var VALID_CATEGORIES = { all: 1, audio: 1, video: 1, photo: 1, html: 1, download: 1, document: 1 };
+      var urlParams = new URLSearchParams(window.location.search);
+      var INITIAL_FILE = urlParams.get("file") || "";
+      var INITIAL_FOLDER = urlParams.get("folder") || "";
+      var INITIAL_ID = urlParams.get("id") || "";
+      var IS_FILE_PROTOCOL = window.location.protocol === "file:";
+      var BASE_PAGE_URL = window.location.href.split("?")[0];
+
+      var savedDefaultCategory = "all";
+      try {
+        var localCat = localStorage.getItem("MQX_DEFAULT_CATEGORY");
+        if (localCat && VALID_CATEGORIES[localCat]) savedDefaultCategory = localCat;
+      } catch (e) {}
+
+      var currentCategory = savedDefaultCategory;
+      var hasUserSwitchedCategory = false;
+      var cachedDriveData = null;
+      var selectedAudioMap = {};
+      var folderCollapseState = {};
+      var audioBlobCache = {};
+      var currentPlayingKey = "";
+      var playMode = "list-loop";
+      var playHistory = [];
+      var isAudioLoading = false;
+      var activeLoadToken = 0;
+
+      function isApiConfigured() {
+        return API_URL && /^https?:\/\//i.test(API_URL);
+      }
+
+      function parseApiResponse(res) {
+        return res.text().then(function(text) {
+          try {
+            return JSON.parse(text);
+          } catch (e) {
+            throw new Error("API 回傳非 JSON 格式，請確認 GAS 部署權限是否設為「任何人」。");
+          }
+        });
+      }
+
+      function apiGet(action, params) {
+        if (!isApiConfigured()) {
+          return Promise.reject(new Error("尚未設定 API_URL，請在 index.html 中填入 Google Apps Script 部署網址。"));
+        }
+        var qs = ["action=" + encodeURIComponent(action)];
+        if (params) {
+          Object.keys(params).forEach(function(key) {
+            if (params[key] !== undefined && params[key] !== null && params[key] !== "") {
+              qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(params[key]));
+            }
+          });
+        }
+        var sep = API_URL.indexOf("?") === -1 ? "?" : "&";
+        return fetch(API_URL + sep + qs.join("&"), {
+          method: "GET",
+          redirect: "follow"
+        }).then(parseApiResponse);
+      }
+
+      function apiPost(payload) {
+        if (!isApiConfigured()) {
+          return Promise.reject(new Error("尚未設定 API_URL，請在 index.html 中填入 Google Apps Script 部署網址。"));
+        }
+        // 使用 text/plain 以避免觸發 GAS 不支援的 CORS OPTIONS preflight
+        return fetch(API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload || {})
+        }).then(parseApiResponse);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function formatFileSize(bytes) {
+        if (typeof bytes !== "number" || bytes <= 0) return "";
+        var units = ["B", "KB", "MB", "GB"], i = 0, size = bytes;
+        while (size >= 1024 && i < units.length - 1) { size /= 1024; i++; }
+        return (i === 0 ? size : size.toFixed(1)) + " " + units[i];
+      }
+
+      function getFileType(file) {
+        var lowerName = (file && file.name ? file.name : "").toLowerCase();
+        var mimeType = (file && file.mimeType ? file.mimeType : "").toLowerCase();
+        if (file && file.fileType) return String(file.fileType).toLowerCase();
+        if (mimeType === "application/vnd.google-apps.document") return "gdoc";
+        if (mimeType === "application/vnd.google-apps.spreadsheet") return "gsheet";
+        if (mimeType === "application/vnd.google-apps.presentation") return "gslide";
+        if (lowerName.endsWith(".zip")) return "zip";
+        if (lowerName.endsWith(".rar")) return "rar";
+        if (lowerName.endsWith(".7z")) return "7z";
+        if (lowerName.endsWith(".pdf")) return "pdf";
+        if (lowerName.endsWith(".txt")) return "txt";
+        if (/\.(doc|docx|xls|xlsx|ppt|pptx)$/.test(lowerName)) return lowerName.split(".").pop();
+        if (lowerName.endsWith(".png")) return "png";
+        if (lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg")) return "jpg";
+        if (lowerName.endsWith(".gif")) return "gif";
+        if (/\.(mp4|webm|mov|mkv|avi|m4v)$/.test(lowerName) || mimeType.indexOf("video/") === 0) return lowerName.split(".").pop() || "mp4";
+        if (/\.(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff)$/.test(lowerName) || mimeType.indexOf("audio/") === 0) return lowerName.split(".").pop() || "mp3";
+        return "html";
+      }
+
+      function getFileCategory(file) {
+        var type = getFileType(file);
+        var mimeType = (file && file.mimeType ? file.mimeType : "").toLowerCase();
+        if (type === "zip" || type === "rar" || type === "7z") return "download";
+        if (type === "pdf" || type === "txt" || type === "gdoc" || type === "gsheet" || type === "gslide" || /^(doc|docx|xls|xlsx|ppt|pptx)$/.test(type)) return "document";
+        if (type === "png" || type === "jpg" || type === "jpeg" || type === "gif") return "photo";
+        if (type === "video" || /^(mp4|webm|mov|mkv|avi|m4v)$/.test(type) || mimeType.indexOf("video/") === 0) return "video";
+        if (type === "audio" || /^(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff)$/.test(type) || mimeType.indexOf("audio/") === 0) return "audio";
+        return "html";
+      }
+
+      function getTypeLabel(fileType) {
+        if (fileType === "gdoc") return "DOCS";
+        if (fileType === "gsheet") return "SHEETS";
+        if (fileType === "gslide") return "SLIDES";
+        return String(fileType || "").toUpperCase();
+      }
+
+      function getAudioKey(folderName, fileName) {
+        return (folderName || "") + "::" + (fileName || "");
+      }
+
+      function getOrderedSelectedPlaylist() {
+        var playlist = [];
+        if (!cachedDriveData) return playlist;
+        var sections = getSortedSectionsForCategory(cachedDriveData, currentCategory);
+        sections.forEach(function(sec) {
+          sec.files.forEach(function(file) {
+            if (getFileCategory(file) === "audio") {
+              var key = getAudioKey(sec.folderName, file.name);
+              if (selectedAudioMap[key]) playlist.push({ key: key, folder: sec.folderName, file: file });
+            }
+          });
+        });
+        return playlist;
+      }
+
+      function getFolderAudioKeys(folderName) {
+        var keys = [];
+        if (!cachedDriveData) return keys;
+        var targetFiles = [];
+        if (!folderName) {
+          targetFiles = cachedDriveData.rootFiles || [];
+        } else {
+          var folders = cachedDriveData.folders || [];
+          for (var i = 0; i < folders.length; i++) {
+            if (folders[i].name === folderName) { targetFiles = folders[i].files || []; break; }
+          }
+        }
+        targetFiles.forEach(function(file) {
+          if (getFileCategory(file) === "audio") keys.push(getAudioKey(folderName || "", file.name));
+        });
+        return keys;
+      }
+
+      function getFolderAudioSelectionState(folderName) {
+        var keys = getFolderAudioKeys(folderName);
+        if (keys.length === 0) return "none";
+        var selectedCount = 0;
+        for (var i = 0; i < keys.length; i++) { if (selectedAudioMap[keys[i]]) selectedCount++; }
+        if (selectedCount === 0) return "none";
+        if (selectedCount === keys.length) return "all";
+        return "partial";
+      }
+
+      function isFolderAllAudioSelected(folderName) {
+        return getFolderAudioSelectionState(folderName) === "all";
+      }
+
+      function toggleAudioSelection(folderName, fileName) {
+        var key = getAudioKey(folderName, fileName);
+        if (selectedAudioMap[key]) delete selectedAudioMap[key];
+        else selectedAudioMap[key] = true;
+        syncAudioSelectionUI();
+      }
+
+      function toggleFolderAudioSelection(folderName) {
+        var keys = getFolderAudioKeys(folderName);
+        if (keys.length === 0) return;
+        var allSelected = isFolderAllAudioSelected(folderName);
+        keys.forEach(function(key) {
+          if (allSelected) delete selectedAudioMap[key];
+          else selectedAudioMap[key] = true;
+        });
+        syncAudioSelectionUI();
+      }
+
+      function getCollapseKey(folderName) {
+        return currentCategory + "::" + (folderName || "__ROOT__");
+      }
+
+      function isFolderCollapsed(folderName) {
+        var key = getCollapseKey(folderName);
+        if (folderCollapseState[key] !== undefined) return !!folderCollapseState[key];
+        return currentCategory === "audio";
+      }
+
+      function toggleFolderCollapse(folderName) {
+        var key = getCollapseKey(folderName);
+        var nextState = !isFolderCollapsed(folderName);
+        folderCollapseState[key] = nextState;
+        var targetAttr = folderName || "__ROOT__";
+        var sections = document.querySelectorAll(".folder-section");
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getAttribute("data-folder-key") === targetAttr) {
+            sections[i].classList.toggle("is-collapsed", nextState);
+          }
+        }
+      }
+
+      function clearAudioSelection() {
+        selectedAudioMap = {};
+        playHistory = [];
+        stopAudioPlaylist();
+        syncAudioSelectionUI();
+      }
+
+      function syncAudioBarLayoutSpace() {
+        var playerBar = document.getElementById("audioPlayerBar");
+        var topBtn = document.getElementById("backToTopBtn");
+        if (!playerBar || playerBar.classList.contains("hidden")) {
+          document.body.style.paddingBottom = "";
+          if (topBtn) topBtn.style.bottom = "";
+          return;
+        }
+        var barHeight = playerBar.offsetHeight || 0;
+        if (barHeight > 0) {
+          var isMobile = window.innerWidth <= 640;
+          var bottomGap = isMobile ? 10 : 16;
+          document.body.style.paddingBottom = (barHeight + bottomGap + 24) + "px";
+          if (topBtn) topBtn.style.bottom = (barHeight + bottomGap + 12) + "px";
+        }
+      }
+
+      function stopAudioPlaylist() {
+        activeLoadToken++;
+        isAudioLoading = false;
+        currentPlayingKey = "";
+        var audioEl = document.getElementById("playlistAudioEl");
+        var iframeEl = document.getElementById("playlistIframeEl");
+        var noteEl = document.getElementById("playlistStatusNote");
+        var folderTagEl = document.getElementById("audioFolderTag");
+        if (audioEl) { audioEl.pause(); audioEl.removeAttribute("src"); audioEl.load(); audioEl.classList.add("hidden"); }
+        if (iframeEl) { iframeEl.src = "about:blank"; iframeEl.classList.add("hidden"); }
+        if (noteEl) { noteEl.textContent = ""; noteEl.classList.add("hidden"); }
+        if (folderTagEl) { folderTagEl.textContent = ""; folderTagEl.classList.add("hidden"); }
+        syncAudioBarLayoutSpace();
+      }
+
+      function syncAudioSelectionUI() {
+        var rows = document.querySelectorAll(".audio-item-row");
+        for (var i = 0; i < rows.length; i++) {
+          var key = rows[i].getAttribute("data-audio-key");
+          var btn = rows[i].querySelector(".audio-check-btn");
+          var isSelected = !!selectedAudioMap[key];
+          var isPlaying = (currentPlayingKey && currentPlayingKey === key);
+          rows[i].classList.toggle("is-selected", isSelected);
+          rows[i].classList.toggle("is-playing", isPlaying);
+          if (btn) btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        }
+
+        var folderBtns = document.querySelectorAll(".folder-check-btn");
+        for (var f = 0; f < folderBtns.length; f++) {
+          var fName = folderBtns[f].getAttribute("data-folder") || "";
+          var state = getFolderAudioSelectionState(fName);
+          folderBtns[f].classList.toggle("is-selected", state === "all");
+          folderBtns[f].classList.toggle("is-partial", state === "partial");
+          folderBtns[f].setAttribute("aria-pressed", state === "all" ? "true" : "false");
+          var sectionEl = folderBtns[f].closest(".folder-section");
+          if (sectionEl) sectionEl.classList.toggle("is-folder-selected", state !== "none");
+        }
+
+        var selectAllBtns = document.querySelectorAll(".audio-select-all-btn");
+        for (var j = 0; j < selectAllBtns.length; j++) {
+          var folder = selectAllBtns[j].getAttribute("data-folder") || "";
+          var allSelected = isFolderAllAudioSelected(folder);
+          selectAllBtns[j].classList.toggle("is-all-selected", allSelected);
+          selectAllBtns[j].textContent = allSelected ? "取消全選" : "全選本區";
+        }
+
+        var playlist = getOrderedSelectedPlaylist();
+        var playerBar = document.getElementById("audioPlayerBar");
+        var badgeEl = document.getElementById("audioPlaylistBadge");
+        var folderTagEl = document.getElementById("audioFolderTag");
+        var titleEl = document.getElementById("audioTrackTitle");
+        var prevBtn = document.getElementById("audioPrevBtn");
+        var nextBtn = document.getElementById("audioNextBtn");
+        var playBtn = document.getElementById("audioPlaySelectedBtn");
+
+        if (playlist.length === 0) {
+          if (currentPlayingKey) stopAudioPlaylist();
+          playerBar.classList.add("hidden");
+          document.body.classList.remove("has-audio-player");
+          syncAudioBarLayoutSpace();
+          return;
+        }
+
+        playerBar.classList.remove("hidden");
+        document.body.classList.add("has-audio-player");
+
+        var playingIdx = -1;
+        for (var k = 0; k < playlist.length; k++) {
+          if (playlist[k].key === currentPlayingKey) { playingIdx = k; break; }
+        }
+
+        if (playingIdx >= 0) {
+          badgeEl.textContent = (playingIdx + 1) + " / " + playlist.length;
+          if (folderTagEl) {
+            folderTagEl.textContent = "📁 " + (playlist[playingIdx].folder ? playlist[playingIdx].folder.replace(/\//g, " / ") : "Main Folder");
+            folderTagEl.classList.remove("hidden");
+          }
+          playBtn.textContent = "▶ 重新播放";
+        } else {
+          badgeEl.textContent = "已選 " + playlist.length + " 首";
+          if (folderTagEl) folderTagEl.classList.add("hidden");
+          if (!isAudioLoading) titleEl.textContent = "已勾選 " + playlist.length + " 個音訊檔案，點擊「播放已選」開始播放";
+          playBtn.textContent = "▶ 播放已選";
+        }
+        prevBtn.disabled = playlist.length <= 1;
+        nextBtn.disabled = playlist.length <= 1;
+        syncAudioBarLayoutSpace();
+      }
+
+      function updatePlayModeButton() {
+        var modeBtn = document.getElementById("audioModeBtn");
+        if (!modeBtn) return;
+        var modeMap = {
+          "list-loop": { text: "🔁 列表循環", active: true },
+          "single-loop": { text: "🔂 單曲循環", active: true },
+          "shuffle": { text: "🔀 隨機播放", active: true },
+          "order": { text: "➡ 順序播放", active: false }
+        };
+        var info = modeMap[playMode] || modeMap["list-loop"];
+        modeBtn.textContent = info.text;
+        modeBtn.classList.toggle("active", info.active);
+      }
+
+      function pickRandomIndex(length, excludeIndex) {
+        if (length <= 1) return 0;
+        var nextIdx = Math.floor(Math.random() * length);
+        if (nextIdx === excludeIndex) nextIdx = (nextIdx + 1 + Math.floor(Math.random() * (length - 1))) % length;
+        return nextIdx;
+      }
+
+      function playTrackAt(index, isGoingBack) {
+        var playlist = getOrderedSelectedPlaylist();
+        if (playlist.length === 0) { stopAudioPlaylist(); syncAudioSelectionUI(); return; }
+        if (index < 0) index = playlist.length - 1;
+        if (index >= playlist.length) index = 0;
+
+        var item = playlist[index];
+        if (!isGoingBack && currentPlayingKey && currentPlayingKey !== item.key) {
+          playHistory.push(currentPlayingKey);
+          if (playHistory.length > 50) playHistory.shift();
+        }
+
+        var loadToken = ++activeLoadToken;
+        currentPlayingKey = item.key;
+        isAudioLoading = true;
+
+        var titleEl = document.getElementById("audioTrackTitle");
+        var audioEl = document.getElementById("playlistAudioEl");
+        var iframeEl = document.getElementById("playlistIframeEl");
+        var noteEl = document.getElementById("playlistStatusNote");
+
+        titleEl.textContent = "載入中：" + (item.file.displayName || item.file.name);
+        noteEl.classList.add("hidden");
+        iframeEl.classList.add("hidden");
+        syncAudioSelectionUI();
+
+        function startNativeAudio(blobUrl) {
+          if (loadToken !== activeLoadToken) return;
+          isAudioLoading = false;
+          titleEl.textContent = item.file.displayName || item.file.name;
+          iframeEl.src = "about:blank";
+          iframeEl.classList.add("hidden");
+          audioEl.classList.remove("hidden");
+          if (audioEl.src === blobUrl) audioEl.currentTime = 0;
+          else audioEl.src = blobUrl;
+          audioEl.play().catch(function() {
+            noteEl.textContent = "若瀏覽器阻擋自動播放，請點擊播放器上的播放鍵。";
+            noteEl.classList.remove("hidden");
+            syncAudioBarLayoutSpace();
+          });
+          syncAudioSelectionUI();
+        }
+
+        if (audioBlobCache[item.key]) { startNativeAudio(audioBlobCache[item.key]); return; }
+
+        apiGet("file", { file: item.file.name, folder: item.folder || "", id: item.file.id || "" })
+          .then(function(data) {
+            if (loadToken !== activeLoadToken) return;
+            isAudioLoading = false;
+            if (!data || !data.ok) {
+              noteEl.textContent = "載入失敗：" + ((data && data.errorMessage) || "無法讀取檔案");
+              noteEl.classList.remove("hidden");
+              syncAudioBarLayoutSpace();
+              return;
+            }
+            if (data.encoding === "base64" && data.content) {
+              var blobUrl = base64ToBlobUrl(data.content, data.mimeType || "audio/mpeg");
+              audioBlobCache[item.key] = blobUrl;
+              startNativeAudio(blobUrl);
+            } else if (data.previewUrl) {
+              audioEl.pause(); audioEl.removeAttribute("src"); audioEl.classList.add("hidden");
+              titleEl.textContent = item.file.displayName || item.file.name;
+              iframeEl.src = data.previewUrl;
+              iframeEl.classList.remove("hidden");
+              noteEl.textContent = "此檔案超過 15MB 或為非原生串流格式，需手動點「下一首」切換。";
+              noteEl.classList.remove("hidden");
+              syncAudioSelectionUI();
+            } else {
+              noteEl.textContent = "此音訊格式無法直接於頁面內播放。";
+              noteEl.classList.remove("hidden");
+              syncAudioBarLayoutSpace();
+            }
+          })
+          .catch(function(err) {
+            if (loadToken !== activeLoadToken) return;
+            isAudioLoading = false;
+            noteEl.textContent = "讀取失敗：" + (err && err.message ? err.message : String(err));
+            noteEl.classList.remove("hidden");
+            syncAudioBarLayoutSpace();
+          });
+      }
+
+      function playSelectedPlaylist() {
+        var playlist = getOrderedSelectedPlaylist();
+        if (playlist.length === 0) return;
+        playHistory = [];
+        if (playMode === "shuffle") playTrackAt(pickRandomIndex(playlist.length, -1), false);
+        else playTrackAt(0, false);
+      }
+
+      function playNextTrack(fromAutoEnd) {
+        var playlist = getOrderedSelectedPlaylist();
+        if (playlist.length === 0) return;
+        var currentIdx = -1;
+        for (var i = 0; i < playlist.length; i++) { if (playlist[i].key === currentPlayingKey) { currentIdx = i; break; } }
+        if (currentIdx === -1) { playSelectedPlaylist(); return; }
+        if (fromAutoEnd && playMode === "single-loop") { playTrackAt(currentIdx, true); return; }
+        if (playMode === "shuffle") { playTrackAt(pickRandomIndex(playlist.length, currentIdx), false); return; }
+
+        var nextIdx = currentIdx + 1;
+        if (nextIdx >= playlist.length) {
+          if (playMode === "list-loop" || !fromAutoEnd) nextIdx = 0;
+          else {
+            document.getElementById("playlistStatusNote").textContent = "已播放完畢全部勾選的音訊。";
+            document.getElementById("playlistStatusNote").classList.remove("hidden");
+            syncAudioBarLayoutSpace();
+            return;
+          }
+        }
+        playTrackAt(nextIdx, false);
+      }
+
+      function playPrevTrack() {
+        var playlist = getOrderedSelectedPlaylist();
+        if (playlist.length === 0) return;
+        var currentIdx = -1;
+        for (var i = 0; i < playlist.length; i++) { if (playlist[i].key === currentPlayingKey) { currentIdx = i; break; } }
+        if (playMode === "shuffle") {
+          while (playHistory.length > 0) {
+            var prevKey = playHistory.pop();
+            for (var j = 0; j < playlist.length; j++) { if (playlist[j].key === prevKey) { playTrackAt(j, true); return; } }
+          }
+          playTrackAt(pickRandomIndex(playlist.length, currentIdx), true);
+          return;
+        }
+        var prevIdx = currentIdx <= 0 ? (playlist.length - 1) : (currentIdx - 1);
+        playTrackAt(prevIdx, true);
+      }
+
+      function initAudioPlayerBar() {
+        var playBtn = document.getElementById("audioPlaySelectedBtn");
+        var prevBtn = document.getElementById("audioPrevBtn");
+        var nextBtn = document.getElementById("audioNextBtn");
+        var modeBtn = document.getElementById("audioModeBtn");
+        var clearBtn = document.getElementById("audioClearBtn");
+        var audioEl = document.getElementById("playlistAudioEl");
+        var playerBar = document.getElementById("audioPlayerBar");
+        if (playBtn) playBtn.addEventListener("click", playSelectedPlaylist);
+        if (prevBtn) prevBtn.addEventListener("click", playPrevTrack);
+        if (nextBtn) nextBtn.addEventListener("click", function() { playNextTrack(false); });
+        if (modeBtn) {
+          modeBtn.addEventListener("click", function() {
+            var modes = ["list-loop", "single-loop", "shuffle", "order"];
+            playMode = modes[(modes.indexOf(playMode) + 1) % modes.length];
+            updatePlayModeButton();
+          });
+        }
+        if (clearBtn) clearBtn.addEventListener("click", clearAudioSelection);
+        if (audioEl) audioEl.addEventListener("ended", function() { playNextTrack(true); });
+        if (playerBar && typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(syncAudioBarLayoutSpace).observe(playerBar);
+        }
+        window.addEventListener("resize", syncAudioBarLayoutSpace);
+        updatePlayModeButton();
+      }
+
+      function updateDefaultButtonUI(statusState) {
+        var btn = document.getElementById("setDefaultCatBtn");
+        if (!btn) return;
+        btn.classList.remove("is-default", "is-pin", "is-saved", "is-saving");
+        if (statusState === "saving") {
+          btn.textContent = "····";
+          btn.classList.add("is-saving");
+          btn.setAttribute("title", "儲存中");
+          btn.setAttribute("aria-label", "儲存中");
+          return;
+        }
+        if (statusState === "saved") {
+          btn.textContent = "✓";
+          btn.classList.add("is-saved");
+          btn.setAttribute("title", "已設為預設");
+          btn.setAttribute("aria-label", "已設為預設");
+          return;
+        }
+        var isDefault = (currentCategory === savedDefaultCategory);
+        if (isDefault) {
+          btn.classList.add("is-default");
+          btn.textContent = "★";
+          btn.setAttribute("title", "目前預設分類");
+          btn.setAttribute("aria-label", "目前預設分類");
+        } else {
+          btn.classList.add("is-pin");
+          btn.textContent = "📌";
+          btn.setAttribute("title", "將目前選取的分類設為每次開啟網頁的預設分類");
+          btn.setAttribute("aria-label", "設為預設分類");
+        }
+      }
+
+      function switchCategory(category, isUserAction) {
+        if (isUserAction) hasUserSwitchedCategory = true;
+        currentCategory = category;
+        var catBtns = document.querySelectorAll(".cat-btn");
+        for (var i = 0; i < catBtns.length; i++) catBtns[i].classList.remove("active");
+        var idMap = { all: "catAll", audio: "catAudio", video: "catVideo", photo: "catPhoto", html: "catHtml", download: "catDownload", document: "catDocument" };
+        var activeBtn = document.getElementById(idMap[category] || "catAll");
+        if (activeBtn) activeBtn.classList.add("active");
+        updateDefaultButtonUI();
+        if (cachedDriveData) renderFileList(cachedDriveData);
+      }
+
+      function initCategoryFilter() {
+        var idMap = { catAll: "all", catAudio: "audio", catVideo: "video", catPhoto: "photo", catHtml: "html", catDownload: "download", catDocument: "document" };
+        Object.keys(idMap).forEach(function(btnId) {
+          var btn = document.getElementById(btnId);
+          if (btn) btn.addEventListener("click", function() { switchCategory(idMap[btnId], true); });
+        });
+
+        var setDefBtn = document.getElementById("setDefaultCatBtn");
+        if (setDefBtn) {
+          setDefBtn.addEventListener("click", function() {
+            var targetCat = currentCategory;
+            updateDefaultButtonUI("saving");
+            apiPost({ action: "setDefaultCategory", category: targetCat })
+              .then(function(res) {
+                if (res && res.ok) {
+                  savedDefaultCategory = res.defaultCategory;
+                  try { localStorage.setItem("MQX_DEFAULT_CATEGORY", savedDefaultCategory); } catch (e) {}
+                  updateDefaultButtonUI("saved");
+                  setTimeout(function() { updateDefaultButtonUI(); }, 1400);
+                } else {
+                  updateDefaultButtonUI();
+                }
+              })
+              .catch(function() { updateDefaultButtonUI(); });
+          });
+        }
+        switchCategory(currentCategory, false);
+      }
+
+      function initBackToTop() {
+        var btn = document.getElementById("backToTopBtn");
+        if (!btn) return;
+        function toggleVisibility() {
+          var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+          btn.classList.toggle("visible", scrollTop > 220);
+        }
+        window.addEventListener("scroll", toggleVisibility, { passive: true });
+        btn.addEventListener("click", function() { window.scrollTo({ top: 0, behavior: "smooth" }); });
+        toggleVisibility();
+      }
+
+      function setupBackButtons() {
+        [document.getElementById("previewBackBtn"), document.getElementById("backBtn")].forEach(function(btn) {
+          if (!btn) return;
+          if (!IS_FILE_PROTOCOL && INITIAL_FILE) {
+            btn.setAttribute("href", BASE_PAGE_URL);
+          } else {
+            btn.setAttribute("href", "#");
+            btn.addEventListener("click", function(e) {
+              e.preventDefault();
+              document.getElementById("previewView").classList.add("hidden");
+              document.getElementById("errorView").classList.add("hidden");
+              document.getElementById("viewerLoadingView").classList.add("hidden");
+              document.getElementById("appView").classList.remove("hidden");
+              document.title = "MQxGoogle";
+              if (!cachedDriveData) loadFileList();
+            });
+          }
+        });
+      }
+
+      function showErrorView(title, message) {
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("viewerLoadingView").classList.add("hidden");
+        document.getElementById("previewView").classList.add("hidden");
+        document.getElementById("errorTitle").textContent = title || "發生錯誤";
+        document.getElementById("errorMessage").textContent = message || "無法載入內容。";
+        document.getElementById("errorView").classList.remove("hidden");
+        document.title = title || "錯誤";
+      }
+
+      function getIconSvgs(category) {
+        var leftIconSvg = "";
+        var rightArrowSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>';
+        if (category === "download") {
+          leftIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>';
+          rightArrowSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+        } else if (category === "document") {
+          leftIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>';
+        } else if (category === "photo") {
+          leftIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
+        } else if (category === "video") {
+          leftIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>';
+        } else if (category === "audio") {
+          leftIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>';
+        } else {
+          leftIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>';
+        }
+        return { left: leftIconSvg, right: rightArrowSvg };
+      }
+
+      function generateButtonsHtml(files, folderName) {
+        var html = "";
+        files.forEach(function(file) {
+          var safeDisplayName = escapeHtml(file.displayName || file.name);
+          var safeFileName = escapeHtml(file.name);
+          var safeFolderName = escapeHtml(folderName || "");
+          var safeFileId = escapeHtml(file.id || "");
+          var fileType = getFileType(file);
+          var category = getFileCategory(file);
+          var isDownload = (category === "download");
+          var query = folderName ? "?folder=" + encodeURIComponent(folderName) + "&file=" + encodeURIComponent(file.name) : "?file=" + encodeURIComponent(file.name);
+          var targetUrl = isDownload
+            ? (file.downloadUrl || file.viewUrl || "#")
+            : (!IS_FILE_PROTOCOL ? (BASE_PAGE_URL + query) : "#");
+          var sizeStr = formatFileSize(file.size);
+          var typeLabel = getTypeLabel(fileType);
+          var icons = getIconSvgs(category);
+          var metaText = category === "download" ? (sizeStr ? (typeLabel + " • " + sizeStr) : typeLabel) : (category !== "html" ? (sizeStr ? (typeLabel + " • " + sizeStr) : typeLabel) : "");
+          var btnTitle = isDownload ? "點擊下載 " + safeDisplayName + (sizeStr ? " (" + sizeStr + ")" : "") : safeDisplayName + (metaText ? " (" + metaText + ")" : "");
+          var targetAttr = (isDownload || !IS_FILE_PROTOCOL) ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+          var buttonHtml =
+            '<a href="' + escapeHtml(targetUrl) + '"' + targetAttr + ' class="fancy-button is-' + category + '" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" data-fileid="' + safeFileId + '" title="' + btnTitle + '">' +
+              '<span class="btn-left"><span class="btn-icon-box" aria-hidden="true">' + icons.left + '</span><span class="button-text">' + safeDisplayName + '</span></span>' +
+              '<span class="btn-right"><span class="btn-arrow" aria-hidden="true">' + icons.right + '</span></span>' +
+            '</a>';
+
+          if (category === "audio") {
+            var audioKey = getAudioKey(folderName || "", file.name);
+            var safeAudioKey = escapeHtml(audioKey);
+            var selectedClass = selectedAudioMap[audioKey] ? " is-selected" : "";
+            var playingClass = currentPlayingKey === audioKey ? " is-playing" : "";
+            html +=
+              '<div class="audio-item-row' + selectedClass + playingClass + '" data-audio-key="' + safeAudioKey + '">' +
+                '<button type="button" class="audio-check-btn" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" aria-pressed="' + (selectedAudioMap[audioKey] ? "true" : "false") + '" title="勾選加入播放清單">' +
+                  '<span class="audio-check-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' +
+                '</button>' +
+                buttonHtml +
+              '</div>';
+          } else {
+            html += buttonHtml;
+          }
+        });
+        return html;
+      }
+
+      function renderCategoryGroup(category, files, folderName) {
+        var metaMap = {
+          audio: { label: "Audio", pill: "pill-audio" }, video: { label: "Video", pill: "pill-video" },
+          photo: { label: "Photo", pill: "pill-photo" }, html: { label: "HTML", pill: "pill-html" },
+          download: { label: "Download", pill: "pill-download" }, document: { label: "Document", pill: "pill-document" }
+        };
+        var info = metaMap[category] || metaMap.html;
+        var groupCountText = category === "audio" ? String(files.length) : (files.length + ' files');
+        return (
+          '<div class="category-group">' +
+            '<div class="category-sub-header"><span class="category-pill ' + info.pill + '">' + info.label + '</span><span class="category-sub-right"><span class="category-group-count">' + groupCountText + '</span></span></div>' +
+            '<div class="buttons-grid">' + generateButtonsHtml(files, folderName) + '</div>' +
+          '</div>'
+        );
+      }
+
+      function getSortedSectionsForCategory(data, category) {
+        var sections = [];
+        var rootFiles = data.rootFiles || [];
+        if (rootFiles.length > 0) {
+          sections.push({ title: "Main Folder", folderName: "", isRoot: true, createdTime: 0, files: rootFiles });
+        }
+        (data.folders || []).forEach(function(folder) {
+          sections.push({ title: folder.name, folderName: folder.name, isRoot: false, createdTime: folder.createdTime || 0, files: folder.files || [] });
+        });
+
+        var enriched = [];
+        sections.forEach(function(sec) {
+          var matched = category === "all" ? sec.files.slice() : sec.files.filter(function(f) { return getFileCategory(f) === category; });
+          if (matched.length === 0) return;
+          matched.sort(function(a, b) {
+            if ((b.createdTime || 0) !== (a.createdTime || 0)) return (b.createdTime || 0) - (a.createdTime || 0);
+            if ((b.updatedTime || 0) !== (a.updatedTime || 0)) return (b.updatedTime || 0) - (a.updatedTime || 0);
+            return (a.displayName || a.name).localeCompare(b.displayName || b.name, "zh-Hant");
+          });
+          var newestFileTime = matched[0].createdTime || matched[0].updatedTime || 0;
+          var sortTime = Math.max(sec.createdTime || 0, newestFileTime);
+          enriched.push({ title: sec.title, folderName: sec.folderName, isRoot: sec.isRoot, files: matched, sortTime: sortTime });
+        });
+
+        enriched.sort(function(a, b) {
+          if (b.sortTime !== a.sortTime) return b.sortTime - a.sortTime;
+          if (a.isRoot !== b.isRoot) return a.isRoot ? -1 : 1;
+          return a.title.localeCompare(b.title, "zh-Hant");
+        });
+        return enriched;
+      }
+
+      function renderFolderSection(sec) {
+        var buckets = { audio: [], video: [], photo: [], html: [], download: [], document: [] };
+        sec.files.forEach(function(file) {
+          var cat = getFileCategory(file);
+          if (buckets[cat]) buckets[cat].push(file);
+        });
+
+        var bodyHtml = "";
+        var visibleCount = sec.files.length;
+        var headerSelectAllHtml = "";
+
+        if (currentCategory === "all") {
+          ["audio", "video", "photo", "html", "download", "document"].forEach(function(catKey) {
+            if (buckets[catKey].length > 0) bodyHtml += renderCategoryGroup(catKey, buckets[catKey], sec.folderName);
+          });
+        } else {
+          bodyHtml = '<div class="buttons-grid">' + generateButtonsHtml(sec.files, sec.folderName) + '</div>';
+        }
+
+        var safeFolderName = escapeHtml(sec.folderName || "");
+        var folderKey = (sec.folderName || "__ROOT__");
+        var collapsed = isFolderCollapsed(sec.folderName || "");
+        var audioState = getFolderAudioSelectionState(sec.folderName || "");
+        var hasAudio = buckets.audio.length > 0;
+        var isAudioOnlyFolder = hasAudio && buckets.audio.length === sec.files.length;
+        var rawTitle = String(sec.title || "");
+        var displayTitle = rawTitle.replace(/\//g, " / ");
+        if ((currentCategory === "audio" || (currentCategory === "all" && hasAudio)) && !sec.isRoot) {
+          var titleParts = rawTitle.split("/").filter(function(part) {
+            return part && part.toLowerCase() !== "audio";
+          });
+          if (titleParts.length > 0) displayTitle = titleParts.join(" / ");
+        }
+        var fileCountText = (currentCategory === "audio" || (currentCategory === "all" && isAudioOnlyFolder)) ? String(visibleCount) : (visibleCount + ' files');
+
+        var folderCheckHtml = "";
+        if (hasAudio) {
+          var checkClass = audioState === "all" ? " is-selected" : (audioState === "partial" ? " is-partial" : "");
+          folderCheckHtml =
+            '<button type="button" class="folder-check-btn' + checkClass + '" data-folder="' + safeFolderName + '" aria-pressed="' + (audioState === "all" ? "true" : "false") + '" title="勾選此資料夾內全部音訊">' +
+              '<span class="folder-check-box"><svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><svg class="icon-dash" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>' +
+            '</button>';
+        }
+
+        var toggleBtnHtml = '<button type="button" class="folder-toggle-btn" data-folder="' + safeFolderName + '" title="展開 / 收合資料夾"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>';
+        var sectionClasses = "folder-section" + (sec.isRoot ? " root-section" : "") + (audioState !== "none" ? " is-folder-selected" : "") + (collapsed ? " is-collapsed" : "");
+
+        return (
+          '<section class="' + sectionClasses + '" data-folder-key="' + escapeHtml(folderKey) + '">' +
+            '<div class="folder-header">' +
+              '<div class="folder-title-wrap">' + folderCheckHtml +
+                '<h2 class="folder-title" data-folder="' + safeFolderName + '" title="點擊展開 / 收合">' +
+                  '<span class="folder-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>' +
+                  '<span class="folder-name-text">' + escapeHtml(displayTitle) + '</span>' +
+                '</h2>' +
+              '</div>' +
+              '<span class="folder-header-right">' + headerSelectAllHtml + '<span class="file-count">' + fileCountText + '</span>' + toggleBtnHtml + '</span>' +
+            '</div>' +
+            '<div class="folder-body">' + bodyHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      function bindRenderedEvents(contentArea) {
+        var checkBtns = contentArea.querySelectorAll(".audio-check-btn");
+        for (var i = 0; i < checkBtns.length; i++) {
+          checkBtns[i].addEventListener("click", function() { toggleAudioSelection(this.getAttribute("data-folder") || "", this.getAttribute("data-filename") || ""); });
+        }
+        var folderCheckBtns = contentArea.querySelectorAll(".folder-check-btn");
+        for (var f = 0; f < folderCheckBtns.length; f++) {
+          folderCheckBtns[f].addEventListener("click", function() { toggleFolderAudioSelection(this.getAttribute("data-folder") || ""); });
+        }
+        var selectAllBtns = contentArea.querySelectorAll(".audio-select-all-btn");
+        for (var j = 0; j < selectAllBtns.length; j++) {
+          selectAllBtns[j].addEventListener("click", function() { toggleFolderAudioSelection(this.getAttribute("data-folder") || ""); });
+        }
+        var toggleBtns = contentArea.querySelectorAll(".folder-toggle-btn, .folder-title");
+        for (var t = 0; t < toggleBtns.length; t++) {
+          toggleBtns[t].addEventListener("click", function() { toggleFolderCollapse(this.getAttribute("data-folder") || ""); });
+        }
+        if (IS_FILE_PROTOCOL) {
+          var buttons = contentArea.querySelectorAll(".fancy-button:not(.is-download)");
+          for (var k = 0; k < buttons.length; k++) {
+            buttons[k].addEventListener("click", function(e) {
+              e.preventDefault();
+              loadSingleFile(this.getAttribute("data-filename"), this.getAttribute("data-folder"), this.getAttribute("data-fileid"));
+            });
+          }
+        }
+      }
+
+      function renderFileList(data) {
+        var rootFiles = data.rootFiles || [];
+        var folders = data.folders || [];
+        var allFiles = rootFiles.slice();
+        folders.forEach(function(folder) { allFiles = allFiles.concat(folder.files || []); });
+
+        var counts = { html: 0, download: 0, document: 0, photo: 0, video: 0, audio: 0 };
+        allFiles.forEach(function(file) { var cat = getFileCategory(file); if (counts[cat] !== undefined) counts[cat]++; });
+
+        var totalFiles = counts.html + counts.download + counts.document + counts.photo + counts.video + counts.audio;
+        document.getElementById("countAll").textContent = totalFiles;
+        document.getElementById("countAudio").textContent = counts.audio;
+        document.getElementById("countVideo").textContent = counts.video;
+        document.getElementById("countPhoto").textContent = counts.photo;
+        document.getElementById("countHtml").textContent = counts.html;
+        document.getElementById("countDownload").textContent = counts.download;
+        document.getElementById("countDocument").textContent = counts.document;
+
+        document.getElementById("categoryBar").classList.toggle("hidden", totalFiles === 0);
+
+        var sortedSections = getSortedSectionsForCategory(data, currentCategory);
+        var html = "";
+        sortedSections.forEach(function(sec) { html += renderFolderSection(sec); });
+
+        if (totalFiles === 0) {
+          html = '<div class="empty-state"><p>目前資料夾及子資料夾中尚未找到任何支援的檔案。</p></div>';
+        } else if (!html) {
+          var emptyMsgMap = {
+            audio: "目前沒有 <code>Audio</code>（<code>.mp3</code> / <code>.wav</code> / <code>.m4a</code> 等）音訊檔案。",
+            video: "目前沒有 <code>Video</code>（<code>.mp4</code> / <code>.webm</code> / <code>.mov</code> 等）影片檔案。",
+            photo: "目前沒有 <code>Photo</code>（<code>.png</code> / <code>.jpg</code> / <code>.gif</code>）圖片檔案。",
+            html: "目前沒有 <code>HTML</code> 檔案。",
+            download: "目前沒有 <code>Download</code>（<code>.zip</code> / <code>.rar</code> / <code>.7z</code>）檔案。",
+            document: "目前沒有 <code>Document</code>（<code>.pdf</code> / <code>.txt</code> / MS Office / Google 文件・試算表・簡報）檔案。"
+          };
+          html = '<div class="empty-state"><p>' + (emptyMsgMap[currentCategory] || "目前沒有符合條件的檔案。") + '</p></div>';
+        }
+
+        var contentArea = document.getElementById("contentArea");
+        contentArea.innerHTML = html;
+        bindRenderedEvents(contentArea);
+        syncAudioSelectionUI();
+      }
+
+      function loadFileList() {
+        apiGet("list")
+          .then(function(data) {
+            if (!data || !data.ok) {
+              document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>' + escapeHtml((data && data.errorMessage) || "讀取失敗") + '</p></div>';
+              return;
+            }
+            cachedDriveData = data;
+            if (data.defaultCategory && VALID_CATEGORIES[data.defaultCategory]) {
+              savedDefaultCategory = data.defaultCategory;
+              try { localStorage.setItem("MQX_DEFAULT_CATEGORY", savedDefaultCategory); } catch (e) {}
+              if (!hasUserSwitchedCategory) {
+                switchCategory(savedDefaultCategory, false);
+                return;
+              }
+              updateDefaultButtonUI();
+            }
+            renderFileList(data);
+          })
+          .catch(function(err) {
+            document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>無法讀取雲端硬碟清單（' + escapeHtml(err && err.message ? err.message : String(err)) + '）。</p></div>';
+          });
+      }
+
+      function base64ToBlobUrl(base64Str, mimeType) {
+        var cleanBase64 = String(base64Str || "").replace(/\s/g, "");
+        var byteChars = atob(cleanBase64);
+        var byteNumbers = new Array(byteChars.length);
+        for (var i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+        return URL.createObjectURL(new Blob([new Uint8Array(byteNumbers)], { type: mimeType }));
+      }
+
+      function showPreviewView(data) {
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("viewerLoadingView").classList.add("hidden");
+        document.getElementById("errorView").classList.add("hidden");
+
+        var fileName = data.name || "檔案預覽";
+        var category = getFileCategory(data);
+        var fileType = getFileType(data);
+        var mimeType = data.mimeType || "";
+        var badgeEl = document.getElementById("previewBadge");
+        var titleEl = document.getElementById("previewTitle");
+        var downloadBtn = document.getElementById("previewDownloadBtn");
+        var bodyEl = document.getElementById("previewBody");
+
+        document.title = fileName;
+        titleEl.textContent = fileName;
+        downloadBtn.classList.add("hidden");
+        downloadBtn.removeAttribute("download");
+
+        badgeEl.className = "category-pill";
+        if (category === "photo") {
+          badgeEl.classList.add("pill-photo"); badgeEl.textContent = fileType.toUpperCase();
+          var imgSrc = "data:" + (mimeType || "image/" + fileType) + ";base64," + data.content;
+          bodyEl.innerHTML = '<div class="preview-media-wrap"><img class="preview-image" src="' + imgSrc + '" alt="' + escapeHtml(fileName) + '"></div>';
+          downloadBtn.href = imgSrc; downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載圖片"; downloadBtn.classList.remove("hidden");
+        } else if (category === "video") {
+          badgeEl.classList.add("pill-video"); badgeEl.textContent = fileType.toUpperCase();
+          if (data.encoding === "base64" && data.content) {
+            var videoBlobUrl = base64ToBlobUrl(data.content, mimeType || "video/mp4");
+            bodyEl.innerHTML = '<div class="preview-media-wrap"><video class="preview-video" controls playsinline src="' + videoBlobUrl + '"></video></div>';
+            downloadBtn.href = videoBlobUrl; downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載影片"; downloadBtn.classList.remove("hidden");
+          } else if (data.previewUrl) {
+            bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
+            if (data.downloadUrl || data.viewUrl) { downloadBtn.href = data.downloadUrl || data.viewUrl; downloadBtn.textContent = "下載影片"; downloadBtn.classList.remove("hidden"); }
+          }
+        } else if (category === "audio") {
+          badgeEl.classList.add("pill-audio"); badgeEl.textContent = fileType.toUpperCase();
+          if (data.encoding === "base64" && data.content) {
+            var audioBlobUrl = base64ToBlobUrl(data.content, mimeType || "audio/mpeg");
+            bodyEl.innerHTML = '<div class="preview-audio-wrap"><div class="preview-audio-name">' + escapeHtml(fileName) + '</div><audio class="preview-audio" controls src="' + audioBlobUrl + '"></audio></div>';
+            downloadBtn.href = audioBlobUrl; downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載音訊"; downloadBtn.classList.remove("hidden");
+          } else if (data.previewUrl) {
+            bodyEl.innerHTML = '<iframe class="preview-audio-iframe" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay" title="' + escapeHtml(fileName) + '"></iframe>';
+            if (data.downloadUrl || data.viewUrl) { downloadBtn.href = data.downloadUrl || data.viewUrl; downloadBtn.textContent = "下載音訊"; downloadBtn.classList.remove("hidden"); }
+          }
+        } else if (fileType === "pdf") {
+          badgeEl.classList.add("pill-document"); badgeEl.textContent = "PDF";
+          if (data.encoding === "base64" && data.content) {
+            var pdfBlobUrl = base64ToBlobUrl(data.content, mimeType || "application/pdf");
+            bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + pdfBlobUrl + '" title="' + escapeHtml(fileName) + '"></iframe>';
+            downloadBtn.href = pdfBlobUrl; downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載 PDF"; downloadBtn.classList.remove("hidden");
+          } else if (data.previewUrl) {
+            bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
+            if (data.downloadUrl || data.viewUrl) { downloadBtn.href = data.downloadUrl || data.viewUrl; downloadBtn.textContent = "下載 PDF"; downloadBtn.classList.remove("hidden"); }
+          }
+        } else if (fileType === "gdoc" || fileType === "gsheet" || fileType === "gslide") {
+          badgeEl.classList.add("pill-document"); badgeEl.textContent = getTypeLabel(fileType);
+          var googleBtnLabels = { gdoc: "開啟 Google 文件", gsheet: "開啟 Google 試算表", gslide: "開啟 Google 簡報" };
+          if (data.previewUrl) bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
+          if (data.viewUrl) { downloadBtn.href = data.viewUrl; downloadBtn.textContent = googleBtnLabels[fileType] || "開啟原檔"; downloadBtn.classList.remove("hidden"); }
+        } else if (/^(doc|docx|xls|xlsx|ppt|pptx)$/.test(fileType)) {
+          badgeEl.classList.add("pill-document"); badgeEl.textContent = fileType.toUpperCase();
+          if (data.previewUrl) bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
+          if (data.downloadUrl || data.viewUrl) { downloadBtn.href = data.downloadUrl || data.viewUrl; downloadBtn.textContent = "下載原檔"; downloadBtn.classList.remove("hidden"); }
+        } else {
+          badgeEl.classList.add("pill-document"); badgeEl.textContent = "TXT";
+          bodyEl.innerHTML = '<pre class="preview-text">' + escapeHtml(data.content || "") + '</pre>';
+          var txtBlob = new Blob([data.content || ""], { type: "text/plain;charset=utf-8" });
+          downloadBtn.href = URL.createObjectURL(txtBlob); downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載 TXT"; downloadBtn.classList.remove("hidden");
+        }
+        document.getElementById("previewView").classList.remove("hidden");
+      }
+
+      function loadSingleFile(fileName, folderName, fileId) {
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("viewerLoadingView").classList.remove("hidden");
+        document.getElementById("viewerLoadingText").textContent = "正在載入「" + fileName + "」...";
+
+        apiGet("file", { file: fileName || "", folder: folderName || "", id: fileId || "" })
+          .then(function(data) {
+            if (!data || !data.ok) {
+              if (data && data.downloadUrl) showErrorView(data.errorTitle || "無法預覽檔案", data.errorMessage + " 您可前往雲端硬碟下載檢視。");
+              else showErrorView((data && data.errorTitle) || "找不到檔案", (data && data.errorMessage) || "讀取失敗。");
+              return;
+            }
+            if ((data.fileType === "zip" || data.fileType === "rar" || data.fileType === "7z") && data.downloadUrl) {
+              window.location.replace(data.downloadUrl);
+              return;
+            }
+            if ((data.content === null || data.content === undefined) && !data.previewUrl) {
+              showErrorView("無法預覽檔案", "此檔案無法直接預覽，請返回檔案列表下載。");
+              return;
+            }
+            var type = (data.fileType || "html").toLowerCase();
+            if (type === "html") { document.open(); document.write(data.content); document.close(); return; }
+            showPreviewView(data);
+          })
+          .catch(function(err) {
+            showErrorView("載入失敗", "無法讀取檔案內容：" + (err && err.message ? err.message : String(err)));
+          });
+      }
+
+      function startApp() {
+        try {
+          initCategoryFilter();
+          initBackToTop();
+          setupBackButtons();
+          initAudioPlayerBar();
+          if (INITIAL_FILE || INITIAL_ID) loadSingleFile(INITIAL_FILE, INITIAL_FOLDER, INITIAL_ID);
+          else loadFileList();
+        } catch (err) {
+          document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>初始化失敗：' + escapeHtml(err && err.message ? err.message : String(err)) + '</p></div>';
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startApp);
+      else startApp();
+    </script>
+  </body>
+</html>
