@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light" data-size="M">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>POCA.GRAM | K-Pop 明星小卡雲端卡冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========= 5 款流行主題色系 ========= */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-header: rgba(255, 255, 255, 0.9);
+      --bg-soft: #F4F4F5;
+      --bg-input: #FFFFFF;
+      --text-main: #18181B;
+      --text-sub: #71717A;
+      --border-light: #E4E4E7;
+      --viewer-left-bg: linear-gradient(135deg, #FDF2F8, #F5F3FF);
+      --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+    [data-theme="irongray"] {
+      --bg-page: #222428;
+      --bg-card: #2D3036;
+      --bg-header: rgba(34, 36, 40, 0.92);
+      --bg-soft: #3A3E46;
+      --bg-input: #222428;
+      --text-main: #F4F4F5;
+      --text-sub: #A1A1AA;
+      --border-light: #3F434D;
+      --viewer-left-bg: linear-gradient(135deg, #27292E, #332F44);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="blush"] {
+      --bg-page: #FFF0F5;
+      --bg-card: #FFFFFF;
+      --bg-header: rgba(255, 240, 245, 0.9);
+      --bg-soft: #FCE7F3;
+      --bg-input: #FFFFFF;
+      --text-main: #3B1224;
+      --text-sub: #9D4E73;
+      --border-light: #FBCFE8;
+      --viewer-left-bg: linear-gradient(135deg, #FCE7F3, #FFF1F2);
+      --shadow-card: 0 10px 24px rgba(236, 72, 153, 0.1);
+    }
+    [data-theme="lavender"] {
+      --bg-page: #F3E8FF;
+      --bg-card: #FFFFFF;
+      --bg-header: rgba(243, 232, 255, 0.9);
+      --bg-soft: #EDE9FE;
+      --bg-input: #FFFFFF;
+      --text-main: #2E1065;
+      --text-sub: #6D28D9;
+      --border-light: #DDD6FE;
+      --viewer-left-bg: linear-gradient(135deg, #EDE9FE, #FCE7F3);
+      --shadow-card: 0 10px 24px rgba(139, 92, 246, 0.12);
+    }
+    [data-theme="sky"] {
+      --bg-page: #E0F2FE;
+      --bg-card: #FFFFFF;
+      --bg-header: rgba(224, 242, 254, 0.9);
+      --bg-soft: #CCFBF1;
+      --bg-input: #FFFFFF;
+      --text-main: #0C4A6E;
+      --text-sub: #0284C7;
+      --border-light: #BAE6FD;
+      --viewer-left-bg: linear-gradient(135deg, #E0F2FE, #ECFDF5);
+      --shadow-card: 0 10px 24px rgba(14, 165, 233, 0.12);
+    }
+
+    :root {
+      --ig-gradient: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4);
+      --kpop-pink: #FF4D94;
+      --holo-gradient: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255,182,255,0.45) 40%, rgba(160,240,255,0.5) 55%, rgba(255,255,255,0) 75%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--ig-gradient);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800; font-size: 1.05rem; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(221, 42, 123, 0.28);
+    }
+    .brand-text h1 {
+      font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px;
+      background: var(--ig-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-text span {
+      display: block; font-size: 0.68rem; color: var(--text-sub); font-weight: 600; margin-top: -2px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .cloud-badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s;
+    }
+    .cloud-badge:hover { transform: scale(1.03); }
+    .cloud-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF;
+    }
+    .cloud-dot.online { background: #10B981; box-shadow: 0 0 6px #10B981; }
+    .cloud-dot.syncing { background: #F59E0B; animation: pulse 1s infinite; }
+
+    @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+    .theme-picker {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-soft); padding: 5px 9px; border-radius: 99px;
+      border: 1px solid var(--border-light);
+    }
+    .theme-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid rgba(128, 128, 128, 0.35);
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active {
+      border-color: var(--kpop-pink); transform: scale(1.15);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--kpop-pink);
+    }
+
+    .btn-add-ig {
+      background: var(--ig-gradient); color: white; border: none;
+      padding: 8px 15px; border-radius: 99px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 4px 14px rgba(221, 42, 123, 0.3); white-space: nowrap;
+    }
+    .btn-add-ig:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 16px 16px 36px; flex: 1; }
+
+    .stories-bar {
+      background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 18px;
+      padding: 14px 16px; margin-bottom: 16px; display: flex; gap: 16px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .stories-bar::-webkit-scrollbar { display: none; }
+
+    .story-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; min-width: 60px; }
+    .story-ring { width: 58px; height: 58px; border-radius: 50%; padding: 2.5px; background: var(--border-light); transition: transform 0.2s; }
+    .story-item:hover .story-ring { transform: scale(1.06); }
+    .story-item.active .story-ring { background: var(--ig-gradient); }
+    .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-card); padding: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .story-avatar-inner { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.74rem; color: #FFFFFF; text-transform: uppercase; }
+    .story-name { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .story-item.active .story-name { color: var(--text-main); font-weight: 800; }
+
+    .controls-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .search-pill { position: relative; flex: 1; min-width: 210px; }
+    .search-pill input {
+      width: 100%; padding: 10px 14px 10px 38px; border-radius: 99px;
+      border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main);
+      font-size: 0.88rem; outline: none;
+    }
+    .search-pill input::placeholder { color: var(--text-sub); }
+    .search-pill svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
+
+    .toolbar-right-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill-btn {
+      padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border-light);
+      background: var(--bg-card); font-size: 0.82rem; font-weight: 700; color: var(--text-sub); cursor: pointer;
+    }
+    .pill-btn.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
+    .type-select {
+      padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border-light);
+      background: var(--bg-card); font-size: 0.82rem; font-weight: 600; color: var(--text-main); outline: none;
+    }
+
+    .size-switcher { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 99px; padding: 2px; gap: 2px; }
+    .size-btn { border: none; background: transparent; color: var(--text-sub); font-size: 0.75rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+    .size-btn.active { background: var(--text-main); color: var(--bg-card); }
+
+    .binder-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+    [data-size="S"] .binder-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+    [data-size="M"] .binder-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+    [data-size="L"] .binder-grid { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
+
+    .poca-item {
+      background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px;
+      padding: 8px; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; position: relative; min-width: 0;
+    }
+    .poca-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+
+    .poca-frame {
+      position: relative; width: 100%; aspect-ratio: 55 / 85; border-radius: 11px;
+      overflow: hidden; background: var(--bg-soft); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+    .poca-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .poca-item:hover .poca-frame img { transform: scale(1.04); }
+    .poca-frame::after {
+      content: ""; position: absolute; inset: 0; background: var(--holo-gradient);
+      transform: translateX(-100%); transition: transform 0.65s ease; pointer-events: none;
+    }
+    .poca-item:hover .poca-frame::after { transform: translateX(100%); }
+    .poca-item.is-wishlist .poca-frame img { filter: grayscale(35%) brightness(0.9); }
+
+    .poca-badges-top { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .badge-tag { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(6px); color: #FFFFFF; font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+    .badge-wish { background: rgba(255, 77, 148, 0.92); }
+    .btn-heart-mini { width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.88); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; }
+
+    .poca-caption { padding: 8px 4px 2px; }
+    .poca-caption-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2px; }
+    .poca-idol { font-weight: 800; font-size: 0.9rem; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .poca-group { font-size: 0.7rem; font-weight: 700; color: var(--kpop-pink); flex-shrink: 0; }
+    .poca-album { font-size: 0.74rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    [data-size="S"] .poca-caption { padding: 6px 2px 0; }
+    [data-size="S"] .poca-idol { font-size: 0.8rem; }
+    [data-size="S"] .poca-album { font-size: 0.68rem; }
+
+    .empty-binder {
+      grid-column: 1 / -1; text-align: center; padding: 50px 20px;
+      background: var(--bg-card); border-radius: 20px; border: 1px dashed var(--border-light);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 15, 20, 0.75); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px; overflow: hidden;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .ig-modal-card {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-light);
+      border-radius: 22px; max-width: 780px; width: 100%; max-height: 92dvh;
+      overflow-y: auto; overflow-x: hidden; display: grid; grid-template-columns: 320px 1fr;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+    .viewer-left { background: var(--viewer-left-bg); padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .poca-3d-scene { width: min(220px, 52vw); aspect-ratio: 55 / 85; perspective: 1000px; }
+    .poca-3d-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .poca-3d-card.flipped { transform: rotateY(180deg); }
+    .poca-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); background: #FFFFFF; }
+    .poca-face-front img { width: 100%; height: 100%; object-fit: cover; }
+
+    .toploader-deco { position: absolute; inset: 0; pointer-events: none; border-radius: 14px; z-index: 5; }
+    .deco-sparkle {
+      border: 4px solid rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 18px rgba(255, 192, 203, 0.6);
+      background-image: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.9) 2px, transparent 3px),
+                        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.9) 3px, transparent 4px),
+                        radial-gradient(circle at 20% 82%, rgba(255,255,255,0.9) 3px, transparent 4px),
+                        radial-gradient(circle at 88% 86%, rgba(255,255,255,0.9) 2px, transparent 3px);
+    }
+    .deco-ribbon { border: 5px solid #FBCFE8; }
+    .deco-ribbon::before { content: "🎀"; position: absolute; top: 6px; left: 8px; font-size: 1.4rem; }
+    .deco-ribbon::after { content: "🤍✨"; position: absolute; bottom: 6px; right: 8px; font-size: 1.1rem; }
+    .deco-y2k { border: 4px solid #E4E4E7; background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 40%, rgba(167,139,250,0.2) 100%); }
+    .deco-y2k::before { content: "💿 ★ Y2K"; position: absolute; top: 8px; right: 8px; font-size: 0.7rem; font-weight: 800; color: #FFFFFF; background: rgba(24,24,27,0.65); padding: 2px 8px; border-radius: 99px; }
+
+    .poca-face-back {
+      transform: rotateY(180deg); background: linear-gradient(160deg, #FFFFFF, #FDF2F8); padding: 18px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; border: 3px solid #FBCFE8; text-align: center; color: #18181B;
+    }
+    .back-logo { font-weight: 800; font-size: 1rem; background: var(--ig-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .back-autograph { font-style: italic; font-size: 1.4rem; font-weight: 800; color: var(--kpop-pink); margin: 10px 0; }
+    .back-info-list { font-size: 0.78rem; color: #52525B; display: flex; flex-direction: column; gap: 4px; }
+
+    .deco-selector { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .deco-chip { font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); cursor: pointer; }
+    .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
+
+    .viewer-right { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
+    .viewer-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; }
+    .viewer-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .viewer-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--ig-gradient); color: white; font-weight: 800; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .viewer-close { background: var(--bg-soft); color: var(--text-main); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
+
+    .detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .detail-tag { background: var(--bg-soft); color: var(--text-main); padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
+    .detail-note-box { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 12px; padding: 12px; font-size: 0.86rem; line-height: 1.5; color: var(--text-main); min-height: 70px; word-break: break-word; }
+
+    .viewer-footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid var(--border-light); padding-top: 12px; }
+    .btn-action-soft { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .btn-action-soft:hover { background: var(--bg-soft); }
+    .btn-action-danger { color: #EF4444; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* 表單彈窗（新增小卡 & 雲端設定共用樣式） */
+    .add-modal-box {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-light);
+      border-radius: 22px; max-width: 560px; width: 100%; max-height: 92dvh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .add-modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+    .add-modal-head h2 { font-size: 1.05rem; font-weight: 800; }
+    #addCardForm, #cloudForm { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+    .add-form-body { padding: 16px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; overflow-y: auto; overflow-x: hidden; flex: 1; }
+    .f-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .f-group.full { grid-column: 1 / -1; }
+    .f-group label { font-size: 0.76rem; font-weight: 700; color: var(--text-sub); }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%; max-width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border-light); background: var(--bg-input); color: var(--text-main);
+      font-size: 0.88rem; font-family: inherit; outline: none;
+    }
+    .f-group input[type="file"] { padding: 6px; font-size: 0.8rem; }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--kpop-pink); }
+
+    .upload-preview-row { display: flex; align-items: center; gap: 12px; background: var(--bg-soft); padding: 10px; border-radius: 12px; border: 1px dashed var(--border-light); }
+    .upload-thumb { width: 46px; aspect-ratio: 55 / 85; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border-light); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--text-sub); }
+    .upload-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .upload-inputs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .add-form-foot { padding: 12px 18px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0; background: var(--bg-card); }
+
+    footer { text-align: center; padding: 18px 16px; font-size: 0.78rem; color: var(--text-sub); }
+
+    /* Toast 提示訊息 */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #18181B; color: #FFFFFF; padding: 10px 20px; border-radius: 99px;
+      font-size: 0.84rem; font-weight: 700; z-index: 2000; opacity: 0;
+      transition: transform 0.3s, opacity 0.3s; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 760px) {
+      .ig-modal-card { grid-template-columns: 1fr; }
+      .viewer-left { padding: 16px; }
+      .poca-3d-scene { width: 170px; }
+      .viewer-right { padding: 16px; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 10px 12px; }
+      .brand-text span { display: none; }
+      main { padding: 12px 12px 30px; }
+      [data-size="S"] .binder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      [data-size="M"] .binder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      [data-size="L"] .binder-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      [data-size="S"] .poca-item { padding: 5px; border-radius: 12px; }
+      [data-size="S"] .poca-album, [data-size="S"] .poca-group, [data-size="S"] .badge-tag { display: none; }
+      [data-size="S"] .btn-heart-mini { width: 22px; height: 22px; font-size: 0.72rem; }
+      .add-form-body { grid-template-columns: 1fr; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div class="brand-text">
+          <h1>POCA.GRAM</h1>
+          <span>Google Drive 雲端同步版</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- 雲端同步狀態鈕 -->
+        <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudStatusText">雲端設定</span>
+        </button>
+
+        <!-- 主題底色切換器 -->
+        <div class="theme-picker" title="切換網頁底色">
+          <button class="theme-dot active" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
+          <button class="theme-dot" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
+          <button class="theme-dot" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
+          <button class="theme-dot" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
+          <button class="theme-dot" data-theme="sky" style="background:#BAE6FD;" title="冰川蘇打藍"></button>
+        </div>
+
+        <button class="btn-add-ig" id="openAddBtn">＋ 新增小卡</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stories-bar" id="storiesBar"></section>
+
+    <section class="controls-bar">
+      <div class="search-pill">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜尋偶像、團體、專輯或特典通路...">
+      </div>
+
+      <div class="toolbar-right-group">
+        <div class="status-pills" id="statusPills">
+          <button class="pill-btn active" data-status="ALL">全部</button>
+          <button class="pill-btn" data-status="OWNED">✨ 已擁有 (<span id="countOwned">0</span>)</button>
+          <button class="pill-btn" data-status="WISH">🥺 許願 (<span id="countWish">0</span>)</button>
+          <button class="pill-btn" data-status="FAV">💖 最愛</button>
+          <select class="type-select" id="typeFilter" aria-label="小卡類型">
+            <option value="ALL">所有卡種</option>
+            <option value="專卡">專輯專卡</option>
+            <option value="通路特典">通路特典 POB</option>
+            <option value="簽售卡">簽售卡 Fansign</option>
+            <option value="週邊卡">演唱會/週邊卡</option>
+          </select>
+        </div>
+
+        <div class="size-switcher" id="sizeSwitcher" title="調整小卡顯示大小">
+          <button class="size-btn" data-size="S">S 小</button>
+          <button class="size-btn active" data-size="M">M 中</button>
+          <button class="size-btn" data-size="L">L 大</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="binder-grid" id="binderGrid"></section>
+  </main>
+
+  <footer>
+    POCA.GRAM — 支援 Google 雲端硬碟跨裝置同步之數位小卡冊
+  </footer>
+
+  <!-- 賞卡與咕卡 Modal -->
+  <div class="modal-overlay" id="viewerModal">
+    <div class="ig-modal-card">
+      <div class="viewer-left">
+        <div class="poca-3d-scene">
+          <div class="poca-3d-card" id="poca3dCard">
+            <div class="poca-face poca-face-front">
+              <img id="viewerImg" src="" alt="Photocard">
+              <div class="toploader-deco" id="toploaderDeco"></div>
+            </div>
+            <div class="poca-face poca-face-back">
+              <div class="back-logo">POCA.GRAM ARCHIVE</div>
+              <div>
+                <div style="font-size:0.75rem; color:#71717A;" id="backGroup">GROUP</div>
+                <div class="back-autograph" id="backSign">Idol</div>
+              </div>
+              <div class="back-info-list">
+                <span id="backAlbum">Album</span>
+                <span id="backStore">Store / Type</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="deco-selector">
+          <button class="deco-chip active" data-deco="">無卡套</button>
+          <button class="deco-chip" data-deco="deco-sparkle">✨ 星辰閃粉</button>
+          <button class="deco-chip" data-deco="deco-ribbon">🎀 蝴蝶結</button>
+          <button class="deco-chip" data-deco="deco-y2k">💿 Y2K 炫彩</button>
+        </div>
+      </div>
+
+      <div class="viewer-right">
+        <div>
+          <div class="viewer-header">
+            <div class="viewer-user">
+              <div class="viewer-avatar" id="viewerAvatar">NJ</div>
+              <div style="min-width:0;">
+                <div style="font-weight:800; font-size:1rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="viewerIdolName">Idol</div>
+                <div style="font-size:0.76rem; color:var(--text-sub);" id="viewerGroupSub">Group</div>
+              </div>
+            </div>
+            <button class="viewer-close" id="closeViewerBtn">&times;</button>
+          </div>
+          <div class="detail-tags">
+            <span class="detail-tag" id="tagType">專卡</span>
+            <span class="detail-tag" id="tagAlbum">專輯</span>
+            <span class="detail-tag" id="tagStore">通路</span>
+            <span class="detail-tag" id="tagStatus">已擁有</span>
+          </div>
+          <div class="detail-note-box" id="viewerNote"></div>
+        </div>
+        <div class="viewer-footer-actions">
+          <button class="btn-action-soft" id="flipCardBtn">🔄 翻轉看背面</button>
+          <button class="btn-action-soft" id="toggleStatusBtn">⇄ 切換擁有/許願</button>
+          <button class="btn-action-soft" id="toggleFavBtn">💖 最愛</button>
+          <button class="btn-action-soft btn-action-danger" id="deleteCardBtn">🗑 刪除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增小卡 Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="add-modal-box">
+      <div class="add-modal-head">
+        <h2>✨ 收藏新小卡（同步至雲端）</h2>
+        <button class="viewer-close" id="closeAddBtn">&times;</button>
+      </div>
+      <form id="addCardForm">
+        <div class="add-form-body">
+          <div class="f-group">
+            <label>偶像 / 成員名稱 *</label>
+            <input type="text" id="inpIdol" required placeholder="例：Minji / 張員瑛">
+          </div>
+          <div class="f-group">
+            <label>所屬團體 *</label>
+            <input type="text" id="inpGroup" required placeholder="例：NewJeans / IVE">
+          </div>
+          <div class="f-group">
+            <label>專輯 / 活動名稱 *</label>
+            <input type="text" id="inpAlbum" required placeholder="例：Get Up / Supernova">
+          </div>
+          <div class="f-group">
+            <label>小卡類型</label>
+            <select id="inpType">
+              <option value="專卡">專輯專卡</option>
+              <option value="通路特典">通路特典 POB</option>
+              <option value="簽售卡">簽售卡 Fansign</option>
+              <option value="週邊卡">演唱會/週邊卡</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>通路 / 版本備註</label>
+            <input type="text" id="inpStore" placeholder="例：Weverse 特典">
+          </div>
+          <div class="f-group">
+            <label>收藏狀態</label>
+            <select id="inpStatus">
+              <option value="OWNED">✨ 已擁有</option>
+              <option value="WISH">🥺 許願清單</option>
+            </select>
+          </div>
+
+          <div class="f-group full">
+            <label>小卡圖片（上傳會自動壓縮並存進 Google 雲端硬碟）</label>
+            <div class="upload-preview-row">
+              <div class="upload-thumb" id="uploadThumb">預覽</div>
+              <div class="upload-inputs">
+                <input type="url" id="inpUrl" placeholder="貼上圖片網址 https://... (選填)">
+                <input type="file" id="inpFile" accept="image/*">
+              </div>
+            </div>
+          </div>
+
+          <div class="f-group full">
+            <label>追星筆記</label>
+            <textarea id="inpNote" rows="2" placeholder="記錄小卡故事或入手心得..."></textarea>
+          </div>
+        </div>
+        <div class="add-form-foot">
+          <button type="button" class="pill-btn" id="cancelAddBtn">取消</button>
+          <button type="submit" class="btn-add-ig" id="submitAddBtn">儲存並上傳雲端 ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 雲端設定 Modal -->
+  <div class="modal-overlay" id="cloudModal">
+    <div class="add-modal-box">
+      <div class="add-modal-head">
+        <h2>☁️ Google 雲端硬碟同步設定</h2>
+        <button class="viewer-close" id="closeCloudBtn">&times;</button>
+      </div>
+      <form id="cloudForm">
+        <div class="add-form-body">
+          <div class="f-group full">
+            <label>Google Apps Script 網頁應用程式網址 (GAS URL)</label>
+            <input type="url" id="inpGasUrl" placeholder="https://script.google.com/macros/s/AKfycbzi09gTcZ6xnDK9zl4sX9q3GjrBe7geugSkoYXOVtCjqz2RyVPIxhmCDleAMZGfPJjYDA/exec">
+          </div>
+          <div class="f-group full">
+            <label>管理密碼 (與你 GAS 腳本內的 ADMIN_PIN 相同)</label>
+            <input type="password" id="inpPin" placeholder="輸入管理密碼（僅於新增/刪除時驗證）">
+          </div>
+          <div class="f-group full" style="background:var(--bg-soft); padding:10px; border-radius:10px; font-size:0.78rem; color:var(--text-sub); line-height:1.5;">
+            💡 若你已經在程式碼的 <code>DEFAULT_GAS_URL</code> 填好網址，所有裝置打開就會自動連線！<br>
+            如果剛建好空的雲端硬碟，也可點擊下方「寫入範例小卡」快速體驗。
+          </div>
+        </div>
+        <div class="add-form-foot" style="justify-content:space-between; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" id="seedDemoBtn">✨ 寫入 4 張範例卡</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="pill-btn" id="refreshCloudBtn">🔄 立即重新同步</button>
+            <button type="submit" class="btn-add-ig">儲存設定</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ========= 👇 建議在這裡貼上你的 GAS 網址，所有裝置打開就會自動同步 👇 =========
+    const DEFAULT_GAS_URL = ""; 
+    // =========================================================================
+
+    function createKpopPocaSVG(idol, group, bg1, bg2, sticker) {
+      const safeId = idol.replace(/[^a-zA-Z0-9]/g, "") + Math.floor(Math.random() * 999);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340" width="100%" height="100%">
+          <defs>
+            <linearGradient id="g-${safeId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="340" fill="url(#g-${safeId})"/>
+          <circle cx="110" cy="145" r="78" fill="rgba(255,255,255,0.28)"/>
+          <circle cx="110" cy="118" r="32" fill="rgba(255,255,255,0.9)"/>
+          <path d="M60 240 C60 185, 160 185, 160 240 Z" fill="rgba(255,255,255,0.9)"/>
+          <text x="24" y="42" font-size="24">${sticker}</text>
+          <text x="174" y="68" font-size="20">✦</text>
+          <rect x="20" y="264" width="180" height="52" rx="14" fill="rgba(255,255,255,0.88)"/>
+          <text x="110" y="287" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#18181B">${idol}</text>
+          <text x="110" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#FF4D94">${group}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEMO_POCAS = [
+      { id: "poca-1", idol: "MINJI", group: "NewJeans", album: "Get Up", type: "專卡", store: "Weverse Ver.", status: "OWNED", favorite: true, deco: "deco-ribbon", photo: createKpopPocaSVG("MINJI", "NewJeans", "#A5F3FC", "#F9A8D4", "🐰"), note: "清爽 Y2K 丹寧造型！", createdAt: 1710000004 },
+      { id: "poca-2", idol: "KARINA", group: "aespa", album: "Armageddon", type: "通路特典", store: "Makestar 貓耳", status: "OWNED", favorite: true, deco: "deco-y2k", photo: createKpopPocaSVG("KARINA", "aespa", "#C4B5FD", "#3B82F6", "🦋"), note: "人間AI神顏！必收對鏡自拍。", createdAt: 1710000003 },
+      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "IVE SWITCH", type: "簽售卡", store: "Withmuu 四葉草", status: "WISH", favorite: true, deco: "deco-sparkle", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002 },
+      { id: "poca-4", idol: "FELIX", group: "Stray Kids", album: "ATE", type: "通路特典", store: "Soundwave 雀斑卡", status: "OWNED", favorite: false, deco: "deco-y2k", photo: createKpopPocaSVG("FELIX", "Stray Kids", "#E4E4E7", "#818CF8", "🐥"), note: "精靈王子本精！", createdAt: 1710000001 }
+    ];
+
+    const LOCAL_CARDS_KEY = "kpop_pocagram_v2";
+    const GAS_URL_KEY = "kpop_pocagram_gas_url";
+    const PIN_KEY = "kpop_pocagram_pin";
+    const THEME_KEY = "kpop_pocagram_theme";
+    const SIZE_KEY = "kpop_pocagram_size";
+
+    let pocas = [];
+    let selectedGroup = "ALL";
+    let selectedStatus = "ALL";
+    let activeViewerId = null;
+    let compressedBase64 = "";
+
+    const storiesBar = document.getElementById("storiesBar");
+    const binderGrid = document.getElementById("binderGrid");
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const cloudDot = document.getElementById("cloudDot");
+    const cloudStatusText = document.getElementById("cloudStatusText");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function getGasUrl() {
+      return (localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL || "").trim();
+    }
+
+    function setCloudState(state, text) {
+      cloudDot.className = "cloud-dot " + state;
+      cloudStatusText.textContent = text;
+    }
+
+    // ========= 圖片自動壓縮工具（大幅加速上傳與載入） =========
+    function compressImage(file, maxWidth = 720, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ========= 雲端 API 溝通 =========
+    async function fetchFromCloud() {
+      const url = getGasUrl();
+      if (!url) {
+        setCloudState("", "未設雲端(僅本機)");
+        const local = localStorage.getItem(LOCAL_CARDS_KEY);
+        pocas = local ? JSON.parse(local) : [...DEMO_POCAS];
+        renderAll();
+        return;
+      }
+      setCloudState("syncing", "同步中...");
+      try {
+        const res = await fetch(`${url}?action=list&_t=${Date.now()}`);
+        const data = await res.json();
+        if (data.ok) {
+          pocas = data.cards || [];
+          localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
+          setCloudState("online", "雲端已連線");
+          renderAll();
+        } else {
+          throw new Error(data.error || "讀取失敗");
+        }
+      } catch (err) {
+        setCloudState("", "離線快取");
+        const local = localStorage.getItem(LOCAL_CARDS_KEY);
+        pocas = local ? JSON.parse(local) : [...DEMO_POCAS];
+        renderAll();
+        showToast("⚠️ 無法連線雲端，暫顯示本機快取");
+      }
+    }
+
+    async function ensurePin() {
+      let pin = localStorage.getItem(PIN_KEY);
+      if (!pin) {
+        pin = prompt("請輸入你的 Google 雲端管理密碼 (ADMIN_PIN)：");
+        if (!pin) return null;
+        localStorage.setItem(PIN_KEY, pin);
+      }
+      return pin;
+    }
+
+    async function postToCloud(payload) {
+      const url = getGasUrl();
+      if (!url) return { localOnly: true };
+
+      const pin = await ensurePin();
+      if (!pin) throw new Error("已取消輸入密碼");
+
+      setCloudState("syncing", "上傳中...");
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, pin })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        if (data.error && data.error.includes("密碼")) {
+          localStorage.removeItem(PIN_KEY);
+        }
+        setCloudState("online", "雲端已連線");
+        throw new Error(data.error || "雲端寫入失敗");
+      }
+      setCloudState("online", "雲端已連線");
+      return data;
+    }
+
+    // ========= 主題 & 顯示大小 =========
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => dot.classList.toggle("active", dot.dataset.theme === theme));
+    }
+    document.querySelectorAll(".theme-dot").forEach(dot => dot.addEventListener("click", () => applyTheme(dot.dataset.theme)));
+
+    function applySize(size) {
+      document.documentElement.setAttribute("data-size", size);
+      localStorage.setItem(SIZE_KEY, size);
+      document.querySelectorAll(".size-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.size === size));
+    }
+    document.querySelectorAll(".size-btn").forEach(btn => btn.addEventListener("click", () => applySize(btn.dataset.size)));
+
+    function renderAll() {
+      renderStories();
+      renderBinder();
+    }
+
+    function renderStories() {
+      const groups = ["ALL", ...new Set(pocas.map(p => p.group))];
+      const colors = ["#FF4D94", "#8B5CF6", "#3B82F6", "#EC4899", "#F59E0B", "#10B981"];
+      storiesBar.innerHTML = groups.map((grp, idx) => {
+        const isAll = grp === "ALL";
+        const shortText = isAll ? "ALL" : grp.slice(0, 3).toUpperCase();
+        const bg = isAll ? "linear-gradient(45deg, #F58529, #DD2A7B, #8134AF)" : colors[idx % colors.length];
+        return `
+          <div class="story-item ${selectedGroup === grp ? 'active' : ''}" onclick="selectGroup('${grp.replace(/'/g, "\\'")}')">
+            <div class="story-ring"><div class="story-avatar"><div class="story-avatar-inner" style="background:${bg}">${shortText}</div></div></div>
+            <span class="story-name">${isAll ? '全部團體' : grp}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.selectGroup = function(grp) { selectedGroup = grp; renderAll(); };
+
+    // Google Drive 圖片防破圖 fallback
+    window.handleImgError = function(img, fileId) {
+      if (!fileId || img.dataset.triedFallback) return;
+      img.dataset.triedFallback = "1";
+      img.src = `https://lh3.googleusercontent.com/d/${fileId}`;
+    };
+
+    function getFilteredPocas() {
+      const q = searchInput.value.trim().toLowerCase();
+      const typeVal = typeFilter.value;
+      return pocas.filter(p => {
+        const matchQ = !q || p.idol.toLowerCase().includes(q) || p.group.toLowerCase().includes(q) || p.album.toLowerCase().includes(q) || (p.store && p.store.toLowerCase().includes(q));
+        const matchGroup = selectedGroup === "ALL" || p.group === selectedGroup;
+        const matchType = typeVal === "ALL" || p.type === typeVal;
+        const matchStatus = selectedStatus === "ALL" || (selectedStatus === "OWNED" && p.status === "OWNED") || (selectedStatus === "WISH" && p.status === "WISH") || (selectedStatus === "FAV" && p.favorite);
+        return matchQ && matchGroup && matchType && matchStatus;
+      });
+    }
+
+    function renderBinder() {
+      document.getElementById("countOwned").textContent = pocas.filter(p => p.status === "OWNED").length;
+      document.getElementById("countWish").textContent = pocas.filter(p => p.status === "WISH").length;
+
+      const list = getFilteredPocas();
+      if (list.length === 0) {
+        binderGrid.innerHTML = `
+          <div class="empty-binder">
+            <h3 style="margin-bottom:6px;">卡冊目前是空的 ✨</h3>
+            <p style="color:var(--text-sub); font-size:0.88rem; margin-bottom:14px;">點擊右上角「＋ 新增小卡」，或點「雲端設定」寫入範例卡！</p>
+            <button class="pill-btn" onclick="resetFilters()">顯示全部</button>
+          </div>`;
+        return;
+      }
+
+      binderGrid.innerHTML = list.map(p => `
+        <article class="poca-item ${p.status === 'WISH' ? 'is-wishlist' : ''}" onclick="openViewer('${p.id}')">
+          <div class="poca-frame">
+            <div class="poca-badges-top">
+              <span class="badge-tag ${p.status === 'WISH' ? 'badge-wish' : ''}">${p.status === 'WISH' ? '🥺 許願' : p.type}</span>
+              <button class="btn-heart-mini" onclick="quickFav(event, '${p.id}')">${p.favorite ? '💖' : '🤍'}</button>
+            </div>
+            <img src="${p.photo}" alt="${p.idol}" loading="lazy" onerror="handleImgError(this, '${p.driveFileId || ''}')">
+            <div class="toploader-deco ${p.deco || ''}"></div>
+          </div>
+          <div class="poca-caption">
+            <div class="poca-caption-top">
+              <span class="poca-idol">${p.idol}</span>
+              <span class="poca-group">${p.group}</span>
+            </div>
+            <div class="poca-album">${p.album}${p.store ? ' · ' + p.store : ''}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.resetFilters = function() {
+      searchInput.value = ""; typeFilter.value = "ALL"; selectedGroup = "ALL"; selectedStatus = "ALL";
+      document.querySelectorAll("#statusPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.status === "ALL"));
+      renderAll();
+    };
+
+    async function syncCardUpdate(id, updates) {
+      const target = pocas.find(p => p.id === id);
+      if (!target) return;
+      const oldState = { ...target };
+      Object.assign(target, updates);
+      localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
+      renderBinder();
+
+      try {
+        await postToCloud({ action: "updateCard", id, updates });
+      } catch (err) {
+        Object.assign(target, oldState);
+        localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
+        renderBinder();
+        alert(err.message);
+      }
+    }
+
+    window.quickFav = async function(e, id) {
+      e.stopPropagation();
+      const target = pocas.find(p => p.id === id);
+      if (!target) return;
+      const nextFav = !target.favorite;
+      if (activeViewerId === id) {
+        document.getElementById("toggleFavBtn").textContent = nextFav ? "💔 取消最愛" : "💖 最愛";
+      }
+      await syncCardUpdate(id, { favorite: nextFav });
+    };
+
+    // 賞卡 Modal
+    const viewerModal = document.getElementById("viewerModal");
+    const poca3dCard = document.getElementById("poca3dCard");
+    const toploaderDeco = document.getElementById("toploaderDeco");
+
+    window.openViewer = function(id) {
+      const p = pocas.find(item => item.id === id);
+      if (!p) return;
+      activeViewerId = id;
+      poca3dCard.classList.remove("flipped");
+
+      const vImg = document.getElementById("viewerImg");
+      vImg.dataset.triedFallback = "";
+      vImg.src = p.photo;
+      vImg.onerror = () => handleImgError(vImg, p.driveFileId || "");
+
+      toploaderDeco.className = "toploader-deco " + (p.deco || "");
+      document.querySelectorAll(".deco-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.deco === (p.deco || "")));
+      document.getElementById("viewerAvatar").textContent = p.group.slice(0, 2).toUpperCase();
+      document.getElementById("viewerIdolName").textContent = p.idol;
+      document.getElementById("viewerGroupSub").textContent = p.group;
+      document.getElementById("tagType").textContent = "🏷 " + p.type;
+      document.getElementById("tagAlbum").textContent = "💿 " + p.album;
+      document.getElementById("tagStore").textContent = "🛍 " + (p.store || "一般版");
+      document.getElementById("tagStatus").textContent = p.status === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
+      document.getElementById("viewerNote").textContent = p.note || "還沒有寫追星小日記～";
+
+      document.getElementById("backGroup").textContent = p.group;
+      document.getElementById("backSign").textContent = p.idol;
+      document.getElementById("backAlbum").textContent = p.album;
+      document.getElementById("backStore").textContent = `${p.type} · ${p.store || "Standard"}`;
+      document.getElementById("toggleFavBtn").textContent = p.favorite ? "💔 取消最愛" : "💖 最愛";
+      viewerModal.classList.add("open");
+    };
+
+    document.querySelectorAll(".deco-chip").forEach(chip => {
+      chip.addEventListener("click", async () => {
+        if (!activeViewerId) return;
+        const deco = chip.dataset.deco;
+        toploaderDeco.className = "toploader-deco " + deco;
+        document.querySelectorAll(".deco-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        await syncCardUpdate(activeViewerId, { deco });
+      });
+    });
+
+    document.getElementById("flipCardBtn").addEventListener("click", () => poca3dCard.classList.toggle("flipped"));
+    document.getElementById("toggleStatusBtn").addEventListener("click", async () => {
+      if (!activeViewerId) return;
+      const p = pocas.find(item => item.id === activeViewerId);
+      if (!p) return;
+      const nextStatus = p.status === "OWNED" ? "WISH" : "OWNED";
+      document.getElementById("tagStatus").textContent = nextStatus === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
+      await syncCardUpdate(activeViewerId, { status: nextStatus });
+    });
+    document.getElementById("toggleFavBtn").addEventListener("click", (e) => { if (activeViewerId) quickFav(e, activeViewerId); });
+
+    document.getElementById("deleteCardBtn").addEventListener("click", async () => {
+      if (!activeViewerId) return;
+      if (!confirm("確定要把這張小卡從雲端卡冊刪除嗎？")) return;
+      try {
+        await postToCloud({ action: "deleteCard", id: activeViewerId });
+        pocas = pocas.filter(p => p.id !== activeViewerId);
+        localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
+        renderAll();
+        viewerModal.classList.remove("open");
+        showToast("🗑 已從雲端刪除");
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById("closeViewerBtn").addEventListener("click", () => viewerModal.classList.remove("open"));
+    viewerModal.addEventListener("click", (e) => { if (e.target === viewerModal) viewerModal.classList.remove("open"); });
+
+    // ========= 新增小卡 Modal =========
+    const addModal = document.getElementById("addModal");
+    const addCardForm = document.getElementById("addCardForm");
+    const inpUrl = document.getElementById("inpUrl");
+    const inpFile = document.getElementById("inpFile");
+    const uploadThumb = document.getElementById("uploadThumb");
+    const submitAddBtn = document.getElementById("submitAddBtn");
+
+    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
+    const closeAdd = () => {
+      addModal.classList.remove("open");
+      addCardForm.reset();
+      compressedBase64 = "";
+      uploadThumb.innerHTML = "預覽";
+    };
+    document.getElementById("closeAddBtn").addEventListener("click", closeAdd);
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAdd);
+    addModal.addEventListener("click", (e) => { if (e.target === addModal) closeAdd(); });
+
+    inpFile.addEventListener("change", async () => {
+      if (inpFile.files && inpFile.files[0]) {
+        uploadThumb.textContent = "處理中";
+        try {
+          compressedBase64 = await compressImage(inpFile.files[0], 720, 0.82);
+          uploadThumb.innerHTML = `<img src="${compressedBase64}" alt="預覽">`;
+        } catch {
+          compressedBase64 = "";
+          uploadThumb.textContent = "失敗";
+        }
+      }
+    });
+
+    inpUrl.addEventListener("input", () => {
+      const val = inpUrl.value.trim();
+      if (val && !compressedBase64) {
+        uploadThumb.innerHTML = `<img src="${val}" alt="預覽" onerror="this.parentElement.textContent='無效網址'">`;
+      }
+    });
+
+    addCardForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitAddBtn.disabled = true;
+      submitAddBtn.textContent = "上傳雲端中...";
+
+      const idol = document.getElementById("inpIdol").value.trim();
+      const group = document.getElementById("inpGroup").value.trim();
+      const album = document.getElementById("inpAlbum").value.trim();
+      const type = document.getElementById("inpType").value;
+      const store = document.getElementById("inpStore").value.trim();
+      const status = document.getElementById("inpStatus").value;
+      const note = document.getElementById("inpNote").value.trim();
+
+      const fallbackSvg = createKpopPocaSVG(idol, group, "#FBCFE8", "#C4B5FD", "✨");
+      const newCard = {
+        id: "poca-" + Date.now(),
+        idol, group, album, type, store, status,
+        favorite: false,
+        deco: "",
+        photo: compressedBase64 || inpUrl.value.trim() || fallbackSvg,
+        note,
+        createdAt: Date.now()
+      };
+
+      try {
+        const res = await postToCloud({
+          action: "addCard",
+          card: newCard,
+          imageBase64: compressedBase64 || null
+        });
+        const savedCard = res.card || newCard;
+        pocas.unshift(savedCard);
+        localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
+        renderAll();
+        closeAdd();
+        showToast(getGasUrl() ? "☁️ 已同步至 Google 雲端硬碟！" : "✨ 已儲存至本機");
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        submitAddBtn.disabled = false;
+        submitAddBtn.textContent = "儲存並上傳雲端 ✦";
+      }
+    });
+
+    // ========= 雲端設定 Modal =========
+    const cloudModal = document.getElementById("cloudModal");
+    document.getElementById("openCloudBtn").addEventListener("click", () => {
+      document.getElementById("inpGasUrl").value = getGasUrl();
+      document.getElementById("inpPin").value = localStorage.getItem(PIN_KEY) || "";
+      cloudModal.classList.add("open");
+    });
+    document.getElementById("closeCloudBtn").addEventListener("click", () => cloudModal.classList.remove("open"));
+    cloudModal.addEventListener("click", (e) => { if (e.target === cloudModal) cloudModal.classList.remove("open"); });
+
+    document.getElementById("cloudForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const url = document.getElementById("inpGasUrl").value.trim();
+      const pin = document.getElementById("inpPin").value.trim();
+      if (url) localStorage.setItem(GAS_URL_KEY, url);
+      else localStorage.removeItem(GAS_URL_KEY);
+      if (pin) localStorage.setItem(PIN_KEY, pin);
+      cloudModal.classList.remove("open");
+      await fetchFromCloud();
+      showToast("☁️ 雲端設定已更新");
+    });
+
+    document.getElementById("refreshCloudBtn").addEventListener("click", async () => {
+      cloudModal.classList.remove("open");
+      await fetchFromCloud();
+      showToast("🔄 已重新同步雲端資料");
+    });
+
+    document.getElementById("seedDemoBtn").addEventListener("click", async () => {
+      if (!confirm("這會將目前卡冊替換為 4 張範例小卡並上傳雲端，確定嗎？")) return;
+      try {
+        await postToCloud({ action: "replaceAll", cards: DEMO_POCAS });
+        pocas = [...DEMO_POCAS];
+        localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
+        renderAll();
+        cloudModal.classList.remove("open");
+        showToast("✨ 範例小卡已寫入雲端");
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    // 篩選綁定
+    searchInput.addEventListener("input", renderBinder);
+    typeFilter.addEventListener("change", renderBinder);
+    document.getElementById("statusPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      selectedStatus = btn.dataset.status;
+      document.querySelectorAll("#statusPills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBinder();
+    });
+
+    // 初始化
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    applySize(localStorage.getItem(SIZE_KEY) || "M");
+    fetchFromCloud();
+  </script>
+</body>
+</html>
