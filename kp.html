@@ -278,24 +278,24 @@
     /* ========= Modals ========= */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 15, 20, 0.78); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 12px; overflow: hidden;
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 10px; overflow: hidden;
     }
     .modal-overlay.open { display: flex; }
 
-    /* 賞卡彈窗：電腦/平板為左右雙欄、手機為上下單欄，並將關閉按鈕固定於最右上角 */
+    /* 平板 & 電腦版賞卡彈窗：寬敞左右雙欄（左 46% / 右 54%） */
     .ig-modal-card {
       position: relative;
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-light);
       border-radius: 22px;
-      max-width: 860px;
+      max-width: 900px;
       width: 100%;
       max-height: 92dvh;
       overflow-y: auto;
       overflow-x: hidden;
       display: grid;
-      grid-template-columns: minmax(320px, 46%) 1fr;
+      grid-template-columns: 46% 54%;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48);
     }
 
@@ -332,20 +332,17 @@
       width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
     }
 
-    /* 放大後的小卡展示與咕卡區（電腦版左側 / 手機版上方） */
+    /* 平板 & 電腦版左側：純粹顯示放大圖片，佔左側區域約 90% */
     .viewer-left {
       background: var(--viewer-left-bg);
-      padding: 24px 20px 20px;
+      padding: 16px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
     }
 
-    /* 電腦與平板寬螢幕下的小卡最佳比例 */
     .poca-3d-scene {
-      width: min(275px, 100%, calc(56dvh * 55 / 85));
+      width: min(90%, calc(78dvh * 55 / 85));
       aspect-ratio: 55 / 85;
       perspective: 1100px;
       cursor: pointer;
@@ -354,8 +351,6 @@
     .poca-3d-card.flipped { transform: rotateY(180deg); }
     .poca-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24); background: #FFFFFF; }
     .poca-face-front img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-
-    .flip-hint { font-size: 0.76rem; color: var(--text-sub); font-weight: 600; opacity: 0.9; text-align: center; }
 
     .toploader-deco { position: absolute; inset: 0; pointer-events: none; border-radius: 14px; z-index: 5; }
     .deco-ribbon { border: 5px solid #FBCFE8; }
@@ -386,30 +381,45 @@
     .back-autograph { font-style: italic; font-size: 1.5rem; font-weight: 800; color: var(--kpop-pink); margin: 10px 0; }
     .back-info-list { font-size: 0.8rem; color: #52525B; display: flex; flex-direction: column; gap: 4px; }
 
-    .deco-selector { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .deco-chip { font-size: 0.78rem; font-weight: 700; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); cursor: pointer; }
-    .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
-
-    /* 右側資訊與操作區 */
+    /* 平板 & 電腦版右側：上方保留安全邊距避開右上角 ×，包含卡套選單、標籤、筆記與功能鈕 */
     .viewer-right {
-      padding: 24px 24px 22px;
+      padding: 52px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
-    /* 電腦版避開右上角關閉鈕的安全空間 */
+    .viewer-right-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deco-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .deco-selector { display: flex; gap: 7px; flex-wrap: wrap; }
+    .deco-chip { font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--text-main); cursor: pointer; transition: all 0.15s; }
+    .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
+
+    .flip-hint { font-size: 0.74rem; color: var(--text-sub); font-weight: 600; opacity: 0.9; }
+
     .detail-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin: 0 0 14px;
-      padding-right: 40px;
     }
     .detail-tag { background: var(--bg-soft); color: var(--text-main); padding: 5px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; }
-    .detail-note-box { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; font-size: 0.88rem; line-height: 1.55; color: var(--text-main); min-height: 90px; word-break: break-word; }
+    .detail-note-box { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 14px; padding: 13px 14px; font-size: 0.88rem; line-height: 1.55; color: var(--text-main); min-height: 96px; word-break: break-word; }
 
     .viewer-footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid var(--border-light); padding-top: 14px; }
     .btn-action-soft { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
@@ -454,35 +464,38 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* ========= 平板尺寸優化 (<= 840px) ========= */
-    @media (max-width: 840px) {
+    /* ========= 手機版優化 (< 768px)：直向單欄、小卡約 86% 寬度 ========= */
+    @media (max-width: 767px) {
+      .modal-overlay { padding: 8px; }
       .ig-modal-card {
         max-width: 480px;
         grid-template-columns: 1fr;
+        max-height: 94dvh;
       }
       .viewer-left {
-        padding: 18px 18px 14px;
-        gap: 10px;
+        padding: 14px 10px 10px;
       }
-      /* 放大至藍框主要區域，同時依高度自適應不擠壓下方內容 */
+      /* 小卡寬度自動放大至視窗約 86%，並依螢幕高度自動微調不溢出 */
       .poca-3d-scene {
-        width: min(68vw, calc(46dvh * 55 / 85), 290px);
+        width: min(86vw, 100%, calc(60dvh * 55 / 85));
       }
       .viewer-right {
-        padding: 14px 18px 18px;
-        gap: 12px;
+        padding: 12px 14px 14px;
+        gap: 10px;
       }
-      .detail-tags {
-        padding-right: 0;
-        margin: 0 0 10px;
+      .viewer-right-top { gap: 9px; }
+      .deco-row {
+        justify-content: center;
+        padding-bottom: 8px;
       }
-      .detail-note-box {
-        min-height: 60px;
-        padding: 11px 12px;
-      }
+      .deco-selector { justify-content: center; }
+      .detail-tags { gap: 5px; }
+      .detail-tag { padding: 4px 9px; font-size: 0.75rem; }
+      .detail-note-box { min-height: 54px; padding: 10px 12px; font-size: 0.84rem; }
+      .viewer-footer-actions { padding-top: 10px; gap: 6px; }
+      .btn-action-soft { padding: 9px 8px; font-size: 0.8rem; }
     }
 
-    /* ========= 手機尺寸優化 (<= 600px) ========= */
     @media (max-width: 600px) {
       .header-inner { padding: 10px 12px; }
       .brand-text span { display: none; }
@@ -495,9 +508,6 @@
       [data-size="S"] .btn-heart-mini { width: 22px; height: 22px; font-size: 0.72rem; }
       .add-form-body { grid-template-columns: 1fr; padding: 14px; }
       .back-to-top { right: 14px; bottom: 18px; width: 42px; height: 42px; }
-      .poca-3d-scene {
-        width: min(70vw, calc(47dvh * 55 / 85), 275px);
-      }
     }
   </style>
 </head>
@@ -519,7 +529,6 @@
           <span id="cloudStatusText">雲端設定</span>
         </button>
 
-        <!-- 主題底色切換器（預設鐵灰色） -->
         <div class="theme-picker" title="切換網頁底色">
           <button class="theme-dot" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
           <button class="theme-dot active" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
@@ -581,11 +590,12 @@
     </svg>
   </button>
 
-  <!-- 賞卡與咕卡 Modal（已移除黃色框頭像列、關閉按鈕移至最右上角、放大圖片區） -->
+  <!-- 賞卡與咕卡 Modal -->
   <div class="modal-overlay" id="viewerModal">
     <div class="ig-modal-card">
       <button class="viewer-close-corner" id="closeViewerBtn" title="關閉">&times;</button>
 
+      <!-- 左側（手機上方）：純粹大圖展示區（約佔左側 90%） -->
       <div class="viewer-left">
         <div class="poca-3d-scene" id="poca3dScene" title="點選圖片翻轉看背面">
           <div class="poca-3d-card" id="poca3dCard">
@@ -606,25 +616,30 @@
             </div>
           </div>
         </div>
-        <div class="flip-hint">👆 點擊圖片即可翻轉查看背面</div>
-
-        <div class="deco-selector">
-          <button class="deco-chip active" data-deco="">無卡套</button>
-          <button class="deco-chip" data-deco="deco-ribbon">🎀 蝴蝶結</button>
-          <button class="deco-chip" data-deco="deco-y2k">✨ 閃炫彩</button>
-        </div>
       </div>
 
+      <!-- 右側（手機下方）：卡套選單、標籤、筆記與操作鈕 -->
       <div class="viewer-right">
-        <div>
+        <div class="viewer-right-top">
+          <div class="deco-row">
+            <div class="deco-selector">
+              <button class="deco-chip active" data-deco="">無卡套</button>
+              <button class="deco-chip" data-deco="deco-ribbon">🎀 蝴蝶結</button>
+              <button class="deco-chip" data-deco="deco-y2k">✨ 閃炫彩</button>
+            </div>
+            <span class="flip-hint">👆 點圖片可翻轉</span>
+          </div>
+
           <div class="detail-tags">
             <span class="detail-tag" id="tagType">專卡</span>
             <span class="detail-tag" id="tagAlbum">專輯</span>
             <span class="detail-tag" id="tagStore">通路</span>
             <span class="detail-tag" id="tagStatus">已擁有</span>
           </div>
+
           <div class="detail-note-box" id="viewerNote"></div>
         </div>
+
         <div class="viewer-footer-actions">
           <button class="btn-action-soft" id="flipCardBtn">🔄 翻轉看背面</button>
           <button class="btn-action-soft" id="toggleStatusBtn">⇄ 切換擁有/許願</button>
