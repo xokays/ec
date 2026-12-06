@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POCA.GRAM | K-Pop 明星小卡收藏冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --text-main: #18181B;
+      --text-sub: #71717A;
+      --border-light: #E4E4E7;
+      --ig-gradient: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4);
+      --kpop-pink: #FF4D94;
+      --kpop-purple: #8B5CF6;
+      --holo-gradient: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255,182,255,0.45) 40%, rgba(160,240,255,0.5) 55%, rgba(255,255,255,0) 75%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部 IG 風格導覽列 */
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ig-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(221, 42, 123, 0.28);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: var(--ig-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      font-weight: 500;
+      margin-top: -2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-counter {
+      display: flex;
+      gap: 12px;
+      background: #F4F4F5;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .mini-counter span b {
+      color: var(--kpop-pink);
+    }
+
+    .btn-add-ig {
+      background: var(--ig-gradient);
+      color: white;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(221, 42, 123, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-add-ig:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(221, 42, 123, 0.4);
+    }
+
+    /* 主內容區 */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+      flex: 1;
+    }
+
+    /* IG 限時動態風格：團體快速篩選列 */
+    .stories-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .stories-bar::-webkit-scrollbar { display: none; }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      min-width: 66px;
+    }
+
+    .story-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: #E4E4E7;
+      transition: transform 0.2s;
+    }
+    .story-item:hover .story-ring {
+      transform: scale(1.06);
+    }
+    .story-item.active .story-ring {
+      background: var(--ig-gradient);
+    }
+
+    .story-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .story-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .story-name {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .story-item.active .story-name {
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    /* 搜尋與狀態標籤列 */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .search-pill {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-pill input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-pill input:focus {
+      border-color: var(--kpop-pink);
+      box-shadow: 0 0 0 3px rgba(255, 77, 148, 0.12);
+    }
+    .search-pill svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-sub);
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      padding: 8px 15px;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover {
+      background: #F4F4F5;
+    }
+    .pill-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .type-select {
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 九宮格卡冊網格 (Binder Grid) */
+    .binder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    /* 單張小卡卡片容器 */
+    .poca-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+      position: relative;
+    }
+    .poca-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 標準 K-Pop 小卡比例 55:85 */
+    .poca-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 55 / 85;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F4F4F5;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+
+    .poca-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .poca-item:hover .poca-frame img {
+      transform: scale(1.04);
+    }
+
+    /* 全像閃卡掃過動畫 */
+    .poca-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--holo-gradient);
+      transform: translateX(-100%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+    .poca-item:hover .poca-frame::after {
+      transform: translateX(100%);
+    }
+
+    /* 許願清單濾鏡效果 */
+    .poca-item.is-wishlist .poca-frame img {
+      filter: grayscale(30%) brightness(0.92);
+    }
+
+    .poca-badges-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .badge-tag {
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.3px;
+    }
+    .badge-wish {
+      background: rgba(255, 77, 148, 0.9);
+    }
+
+    .btn-heart-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s;
+    }
+    .btn-heart-mini:hover {
+      transform: scale(1.15);
+    }
+
+    /* IG 貼文底部資訊列 */
+    .poca-caption {
+      padding: 10px 4px 2px;
+    }
+    .poca-caption-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .poca-idol {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+    .poca-group {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--kpop-pink);
+    }
+    .poca-album {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 空狀態 */
+    .empty-binder {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px dashed #D4D4D8;
+    }
+
+    /* Modal 共用 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 20, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    /* IG 賞卡與咕卡 Modal */
+    .ig-modal-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .viewer-left {
+      background: linear-gradient(135deg, #FDF2F8, #F5F3FF);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* 3D 翻轉卡套 */
+    .poca-3d-scene {
+      width: 240px;
+      aspect-ratio: 55 / 85;
+      perspective: 1000px;
+    }
+    .poca-3d-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .poca-3d-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .poca-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      background: #FFFFFF;
+    }
+
+    .poca-face-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 咕卡（卡套裝飾）疊層 */
+    .toploader-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+      z-index: 5;
+    }
+    .deco-sparkle {
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 0 18px rgba(255, 192, 203, 0.6);
+      background-image: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.9) 2px, transparent 3px),
+                        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.9) 3px, transparent 4px),
+                        radial-gradient(circle at 20% 82%, rgba(255,255,255,0.9) 3px, transparent 4px),
+                        radial-gradient(circle at 88% 86%, rgba(255,255,255,0.9) 2px, transparent 3px);
+    }
+    .deco-ribbon::before {
+      content: "🎀";
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-size: 1.5rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+    .deco-ribbon::after {
+      content: "🤍✨";
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 1.2rem;
+    }
+    .deco-ribbon {
+      border: 5px solid #FBCFE8;
+    }
+    .deco-y2k {
+      border: 4px solid #E4E4E7;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 40%, rgba(167,139,250,0.2) 100%);
+    }
+    .deco-y2k::before {
+      content: "💿 ★ Y2K";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: rgba(24,24,27,0.6);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* 小卡背面 */
+    .poca-face-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #FFFFFF, #FDF2F8);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid #FBCFE8;
+      text-align: center;
+    }
+    .back-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: var(--ig-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .back-autograph {
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--kpop-pink);
+      margin: 12px 0;
+      opacity: 0.85;
+    }
+    .back-info-list {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* 咕卡選擇器 */
+    .deco-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .deco-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid #E4E4E7;
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+    .deco-chip.active {
+      background: var(--kpop-pink);
+      color: #FFFFFF;
+      border-color: var(--kpop-pink);
+    }
+
+    /* Modal 右側 IG 貼文詳情區 */
+    .viewer-right {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 14px;
+    }
+    .viewer-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .viewer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ig-gradient);
+      color: white;
+      font-weight: 800;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .viewer-close {
+      background: #F4F4F5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .detail-tag {
+      background: #F4F4F5;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .detail-note-box {
+      background: #FAFAFA;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      min-height: 80px;
+    }
+
+    .viewer-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+    }
+    .btn-action-soft {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-action-soft:hover { background: #F4F4F5; }
+    .btn-action-danger {
+      color: #EF4444;
+      border-color: #FECACA;
+    }
+    .btn-action-danger:hover { background: #FEF2F2; }
+
+    /* 新增小卡表單 Modal */
+    .add-modal-box {
+      background: #FFFFFF;
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+    }
+    .add-modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .add-modal-head h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .add-form-body {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .f-group.full { grid-column: 1 / -1; }
+    .f-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .f-group input, .f-group select, .f-group textarea {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus {
+      border-color: var(--kpop-pink);
+    }
+    .add-form-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+    footer button {
+      background: none;
+      border: none;
+      color: var(--kpop-pink);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .ig-modal-card {
+        grid-template-columns: 1fr;
+      }
+      .mini-counter {
+        display: none;
+      }
+      .binder-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .add-form-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IG 時尚頂部導覽列 -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div class="brand-text">
+          <h1>POCA.GRAM</h1>
+          <span>My K-Pop Photocard Binder</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="mini-counter">
+          <span>已收 <b id="countOwned">0</b></span>
+          <span>許願 <b id="countWish">0</b></span>
+        </div>
+        <button class="btn-add-ig" id="openAddBtn">＋ 新增小卡</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- IG 限時動態：團體篩選 -->
+    <section class="stories-bar" id="storiesBar"></section>
+
+    <!-- 搜尋與狀態過濾 -->
+    <section class="controls-bar">
+      <div class="search-pill">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜尋偶像名字、團體、專輯或特典通路 (如: 蝴蝶結、Makestar)...">
+      </div>
+
+      <div class="status-pills" id="statusPills">
+        <button class="pill-btn active" data-status="ALL">全部</button>
+        <button class="pill-btn" data-status="OWNED">✨ 已擁有</button>
+        <button class="pill-btn" data-status="WISH">🥺 許願收卡</button>
+        <button class="pill-btn" data-status="FAV">💖 本命最愛</button>
+        <select class="type-select" id="typeFilter">
+          <option value="ALL">所有卡種</option>
+          <option value="專卡">專輯專卡</option>
+          <option value="通路特典">通路特典 POB</option>
+          <option value="簽售卡">簽售卡 Fansign</option>
+          <option value="週邊卡">演唱會/週邊卡</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 小卡九宮格卡冊 -->
+    <section class="binder-grid" id="binderGrid"></section>
+  </main>
+
+  <footer>
+    POCA.GRAM — 你的隨身時尚 K-Pop 小卡數位卡冊（資料儲存在本機瀏覽器）
+    <button id="resetDemoBtn">重置範例卡冊</button>
+  </footer>
+
+  <!-- IG 風格賞卡 & 咕卡 Modal -->
+  <div class="modal-overlay" id="viewerModal">
+    <div class="ig-modal-card">
+      <div class="viewer-left">
+        <div class="poca-3d-scene">
+          <div class="poca-3d-card" id="poca3dCard">
+            <!-- 正面 -->
+            <div class="poca-face poca-face-front">
+              <img id="viewerImg" src="" alt="Photocard">
+              <div class="toploader-deco" id="toploaderDeco"></div>
+            </div>
+            <!-- 背面 -->
+            <div class="poca-face poca-face-back">
+              <div class="back-logo">POCA.GRAM ARCHIVE</div>
+              <div>
+                <div style="font-size:0.75rem; color:#71717A;" id="backGroup">GROUP</div>
+                <div class="back-autograph" id="backSign">Idol</div>
+              </div>
+              <div class="back-info-list">
+                <span id="backAlbum">Album</span>
+                <span id="backStore">Store / Type</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deco-selector">
+          <button class="deco-chip active" data-deco="">無卡套</button>
+          <button class="deco-chip" data-deco="deco-sparkle">✨ 星辰閃粉</button>
+          <button class="deco-chip" data-deco="deco-ribbon">🎀 甜酷蝴蝶結</button>
+          <button class="deco-chip" data-deco="deco-y2k">💿 Y2K 炫彩</button>
+        </div>
+      </div>
+
+      <div class="viewer-right">
+        <div>
+          <div class="viewer-header">
+            <div class="viewer-user">
+              <div class="viewer-avatar" id="viewerAvatar">NJ</div>
+              <div>
+                <div style="font-weight:800; font-size:1rem;" id="viewerIdolName">Idol</div>
+                <div style="font-size:0.76rem; color:#71717A;" id="viewerGroupSub">Group</div>
+              </div>
+            </div>
+            <button class="viewer-close" id="closeViewerBtn">&times;</button>
+          </div>
+
+          <div class="detail-tags" style="margin: 14px 0;">
+            <span class="detail-tag" id="tagType">專卡</span>
+            <span class="detail-tag" id="tagAlbum">專輯</span>
+            <span class="detail-tag" id="tagStore">通路</span>
+            <span class="detail-tag" id="tagStatus">已擁有</span>
+          </div>
+
+          <div class="detail-note-box" id="viewerNote"></div>
+        </div>
+
+        <div class="viewer-footer-actions">
+          <button class="btn-action-soft" id="flipCardBtn">🔄 翻轉看背面</button>
+          <button class="btn-action-soft" id="toggleStatusBtn">⇄ 切換擁有/許願</button>
+          <button class="btn-action-soft" id="toggleFavBtn">💖 最愛</button>
+          <button class="btn-action-soft btn-action-danger" id="deleteCardBtn">🗑 刪除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增小卡 Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="add-modal-box">
+      <div class="add-modal-head">
+        <h2>✨ 收藏新小卡</h2>
+        <button class="viewer-close" id="closeAddBtn">&times;</button>
+      </div>
+      <form id="addCardForm">
+        <div class="add-form-body">
+          <div class="f-group">
+            <label>偶像 / 成員名稱 *</label>
+            <input type="text" id="inpIdol" required placeholder="例如：Minji / 張員瑛">
+          </div>
+          <div class="f-group">
+            <label>所屬團體 *</label>
+            <input type="text" id="inpGroup" required placeholder="例如：NewJeans / IVE">
+          </div>
+          <div class="f-group">
+            <label>專輯 / 活動名稱 *</label>
+            <input type="text" id="inpAlbum" required placeholder="例如：Get Up / Supernova">
+          </div>
+          <div class="f-group">
+            <label>小卡類型</label>
+            <select id="inpType">
+              <option value="專卡">專輯專卡</option>
+              <option value="通路特典">通路特典 POB</option>
+              <option value="簽售卡">簽售卡 Fansign</option>
+              <option value="週邊卡">演唱會/週邊卡</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>通路 / 版本備註</label>
+            <input type="text" id="inpStore" placeholder="例如：Weverse 特典 / 藍版">
+          </div>
+          <div class="f-group">
+            <label>收藏狀態</label>
+            <select id="inpStatus">
+              <option value="OWNED">✨ 已擁有</option>
+              <option value="WISH">🥺 許願清單 (求卡中)</option>
+            </select>
+          </div>
+          <div class="f-group full">
+            <label>小卡照片網址 URL（選填，留白將產生專屬時尚 Y2K 預設圖）</label>
+            <input type="url" id="inpUrl" placeholder="https://...">
+          </div>
+          <div class="f-group full">
+            <label>或從手機／電腦相簿上傳小卡圖片</label>
+            <input type="file" id="inpFile" accept="image/*">
+          </div>
+          <div class="f-group full">
+            <label>追星筆記 / 暱稱</label>
+            <textarea id="inpNote" rows="2" placeholder="例如：超可愛的貓耳比耶卡！蹲好久終於收到～"></textarea>
+          </div>
+        </div>
+        <div class="add-form-foot">
+          <button type="button" class="pill-btn" id="cancelAddBtn">取消</button>
+          <button type="submit" class="btn-add-ig">放進卡冊 ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 產生時尚 K-Pop 風格 SVG 小卡視覺（Y2K / 拍貼 / 夢幻漸層風）
+    function createKpopPocaSVG(idol, group, bg1, bg2, sticker) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340" width="100%" height="100%">
+          <defs>
+            <linearGradient id="g-${idol}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="340" fill="url(#g-${idol})"/>
+          <circle cx="110" cy="145" r="78" fill="rgba(255,255,255,0.28)"/>
+          <circle cx="110" cy="118" r="32" fill="rgba(255,255,255,0.9)"/>
+          <path d="M60 240 C60 185, 160 185, 160 240 Z" fill="rgba(255,255,255,0.9)"/>
+          <text x="24" y="42" font-size="24">${sticker}</text>
+          <text x="174" y="68" font-size="20">✦</text>
+          <rect x="20" y="264" width="180" height="52" rx="14" fill="rgba(255,255,255,0.86)"/>
+          <text x="110" y="287" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#18181B">${idol}</text>
+          <text x="110" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#FF4D94">${group}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_POCAS = [
+      {
+        id: "poca-1",
+        idol: "MINJI",
+        group: "NewJeans",
+        album: "Get Up (Bunny Beach Bag)",
+        type: "專卡",
+        store: "Weverse Ver.",
+        status: "OWNED",
+        favorite: true,
+        deco: "deco-ribbon",
+        photo: createKpopPocaSVG("MINJI", "NewJeans", "#A5F3FC", "#F9A8D4", "🐰"),
+        note: "清爽Y2K丹寧造型！戴耳機比耶的這張超熱門，終於換到啦～",
+        createdAt: 1710000006
+      },
+      {
+        id: "poca-2",
+        idol: "KARINA",
+        group: "aespa",
+        album: "Armageddon",
+        type: "通路特典",
+        store: "Makestar 貓耳特典",
+        status: "OWNED",
+        favorite: true,
+        deco: "deco-y2k",
+        photo: createKpopPocaSVG("KARINA", "aespa", "#C4B5FD", "#3B82F6", "🦋"),
+        note: "人間AI神顏！Makestar 預購貓耳對鏡自拍卡，一定要放進金屬銀框卡磚裡。",
+        createdAt: 1710000005
+      },
+      {
+        id: "poca-3",
+        idol: "張員瑛 WONYOUNG",
+        group: "IVE",
+        album: "IVE SWITCH",
+        type: "簽售卡",
+        store: "Withmuu 幸運四葉草",
+        status: "WISH",
+        favorite: true,
+        deco: "deco-sparkle",
+        photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"),
+        note: "Lucky Vicky 魔法少女感滿滿的一張！蹲好價中，希望本月可以成功收到。",
+        createdAt: 1710000004
+      },
+      {
+        id: "poca-4",
+        idol: "FELIX",
+        group: "Stray Kids",
+        album: "ATE",
+        type: "通路特典",
+        store: "Soundwave 銀髮雀斑卡",
+        status: "OWNED",
+        favorite: false,
+        deco: "deco-y2k",
+        photo: createKpopPocaSVG("FELIX", "Stray Kids", "#E4E4E7", "#818CF8", "🐥"),
+        note: "精靈王子本精！銀髮配雀斑妝容超有氛圍感。",
+        createdAt: 1710000003
+      },
+      {
+        id: "poca-5",
+        idol: "CHAEWON",
+        group: "LE SSERAFIM",
+        album: "CRAZY",
+        type: "專卡",
+        store: "Compact Ver.",
+        status: "OWNED",
+        favorite: false,
+        deco: "",
+        photo: createKpopPocaSVG("CHAEWON", "LE SSERAFIM", "#FCA5A5", "#C084FC", "🐆"),
+        note: "豹紋貝雷帽采源！拆專第一張就抽到本命手氣超好。",
+        createdAt: 1710000002
+      },
+      {
+        id: "poca-6",
+        idol: "HANNI",
+        group: "NewJeans",
+        album: "How Sweet",
+        type: "週邊卡",
+        store: "Line Friends 快閃店卡",
+        status: "WISH",
+        favorite: true,
+        deco: "deco-sparkle",
+        photo: createKpopPocaSVG("HANNI", "NewJeans", "#FDE68A", "#F472B6", "🦦"),
+        note: "墨鏡短髮帥氣又可愛的麵包！快閃店限定超難搶。",
+        createdAt: 1710000001
+      }
+    ];
+
+    const STORAGE_KEY = "kpop_pocagram_v1";
+    let pocas = [];
+    let selectedGroup = "ALL";
+    let selectedStatus = "ALL";
+    let activeViewerId = null;
+
+    const storiesBar = document.getElementById("storiesBar");
+    const binderGrid = document.getElementById("binderGrid");
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const countOwned = document.getElementById("countOwned");
+    const countWish = document.getElementById("countWish");
+
+    function loadPocas() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          pocas = JSON.parse(saved);
+        } catch {
+          pocas = [...DEFAULT_POCAS];
+        }
+      } else {
+        pocas = [...DEFAULT_POCAS];
+        savePocas();
+      }
+    }
+
+    function savePocas() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pocas));
+      updateCounters();
+    }
+
+    function updateCounters() {
+      countOwned.textContent = pocas.filter(p => p.status === "OWNED").length;
+      countWish.textContent = pocas.filter(p => p.status === "WISH").length;
+    }
+
+    // 渲染 IG 限動團體頭像列
+    function renderStories() {
+      const groups = ["ALL", ...new Set(pocas.map(p => p.group))];
+      const colors = ["#FF4D94", "#8B5CF6", "#3B82F6", "#EC4899", "#F59E0B", "#10B981"];
+
+      storiesBar.innerHTML = groups.map((grp, idx) => {
+        const isAll = grp === "ALL";
+        const shortText = isAll ? "ALL" : grp.slice(0, 3).toUpperCase();
+        const bg = isAll ? "linear-gradient(45deg, #F58529, #DD2A7B, #8134AF)" : colors[idx % colors.length];
+        return `
+          <div class="story-item ${selectedGroup === grp ? 'active' : ''}" onclick="selectGroup('${grp.replace(/'/g, "\\'")}')">
+            <div class="story-ring">
+              <div class="story-avatar">
+                <div class="story-avatar-inner" style="background:${bg}">${shortText}</div>
+              </div>
+            </div>
+            <span class="story-name">${isAll ? '全部團體' : grp}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.selectGroup = function(grp) {
+      selectedGroup = grp;
+      renderStories();
+      renderBinder();
+    };
+
+    // 取得過濾後的小卡
+    function getFilteredPocas() {
+      const q = searchInput.value.trim().toLowerCase();
+      const typeVal = typeFilter.value;
+
+      return pocas.filter(p => {
+        const matchQ = !q ||
+          p.idol.toLowerCase().includes(q) ||
+          p.group.toLowerCase().includes(q) ||
+          p.album.toLowerCase().includes(q) ||
+          (p.store && p.store.toLowerCase().includes(q)) ||
+          (p.note && p.note.toLowerCase().includes(q));
+        const matchGroup = selectedGroup === "ALL" || p.group === selectedGroup;
+        const matchType = typeVal === "ALL" || p.type === typeVal;
+        const matchStatus =
+          selectedStatus === "ALL" ||
+          (selectedStatus === "OWNED" && p.status === "OWNED") ||
+          (selectedStatus === "WISH" && p.status === "WISH") ||
+          (selectedStatus === "FAV" && p.favorite);
+        return matchQ && matchGroup && matchType && matchStatus;
+      });
+    }
+
+    // 渲染九宮格卡冊
+    function renderBinder() {
+      const list = getFilteredPocas();
+      updateCounters();
+
+      if (list.length === 0) {
+        binderGrid.innerHTML = `
+          <div class="empty-binder">
+            <h3 style="margin-bottom:6px;">這頁卡冊目前是空的 ✨</h3>
+            <p style="color:#71717A; font-size:0.9rem; margin-bottom:16px;">試著切換其他篩選條件，或點擊右上角「＋ 新增小卡」放進你的本命！</p>
+            <button class="pill-btn" onclick="resetFilters()">顯示全部小卡</button>
+          </div>
+        `;
+        return;
+      }
+
+      binderGrid.innerHTML = list.map(p => `
+        <article class="poca-item ${p.status === 'WISH' ? 'is-wishlist' : ''}" onclick="openViewer('${p.id}')">
+          <div class="poca-frame">
+            <div class="poca-badges-top">
+              <span class="badge-tag ${p.status === 'WISH' ? 'badge-wish' : ''}">
+                ${p.status === 'WISH' ? '🥺 許願中' : p.type}
+              </span>
+              <button class="btn-heart-mini" onclick="quickFav(event, '${p.id}')" title="設為本命最愛">
+                ${p.favorite ? '💖' : '🤍'}
+              </button>
+            </div>
+            <img src="${p.photo}" alt="${p.idol}" loading="lazy">
+            <div class="toploader-deco ${p.deco || ''}"></div>
+          </div>
+          <div class="poca-caption">
+            <div class="poca-caption-top">
+              <span class="poca-idol">${p.idol}</span>
+              <span class="poca-group">${p.group}</span>
+            </div>
+            <div class="poca-album">${p.album}${p.store ? ' · ' + p.store : ''}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.resetFilters = function() {
+      searchInput.value = "";
+      typeFilter.value = "ALL";
+      selectedGroup = "ALL";
+      selectedStatus = "ALL";
+      document.querySelectorAll("#statusPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.status === "ALL"));
+      renderStories();
+      renderBinder();
+    };
+
+    window.quickFav = function(e, id) {
+      e.stopPropagation();
+      const target = pocas.find(p => p.id === id);
+      if (target) {
+        target.favorite = !target.favorite;
+        savePocas();
+        renderBinder();
+        if (activeViewerId === id) {
+          document.getElementById("toggleFavBtn").textContent = target.favorite ? "💔 取消最愛" : "💖 最愛";
+        }
+      }
+    };
+
+    // IG 賞卡與咕卡 Modal
+    const viewerModal = document.getElementById("viewerModal");
+    const poca3dCard = document.getElementById("poca3dCard");
+    const toploaderDeco = document.getElementById("toploaderDeco");
+
+    window.openViewer = function(id) {
+      const p = pocas.find(item => item.id === id);
+      if (!p) return;
+      activeViewerId = id;
+      poca3dCard.classList.remove("flipped");
+
+      document.getElementById("viewerImg").src = p.photo;
+      toploaderDeco.className = "toploader-deco " + (p.deco || "");
+      document.querySelectorAll(".deco-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.deco === (p.deco || ""));
+      });
+
+      document.getElementById("viewerAvatar").textContent = p.group.slice(0, 2).toUpperCase();
+      document.getElementById("viewerIdolName").textContent = p.idol;
+      document.getElementById("viewerGroupSub").textContent = p.group;
+      document.getElementById("tagType").textContent = "🏷 " + p.type;
+      document.getElementById("tagAlbum").textContent = "💿 " + p.album;
+      document.getElementById("tagStore").textContent = "🛍 " + (p.store || "一般版");
+      document.getElementById("tagStatus").textContent = p.status === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
+      document.getElementById("viewerNote").textContent = p.note || "還沒有寫追星小日記～";
+
+      // 背面資訊
+      document.getElementById("backGroup").textContent = p.group;
+      document.getElementById("backSign").textContent = p.idol;
+      document.getElementById("backAlbum").textContent = p.album;
+      document.getElementById("backStore").textContent = `${p.type} · ${p.store || "Standard"}`;
+
+      document.getElementById("toggleFavBtn").textContent = p.favorite ? "💔 取消最愛" : "💖 最愛";
+      viewerModal.classList.add("open");
+    };
+
+    // 切換咕卡套裝飾
+    document.querySelectorAll(".deco-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        if (!activeViewerId) return;
+        const p = pocas.find(item => item.id === activeViewerId);
+        if (!p) return;
+        p.deco = chip.dataset.deco;
+        toploaderDeco.className = "toploader-deco " + p.deco;
+        document.querySelectorAll(".deco-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        savePocas();
+        renderBinder();
+      });
+    });
+
+    document.getElementById("flipCardBtn").addEventListener("click", () => {
+      poca3dCard.classList.toggle("flipped");
+    });
+
+    document.getElementById("toggleStatusBtn").addEventListener("click", () => {
+      if (!activeViewerId) return;
+      const p = pocas.find(item => item.id === activeViewerId);
+      if (p) {
+        p.status = p.status === "OWNED" ? "WISH" : "OWNED";
+        document.getElementById("tagStatus").textContent = p.status === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
+        savePocas();
+        renderBinder();
+      }
+    });
+
+    document.getElementById("toggleFavBtn").addEventListener("click", (e) => {
+      if (activeViewerId) quickFav(e, activeViewerId);
+    });
+
+    document.getElementById("deleteCardBtn").addEventListener("click", () => {
+      if (!activeViewerId) return;
+      if (confirm("確定要把這張小卡移出卡冊嗎？")) {
+        pocas = pocas.filter(p => p.id !== activeViewerId);
+        savePocas();
+        renderStories();
+        renderBinder();
+        viewerModal.classList.remove("open");
+      }
+    });
+
+    document.getElementById("closeViewerBtn").addEventListener("click", () => viewerModal.classList.remove("open"));
+    viewerModal.addEventListener("click", (e) => {
+      if (e.target === viewerModal) viewerModal.classList.remove("open");
+    });
+
+    // 新增小卡表單
+    const addModal = document.getElementById("addModal");
+    const addCardForm = document.getElementById("addCardForm");
+
+    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
+    const closeAdd = () => { addModal.classList.remove("open"); addCardForm.reset(); };
+    document.getElementById("closeAddBtn").addEventListener("click", closeAdd);
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAdd);
+
+    function readImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    addCardForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const idol = document.getElementById("inpIdol").value.trim();
+      const group = document.getElementById("inpGroup").value.trim();
+      const album = document.getElementById("inpAlbum").value.trim();
+      const type = document.getElementById("inpType").value;
+      const store = document.getElementById("inpStore").value.trim();
+      const status = document.getElementById("inpStatus").value;
+      const note = document.getElementById("inpNote").value.trim();
+
+      let photo = document.getElementById("inpUrl").value.trim();
+      const fileInput = document.getElementById("inpFile");
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          photo = await readImageFile(fileInput.files[0]);
+        } catch {
+          alert("圖片上傳失敗，將使用預設時尚風格圖片。");
+        }
+      }
+      if (!photo) {
+        photo = createKpopPocaSVG(idol, group, "#FBCFE8", "#C4B5FD", "✨");
+      }
+
+      pocas.unshift({
+        id: "poca-" + Date.now(),
+        idol,
+        group,
+        album,
+        type,
+        store,
+        status,
+        favorite: false,
+        deco: "",
+        photo,
+        note,
+        createdAt: Date.now()
+      });
+
+      savePocas();
+      renderStories();
+      renderBinder();
+      closeAdd();
+    });
+
+    // 篩選綁定
+    searchInput.addEventListener("input", renderBinder);
+    typeFilter.addEventListener("change", renderBinder);
+
+    document.getElementById("statusPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      selectedStatus = btn.dataset.status;
+      document.querySelectorAll("#statusPills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBinder();
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      if (confirm("確定要重置回預設示範卡冊嗎？自行新增的小卡會被清除喔！")) {
+        pocas = [...DEFAULT_POCAS];
+        savePocas();
+        resetFilters();
+      }
+    });
+
+    // 初始化
+    loadPocas();
+    renderStories();
+    renderBinder();
+  </script>
+</body>
+</html>
