@@ -282,7 +282,6 @@
     }
     .modal-overlay.open { display: flex; }
 
-    /* 平板 & 電腦版賞卡彈窗：寬敞左右雙欄（左 46% / 右 54%） */
     .ig-modal-card {
       position: relative;
       background: var(--bg-card);
@@ -299,7 +298,6 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48);
     }
 
-    /* 關閉按鈕固定在彈窗右上角 */
     .viewer-close-corner {
       position: absolute;
       top: 12px;
@@ -332,7 +330,6 @@
       width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
     }
 
-    /* 平板 & 電腦版左側：純粹顯示放大圖片，佔左側區域約 90% */
     .viewer-left {
       background: var(--viewer-left-bg);
       padding: 16px;
@@ -382,7 +379,6 @@
     .back-autograph { font-style: italic; font-size: 1.5rem; font-weight: 800; color: var(--kpop-pink); margin: 10px 0; }
     .back-info-list { font-size: 0.8rem; color: #52525B; display: flex; flex-direction: column; gap: 4px; }
 
-    /* 平板 & 電腦版右側：上方保留安全邊距避開右上角 ×，包含卡套選單、標籤、筆記與功能鈕 */
     .viewer-right {
       padding: 52px 24px 22px;
       display: flex;
@@ -412,13 +408,102 @@
     .deco-chip { font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--text-main); cursor: pointer; transition: all 0.15s; }
     .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
 
-    .detail-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .detail-tags { display: flex; flex-wrap: wrap; gap: 7px; }
     .detail-tag { background: var(--bg-soft); color: var(--text-main); padding: 5px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; }
-    .detail-note-box { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 14px; padding: 13px 14px; font-size: 0.88rem; line-height: 1.55; color: var(--text-main); min-height: 96px; word-break: break-word; }
+
+    /* 追星筆記區塊（支援檢視／編輯切換） */
+    .detail-note-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text-main);
+    }
+    .note-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .note-box-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      letter-spacing: 0.3px;
+    }
+    .btn-edit-note {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-edit-note:hover {
+      border-color: var(--kpop-pink);
+      color: var(--kpop-pink);
+    }
+    .note-display-text {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      min-height: 54px;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .note-edit-area {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-edit-area.editing {
+      display: flex;
+    }
+    .note-edit-area textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--kpop-pink);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .note-edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .btn-note-save {
+      background: var(--kpop-pink);
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-note-save:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-note-cancel {
+      background: var(--bg-card);
+      color: var(--text-sub);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .viewer-footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid var(--border-light); padding-top: 14px; }
     .btn-action-soft { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
@@ -474,7 +559,6 @@
       .viewer-left {
         padding: 12px 6px 8px;
       }
-      /* 小卡長寬度自動放大至視窗約 88%（左右置中並依螢幕高度自動微調不溢出） */
       .poca-3d-scene {
         width: min(88vw, 100%, calc(66dvh * 55 / 85));
         margin: 0 auto;
@@ -491,7 +575,8 @@
       .deco-selector { justify-content: center; }
       .detail-tags { gap: 5px; }
       .detail-tag { padding: 4px 9px; font-size: 0.75rem; }
-      .detail-note-box { min-height: 54px; padding: 10px 12px; font-size: 0.84rem; }
+      .detail-note-box { padding: 10px 12px; }
+      .note-display-text { min-height: 44px; font-size: 0.84rem; }
       .viewer-footer-actions { padding-top: 10px; gap: 6px; }
       .btn-action-soft { padding: 9px 8px; font-size: 0.8rem; }
     }
@@ -550,7 +635,7 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="搜尋偶像、團體、專輯或特典通路...">
+        <input type="text" id="searchInput" placeholder="搜尋偶像、團體、專輯、通路或筆記...">
       </div>
 
       <div class="toolbar-right-group">
@@ -618,7 +703,7 @@
         </div>
       </div>
 
-      <!-- 右側（手機下方）：卡套選單、標籤、筆記與操作鈕 -->
+      <!-- 右側（手機下方）：卡套選單、標籤、可編輯追星筆記與操作鈕 -->
       <div class="viewer-right">
         <div class="viewer-right-top">
           <div class="deco-row">
@@ -636,7 +721,20 @@
             <span class="detail-tag" id="tagStatus">已擁有</span>
           </div>
 
-          <div class="detail-note-box" id="viewerNote"></div>
+          <div class="detail-note-box">
+            <div class="note-box-head">
+              <span class="note-box-title">📝 追星筆記</span>
+              <button type="button" class="btn-edit-note" id="editNoteBtn">✏️ 編輯</button>
+            </div>
+            <div class="note-display-text" id="viewerNote"></div>
+            <div class="note-edit-area" id="noteEditArea">
+              <textarea id="editNoteInput" rows="3" placeholder="寫下小卡故事、入手心得或備註..."></textarea>
+              <div class="note-edit-actions">
+                <button type="button" class="btn-note-cancel" id="cancelNoteBtn">取消</button>
+                <button type="button" class="btn-note-save" id="saveNoteBtn">💾 儲存</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="viewer-footer-actions">
@@ -969,7 +1067,12 @@
       const q = searchInput.value.trim().toLowerCase();
       const typeVal = typeFilter.value;
       return pocas.filter(p => {
-        const matchQ = !q || p.idol.toLowerCase().includes(q) || p.group.toLowerCase().includes(q) || p.album.toLowerCase().includes(q) || (p.store && p.store.toLowerCase().includes(q));
+        const matchQ = !q ||
+          p.idol.toLowerCase().includes(q) ||
+          p.group.toLowerCase().includes(q) ||
+          p.album.toLowerCase().includes(q) ||
+          (p.store && p.store.toLowerCase().includes(q)) ||
+          (p.note && p.note.toLowerCase().includes(q));
         const matchGroup = selectedGroup === "ALL" || p.group === selectedGroup;
         const matchType = typeVal === "ALL" || p.type === typeVal;
         const matchStatus = selectedStatus === "ALL" || (selectedStatus === "OWNED" && p.status === "OWNED") || (selectedStatus === "WISH" && p.status === "WISH") || (selectedStatus === "FAV" && p.favorite);
@@ -1021,7 +1124,7 @@
 
     async function syncCardUpdate(id, updates) {
       const target = pocas.find(p => p.id === id);
-      if (!target) return;
+      if (!target) return false;
       const oldState = { ...target };
       Object.assign(target, updates);
       localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
@@ -1029,11 +1132,13 @@
 
       try {
         await postToCloud({ action: "updateCard", id, updates });
+        return true;
       } catch (err) {
         Object.assign(target, oldState);
         localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
         renderBinder();
         alert(err.message);
+        return false;
       }
     }
 
@@ -1048,17 +1153,31 @@
       await syncCardUpdate(id, { favorite: nextFav });
     };
 
-    // ========= 賞卡 Modal =========
+    // ========= 賞卡 Modal & 編輯追星筆記 =========
     const viewerModal = document.getElementById("viewerModal");
     const poca3dCard = document.getElementById("poca3dCard");
     const poca3dScene = document.getElementById("poca3dScene");
     const toploaderDeco = document.getElementById("toploaderDeco");
+
+    const viewerNoteEl = document.getElementById("viewerNote");
+    const editNoteBtn = document.getElementById("editNoteBtn");
+    const noteEditArea = document.getElementById("noteEditArea");
+    const editNoteInput = document.getElementById("editNoteInput");
+    const cancelNoteBtn = document.getElementById("cancelNoteBtn");
+    const saveNoteBtn = document.getElementById("saveNoteBtn");
+
+    function closeNoteEditor() {
+      noteEditArea.classList.remove("editing");
+      viewerNoteEl.style.display = "block";
+      editNoteBtn.style.display = "inline-block";
+    }
 
     window.openViewer = function(id) {
       const p = pocas.find(item => item.id === id);
       if (!p) return;
       activeViewerId = id;
       poca3dCard.classList.remove("flipped");
+      closeNoteEditor();
 
       const vImg = document.getElementById("viewerImg");
       vImg.dataset.triedFallback = "";
@@ -1073,7 +1192,7 @@
       document.getElementById("tagAlbum").textContent = "💿 " + p.album;
       document.getElementById("tagStore").textContent = "🛍 " + (p.store || "一般版");
       document.getElementById("tagStatus").textContent = p.status === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
-      document.getElementById("viewerNote").textContent = p.note || "還沒有寫追星小日記～";
+      viewerNoteEl.textContent = p.note || "還沒有寫追星小日記～";
 
       document.getElementById("backGroup").textContent = p.group;
       document.getElementById("backSign").textContent = p.idol;
@@ -1082,6 +1201,34 @@
       document.getElementById("toggleFavBtn").textContent = p.favorite ? "💔 取消最愛" : "💖 最愛";
       viewerModal.classList.add("open");
     };
+
+    editNoteBtn.addEventListener("click", () => {
+      if (!activeViewerId) return;
+      const p = pocas.find(item => item.id === activeViewerId);
+      if (!p) return;
+      editNoteInput.value = p.note || "";
+      viewerNoteEl.style.display = "none";
+      editNoteBtn.style.display = "none";
+      noteEditArea.classList.add("editing");
+      editNoteInput.focus();
+    });
+
+    cancelNoteBtn.addEventListener("click", closeNoteEditor);
+
+    saveNoteBtn.addEventListener("click", async () => {
+      if (!activeViewerId) return;
+      const newNote = editNoteInput.value.trim();
+      saveNoteBtn.disabled = true;
+      saveNoteBtn.textContent = "儲存中...";
+      const ok = await syncCardUpdate(activeViewerId, { note: newNote });
+      saveNoteBtn.disabled = false;
+      saveNoteBtn.textContent = "💾 儲存";
+      if (ok) {
+        viewerNoteEl.textContent = newNote || "還沒有寫追星小日記～";
+        closeNoteEditor();
+        showToast("📝 追星筆記已更新！");
+      }
+    });
 
     poca3dScene.addEventListener("click", () => {
       poca3dCard.classList.toggle("flipped");
