@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-theme="light" data-size="M">
+<html lang="zh-TW" data-theme="irongray" data-size="M">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
@@ -22,6 +22,7 @@
       --viewer-left-bg: linear-gradient(135deg, #FDF2F8, #F5F3FF);
       --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.06);
     }
+    /* 預設：鐵灰色 */
     [data-theme="irongray"] {
       --bg-page: #222428;
       --bg-card: #2D3036;
@@ -78,7 +79,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, sans-serif;
@@ -144,9 +145,7 @@
       transition: transform 0.15s;
     }
     .cloud-badge:hover { transform: scale(1.03); }
-    .cloud-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF;
-    }
+    .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; }
     .cloud-dot.online { background: #10B981; box-shadow: 0 0 6px #10B981; }
     .cloud-dot.syncing { background: #F59E0B; animation: pulse 1s infinite; }
 
@@ -264,6 +263,38 @@
       background: var(--bg-card); border-radius: 20px; border: 1px dashed var(--border-light);
     }
 
+    /* ========= 回到最上面浮動按鈕（IG 時尚風格） ========= */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--ig-gradient);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 24px rgba(221, 42, 123, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.2s;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 12px 28px rgba(221, 42, 123, 0.55);
+    }
+
     /* Modals */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 15, 20, 0.75); backdrop-filter: blur(8px);
@@ -278,25 +309,41 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
     }
     .viewer-left { background: var(--viewer-left-bg); padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-    .poca-3d-scene { width: min(220px, 52vw); aspect-ratio: 55 / 85; perspective: 1000px; }
+    .poca-3d-scene { width: min(220px, 52vw); aspect-ratio: 55 / 85; perspective: 1000px; cursor: pointer; }
     .poca-3d-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .poca-3d-card.flipped { transform: rotateY(180deg); }
     .poca-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); background: #FFFFFF; }
     .poca-face-front img { width: 100%; height: 100%; object-fit: cover; }
 
-    .toploader-deco { position: absolute; inset: 0; pointer-events: none; border-radius: 14px; z-index: 5; }
-    .deco-sparkle {
-      border: 4px solid rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 18px rgba(255, 192, 203, 0.6);
-      background-image: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.9) 2px, transparent 3px),
-                        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.9) 3px, transparent 4px),
-                        radial-gradient(circle at 20% 82%, rgba(255,255,255,0.9) 3px, transparent 4px),
-                        radial-gradient(circle at 88% 86%, rgba(255,255,255,0.9) 2px, transparent 3px);
+    .flip-hint {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      font-weight: 600;
+      opacity: 0.85;
     }
+
+    .toploader-deco { position: absolute; inset: 0; pointer-events: none; border-radius: 14px; z-index: 5; }
     .deco-ribbon { border: 5px solid #FBCFE8; }
     .deco-ribbon::before { content: "🎀"; position: absolute; top: 6px; left: 8px; font-size: 1.4rem; }
     .deco-ribbon::after { content: "🤍✨"; position: absolute; bottom: 6px; right: 8px; font-size: 1.1rem; }
-    .deco-y2k { border: 4px solid #E4E4E7; background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 40%, rgba(167,139,250,0.2) 100%); }
-    .deco-y2k::before { content: "💿 ★ Y2K"; position: absolute; top: 8px; right: 8px; font-size: 0.7rem; font-weight: 800; color: #FFFFFF; background: rgba(24,24,27,0.65); padding: 2px 8px; border-radius: 99px; }
+
+    /* 閃炫彩卡套效果 */
+    .deco-y2k {
+      border: 4px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 0 20px rgba(244, 114, 182, 0.45);
+      background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 45%, rgba(167,139,250,0.28) 100%);
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 45%, rgba(167,139,250,0.25) 100%),
+        radial-gradient(circle at 16% 18%, rgba(255,255,255,0.95) 2px, transparent 3.5px),
+        radial-gradient(circle at 84% 22%, rgba(255,255,255,0.95) 2.5px, transparent 4px),
+        radial-gradient(circle at 22% 84%, rgba(255,255,255,0.95) 2.5px, transparent 4px);
+    }
+    .deco-y2k::before {
+      content: "✨ 閃炫彩";
+      position: absolute; top: 8px; right: 8px;
+      font-size: 0.7rem; font-weight: 800; color: #FFFFFF;
+      background: rgba(24,24,27,0.65); padding: 2px 8px; border-radius: 99px;
+    }
 
     .poca-face-back {
       transform: rotateY(180deg); background: linear-gradient(160deg, #FFFFFF, #FDF2F8); padding: 18px 14px;
@@ -325,7 +372,6 @@
     .btn-action-soft:hover { background: var(--bg-soft); }
     .btn-action-danger { color: #EF4444; border-color: rgba(239, 68, 68, 0.35); }
 
-    /* 表單彈窗（新增小卡 & 雲端設定共用樣式） */
     .add-modal-box {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-light);
       border-radius: 22px; max-width: 560px; width: 100%; max-height: 92dvh;
@@ -354,7 +400,6 @@
 
     footer { text-align: center; padding: 18px 16px; font-size: 0.78rem; color: var(--text-sub); }
 
-    /* Toast 提示訊息 */
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
       background: #18181B; color: #FFFFFF; padding: 10px 20px; border-radius: 99px;
@@ -381,6 +426,7 @@
       [data-size="S"] .poca-album, [data-size="S"] .poca-group, [data-size="S"] .badge-tag { display: none; }
       [data-size="S"] .btn-heart-mini { width: 22px; height: 22px; font-size: 0.72rem; }
       .add-form-body { grid-template-columns: 1fr; padding: 14px; }
+      .back-to-top { right: 14px; bottom: 18px; width: 42px; height: 42px; }
     }
   </style>
 </head>
@@ -397,16 +443,15 @@
       </div>
 
       <div class="header-right">
-        <!-- 雲端同步狀態鈕 -->
         <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
           <span class="cloud-dot" id="cloudDot"></span>
           <span id="cloudStatusText">雲端設定</span>
         </button>
 
-        <!-- 主題底色切換器 -->
+        <!-- 主題底色切換器（預設鐵灰色） -->
         <div class="theme-picker" title="切換網頁底色">
-          <button class="theme-dot active" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
-          <button class="theme-dot" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
+          <button class="theme-dot" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
+          <button class="theme-dot active" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
           <button class="theme-dot" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
           <button class="theme-dot" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
           <button class="theme-dot" data-theme="sky" style="background:#BAE6FD;" title="冰川蘇打藍"></button>
@@ -458,11 +503,19 @@
     POCA.GRAM — 支援 Google 雲端硬碟跨裝置同步之數位小卡冊
   </footer>
 
+  <!-- 回到最上面浮動按鈕 -->
+  <button class="back-to-top" id="backToTopBtn" title="回到最上面" aria-label="回到最上面">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
   <!-- 賞卡與咕卡 Modal -->
   <div class="modal-overlay" id="viewerModal">
     <div class="ig-modal-card">
       <div class="viewer-left">
-        <div class="poca-3d-scene">
+        <!-- 點擊整個 3D 卡片圖片即可翻轉 -->
+        <div class="poca-3d-scene" id="poca3dScene" title="點選圖片翻轉看背面">
           <div class="poca-3d-card" id="poca3dCard">
             <div class="poca-face poca-face-front">
               <img id="viewerImg" src="" alt="Photocard">
@@ -481,11 +534,12 @@
             </div>
           </div>
         </div>
+        <div class="flip-hint">👆 點擊圖片即可翻轉查看背面</div>
+
         <div class="deco-selector">
           <button class="deco-chip active" data-deco="">無卡套</button>
-          <button class="deco-chip" data-deco="deco-sparkle">✨ 星辰閃粉</button>
           <button class="deco-chip" data-deco="deco-ribbon">🎀 蝴蝶結</button>
-          <button class="deco-chip" data-deco="deco-y2k">💿 Y2K 炫彩</button>
+          <button class="deco-chip" data-deco="deco-y2k">✨ 閃炫彩</button>
         </div>
       </div>
 
@@ -519,7 +573,7 @@
     </div>
   </div>
 
-  <!-- 新增小卡 Modal -->
+  <!-- 新增小卡 Modal（已移除所有必填限制） -->
   <div class="modal-overlay" id="addModal">
     <div class="add-modal-box">
       <div class="add-modal-head">
@@ -529,16 +583,16 @@
       <form id="addCardForm">
         <div class="add-form-body">
           <div class="f-group">
-            <label>偶像 / 成員名稱 *</label>
-            <input type="text" id="inpIdol" required placeholder="例：Minji / 張員瑛">
+            <label>偶像 / 成員名稱</label>
+            <input type="text" id="inpIdol" placeholder="例：Minji / 張員瑛（選填）">
           </div>
           <div class="f-group">
-            <label>所屬團體 *</label>
-            <input type="text" id="inpGroup" required placeholder="例：NewJeans / IVE">
+            <label>所屬團體</label>
+            <input type="text" id="inpGroup" placeholder="例：NewJeans / IVE（選填）">
           </div>
           <div class="f-group">
-            <label>專輯 / 活動名稱 *</label>
-            <input type="text" id="inpAlbum" required placeholder="例：Get Up / Supernova">
+            <label>專輯 / 活動名稱</label>
+            <input type="text" id="inpAlbum" placeholder="例：Get Up / Supernova（選填）">
           </div>
           <div class="f-group">
             <label>小卡類型</label>
@@ -651,7 +705,7 @@
     const DEMO_POCAS = [
       { id: "poca-1", idol: "MINJI", group: "NewJeans", album: "Get Up", type: "專卡", store: "Weverse Ver.", status: "OWNED", favorite: true, deco: "deco-ribbon", photo: createKpopPocaSVG("MINJI", "NewJeans", "#A5F3FC", "#F9A8D4", "🐰"), note: "清爽 Y2K 丹寧造型！", createdAt: 1710000004 },
       { id: "poca-2", idol: "KARINA", group: "aespa", album: "Armageddon", type: "通路特典", store: "Makestar 貓耳", status: "OWNED", favorite: true, deco: "deco-y2k", photo: createKpopPocaSVG("KARINA", "aespa", "#C4B5FD", "#3B82F6", "🦋"), note: "人間AI神顏！必收對鏡自拍。", createdAt: 1710000003 },
-      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "IVE SWITCH", type: "簽售卡", store: "Withmuu 四葉草", status: "WISH", favorite: true, deco: "deco-sparkle", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002 },
+      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "IVE SWITCH", type: "簽售卡", store: "Withmuu 四葉草", status: "WISH", favorite: true, deco: "deco-y2k", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002 },
       { id: "poca-4", idol: "FELIX", group: "Stray Kids", album: "ATE", type: "通路特典", store: "Soundwave 雀斑卡", status: "OWNED", favorite: false, deco: "deco-y2k", photo: createKpopPocaSVG("FELIX", "Stray Kids", "#E4E4E7", "#818CF8", "🐥"), note: "精靈王子本精！", createdAt: 1710000001 }
     ];
 
@@ -673,6 +727,7 @@
     const typeFilter = document.getElementById("typeFilter");
     const cloudDot = document.getElementById("cloudDot");
     const cloudStatusText = document.getElementById("cloudStatusText");
+    const backToTopBtn = document.getElementById("backToTopBtn");
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -680,6 +735,19 @@
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2600);
     }
+
+    // ========= 回到最上面按鈕控制 =========
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 220) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    }, { passive: true });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     function getGasUrl() {
       return (localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL || "").trim();
@@ -690,7 +758,6 @@
       cloudStatusText.textContent = text;
     }
 
-    // ========= 圖片自動壓縮工具（大幅加速上傳與載入） =========
     function compressImage(file, maxWidth = 720, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -718,7 +785,6 @@
       });
     }
 
-    // ========= 雲端 API 溝通 =========
     async function fetchFromCloud() {
       const url = getGasUrl();
       if (!url) {
@@ -784,7 +850,7 @@
       return data;
     }
 
-    // ========= 主題 & 顯示大小 =========
+    // ========= 主題（預設鐵灰） & 顯示大小 =========
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem(THEME_KEY, theme);
@@ -822,7 +888,6 @@
 
     window.selectGroup = function(grp) { selectedGroup = grp; renderAll(); };
 
-    // Google Drive 圖片防破圖 fallback
     window.handleImgError = function(img, fileId) {
       if (!fileId || img.dataset.triedFallback) return;
       img.dataset.triedFallback = "1";
@@ -864,7 +929,7 @@
               <button class="btn-heart-mini" onclick="quickFav(event, '${p.id}')">${p.favorite ? '💖' : '🤍'}</button>
             </div>
             <img src="${p.photo}" alt="${p.idol}" loading="lazy" onerror="handleImgError(this, '${p.driveFileId || ''}')">
-            <div class="toploader-deco ${p.deco || ''}"></div>
+            <div class="toploader-deco ${p.deco === 'deco-sparkle' ? 'deco-y2k' : (p.deco || '')}"></div>
           </div>
           <div class="poca-caption">
             <div class="poca-caption-top">
@@ -912,9 +977,10 @@
       await syncCardUpdate(id, { favorite: nextFav });
     };
 
-    // 賞卡 Modal
+    // ========= 賞卡 Modal（點選圖片即可翻轉） =========
     const viewerModal = document.getElementById("viewerModal");
     const poca3dCard = document.getElementById("poca3dCard");
+    const poca3dScene = document.getElementById("poca3dScene");
     const toploaderDeco = document.getElementById("toploaderDeco");
 
     window.openViewer = function(id) {
@@ -928,8 +994,10 @@
       vImg.src = p.photo;
       vImg.onerror = () => handleImgError(vImg, p.driveFileId || "");
 
-      toploaderDeco.className = "toploader-deco " + (p.deco || "");
-      document.querySelectorAll(".deco-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.deco === (p.deco || "")));
+      const activeDeco = p.deco === "deco-sparkle" ? "deco-y2k" : (p.deco || "");
+      toploaderDeco.className = "toploader-deco " + activeDeco;
+      document.querySelectorAll(".deco-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.deco === activeDeco));
+
       document.getElementById("viewerAvatar").textContent = p.group.slice(0, 2).toUpperCase();
       document.getElementById("viewerIdolName").textContent = p.idol;
       document.getElementById("viewerGroupSub").textContent = p.group;
@@ -946,6 +1014,11 @@
       document.getElementById("toggleFavBtn").textContent = p.favorite ? "💔 取消最愛" : "💖 最愛";
       viewerModal.classList.add("open");
     };
+
+    // 點擊圖片本身即可翻轉卡片
+    poca3dScene.addEventListener("click", () => {
+      poca3dCard.classList.toggle("flipped");
+    });
 
     document.querySelectorAll(".deco-chip").forEach(chip => {
       chip.addEventListener("click", async () => {
@@ -987,7 +1060,7 @@
     document.getElementById("closeViewerBtn").addEventListener("click", () => viewerModal.classList.remove("open"));
     viewerModal.addEventListener("click", (e) => { if (e.target === viewerModal) viewerModal.classList.remove("open"); });
 
-    // ========= 新增小卡 Modal =========
+    // ========= 新增小卡 Modal（無必填限制） =========
     const addModal = document.getElementById("addModal");
     const addCardForm = document.getElementById("addCardForm");
     const inpUrl = document.getElementById("inpUrl");
@@ -1031,9 +1104,10 @@
       submitAddBtn.disabled = true;
       submitAddBtn.textContent = "上傳雲端中...";
 
-      const idol = document.getElementById("inpIdol").value.trim();
-      const group = document.getElementById("inpGroup").value.trim();
-      const album = document.getElementById("inpAlbum").value.trim();
+      // 若欄位留空則自動帶入友善預設值
+      const idol = document.getElementById("inpIdol").value.trim() || "MY BIAS";
+      const group = document.getElementById("inpGroup").value.trim() || "K-POP";
+      const album = document.getElementById("inpAlbum").value.trim() || "Special Edition";
       const type = document.getElementById("inpType").value;
       const store = document.getElementById("inpStore").value.trim();
       const status = document.getElementById("inpStatus").value;
@@ -1124,8 +1198,8 @@
       renderBinder();
     });
 
-    // 初始化
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    // 初始化（預設底色為鐵灰色 irongray）
+    applyTheme(localStorage.getItem(THEME_KEY) || "irongray");
     applySize(localStorage.getItem(SIZE_KEY) || "M");
     fetchFromCloud();
   </script>
