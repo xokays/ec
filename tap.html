@@ -220,10 +220,10 @@
     }
 
     .card-body {
-      padding: 12px 14px;
+      padding: 12px 14px 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       flex: 1;
     }
 
@@ -231,12 +231,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
     }
 
     .card-title-wrap {
-      min-width: 0;
-      flex: 1;
+      min-width: 72px;
+      flex: 1 1 auto;
     }
 
     .card-title {
@@ -248,7 +249,7 @@
     }
 
     .card-note {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 3px;
       white-space: pre-wrap;
@@ -260,6 +261,9 @@
       gap: 5px;
       flex-shrink: 0;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-left: auto;
     }
 
     .icon-btn {
@@ -278,13 +282,18 @@
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
 
-    .stats-row {
+    .card-meta-row {
       display: flex;
+      justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.82rem;
+      gap: 8px;
+      padding: 0 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
     }
 
     .stat-pill {
@@ -293,6 +302,14 @@
       padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-updated-text {
+      white-space: nowrap;
     }
 
     .count-display-box {
@@ -356,7 +373,7 @@
       gap: 7px;
     }
 
-    .counter-grid.small .stats-row {
+    .counter-grid.small .card-meta-row {
       display: none;
     }
 
@@ -984,7 +1001,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .reorder-controls { display: none; gap: 5px; }
+    .reorder-controls { display: none; gap: 4px; }
     .reorder-active .reorder-controls { display: inline-flex; }
     .reorder-active .card { cursor: grab; }
 
@@ -994,11 +1011,16 @@
       body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
       .app-header { padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px; }
       .app-title { font-size: 1.2rem; }
-      .container { margin: 10px auto; padding: 0 10px; }
-      .card-title { font-size: 1.15rem; }
-      .card-note { font-size: 0.88rem; }
-      .count-number { font-size: 2.3rem; }
-      .tap-btn { height: 50px; }
+      .container { margin: 10px auto; padding: 0 12px; }
+      .card-body { padding: 11px 12px 10px 12px; gap: 8px; }
+      .card-title { font-size: 1.12rem; }
+      .card-note { font-size: 0.86rem; }
+      .card-actions-mini { gap: 4px; }
+      .icon-btn { width: 34px; height: 34px; font-size: 0.95rem; }
+      .stat-pill { font-size: 0.74rem; padding: 2px 8px; }
+      .card-meta-row { font-size: 0.75rem; gap: 6px; }
+      .count-number { font-size: 2.25rem; }
+      .tap-btn { height: 48px; }
       .tap-btn.minus { width: 54px; }
       .tap-btn.plus { width: 92px; }
 
@@ -1114,7 +1136,7 @@
     </div>
   </div>
 
-  <!-- GAS 雲端資料庫 Modal (公開瀏覽免密碼，寫入須驗證管理員密碼) -->
+  <!-- GAS 雲端資料庫 Modal -->
   <div class="modal-backdrop" id="gasModal">
     <div class="modal wide">
       <div class="modal-header">
@@ -1198,7 +1220,7 @@
     </div>
   </div>
 
-  <!-- 新增 / 編輯計數器 Modal（編輯模式含刪除按鈕） -->
+  <!-- 新增 / 編輯計數器 Modal -->
   <div class="modal-backdrop" id="counterModal">
     <div class="modal">
       <div class="modal-header">
@@ -2132,13 +2154,8 @@
         return;
       }
 
-      const todayKey = formatDateKey(Date.now());
-
       grid.innerHTML = state.counters.map((c, idx) => {
-        const todayTaps = c.logs
-          .filter(l => formatDateKey(l.timestamp) === todayKey)
-          .reduce((sum, l) => sum + l.delta, 0);
-        const lastLog = c.logs.length > 0 ? formatTimeShort(c.logs[0].timestamp) : '尚無';
+        const lastLog = c.logs.length > 0 ? formatTimeShort(c.logs[0].timestamp) : 'none';
 
         return `
           <div class="card" style="--accent:${c.color}" draggable="${isReorderMode}" data-index="${idx}">
@@ -2159,16 +2176,15 @@
                 </div>
               </div>
 
-              <div class="stats-row">
-                <span class="stat-pill">今日 ${todayTaps >= 0 ? '+' + todayTaps : todayTaps}</span>
-                <span class="stat-pill">紀錄 ${c.logs.length} 筆</span>
-                <span class="stat-pill">最近 ${lastLog}</span>
-              </div>
-
               <div class="count-display-box">
                 <button class="tap-btn minus" onclick="tapCounter('${c.id}', -1)" title="-1">－</button>
                 <div class="count-number">${c.count}</div>
                 <button class="tap-btn plus" onclick="tapCounter('${c.id}', 1)" title="+1">＋</button>
+              </div>
+
+              <div class="card-meta-row">
+                <span class="stat-pill">${c.logs.length} records</span>
+                <span class="card-updated-text">last updated ${lastLog}</span>
               </div>
             </div>
           </div>
