@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" id="metaThemeColor" content="#ffffff" />
-  <title>Tap Counter</title>
+  <title>點擊計數管理器 (Tap Counter Manager)</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -1130,7 +1130,7 @@
     </div>
   </div>
 
-  <!-- GAS 雲端資料庫 Modal (支援方法一 Drive JSON 與方法二 Google 試算表) -->
+  <!-- GAS 雲端資料庫 Modal (公開瀏覽免密碼，寫入須驗證管理員密碼) -->
   <div class="modal-backdrop" id="gasModal">
     <div class="modal wide">
       <div class="modal-header">
@@ -1146,7 +1146,7 @@
                 <span class="cloud-status-pill disconnected" id="gasStatusPill">未連線</span>
               </div>
               <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
-                同時相容「方法一：Drive JSON」與「方法二：Google 試算表」後端
+                公開瀏覽免密碼；上傳修改需驗證管理員密碼
               </div>
             </div>
             <div style="display:flex; gap:8px;">
@@ -1158,7 +1158,7 @@
           <div class="switch-row">
             <div>
               <div style="font-weight:700; font-size:0.95rem;">🔄 自動同步至雲端</div>
-              <div style="font-size:0.83rem; color:var(--text-muted);">每次點擊或編輯後，約 1.5 秒自動背景同步到 Google Drive</div>
+              <div style="font-size:0.83rem; color:var(--text-muted);">已輸入管理密碼時，每次點擊或編輯約 1.5 秒自動背景同步到雲端</div>
             </div>
             <label class="switch-toggle">
               <input type="checkbox" id="gasAutoSyncToggle" onchange="toggleGasAutoSync(this.checked)" />
@@ -1173,10 +1173,11 @@
             <input type="url" id="gasUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
           </div>
           <div class="form-group" style="margin-bottom:10px;">
-            <label for="gasSecretInput">自訂存取密碼 (SECRET_KEY)</label>
-            <input type="password" id="gasSecretInput" class="form-control" placeholder="需與 GAS 程式碼內的 SECRET_KEY 一致" />
+            <label for="gasSecretInput">管理員密碼 (SECRET_KEY) <span style="font-weight:500; font-size:0.84rem; color:var(--text-muted);">— 讀取免密碼，僅修改雲端時需要</span></label>
+            <input type="password" id="gasSecretInput" class="form-control" placeholder="純瀏覽可留空；管理員請輸入與 GAS 一致的 SECRET_KEY" />
           </div>
-          <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="verifyGasAdminKey()">🔐 驗證管理密碼</button>
             <button class="btn" onclick="saveGasSettings()">💾 儲存連線設定</button>
           </div>
         </div>
@@ -1194,15 +1195,15 @@
           <div class="cloud-actions-grid">
             <button class="btn btn-primary" id="btnGasUpload" onclick="manualGasUpload()">
               <span>☁️⬆️ 上傳覆蓋雲端</span>
-              <span style="font-size:0.78rem; opacity:0.88;">以本機資料為準</span>
+              <span style="font-size:0.78rem; opacity:0.88;">需管理密碼</span>
             </button>
             <button class="btn" id="btnGasDownload" onclick="manualGasDownload()">
               <span>☁️⬇️ 下載覆蓋本機</span>
-              <span style="font-size:0.78rem; color:var(--text-muted);">以雲端資料為準</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">免密碼同步最新</span>
             </button>
             <button class="btn" id="btnGasMerge" onclick="manualGasMerge()">
               <span>🔀 智慧合併資料</span>
-              <span style="font-size:0.78rem; color:var(--text-muted);">保留兩邊點擊紀錄</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">需管理密碼</span>
             </button>
           </div>
         </div>
@@ -1420,7 +1421,7 @@
   <script>
     const STORAGE_KEY = 'tap_counter_manager_web_v1';
     const GAS_CFG_KEY = 'tap_counter_gas_cfg_v1';
-    // 若想直接寫死在網頁中，可填在下方（否則於介面設定即可）
+    // 若要讓所有人打開網頁免設定直接同步雲端，請在下方填入 GAS 部署網址（密碼請務必留空）
     const DEFAULT_GAS_URL = '';
     const DEFAULT_GAS_SECRET = '';
 
@@ -1464,7 +1465,7 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.counters)) {
             if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = prefersDark;
-            if (!parsed.updatedAt) parsed.updatedAt = Date.now();
+            if (typeof parsed.updatedAt !== 'number') parsed.updatedAt = 0;
             return parsed;
           }
         }
@@ -1473,7 +1474,7 @@
         viewMode: 'large',
         ttsEnabled: false,
         darkMode: prefersDark,
-        updatedAt: Date.now(),
+        updatedAt: 0,
         counters: [
           {
             id: 'c_' + Date.now(),
@@ -1638,6 +1639,10 @@
       return Boolean(gasCfg.url && gasCfg.url.startsWith('https://'));
     }
 
+    function hasAdminKey() {
+      return Boolean(gasCfg.secret && gasCfg.secret.trim().length > 0);
+    }
+
     function openGasModal() {
       document.getElementById('gasUrlInput').value = gasCfg.url || '';
       document.getElementById('gasSecretInput').value = gasCfg.secret || '';
@@ -1652,10 +1657,10 @@
     }
 
     function readInputsIntoGasCfg() {
-      const urlVal = document.getElementById('gasUrlInput')?.value.trim();
-      const secretVal = document.getElementById('gasSecretInput')?.value.trim();
-      if (urlVal !== undefined) gasCfg.url = urlVal;
-      if (secretVal !== undefined) gasCfg.secret = secretVal;
+      const urlEl = document.getElementById('gasUrlInput');
+      const secretEl = document.getElementById('gasSecretInput');
+      if (urlEl) gasCfg.url = urlEl.value.trim() || DEFAULT_GAS_URL;
+      if (secretEl) gasCfg.secret = secretEl.value.trim();
       saveGasCfg();
     }
 
@@ -1670,11 +1675,30 @@
       updateCloudStatusUI();
     }
 
+    async function verifyGasAdminKey() {
+      readInputsIntoGasCfg();
+      if (!isGasConfigured()) return showToast('請先輸入 GAS 網址');
+      if (!hasAdminKey()) return showToast('請輸入管理員密碼');
+      gasRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+      try {
+        await gasPostAction('verifyKey', null);
+        gasRuntime.connected = true;
+        gasRuntime.syncState = 'synced';
+        updateCloudStatusUI();
+        showToast('✅ 管理密碼驗證成功，已取得寫入權限！');
+      } catch (err) {
+        gasRuntime.syncState = 'error';
+        updateCloudStatusUI();
+        showToast('❌ ' + (err.message || '管理密碼驗證失敗'));
+      }
+    }
+
     function toggleGasAutoSync(checked) {
       gasCfg.autoSync = Boolean(checked);
       saveGasCfg();
       showToast(gasCfg.autoSync ? '已開啟自動雲端同步' : '已關閉自動雲端同步');
-      if (gasCfg.autoSync && gasRuntime.connected) {
+      if (gasCfg.autoSync && gasRuntime.connected && hasAdminKey()) {
         scheduleAutoGasSync(500);
       }
     }
@@ -1682,6 +1706,7 @@
     function updateCloudStatusUI() {
       const configured = isGasConfigured();
       const connected = gasRuntime.connected;
+      const admin = hasAdminKey();
       const btnDesktop = document.getElementById('btnCloudSync');
       const mobileBadge = document.getElementById('mobileCloudBadge');
       const titleEl = document.getElementById('gasBackendTitle');
@@ -1693,7 +1718,7 @@
       const cloudLabel = document.getElementById('cloudMetaLabel');
 
       if (localLabel) {
-        localLabel.textContent = state.updatedAt ? formatDateTime(state.updatedAt) : '--';
+        localLabel.textContent = state.updatedAt ? formatDateTime(state.updatedAt) : '尚未本機修改';
       }
 
       if (btnDesktop) {
@@ -1706,7 +1731,7 @@
           btnDesktop.textContent = '☁️ 同步失敗';
           btnDesktop.classList.add('btn-cloud-warn');
         } else if (connected) {
-          btnDesktop.textContent = '☁️ 已同步';
+          btnDesktop.textContent = admin ? '☁️ 已同步' : '☁️ 唯讀瀏覽';
           btnDesktop.classList.add('btn-cloud-ok');
         } else {
           btnDesktop.textContent = '☁️ 未連線';
@@ -1717,31 +1742,33 @@
         if (!configured) mobileBadge.textContent = '未設定';
         else if (gasRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
         else if (gasRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
-        else if (connected) mobileBadge.textContent = '已連線';
+        else if (connected) mobileBadge.textContent = admin ? '已連線' : '唯讀';
         else mobileBadge.textContent = '未連線';
       }
 
       if (titleEl && descEl && pillEl && disconnectBtn) {
         if (connected) {
           pillEl.className = 'cloud-status-pill connected';
-          pillEl.textContent = gasRuntime.syncState === 'syncing' ? '同步中...' : '已連線';
+          pillEl.textContent = gasRuntime.syncState === 'syncing'
+            ? '同步中...'
+            : (admin ? '管理員已連線' : '公開瀏覽（唯讀）');
           const typeLabel = gasRuntime.backend === 'google_sheets'
             ? '📊 Google 試算表資料庫'
             : '📁 Google Drive JSON 資料庫';
           titleEl.textContent = `${typeLabel}`;
-          descEl.textContent = `雲端檔案：${gasRuntime.fileName || '已就緒'}`;
+          descEl.textContent = `雲端檔案：${gasRuntime.fileName || '已就緒'}${admin ? '' : '（未填管理密碼，僅供瀏覽與下載）'}`;
           disconnectBtn.style.display = 'inline-flex';
         } else if (gasRuntime.syncState === 'error') {
           pillEl.className = 'cloud-status-pill warning';
           pillEl.textContent = '連線異常';
           titleEl.textContent = '雲端連線發生錯誤';
-          descEl.textContent = '請檢查 GAS 網址、密碼或網路狀態';
+          descEl.textContent = '請檢查 GAS 網址、管理密碼或網路狀態';
           disconnectBtn.style.display = configured ? 'inline-flex' : 'none';
         } else {
           pillEl.className = 'cloud-status-pill disconnected';
           pillEl.textContent = configured ? '待連線' : '未設定';
-          titleEl.textContent = configured ? '已儲存 GAS 設定（尚未驗證連線）' : '尚未設定雲端連線';
-          descEl.textContent = '同時相容「方法一：Drive JSON」與「方法二：Google 試算表」後端';
+          titleEl.textContent = configured ? '已設定 GAS 網址（尚未連線）' : '尚未設定雲端連線';
+          descEl.textContent = '公開瀏覽免密碼；上傳修改需驗證管理員密碼';
           disconnectBtn.style.display = 'none';
         }
       }
@@ -1772,7 +1799,8 @@
     }
 
     async function gasGetState() {
-      const url = `${gasCfg.url}?key=${encodeURIComponent(gasCfg.secret)}&_t=${Date.now()}`;
+      const sep = gasCfg.url.includes('?') ? '&' : '?';
+      const url = `${gasCfg.url}${sep}_t=${Date.now()}`;
       const res = await fetch(url, { method: 'GET', redirect: 'follow' });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || '讀取雲端失敗');
@@ -1784,6 +1812,9 @@
     }
 
     async function gasPostAction(action, payloadData) {
+      if (!hasAdminKey()) {
+        throw new Error('未輸入管理員密碼，無法修改雲端資料');
+      }
       const res = await fetch(gasCfg.url, {
         method: 'POST',
         redirect: 'follow',
@@ -1830,40 +1861,48 @@
         const res = await gasGetState();
         gasRuntime.connected = true;
         gasRuntime.syncState = 'synced';
-        updateCloudStatusUI();
 
         const cloudData = res.data;
         const cloudUpdatedAt = cloudData?.updatedAt || res.modifiedTime || 0;
         const localUpdatedAt = state.updatedAt || 0;
 
-        if (!silent && cloudData && Array.isArray(cloudData.counters)) {
-          if (cloudData.counters.length === 0 && state.counters.length > 0) {
-            if (confirm('雲端目前沒有資料，是否立即將本機計數器上傳建立雲端資料？')) {
-              await manualGasUpload();
-            }
-            return;
-          }
-          if (cloudUpdatedAt > localUpdatedAt + 2000) {
-            const useCloud = confirm(
-              `雲端連線成功（${gasRuntime.backend === 'google_sheets' ? 'Google 試算表' : 'Drive JSON'}）！\n\n` +
-              `偵測到雲端資料較新：\n` +
-              `☁️ 雲端更新：${formatDateTime(cloudUpdatedAt)}（${cloudData.counters.length} 個計數器）\n` +
-              `📱 本機更新：${formatDateTime(localUpdatedAt)}（${state.counters.length} 個計數器）\n\n` +
-              `按「確定」下載雲端資料覆蓋本機；按「取消」保留本機資料。`
-            );
-            if (useCloud) {
+        if (cloudData && Array.isArray(cloudData.counters)) {
+          if (silent) {
+            if (cloudData.counters.length > 0 && (!hasAdminKey() || cloudUpdatedAt > localUpdatedAt)) {
               applyCloudState(cloudData);
-              showToast('已同步最新雲端資料');
+            }
+          } else {
+            if (cloudData.counters.length === 0 && state.counters.length > 0 && hasAdminKey()) {
+              updateCloudStatusUI();
+              if (confirm('雲端目前沒有資料，是否立即將本機計數器上傳建立雲端資料？')) {
+                await manualGasUpload();
+              }
               return;
             }
+            if (cloudUpdatedAt > localUpdatedAt + 2000) {
+              const useCloud = confirm(
+                `雲端連線成功（${gasRuntime.backend === 'google_sheets' ? 'Google 試算表' : 'Drive JSON'}）！\n\n` +
+                `偵測到雲端資料較新：\n` +
+                `☁️ 雲端更新：${formatDateTime(cloudUpdatedAt)}（${cloudData.counters.length} 個計數器）\n` +
+                `📱 本機更新：${localUpdatedAt ? formatDateTime(localUpdatedAt) : '尚未儲存'}（${state.counters.length} 個計數器）\n\n` +
+                `按「確定」下載雲端資料覆蓋本機；按「取消」保留本機資料。`
+              );
+              if (useCloud) {
+                applyCloudState(cloudData);
+                updateCloudStatusUI();
+                showToast('已同步最新雲端資料');
+                return;
+              }
+            }
+            showToast(hasAdminKey() ? '☁️ Google 雲端連線成功！' : '☁️ 已連線（公開瀏覽唯讀模式）');
           }
-          showToast('☁️ Google 雲端連線成功！');
         }
+        updateCloudStatusUI();
       } catch (err) {
         gasRuntime.connected = false;
         gasRuntime.syncState = 'error';
         updateCloudStatusUI();
-        if (!silent) showToast('連線失敗：' + (err.message || '請確認網址與密碼'));
+        if (!silent) showToast('連線失敗：' + (err.message || '請確認網址是否正確'));
       }
     }
 
@@ -1878,6 +1917,7 @@
     async function manualGasUpload() {
       readInputsIntoGasCfg();
       if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
+      if (!hasAdminKey()) return showToast('請先輸入管理員密碼才能上傳覆蓋雲端');
       clearTimeout(gasRuntime.autoSyncTimer);
       gasRuntime.syncState = 'syncing';
       updateCloudStatusUI();
@@ -1926,6 +1966,7 @@
     async function manualGasMerge() {
       readInputsIntoGasCfg();
       if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
+      if (!hasAdminKey()) return showToast('請先輸入管理員密碼才能執行合併並寫回雲端');
       gasRuntime.syncState = 'syncing';
       updateCloudStatusUI();
       try {
@@ -1984,10 +2025,10 @@
     }
 
     function scheduleAutoGasSync(delayMs = 1500) {
-      if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured()) return;
+      if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured() || !hasAdminKey()) return;
       clearTimeout(gasRuntime.autoSyncTimer);
       gasRuntime.autoSyncTimer = setTimeout(async () => {
-        if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured()) return;
+        if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured() || !hasAdminKey()) return;
         gasRuntime.syncState = 'syncing';
         updateCloudStatusUI();
         try {
@@ -2954,7 +2995,7 @@
     checkAndroidDesktopMode();
     render();
 
-    // 若已設定過 GAS URL，開啟頁面時在背景自動連線檢查狀態
+    // 若已設定過 GAS URL，開啟頁面時自動連線並同步最新雲端資料
     if (isGasConfigured()) {
       connectGasCloud(true);
     }
