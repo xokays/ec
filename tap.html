@@ -120,33 +120,35 @@
       border-bottom: 1px solid #fcd34d;
     }
 
+    /* 黃框標題列高度縮小25%、寬度不變、內部物件等比縮小 */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px 16px;
+      padding: calc(7px + env(safe-area-inset-top)) 16px 7px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
 
     .app-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 1.15rem;
+      gap: 6px;
+      font-size: 0.94rem;
       font-weight: 800;
       white-space: nowrap;
+      line-height: 1.2;
     }
 
     .toolbar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -163,6 +165,14 @@
       background: var(--btn-bg);
       color: var(--text);
       transition: background 0.15s, transform 0.1s;
+    }
+
+    .app-header .btn {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      gap: 4px;
     }
 
     .btn:hover { background: var(--btn-hover); }
@@ -282,7 +292,6 @@
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
 
-    /* 卡片標題列圖示高度縮小15%，圖示字體大小不變 */
     .card .icon-btn {
       width: 32px;
       height: 30px;
@@ -320,7 +329,6 @@
       white-space: nowrap;
     }
 
-    /* 黃框計數區塊高度縮小10%、寬度不變、內部物件等比縮小 */
     .count-display-box {
       display: flex;
       align-items: center;
@@ -518,6 +526,89 @@
       gap: 10px;
       background: var(--surface-footer);
       flex-shrink: 0;
+    }
+
+    /* 詳細點擊紀錄視窗精簡版樣式 */
+    #historyModal .modal-header {
+      padding: 7px 14px;
+    }
+    #historyModal .modal-header h2 {
+      font-size: 1.02rem;
+      line-height: 1.25;
+    }
+    #historyModal .modal-header .icon-btn {
+      width: 26px;
+      height: 26px;
+      font-size: 0.9rem;
+      border-radius: 7px;
+    }
+    #historyModal .modal-body {
+      padding: 10px 14px calc(20px + env(safe-area-inset-bottom)) 14px;
+    }
+    #historyModal .tabs {
+      margin-bottom: 8px;
+      gap: 4px;
+    }
+    #historyModal .tab-btn {
+      padding: 7px 10px;
+      font-size: 0.92rem;
+      line-height: 1.25;
+    }
+
+    .history-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .history-search-bar:focus-within {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+    .history-search-icon {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .history-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.2;
+      padding: 0;
+    }
+    .history-search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .history-search-clear {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .history-search-clear:hover {
+      background: var(--btn-hover);
+      color: var(--text);
     }
 
     .sheet-menu {
@@ -984,8 +1075,8 @@
       .desktop-toolbar, .fab { display: none !important; }
       .mobile-bottom-nav { display: grid; }
       body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
-      .app-header { padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px; }
-      .app-title { font-size: 1.2rem; }
+      .app-header { padding: calc(9px + env(safe-area-inset-top)) 14px 9px 14px; }
+      .app-title { font-size: 0.95rem; gap: 6px; }
       .container { margin: 10px auto; padding: 0 12px; }
       .card-body { padding: 8px 12px 8px 12px; gap: 6px; }
       .card-title { font-size: 1.12rem; }
@@ -1295,12 +1386,10 @@
         </div>
 
         <div id="historyListView">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-            <span id="listFilterInfo" style="font-size:0.92rem; color:var(--text-muted);">顯示全部點擊紀錄</span>
-            <div style="display:flex; gap:8px;">
-              <button class="btn" id="btnClearDateFilter" style="display:none;" onclick="clearDateFilter()">顯示全部日期</button>
-              <button class="btn" onclick="exportSingleCSV()">匯出 CSV</button>
-            </div>
+          <div class="history-search-bar">
+            <span class="history-search-icon">🔍</span>
+            <input type="text" id="historySearchInput" class="history-search-input" placeholder="搜尋所有紀錄文字（備註、日期、+1/-1）..." oninput="onHistorySearchInput(this.value)" />
+            <button type="button" id="btnClearHistorySearch" class="history-search-clear" style="display:none;" onclick="clearHistorySearch()" title="清除搜尋">✕</button>
           </div>
           <div class="log-list" id="logListContainer"></div>
         </div>
@@ -1483,6 +1572,7 @@
     let selectedColor = COLORS[0];
     let currentHistoryCounterId = null;
     let historyTab = 'list';
+    let historySearchQuery = '';
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let filterDateStr = null;
@@ -2403,6 +2493,12 @@
       if (!c) return;
       currentHistoryCounterId = id;
       filterDateStr = null;
+      historySearchQuery = '';
+      const searchInput = document.getElementById('historySearchInput');
+      const clearSearchBtn = document.getElementById('btnClearHistorySearch');
+      if (searchInput) searchInput.value = '';
+      if (clearSearchBtn) clearSearchBtn.style.display = 'none';
+
       const now = new Date();
       calYear = now.getFullYear();
       calMonth = now.getMonth();
@@ -2421,8 +2517,22 @@
       else renderCalendar();
     }
 
-    function clearDateFilter() {
-      filterDateStr = null;
+    function onHistorySearchInput(val) {
+      historySearchQuery = val;
+      const clearBtn = document.getElementById('btnClearHistorySearch');
+      if (clearBtn) clearBtn.style.display = val ? 'inline-flex' : 'none';
+      renderHistoryList();
+    }
+
+    function clearHistorySearch() {
+      historySearchQuery = '';
+      const input = document.getElementById('historySearchInput');
+      const clearBtn = document.getElementById('btnClearHistorySearch');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      if (clearBtn) clearBtn.style.display = 'none';
       renderHistoryList();
     }
 
@@ -2430,22 +2540,20 @@
       const c = state.counters.find(x => x.id === currentHistoryCounterId);
       if (!c) return;
 
-      const filterInfo = document.getElementById('listFilterInfo');
-      const clearBtn = document.getElementById('btnClearDateFilter');
       let logs = c.logs;
-
-      if (filterDateStr) {
-        logs = logs.filter(l => formatDateKey(l.timestamp) === filterDateStr);
-        filterInfo.textContent = `篩選日期：${filterDateStr}（共 ${logs.length} 筆）`;
-        clearBtn.style.display = 'inline-flex';
-      } else {
-        filterInfo.textContent = `全部點擊紀錄（共 ${logs.length} 筆）`;
-        clearBtn.style.display = 'none';
+      const q = historySearchQuery.trim().toLowerCase();
+      if (q) {
+        logs = logs.filter(l => {
+          const timeText = formatDateTime(l.timestamp).toLowerCase();
+          const deltaText = (l.delta >= 0 ? '+' + l.delta : String(l.delta)).toLowerCase();
+          const noteText = (l.note || '').toLowerCase();
+          return noteText.includes(q) || timeText.includes(q) || deltaText.includes(q);
+        });
       }
 
       const container = document.getElementById('logListContainer');
       if (logs.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:1rem;">尚無點擊紀錄</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:1rem;">${q ? '找不到符合關鍵字的紀錄' : '尚無點擊紀錄'}</div>`;
         return;
       }
 
@@ -2459,7 +2567,6 @@
             ${l.note ? `<div class="log-note-text">📝 ${escapeHtml(l.note)}</div>` : ''}
           </div>
           <div style="display:flex; gap:6px;">
-            <button class="icon-btn" onclick="openEditLogModal('${c.id}', '${l.id}', 'time')" title="編輯此筆時間">🕒</button>
             <button class="icon-btn" onclick="openEditLogModal('${c.id}', '${l.id}', 'note')" title="編輯此筆備註">📝</button>
             <button class="icon-btn" onclick="deleteLog('${c.id}', '${l.id}')" title="刪除此筆紀錄">🗑</button>
           </div>
@@ -2467,7 +2574,7 @@
       `).join('');
     }
 
-    function openEditLogModal(counterId, logId, focusField = 'time') {
+    function openEditLogModal(counterId, logId, focusField = 'note') {
       const c = state.counters.find(x => x.id === counterId);
       if (!c) return;
       const log = c.logs.find(l => l.id === logId);
@@ -2609,8 +2716,8 @@
                   ${l.note ? `<div class="log-note-text">📝 ${escapeHtml(l.note)}</div>` : ''}
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button class="icon-btn" onclick="openEditLogModal('${c.id}', '${l.id}', 'time')" title="編輯時間">🕒</button>
                   <button class="icon-btn" onclick="openEditLogModal('${c.id}', '${l.id}', 'note')" title="編輯備註">📝</button>
+                  <button class="icon-btn" onclick="deleteLog('${c.id}', '${l.id}')" title="刪除此筆紀錄">🗑</button>
                 </div>
               </div>
             `).join('')}</div>`
@@ -2950,13 +3057,6 @@
         }
       });
       return '\uFEFF' + rows.join('\r\n');
-    }
-
-    function exportSingleCSV() {
-      const c = state.counters.find(x => x.id === currentHistoryCounterId);
-      if (!c) return;
-      downloadFile(`${c.name}_紀錄.csv`, buildCSV([c]), 'text/csv;charset=utf-8;');
-      showToast('已匯出 CSV 檔案');
     }
 
     function exportAllCSV() {
