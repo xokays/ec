@@ -1,6 +1,3 @@
-更新版程式碼 (`tap.html`)
-
-```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -223,10 +220,10 @@
     }
 
     .card-body {
-      padding: 12px 14px 10px 14px;
+      padding: 9px 14px 8px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex: 1;
     }
 
@@ -235,7 +232,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 8px;
+      gap: 4px 8px;
     }
 
     .card-title-wrap {
@@ -248,13 +245,13 @@
       font-weight: 800;
       margin: 0;
       word-break: break-word;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .card-note {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -285,24 +282,32 @@
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
 
+    /* 卡片標題列圖示高度縮小15%，圖示字體大小不變 */
+    .card .icon-btn {
+      width: 32px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
     .card-meta-row {
       display: flex;
       justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       padding: 0 2px;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
-      line-height: 1.25;
+      line-height: 1.15;
     }
 
     .stat-pill {
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      padding: 2px 9px;
+      padding: 1px 8px;
       border-radius: 999px;
       font-weight: 600;
       color: var(--text-muted);
@@ -315,33 +320,34 @@
       white-space: nowrap;
     }
 
+    /* 黃框計數區塊高度縮小10%、寬度不變、內部物件等比縮小 */
     .count-display-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       background: var(--surface-alt);
-      padding: 6px 8px;
-      border-radius: 12px;
+      padding: 5px 8px;
+      border-radius: 11px;
       border: 1px solid var(--border);
     }
 
     .count-number {
-      font-size: 2.2rem;
+      font-size: 1.98rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent, #3b82f6);
       text-align: center;
       flex: 1;
       user-select: none;
-      min-width: 56px;
+      min-width: 50px;
       line-height: 1.1;
     }
 
     .tap-btn {
-      height: 48px;
-      border-radius: 12px;
-      font-size: 1.5rem;
+      height: 43px;
+      border-radius: 11px;
+      font-size: 1.35rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -353,68 +359,17 @@
     .tap-btn:active { transform: scale(0.92); }
 
     .tap-btn.plus {
-      width: 82px;
+      width: 74px;
       background: var(--accent, #3b82f6);
       color: #fff;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
 
     .tap-btn.minus {
-      width: 52px;
+      width: 47px;
       background: var(--btn-bg);
       color: var(--text);
     }
-
-    /* Small View Layout Override（黃框高度縮小20%、綠框高度縮小10%且內部物件等比縮小） */
-    .counter-grid.small .card {
-      border-top: none;
-      border-left: 5px solid var(--accent, #3b82f6);
-    }
-
-    .counter-grid.small .card-body {
-      padding: 7px 12px 8px 12px;
-      gap: 5px;
-    }
-
-    .counter-grid.small .card-top {
-      gap: 4px 8px;
-    }
-
-    .counter-grid.small .card-title {
-      font-size: 1.12rem;
-      line-height: 1.25;
-    }
-
-    .counter-grid.small .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      font-size: 0.85rem;
-    }
-
-    .counter-grid.small .card-meta-row {
-      display: none;
-    }
-
-    .counter-grid.small .count-display-box {
-      padding: 4px 6px;
-      gap: 5px;
-      border-radius: 11px;
-    }
-
-    .counter-grid.small .count-number {
-      font-size: 1.58rem;
-      min-width: 44px;
-    }
-
-    .counter-grid.small .tap-btn {
-      height: 40px;
-      border-radius: 9px;
-      font-size: 1.22rem;
-    }
-
-    .counter-grid.small .tap-btn.minus { width: 43px; }
-    .counter-grid.small .tap-btn.plus { width: 65px; }
 
     .fab {
       position: fixed;
@@ -1032,17 +987,18 @@
       .app-header { padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px; }
       .app-title { font-size: 1.2rem; }
       .container { margin: 10px auto; padding: 0 12px; }
-      .card-body { padding: 11px 12px 10px 12px; gap: 8px; }
+      .card-body { padding: 8px 12px 8px 12px; gap: 6px; }
       .card-title { font-size: 1.12rem; }
       .card-note { font-size: 0.86rem; }
       .card-actions-mini { gap: 4px; }
-      .icon-btn { width: 34px; height: 34px; font-size: 0.95rem; }
-      .stat-pill { font-size: 0.74rem; padding: 2px 8px; }
-      .card-meta-row { font-size: 0.75rem; gap: 6px; }
-      .count-number { font-size: 2.25rem; }
-      .tap-btn { height: 48px; }
-      .tap-btn.minus { width: 54px; }
-      .tap-btn.plus { width: 92px; }
+      .card .icon-btn { width: 31px; height: 29px; border-radius: 8px; font-size: 0.95rem; }
+      .stat-pill { font-size: 0.74rem; padding: 1px 8px; }
+      .card-meta-row { font-size: 0.75rem; gap: 6px; line-height: 1.15; }
+      .count-display-box { padding: 5px 7px; border-radius: 11px; }
+      .count-number { font-size: 2.02rem; min-width: 50px; }
+      .tap-btn { height: 43px; border-radius: 11px; font-size: 1.35rem; }
+      .tap-btn.minus { width: 49px; }
+      .tap-btn.plus { width: 83px; }
 
       .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal, .modal.wide, .modal.calc-modal {
@@ -1070,6 +1026,57 @@
       .cloud-actions-grid .btn { flex-direction: row; min-height: 48px; }
       .single-hint-desktop { display: none; }
     }
+
+    /* Small View Layout Override */
+    .counter-grid.small .card {
+      border-top: none;
+      border-left: 5px solid var(--accent, #3b82f6);
+    }
+
+    .counter-grid.small .card-body {
+      padding: 7px 12px 8px 12px;
+      gap: 5px;
+    }
+
+    .counter-grid.small .card-top {
+      gap: 4px 8px;
+    }
+
+    .counter-grid.small .card-title {
+      font-size: 1.12rem;
+      line-height: 1.25;
+    }
+
+    .counter-grid.small .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+    }
+
+    .counter-grid.small .card-meta-row {
+      display: none;
+    }
+
+    .counter-grid.small .count-display-box {
+      padding: 4px 6px;
+      gap: 5px;
+      border-radius: 11px;
+    }
+
+    .counter-grid.small .count-number {
+      font-size: 1.58rem;
+      min-width: 44px;
+    }
+
+    .counter-grid.small .tap-btn {
+      height: 40px;
+      border-radius: 9px;
+      font-size: 1.22rem;
+    }
+
+    .counter-grid.small .tap-btn.minus { width: 43px; }
+    .counter-grid.small .tap-btn.plus { width: 65px; }
   </style>
 </head>
 <body>
@@ -1625,7 +1632,7 @@
     function formatTimeShort(ts) {
       const d = new Date(ts);
       const pad = n => String(n).padStart(2, '0');
-      return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     function formatDateKey(ts) {
