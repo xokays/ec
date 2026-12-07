@@ -7,8 +7,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" id="metaThemeColor" content="#ffffff" />
   <title>點擊計數管理器 (Tap Counter Manager)</title>
-  <!-- Google Identity Services SDK -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -109,7 +107,6 @@
       user-select: none;
     }
 
-    /* Desktop Site Warning Banner */
     .desktop-site-banner {
       display: none;
       background: #fef3c7;
@@ -123,7 +120,6 @@
       border-bottom: 1px solid #fcd34d;
     }
 
-    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -180,7 +176,6 @@
     .btn-cloud-ok { background: var(--success-bg); color: var(--success); }
     .btn-cloud-warn { background: var(--warning-bg); color: var(--warning); }
 
-    /* Container */
     .container {
       max-width: 1100px;
       margin: 16px auto;
@@ -196,7 +191,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Grid: Large vs Small View */
     .counter-grid.large {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
@@ -209,7 +203,6 @@
       gap: 12px;
     }
 
-    /* Counter Card */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -284,7 +277,6 @@
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
 
-    /* Stats Chips */
     .stats-row {
       display: flex;
       align-items: center;
@@ -302,7 +294,6 @@
       font-weight: 600;
     }
 
-    /* Large View Counter Controls */
     .count-display-box {
       display: flex;
       align-items: center;
@@ -352,7 +343,6 @@
       color: var(--text);
     }
 
-    /* Clean Action Bar Footer */
     .card-footer {
       display: grid;
       grid-template-columns: 1.6fr 1fr auto;
@@ -368,7 +358,6 @@
       font-size: 0.9rem;
     }
 
-    /* Small View Layout Override */
     .counter-grid.small .card {
       border-top: none;
       border-left: 6px solid var(--accent, #3b82f6);
@@ -381,13 +370,6 @@
 
     .counter-grid.small .stats-row {
       display: none;
-    }
-
-    .counter-grid.small .small-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .counter-grid.small .count-display-box {
@@ -413,7 +395,6 @@
       padding: 8px 14px;
     }
 
-    /* Desktop Floating Add Button */
     .fab {
       position: fixed;
       right: 22px;
@@ -434,7 +415,6 @@
     .fab:hover { background: var(--primary-hover); }
     .fab:active { transform: scale(0.95); }
 
-    /* Mobile Fixed Bottom Navigation Bar */
     .mobile-bottom-nav {
       display: none;
       position: fixed;
@@ -483,7 +463,6 @@
       transform: scale(0.94);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -512,7 +491,6 @@
 
     .modal.wide { max-width: 760px; }
 
-    /* 電腦版計算機：精簡排版 + 自動等比例縮放，不出現上下捲軸 */
     .modal.calc-modal {
       max-width: 340px;
       max-height: none;
@@ -566,7 +544,6 @@
       flex-shrink: 0;
     }
 
-    /* Mobile Action Sheet Menu Items */
     .sheet-menu {
       display: flex;
       flex-direction: column;
@@ -592,7 +569,7 @@
       font-weight: 700;
     }
 
-    /* Google Drive Cloud Sync Styles */
+    /* GAS Cloud Sync Styles */
     .cloud-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -601,30 +578,12 @@
       margin-bottom: 14px;
     }
 
-    .cloud-user-row {
+    .cloud-status-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .cloud-user-info {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .cloud-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--btn-bg);
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .cloud-status-pill {
@@ -639,18 +598,6 @@
     .cloud-status-pill.connected { background: var(--success-bg); color: var(--success); }
     .cloud-status-pill.disconnected { background: var(--btn-bg); color: var(--text-muted); }
     .cloud-status-pill.warning { background: var(--warning-bg); color: var(--warning); }
-
-    .cloud-warn-box {
-      background: var(--warning-bg);
-      color: var(--warning);
-      border: 1px solid currentColor;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
 
     .cloud-actions-grid {
       display: grid;
@@ -673,9 +620,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 0;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .switch-toggle {
@@ -684,11 +631,7 @@
       height: 28px;
       flex-shrink: 0;
     }
-    .switch-toggle input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+    .switch-toggle input { opacity: 0; width: 0; height: 0; }
     .switch-slider {
       position: absolute;
       inset: 0;
@@ -709,44 +652,10 @@
       transition: transform 0.2s;
       box-shadow: 0 1px 4px rgba(0,0,0,0.25);
     }
-    .switch-toggle input:checked + .switch-slider {
-      background: var(--primary);
-    }
-    .switch-toggle input:checked + .switch-slider::before {
-      transform: translateX(20px);
-    }
+    .switch-toggle input:checked + .switch-slider { background: var(--primary); }
+    .switch-toggle input:checked + .switch-slider::before { transform: translateX(20px); }
 
-    .setup-guide {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .setup-guide summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .setup-guide ol {
-      margin: 8px 0 0 18px;
-      padding: 0;
-      line-height: 1.6;
-    }
-    .setup-guide code {
-      background: var(--btn-bg);
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
       font-size: 0.95rem;
@@ -768,11 +677,7 @@
       border-color: var(--primary);
     }
 
-    .color-palette {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .color-palette { display: flex; flex-wrap: wrap; gap: 12px; }
     .color-swatch {
       width: 40px;
       height: 40px;
@@ -781,12 +686,8 @@
       cursor: pointer;
       transition: transform 0.1s;
     }
-    .color-swatch.selected {
-      border-color: var(--text);
-      transform: scale(1.12);
-    }
+    .color-swatch.selected { border-color: var(--text); transform: scale(1.12); }
 
-    /* Tabs */
     .tabs {
       display: flex;
       border-bottom: 1px solid var(--border);
@@ -807,12 +708,7 @@
       border-bottom-color: var(--primary);
     }
 
-    /* History List */
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .log-list { display: flex; flex-direction: column; gap: 10px; }
     .log-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -850,7 +746,6 @@
       word-break: break-word;
     }
 
-    /* Calendar */
     .cal-header {
       display: flex;
       align-items: center;
@@ -898,7 +793,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Calculator Styles (Compact Proportional Desktop Layout) */
     .calc-display {
       background: var(--calc-display-bg);
       border: 1px solid var(--border);
@@ -1006,7 +900,6 @@
     }
     .calc-history-item:hover { background: var(--btn-hover); }
 
-    /* Single Fullscreen Mode */
     .single-overlay {
       position: fixed;
       inset: 0;
@@ -1084,7 +977,6 @@
       max-width: 220px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: calc(88px + env(safe-area-inset-bottom));
@@ -1112,63 +1004,21 @@
     .reorder-active .reorder-controls { display: inline-flex; }
     .reorder-active .card { cursor: grab; }
 
-    /* Mobile-First Mode (Phones & Coarse Touch Devices) */
     @media (max-width: 820px), (hover: none) and (pointer: coarse) {
-      .desktop-toolbar, .fab {
-        display: none !important;
-      }
+      .desktop-toolbar, .fab { display: none !important; }
+      .mobile-bottom-nav { display: grid; }
+      body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+      .app-header { padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px; }
+      .app-title { font-size: 1.2rem; }
+      .container { margin: 12px auto; padding: 0 12px; }
+      .card-title { font-size: 1.22rem; }
+      .card-note { font-size: 0.96rem; }
+      .count-number { font-size: 2.9rem; }
+      .tap-btn { height: 62px; }
+      .tap-btn.minus { width: 64px; }
+      .tap-btn.plus { width: 112px; }
 
-      .mobile-bottom-nav {
-        display: grid;
-      }
-
-      body {
-        padding-bottom: calc(86px + env(safe-area-inset-bottom));
-      }
-
-      .app-header {
-        padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px;
-      }
-
-      .app-title {
-        font-size: 1.2rem;
-      }
-
-      .container {
-        margin: 12px auto;
-        padding: 0 12px;
-      }
-
-      .card-title {
-        font-size: 1.22rem;
-      }
-
-      .card-note {
-        font-size: 0.96rem;
-      }
-
-      .count-number {
-        font-size: 2.9rem;
-      }
-
-      .tap-btn {
-        height: 62px;
-      }
-
-      .tap-btn.minus {
-        width: 64px;
-      }
-
-      .tap-btn.plus {
-        width: 112px;
-      }
-
-      /* Bottom Sheet Modals on Mobile */
-      .modal-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-
+      .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal, .modal.wide, .modal.calc-modal {
         max-width: 100%;
         width: 100%;
@@ -1185,38 +1035,14 @@
         overflow-y: auto;
         padding: 14px 16px calc(22px + env(safe-area-inset-bottom)) 16px;
       }
+      .modal.calc-modal .calc-btn { height: 52px; font-size: 1.26rem; }
+      .modal-body { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+      .modal-footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .modal-footer .btn { flex: 1; min-height: 48px; font-size: 1rem; }
 
-      .modal.calc-modal .calc-btn {
-        height: 52px;
-        font-size: 1.26rem;
-      }
-
-      .modal-body {
-        padding-bottom: calc(22px + env(safe-area-inset-bottom));
-      }
-
-      .modal-footer {
-        padding-bottom: calc(16px + env(safe-area-inset-bottom));
-      }
-
-      .modal-footer .btn {
-        flex: 1;
-        min-height: 48px;
-        font-size: 1rem;
-      }
-
-      .cloud-actions-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cloud-actions-grid .btn {
-        flex-direction: row;
-        min-height: 48px;
-      }
-
-      .single-hint-desktop {
-        display: none;
-      }
+      .cloud-actions-grid { grid-template-columns: 1fr; }
+      .cloud-actions-grid .btn { flex-direction: row; min-height: 48px; }
+      .single-hint-desktop { display: none; }
     }
   </style>
 </head>
@@ -1235,7 +1061,7 @@
     <div class="toolbar">
       <button class="btn" id="btnToggleTheme" title="切換深色 / 淺色模式">🌙 深色</button>
       <div class="toolbar desktop-toolbar">
-        <button class="btn" id="btnCloudSync" title="Google Drive 雲端資料庫">☁️ 雲端</button>
+        <button class="btn" id="btnCloudSync" title="Google Apps Script 雲端資料庫">☁️ 雲端</button>
         <button class="btn" id="btnOpenCalc" title="開啟小計算機 (支援括號優先運算)">🧮 計算機</button>
         <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">🖼 大圖模式</button>
         <button class="btn" id="btnToggleReorder" title="調整計數器順序">↕️ 排序</button>
@@ -1249,10 +1075,8 @@
     <div id="counterGrid" class="counter-grid large"></div>
   </main>
 
-  <!-- 電腦版懸浮新增按鈕 -->
   <button class="fab" id="btnAddCounter">＋ 新增計數器</button>
 
-  <!-- 手機版底部固定導覽列 -->
   <nav class="mobile-bottom-nav" aria-label="手機操作選單">
     <button class="nav-item primary" onclick="openAddCounterModal()">
       <span class="nav-icon">＋</span>
@@ -1286,8 +1110,8 @@
       <div class="modal-body">
         <div class="sheet-menu">
           <button class="sheet-item" onclick="openCloudFromMenu()">
-            <span>☁️ Google Drive 雲端資料庫</span>
-            <span class="sheet-badge" id="mobileCloudBadge">未連線</span>
+            <span>☁️ Google 雲端資料庫 (GAS)</span>
+            <span class="sheet-badge" id="mobileCloudBadge">未設定</span>
           </button>
           <button class="sheet-item" onclick="toggleTTSFromMenu()">
             <span>🔊 點擊語音播報</span>
@@ -1306,98 +1130,85 @@
     </div>
   </div>
 
-  <!-- Google Drive 雲端資料庫 Modal -->
-  <div class="modal-backdrop" id="gdriveModal">
+  <!-- GAS 雲端資料庫 Modal (支援方法一 Drive JSON 與方法二 Google 試算表) -->
+  <div class="modal-backdrop" id="gasModal">
     <div class="modal wide">
       <div class="modal-header">
-        <h2>☁️ Google Drive 雲端資料庫</h2>
-        <button class="icon-btn" onclick="closeModal('gdriveModal')">✕</button>
+        <h2>☁️ Google 雲端資料庫 (GAS Web App)</h2>
+        <button class="icon-btn" onclick="closeModal('gasModal')">✕</button>
       </div>
       <div class="modal-body">
-        <div class="cloud-warn-box" id="gdriveProtocolWarning" style="display:none;">
-          ⚠️ 偵測到目前是透過本機檔案 (<code>file://</code>) 開啟。Google OAuth 安全機制不允許 <code>file://</code> 登入，請改用本機伺服器（例如 VS Code Live Server / <code>python -m http.server 8000</code>）或部署至 GitHub Pages / HTTPS 空間後再使用雲端同步。
-        </div>
-
         <div class="cloud-card">
-          <div class="cloud-user-row">
-            <div class="cloud-user-info">
-              <img id="gdriveAvatar" class="cloud-avatar" src="" alt="" style="display:none;" />
-              <div style="min-width:0;">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <strong id="gdriveUserName">尚未連線至 Google Drive</strong>
-                  <span class="cloud-status-pill disconnected" id="gdriveStatusPill">未連線</span>
-                </div>
-                <div id="gdriveUserEmail" style="font-size:0.86rem; color:var(--text-muted); margin-top:2px; word-break:break-all;">
-                  連線後可將資料同步至雲端檔案：tap_counter_cloud_db.json
-                </div>
+          <div class="cloud-status-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="gasBackendTitle">尚未設定雲端連線</strong>
+                <span class="cloud-status-pill disconnected" id="gasStatusPill">未連線</span>
+              </div>
+              <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+                同時相容「方法一：Drive JSON」與「方法二：Google 試算表」後端
               </div>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn btn-primary" id="btnGdriveSignIn" onclick="connectGoogleDrive()">🔗 登入 / 授權</button>
-              <button class="btn btn-danger" id="btnGdriveSignOut" onclick="disconnectGoogleDrive()" style="display:none;">登出</button>
+              <button class="btn btn-primary" onclick="connectGasCloud()">🔗 連線 / 檢查更新</button>
+              <button class="btn btn-danger" id="btnGasDisconnect" onclick="disconnectGasCloud()" style="display:none;">中斷</button>
             </div>
           </div>
 
           <div class="switch-row">
             <div>
               <div style="font-weight:700; font-size:0.95rem;">🔄 自動同步至雲端</div>
-              <div style="font-size:0.83rem; color:var(--text-muted);">每次點擊或編輯後，約 2 秒自動儲存到 Google Drive</div>
+              <div style="font-size:0.83rem; color:var(--text-muted);">每次點擊或編輯後，約 1.5 秒自動背景同步到 Google Drive</div>
             </div>
             <label class="switch-toggle">
-              <input type="checkbox" id="gdriveAutoSyncToggle" onchange="toggleGdriveAutoSync(this.checked)" />
+              <input type="checkbox" id="gasAutoSyncToggle" onchange="toggleGasAutoSync(this.checked)" />
               <span class="switch-slider"></span>
             </label>
           </div>
         </div>
 
-        <div class="cloud-card" id="gdriveSyncPanel">
+        <div class="cloud-card">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="gasUrlInput">Google Apps Script 網頁應用程式網址 (URL)</label>
+            <input type="url" id="gasUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="gasSecretInput">自訂存取密碼 (SECRET_KEY)</label>
+            <input type="password" id="gasSecretInput" class="form-control" placeholder="需與 GAS 程式碼內的 SECRET_KEY 一致" />
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button class="btn" onclick="saveGasSettings()">💾 儲存連線設定</button>
+          </div>
+        </div>
+
+        <div class="cloud-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="font-size:0.98rem;">📦 資料庫同步與還原</strong>
-            <button class="btn" style="min-height:34px; padding:4px 10px; font-size:0.84rem;" onclick="refreshCloudMetadata()" id="btnGdriveRefresh">🔍 檢查雲端狀態</button>
+            <a id="gasOpenSheetLink" href="#" target="_blank" rel="noopener" class="btn" style="display:none; min-height:34px; padding:4px 10px; font-size:0.84rem; text-decoration:none;">📊 開啟 Google 試算表</a>
           </div>
-          <div id="gdriveMetaInfo" style="font-size:0.86rem; color:var(--text-muted); margin-top:8px; line-height:1.6;">
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:8px; line-height:1.6;">
             本機最後更新：<span id="localUpdatedLabel">--</span><br />
-            雲端檔案狀態：<span id="cloudMetaLabel">尚未檢查</span>
+            雲端最後同步：<span id="cloudMetaLabel">尚未連線</span>
           </div>
 
           <div class="cloud-actions-grid">
-            <button class="btn btn-primary" id="btnCloudUpload" onclick="manualCloudUpload()">
+            <button class="btn btn-primary" id="btnGasUpload" onclick="manualGasUpload()">
               <span>☁️⬆️ 上傳覆蓋雲端</span>
               <span style="font-size:0.78rem; opacity:0.88;">以本機資料為準</span>
             </button>
-            <button class="btn" id="btnCloudDownload" onclick="manualCloudDownload()">
+            <button class="btn" id="btnGasDownload" onclick="manualGasDownload()">
               <span>☁️⬇️ 下載覆蓋本機</span>
               <span style="font-size:0.78rem; color:var(--text-muted);">以雲端資料為準</span>
             </button>
-            <button class="btn" id="btnCloudMerge" onclick="manualCloudMerge()">
+            <button class="btn" id="btnGasMerge" onclick="manualGasMerge()">
               <span>🔀 智慧合併資料</span>
               <span style="font-size:0.78rem; color:var(--text-muted);">保留兩邊點擊紀錄</span>
             </button>
           </div>
         </div>
-
-        <div class="form-group">
-          <label for="gdriveClientIdInput">Google OAuth 2.0 用戶端 ID (Client ID)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="gdriveClientIdInput" class="form-control" placeholder="例如：1234567890-abcdefg.apps.googleusercontent.com" />
-            <button class="btn" onclick="saveGdriveClientId()" style="white-space:nowrap;">儲存設定</button>
-          </div>
-        </div>
-
-        <details class="setup-guide">
-          <summary>📖 第一次使用？點我看如何免費申請 Google Client ID（約 2 分鐘）</summary>
-          <ol>
-            <li>前往 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:var(--primary);">Google Cloud Console</a> 建立或選擇一個專案。</li>
-            <li>左側選單「API 和服務」→「程式庫」，搜尋並啟用 <strong>Google Drive API</strong>。</li>
-            <li>前往「API 和服務」→「OAuth 同意畫面」，選擇「外部 (External)」，填寫應用程式名稱後，在「測試使用者」加入你自己的 Gmail。</li>
-            <li>前往「憑證」→「建立憑證」→「OAuth 用戶端 ID」，應用程式類型選 <strong>網頁應用程式</strong>。</li>
-            <li>在「已授權的 JavaScript 來源」填入你目前網頁的網址：<code id="currentOriginHint"></code>（不可含結尾斜線）。</li>
-            <li>複製產生的「用戶端 ID」貼到上方欄位並點「儲存設定」，即可點擊「登入 / 授權」！</li>
-          </ol>
-        </details>
       </div>
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('gdriveModal')">關閉</button>
+        <button class="btn" onclick="closeModal('gasModal')">關閉</button>
       </div>
     </div>
   </div>
@@ -1558,8 +1369,8 @@
       </div>
       <div class="modal-body">
         <div class="form-group">
-          <label>雲端資料庫同步</label>
-          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGdriveModal();">☁️ 開啟 Google Drive 雲端資料庫</button>
+          <label>雲端資料庫同步 (GAS Web App)</label>
+          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端資料庫設定</button>
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
         <div class="form-group">
@@ -1608,11 +1419,10 @@
 
   <script>
     const STORAGE_KEY = 'tap_counter_manager_web_v1';
-    const GDRIVE_CFG_KEY = 'tap_counter_gdrive_cfg_v1';
-    const GDRIVE_DB_FILENAME = 'tap_counter_cloud_db.json';
-    const GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
-    // 若你有固定預設的 Google OAuth Client ID，可填在下方引號中（使用者亦可在介面自行輸入儲存）
-    const DEFAULT_GOOGLE_CLIENT_ID = '';
+    const GAS_CFG_KEY = 'tap_counter_gas_cfg_v1';
+    // 若想直接寫死在網頁中，可填在下方（否則於介面設定即可）
+    const DEFAULT_GAS_URL = '';
+    const DEFAULT_GAS_SECRET = '';
 
     const COLORS = [
       '#3b82f6', '#ef4444', '#10b981', '#f59e0b',
@@ -1621,14 +1431,14 @@
     ];
 
     let state = loadState();
-    let gdriveCfg = loadGdriveCfg();
-    let gdriveAuth = {
-      accessToken: null,
-      expiresAt: 0,
-      tokenClient: null,
-      user: null,
-      cloudMeta: null,
-      syncState: 'idle', // idle | syncing | synced | error | expired
+    let gasCfg = loadGasCfg();
+    let gasRuntime = {
+      connected: false,
+      syncState: 'idle', // idle | syncing | synced | error
+      backend: '',       // drive_json | google_sheets
+      fileName: '',
+      sheetUrl: '',
+      cloudModifiedTime: null,
       autoSyncTimer: null
     };
 
@@ -1642,7 +1452,6 @@
     let singleCounterId = null;
     let dragSrcIndex = null;
 
-    // Calculator state
     let calcExpression = '';
     let calcJustEvaluated = false;
     let calcHistory = [];
@@ -1684,34 +1493,34 @@
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (!options.skipCloudSync) {
-        scheduleAutoCloudSync();
+        scheduleAutoGasSync();
       }
       updateCloudStatusUI();
     }
 
-    function loadGdriveCfg() {
+    function loadGasCfg() {
       try {
-        const raw = localStorage.getItem(GDRIVE_CFG_KEY);
+        const raw = localStorage.getItem(GAS_CFG_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
-            clientId: parsed.clientId || DEFAULT_GOOGLE_CLIENT_ID,
+            url: parsed.url || DEFAULT_GAS_URL,
+            secret: parsed.secret || DEFAULT_GAS_SECRET,
             autoSync: typeof parsed.autoSync === 'boolean' ? parsed.autoSync : true,
-            fileId: parsed.fileId || '',
             lastSyncAt: parsed.lastSyncAt || null
           };
         }
       } catch (e) { console.error(e); }
       return {
-        clientId: DEFAULT_GOOGLE_CLIENT_ID,
+        url: DEFAULT_GAS_URL,
+        secret: DEFAULT_GAS_SECRET,
         autoSync: true,
-        fileId: '',
         lastSyncAt: null
       };
     }
 
-    function saveGdriveCfg() {
-      localStorage.setItem(GDRIVE_CFG_KEY, JSON.stringify(gdriveCfg));
+    function saveGasCfg() {
+      localStorage.setItem(GAS_CFG_KEY, JSON.stringify(gasCfg));
     }
 
     function applyTheme() {
@@ -1739,7 +1548,6 @@
       return window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
     }
 
-    /* 電腦版計算機：不出現捲軸、依視窗比例自動調整合適大小 */
     function fitCalcModal() {
       const backdrop = document.getElementById('calcModal');
       const card = document.getElementById('calcModalCard');
@@ -1765,9 +1573,7 @@
     }
 
     function hapticFeedback() {
-      try {
-        if (navigator.vibrate) navigator.vibrate(12);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
     }
 
     function escapeHtml(str) {
@@ -1807,15 +1613,7 @@
     function parseDateTimeLocalValue(val) {
       const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(val);
       if (!m) return NaN;
-      return new Date(
-        Number(m[1]),
-        Number(m[2]) - 1,
-        Number(m[3]),
-        Number(m[4]),
-        Number(m[5]),
-        Number(m[6] || 0),
-        0
-      ).getTime();
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6] || 0), 0).getTime();
     }
 
     function showToast(msg) {
@@ -1823,7 +1621,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2400);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function speakText(text) {
@@ -1835,60 +1633,62 @@
       window.speechSynthesis.speak(utter);
     }
 
-    /* ==================== Google Drive Cloud Database ==================== */
-    function isGdriveConnected() {
-      return Boolean(gdriveAuth.accessToken && Date.now() < gdriveAuth.expiresAt - 10000);
+    /* ==================== GAS Web App Cloud Sync ==================== */
+    function isGasConfigured() {
+      return Boolean(gasCfg.url && gasCfg.url.startsWith('https://'));
     }
 
-    function openGdriveModal() {
-      const protoWarn = document.getElementById('gdriveProtocolWarning');
-      if (protoWarn) {
-        protoWarn.style.display = window.location.protocol === 'file:' ? 'block' : 'none';
-      }
-      const originHint = document.getElementById('currentOriginHint');
-      if (originHint) {
-        originHint.textContent = window.location.protocol === 'file:'
-          ? 'http://localhost:8000 (請改用伺服器開啟)'
-          : window.location.origin;
-      }
-      document.getElementById('gdriveClientIdInput').value = gdriveCfg.clientId || '';
-      document.getElementById('gdriveAutoSyncToggle').checked = Boolean(gdriveCfg.autoSync);
+    function openGasModal() {
+      document.getElementById('gasUrlInput').value = gasCfg.url || '';
+      document.getElementById('gasSecretInput').value = gasCfg.secret || '';
+      document.getElementById('gasAutoSyncToggle').checked = Boolean(gasCfg.autoSync);
       updateCloudStatusUI();
-      openModal('gdriveModal');
+      openModal('gasModal');
     }
 
     function openCloudFromMenu() {
       closeModal('mobileMenuModal');
-      openGdriveModal();
+      openGasModal();
     }
 
-    function saveGdriveClientId() {
-      const val = document.getElementById('gdriveClientIdInput').value.trim();
-      gdriveCfg.clientId = val;
-      gdriveAuth.tokenClient = null; // reset tokenClient so it re-initializes with new Client ID
-      saveGdriveCfg();
-      showToast(val ? '已儲存 Google Client ID' : '已清除 Google Client ID');
+    function readInputsIntoGasCfg() {
+      const urlVal = document.getElementById('gasUrlInput')?.value.trim();
+      const secretVal = document.getElementById('gasSecretInput')?.value.trim();
+      if (urlVal !== undefined) gasCfg.url = urlVal;
+      if (secretVal !== undefined) gasCfg.secret = secretVal;
+      saveGasCfg();
     }
 
-    function toggleGdriveAutoSync(checked) {
-      gdriveCfg.autoSync = Boolean(checked);
-      saveGdriveCfg();
-      showToast(gdriveCfg.autoSync ? '已開啟自動雲端同步' : '已關閉自動雲端同步');
-      if (gdriveCfg.autoSync && isGdriveConnected()) {
-        scheduleAutoCloudSync(500);
+    function saveGasSettings() {
+      readInputsIntoGasCfg();
+      if (!gasCfg.url) return showToast('請輸入 GAS 網頁應用程式網址');
+      if (!gasCfg.url.startsWith('https://script.google.com/')) {
+        showToast('網址建議為 https://script.google.com/macros/s/.../exec');
+      } else {
+        showToast('已儲存雲端連線設定');
+      }
+      updateCloudStatusUI();
+    }
+
+    function toggleGasAutoSync(checked) {
+      gasCfg.autoSync = Boolean(checked);
+      saveGasCfg();
+      showToast(gasCfg.autoSync ? '已開啟自動雲端同步' : '已關閉自動雲端同步');
+      if (gasCfg.autoSync && gasRuntime.connected) {
+        scheduleAutoGasSync(500);
       }
     }
 
     function updateCloudStatusUI() {
-      const connected = isGdriveConnected();
+      const configured = isGasConfigured();
+      const connected = gasRuntime.connected;
       const btnDesktop = document.getElementById('btnCloudSync');
       const mobileBadge = document.getElementById('mobileCloudBadge');
-      const statusPill = document.getElementById('gdriveStatusPill');
-      const userNameEl = document.getElementById('gdriveUserName');
-      const userEmailEl = document.getElementById('gdriveUserEmail');
-      const avatarEl = document.getElementById('gdriveAvatar');
-      const signInBtn = document.getElementById('btnGdriveSignIn');
-      const signOutBtn = document.getElementById('btnGdriveSignOut');
+      const titleEl = document.getElementById('gasBackendTitle');
+      const descEl = document.getElementById('gasBackendDesc');
+      const pillEl = document.getElementById('gasStatusPill');
+      const disconnectBtn = document.getElementById('btnGasDisconnect');
+      const sheetLink = document.getElementById('gasOpenSheetLink');
       const localLabel = document.getElementById('localUpdatedLabel');
       const cloudLabel = document.getElementById('cloudMetaLabel');
 
@@ -1898,366 +1698,111 @@
 
       if (btnDesktop) {
         btnDesktop.classList.remove('btn-cloud-ok', 'btn-cloud-warn');
-        if (!connected) {
-          if (gdriveAuth.syncState === 'expired') {
-            btnDesktop.textContent = '☁️ 授權過期';
-            btnDesktop.classList.add('btn-cloud-warn');
-          } else {
-            btnDesktop.textContent = '☁️ 雲端';
-          }
-        } else if (gdriveAuth.syncState === 'syncing') {
+        if (!configured) {
+          btnDesktop.textContent = '☁️ 雲端';
+        } else if (gasRuntime.syncState === 'syncing') {
           btnDesktop.textContent = '☁️ 同步中...';
-        } else if (gdriveAuth.syncState === 'error') {
+        } else if (gasRuntime.syncState === 'error') {
           btnDesktop.textContent = '☁️ 同步失敗';
           btnDesktop.classList.add('btn-cloud-warn');
-        } else {
+        } else if (connected) {
           btnDesktop.textContent = '☁️ 已同步';
           btnDesktop.classList.add('btn-cloud-ok');
+        } else {
+          btnDesktop.textContent = '☁️ 未連線';
         }
       }
 
       if (mobileBadge) {
-        if (!connected) {
-          mobileBadge.textContent = gdriveAuth.syncState === 'expired' ? '授權過期' : '未連線';
-        } else if (gdriveAuth.syncState === 'syncing') {
-          mobileBadge.textContent = '同步中...';
-        } else if (gdriveAuth.syncState === 'error') {
-          mobileBadge.textContent = '同步失敗';
+        if (!configured) mobileBadge.textContent = '未設定';
+        else if (gasRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
+        else if (gasRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
+        else if (connected) mobileBadge.textContent = '已連線';
+        else mobileBadge.textContent = '未連線';
+      }
+
+      if (titleEl && descEl && pillEl && disconnectBtn) {
+        if (connected) {
+          pillEl.className = 'cloud-status-pill connected';
+          pillEl.textContent = gasRuntime.syncState === 'syncing' ? '同步中...' : '已連線';
+          const typeLabel = gasRuntime.backend === 'google_sheets'
+            ? '📊 Google 試算表資料庫'
+            : '📁 Google Drive JSON 資料庫';
+          titleEl.textContent = `${typeLabel}`;
+          descEl.textContent = `雲端檔案：${gasRuntime.fileName || '已就緒'}`;
+          disconnectBtn.style.display = 'inline-flex';
+        } else if (gasRuntime.syncState === 'error') {
+          pillEl.className = 'cloud-status-pill warning';
+          pillEl.textContent = '連線異常';
+          titleEl.textContent = '雲端連線發生錯誤';
+          descEl.textContent = '請檢查 GAS 網址、密碼或網路狀態';
+          disconnectBtn.style.display = configured ? 'inline-flex' : 'none';
         } else {
-          mobileBadge.textContent = '已連線';
+          pillEl.className = 'cloud-status-pill disconnected';
+          pillEl.textContent = configured ? '待連線' : '未設定';
+          titleEl.textContent = configured ? '已儲存 GAS 設定（尚未驗證連線）' : '尚未設定雲端連線';
+          descEl.textContent = '同時相容「方法一：Drive JSON」與「方法二：Google 試算表」後端';
+          disconnectBtn.style.display = 'none';
         }
       }
 
-      if (statusPill && userNameEl && userEmailEl && signInBtn && signOutBtn) {
-        if (connected) {
-          statusPill.className = 'cloud-status-pill connected';
-          statusPill.textContent = gdriveAuth.syncState === 'syncing' ? '同步中...' : '已連線';
-          userNameEl.textContent = gdriveAuth.user?.displayName || 'Google Drive 已授權';
-          userEmailEl.textContent = gdriveAuth.user?.emailAddress || `雲端檔案：${GDRIVE_DB_FILENAME}`;
-          if (gdriveAuth.user?.photoLink && gdriveAuth.user.photoLink.startsWith('https://')) {
-            avatarEl.src = gdriveAuth.user.photoLink;
-            avatarEl.style.display = 'block';
-          } else {
-            avatarEl.style.display = 'none';
-          }
-          signInBtn.textContent = '🔄 重新驗證';
-          signOutBtn.style.display = 'inline-flex';
+      if (sheetLink) {
+        if (connected && gasRuntime.sheetUrl && gasRuntime.sheetUrl.startsWith('https://')) {
+          sheetLink.href = gasRuntime.sheetUrl;
+          sheetLink.style.display = 'inline-flex';
         } else {
-          statusPill.className = gdriveAuth.syncState === 'expired'
-            ? 'cloud-status-pill warning'
-            : 'cloud-status-pill disconnected';
-          statusPill.textContent = gdriveAuth.syncState === 'expired' ? '授權已過期' : '未連線';
-          userNameEl.textContent = '尚未連線至 Google Drive';
-          userEmailEl.textContent = `連線後可將資料同步至雲端檔案：${GDRIVE_DB_FILENAME}`;
-          avatarEl.style.display = 'none';
-          signInBtn.textContent = '🔗 登入 / 授權';
-          signOutBtn.style.display = 'none';
+          sheetLink.style.display = 'none';
         }
       }
 
       if (cloudLabel) {
-        if (!connected) {
-          cloudLabel.textContent = gdriveCfg.lastSyncAt
-            ? `尚未連線（上次本機同步：${formatDateTime(gdriveCfg.lastSyncAt)}）`
-            : '尚未連線';
-        } else if (gdriveAuth.cloudMeta) {
-          const modTime = gdriveAuth.cloudMeta.modifiedTime
-            ? formatDateTime(new Date(gdriveAuth.cloudMeta.modifiedTime).getTime())
-            : '未知';
-          cloudLabel.textContent = `已找到 ${GDRIVE_DB_FILENAME}（雲端修改時間：${modTime}）`;
+        if (gasRuntime.cloudModifiedTime) {
+          cloudLabel.textContent = `${formatDateTime(gasRuntime.cloudModifiedTime)}`;
+        } else if (gasCfg.lastSyncAt) {
+          cloudLabel.textContent = `上次同步：${formatDateTime(gasCfg.lastSyncAt)}`;
         } else {
-          cloudLabel.textContent = `Google Drive 尚未建立 ${GDRIVE_DB_FILENAME}（首次上傳會自動建立）`;
+          cloudLabel.textContent = '尚未同步';
         }
       }
 
-      ['btnCloudUpload', 'btnCloudDownload', 'btnCloudMerge', 'btnGdriveRefresh'].forEach(id => {
+      ['btnGasUpload', 'btnGasDownload', 'btnGasMerge'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.disabled = !connected || gdriveAuth.syncState === 'syncing';
+        if (el) el.disabled = !configured || gasRuntime.syncState === 'syncing';
       });
     }
 
-    function ensureGoogleSdkReady() {
-      if (window.location.protocol === 'file:') {
-        showToast('file:// 本機檔案無法使用 Google 登入，請改用 http://localhost 或 HTTPS');
-        return false;
-      }
-      if (!gdriveCfg.clientId) {
-        const inputVal = document.getElementById('gdriveClientIdInput')?.value.trim();
-        if (inputVal) {
-          gdriveCfg.clientId = inputVal;
-          saveGdriveCfg();
-        } else {
-          showToast('請先輸入 Google OAuth Client ID');
-          document.getElementById('gdriveClientIdInput')?.focus();
-          return false;
-        }
-      }
-      if (!window.google?.accounts?.oauth2) {
-        showToast('Google 登入元件載入中或網路未連線，請稍後再試');
-        return false;
-      }
-      return true;
+    async function gasGetState() {
+      const url = `${gasCfg.url}?key=${encodeURIComponent(gasCfg.secret)}&_t=${Date.now()}`;
+      const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '讀取雲端失敗');
+      gasRuntime.backend = json.backend || '';
+      gasRuntime.fileName = json.fileName || '';
+      gasRuntime.sheetUrl = json.sheetUrl || '';
+      gasRuntime.cloudModifiedTime = json.modifiedTime || null;
+      return json;
     }
 
-    function connectGoogleDrive() {
-      const inputVal = document.getElementById('gdriveClientIdInput')?.value.trim();
-      if (inputVal && inputVal !== gdriveCfg.clientId) {
-        gdriveCfg.clientId = inputVal;
-        gdriveAuth.tokenClient = null;
-        saveGdriveCfg();
-      }
-      if (!ensureGoogleSdkReady()) return;
-
-      if (!gdriveAuth.tokenClient) {
-        gdriveAuth.tokenClient = google.accounts.oauth2.initTokenClient({
-          client_id: gdriveCfg.clientId,
-          scope: GDRIVE_SCOPE,
-          callback: async (tokenResponse) => {
-            if (tokenResponse.error) {
-              gdriveAuth.syncState = 'error';
-              updateCloudStatusUI();
-              showToast('Google 授權取消或失敗：' + (tokenResponse.error_description || tokenResponse.error));
-              return;
-            }
-            gdriveAuth.accessToken = tokenResponse.access_token;
-            const expiresInSec = Number(tokenResponse.expires_in) || 3600;
-            gdriveAuth.expiresAt = Date.now() + expiresInSec * 1000;
-            gdriveAuth.syncState = 'idle';
-            updateCloudStatusUI();
-            await onGdriveConnected();
-          }
-        });
-      }
-
-      gdriveAuth.tokenClient.requestAccessToken({ prompt: isGdriveConnected() ? '' : 'consent' });
-    }
-
-    function disconnectGoogleDrive() {
-      clearTimeout(gdriveAuth.autoSyncTimer);
-      if (gdriveAuth.accessToken && window.google?.accounts?.oauth2?.revoke) {
-        try {
-          google.accounts.oauth2.revoke(gdriveAuth.accessToken, () => {});
-        } catch (e) {}
-      }
-      gdriveAuth.accessToken = null;
-      gdriveAuth.expiresAt = 0;
-      gdriveAuth.user = null;
-      gdriveAuth.cloudMeta = null;
-      gdriveAuth.syncState = 'idle';
-      updateCloudStatusUI();
-      showToast('已登出 Google Drive');
-    }
-
-    async function gdriveFetch(url, options = {}) {
-      if (!isGdriveConnected()) {
-        gdriveAuth.syncState = 'expired';
-        updateCloudStatusUI();
-        throw new Error('Google Drive 授權已過期，請重新登入');
-      }
-      const headers = new Headers(options.headers || {});
-      headers.set('Authorization', `Bearer ${gdriveAuth.accessToken}`);
-      const res = await fetch(url, { ...options, headers });
-      if (res.status === 401) {
-        gdriveAuth.accessToken = null;
-        gdriveAuth.expiresAt = 0;
-        gdriveAuth.syncState = 'expired';
-        updateCloudStatusUI();
-        throw new Error('Google Drive 授權失效，請重新登入');
-      }
-      return res;
-    }
-
-    async function fetchGdriveUserInfo() {
-      try {
-        const res = await gdriveFetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress,photoLink)');
-        if (res.ok) {
-          const data = await res.json();
-          gdriveAuth.user = data.user || null;
-        }
-      } catch (e) {
-        console.warn('無法取得使用者資訊', e);
-      }
-    }
-
-    async function findCloudDbFile() {
-      const q = encodeURIComponent(`name = '${GDRIVE_DB_FILENAME}' and trashed = false`);
-      const url = `https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime,size)`;
-      const res = await gdriveFetch(url);
-      if (!res.ok) throw new Error(`搜尋雲端檔案失敗 (${res.status})`);
-      const data = await res.json();
-      const file = data.files && data.files.length > 0 ? data.files[0] : null;
-      gdriveAuth.cloudMeta = file;
-      if (file) {
-        gdriveCfg.fileId = file.id;
-        saveGdriveCfg();
-      } else {
-        gdriveCfg.fileId = '';
-        saveGdriveCfg();
-      }
-      return file;
-    }
-
-    async function downloadCloudDbData(fileId) {
-      const res = await gdriveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
-      if (!res.ok) throw new Error(`下載雲端資料失敗 (${res.status})`);
-      const parsed = await res.json();
-      if (!parsed || !Array.isArray(parsed.counters)) {
-        throw new Error('雲端檔案格式不正確');
-      }
-      return parsed;
-    }
-
-    async function uploadCloudDbData(payloadObj) {
-      const jsonText = JSON.stringify(payloadObj, null, 2);
-
-      // 若已有 fileId，嘗試 PATCH 更新；若 404 則清除並重新尋找/建立
-      if (gdriveCfg.fileId) {
-        const patchUrl = `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(gdriveCfg.fileId)}?uploadType=media&fields=id,name,modifiedTime`;
-        const patchRes = await gdriveFetch(patchUrl, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-          body: jsonText
-        });
-        if (patchRes.ok) {
-          const meta = await patchRes.json();
-          gdriveAuth.cloudMeta = meta;
-          gdriveCfg.lastSyncAt = Date.now();
-          saveGdriveCfg();
-          return meta;
-        }
-        if (patchRes.status !== 404) {
-          throw new Error(`更新雲端檔案失敗 (${patchRes.status})`);
-        }
-        gdriveCfg.fileId = '';
-        saveGdriveCfg();
-      }
-
-      // 確認是否已存在同名檔案
-      const existing = await findCloudDbFile();
-      if (existing) {
-        const patchUrl = `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(existing.id)}?uploadType=media&fields=id,name,modifiedTime`;
-        const patchRes = await gdriveFetch(patchUrl, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-          body: jsonText
-        });
-        if (!patchRes.ok) throw new Error(`更新雲端檔案失敗 (${patchRes.status})`);
-        const meta = await patchRes.json();
-        gdriveAuth.cloudMeta = meta;
-        gdriveCfg.fileId = meta.id;
-        gdriveCfg.lastSyncAt = Date.now();
-        saveGdriveCfg();
-        return meta;
-      }
-
-      // 建立新檔案 (Multipart Upload)
-      const boundary = 'tap_counter_boundary_' + Date.now();
-      const metadata = {
-        name: GDRIVE_DB_FILENAME,
-        mimeType: 'application/json'
-      };
-      const multipartBody =
-        `--${boundary}\r\n` +
-        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
-        `${JSON.stringify(metadata)}\r\n` +
-        `--${boundary}\r\n` +
-        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
-        `${jsonText}\r\n` +
-        `--${boundary}--`;
-
-      const createRes = await gdriveFetch(
-        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime',
-        {
-          method: 'POST',
-          headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
-          body: multipartBody
-        }
-      );
-      if (!createRes.ok) throw new Error(`建立雲端檔案失敗 (${createRes.status})`);
-      const meta = await createRes.json();
-      gdriveAuth.cloudMeta = meta;
-      gdriveCfg.fileId = meta.id;
-      gdriveCfg.lastSyncAt = Date.now();
-      saveGdriveCfg();
-      return meta;
-    }
-
-    async function onGdriveConnected() {
-      gdriveAuth.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        await fetchGdriveUserInfo();
-        const file = await findCloudDbFile();
-        gdriveAuth.syncState = 'synced';
-        updateCloudStatusUI();
-
-        if (!file) {
-          if (confirm(`Google Drive 連線成功！\n\n雲端尚未建立資料庫檔案 (${GDRIVE_DB_FILENAME})，是否立即將目前本機的 ${state.counters.length} 個計數器上傳建立雲端資料庫？`)) {
-            await manualCloudUpload();
-          }
-          return;
-        }
-
-        // 檢查雲端與本機的時間戳差異
-        const cloudData = await downloadCloudDbData(file.id);
-        const cloudUpdatedAt = cloudData.updatedAt || (file.modifiedTime ? new Date(file.modifiedTime).getTime() : 0);
-        const localUpdatedAt = state.updatedAt || 0;
-
-        if (cloudUpdatedAt > localUpdatedAt + 2000) {
-          const useCloud = confirm(
-            `偵測到雲端資料較新！\n\n` +
-            `☁️ 雲端更新時間：${formatDateTime(cloudUpdatedAt)}（${cloudData.counters.length} 個計數器）\n` +
-            `📱 本機更新時間：${formatDateTime(localUpdatedAt)}（${state.counters.length} 個計數器）\n\n` +
-            `按「確定」將下載雲端資料覆蓋本機；\n` +
-            `按「取消」則保留本機資料（你也可以稍後在視窗選擇「智慧合併」）。`
-          );
-          if (useCloud) {
-            applyCloudState(cloudData);
-            showToast('已從 Google Drive 同步最新資料');
-          } else {
-            showToast('已保留本機資料，可手動上傳或合併');
-          }
-        } else {
-          showToast('Google Drive 連線成功！');
-        }
-      } catch (err) {
-        gdriveAuth.syncState = 'error';
-        updateCloudStatusUI();
-        showToast(err.message || '連線檢查失敗');
-      }
-    }
-
-    async function refreshCloudMetadata() {
-      if (!isGdriveConnected()) return showToast('請先登入 Google Drive');
-      gdriveAuth.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        await findCloudDbFile();
-        gdriveAuth.syncState = 'synced';
-        updateCloudStatusUI();
-        showToast(gdriveAuth.cloudMeta ? '已更新雲端檔案資訊' : '雲端尚無資料庫檔案');
-      } catch (err) {
-        gdriveAuth.syncState = 'error';
-        updateCloudStatusUI();
-        showToast(err.message);
-      }
-    }
-
-    async function manualCloudUpload() {
-      if (!isGdriveConnected()) return showToast('請先登入 Google Drive');
-      clearTimeout(gdriveAuth.autoSyncTimer);
-      gdriveAuth.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        await uploadCloudDbData(state);
-        gdriveAuth.syncState = 'synced';
-        updateCloudStatusUI();
-        showToast('☁️ 已上傳至 Google Drive 雲端資料庫');
-      } catch (err) {
-        gdriveAuth.syncState = 'error';
-        updateCloudStatusUI();
-        showToast(err.message || '上傳失敗');
-      }
+    async function gasPostAction(action, payloadData) {
+      const res = await fetch(gasCfg.url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          key: gasCfg.secret,
+          action: action,
+          data: payloadData
+        })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '寫入雲端失敗');
+      gasRuntime.backend = json.backend || gasRuntime.backend;
+      gasRuntime.fileName = json.fileName || gasRuntime.fileName;
+      gasRuntime.sheetUrl = json.sheetUrl || gasRuntime.sheetUrl;
+      gasRuntime.cloudModifiedTime = json.modifiedTime || Date.now();
+      gasCfg.lastSyncAt = Date.now();
+      saveGasCfg();
+      return json;
     }
 
     function applyCloudState(cloudData) {
@@ -2265,57 +1810,128 @@
       if (!cloudData.updatedAt) cloudData.updatedAt = Date.now();
       state = cloudData;
       saveState({ preserveUpdatedAt: true, skipCloudSync: true });
-      gdriveCfg.lastSyncAt = Date.now();
-      saveGdriveCfg();
+      gasCfg.lastSyncAt = Date.now();
+      saveGasCfg();
       render();
       if (singleCounterId) renderSingleMode();
     }
 
-    async function manualCloudDownload() {
-      if (!isGdriveConnected()) return showToast('請先登入 Google Drive');
-      gdriveAuth.syncState = 'syncing';
+    async function connectGasCloud(silent = false) {
+      if (!silent) readInputsIntoGasCfg();
+      if (!isGasConfigured()) {
+        if (!silent) showToast('請先填入有效的 GAS 網頁應用程式網址');
+        return;
+      }
+
+      gasRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+
+      try {
+        const res = await gasGetState();
+        gasRuntime.connected = true;
+        gasRuntime.syncState = 'synced';
+        updateCloudStatusUI();
+
+        const cloudData = res.data;
+        const cloudUpdatedAt = cloudData?.updatedAt || res.modifiedTime || 0;
+        const localUpdatedAt = state.updatedAt || 0;
+
+        if (!silent && cloudData && Array.isArray(cloudData.counters)) {
+          if (cloudData.counters.length === 0 && state.counters.length > 0) {
+            if (confirm('雲端目前沒有資料，是否立即將本機計數器上傳建立雲端資料？')) {
+              await manualGasUpload();
+            }
+            return;
+          }
+          if (cloudUpdatedAt > localUpdatedAt + 2000) {
+            const useCloud = confirm(
+              `雲端連線成功（${gasRuntime.backend === 'google_sheets' ? 'Google 試算表' : 'Drive JSON'}）！\n\n` +
+              `偵測到雲端資料較新：\n` +
+              `☁️ 雲端更新：${formatDateTime(cloudUpdatedAt)}（${cloudData.counters.length} 個計數器）\n` +
+              `📱 本機更新：${formatDateTime(localUpdatedAt)}（${state.counters.length} 個計數器）\n\n` +
+              `按「確定」下載雲端資料覆蓋本機；按「取消」保留本機資料。`
+            );
+            if (useCloud) {
+              applyCloudState(cloudData);
+              showToast('已同步最新雲端資料');
+              return;
+            }
+          }
+          showToast('☁️ Google 雲端連線成功！');
+        }
+      } catch (err) {
+        gasRuntime.connected = false;
+        gasRuntime.syncState = 'error';
+        updateCloudStatusUI();
+        if (!silent) showToast('連線失敗：' + (err.message || '請確認網址與密碼'));
+      }
+    }
+
+    function disconnectGasCloud() {
+      clearTimeout(gasRuntime.autoSyncTimer);
+      gasRuntime.connected = false;
+      gasRuntime.syncState = 'idle';
+      updateCloudStatusUI();
+      showToast('已中斷雲端連線');
+    }
+
+    async function manualGasUpload() {
+      readInputsIntoGasCfg();
+      if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
+      clearTimeout(gasRuntime.autoSyncTimer);
+      gasRuntime.syncState = 'syncing';
       updateCloudStatusUI();
       try {
-        const file = await findCloudDbFile();
-        if (!file) {
-          gdriveAuth.syncState = 'idle';
-          updateCloudStatusUI();
-          return showToast(`雲端找不到 ${GDRIVE_DB_FILENAME}`);
-        }
-        const cloudData = await downloadCloudDbData(file.id);
-        const cloudTimeStr = cloudData.updatedAt
-          ? formatDateTime(cloudData.updatedAt)
-          : (file.modifiedTime ? formatDateTime(new Date(file.modifiedTime).getTime()) : '未知');
+        await gasPostAction('save', state);
+        gasRuntime.connected = true;
+        gasRuntime.syncState = 'synced';
+        updateCloudStatusUI();
+        showToast('☁️ 已上傳覆蓋雲端資料庫');
+      } catch (err) {
+        gasRuntime.syncState = 'error';
+        updateCloudStatusUI();
+        showToast(err.message || '上傳失敗');
+      }
+    }
 
-        if (!confirm(`確定要從 Google Drive 下載並覆蓋目前本機資料嗎？\n\n雲端資料包含 ${cloudData.counters.length} 個計數器\n更新時間：${cloudTimeStr}`)) {
-          gdriveAuth.syncState = 'synced';
+    async function manualGasDownload() {
+      readInputsIntoGasCfg();
+      if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
+      gasRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+      try {
+        const res = await gasGetState();
+        gasRuntime.connected = true;
+        const cloudData = res.data;
+        if (!cloudData || !Array.isArray(cloudData.counters)) {
+          throw new Error('雲端資料格式不正確');
+        }
+        const timeStr = cloudData.updatedAt ? formatDateTime(cloudData.updatedAt) : '未知';
+        if (!confirm(`確定要從雲端下載並覆蓋目前本機資料嗎？\n\n雲端包含 ${cloudData.counters.length} 個計數器\n更新時間：${timeStr}`)) {
+          gasRuntime.syncState = 'synced';
           updateCloudStatusUI();
           return;
         }
         applyCloudState(cloudData);
-        gdriveAuth.syncState = 'synced';
+        gasRuntime.syncState = 'synced';
         updateCloudStatusUI();
         showToast('☁️ 已從雲端還原資料');
       } catch (err) {
-        gdriveAuth.syncState = 'error';
+        gasRuntime.syncState = 'error';
         updateCloudStatusUI();
         showToast(err.message || '下載失敗');
       }
     }
 
-    async function manualCloudMerge() {
-      if (!isGdriveConnected()) return showToast('請先登入 Google Drive');
-      gdriveAuth.syncState = 'syncing';
+    async function manualGasMerge() {
+      readInputsIntoGasCfg();
+      if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
+      gasRuntime.syncState = 'syncing';
       updateCloudStatusUI();
       try {
-        const file = await findCloudDbFile();
-        if (!file) {
-          await uploadCloudDbData(state);
-          gdriveAuth.syncState = 'synced';
-          updateCloudStatusUI();
-          return showToast('雲端無舊檔，已直接上傳本機資料');
-        }
-        const cloudData = await downloadCloudDbData(file.id);
+        const res = await gasGetState();
+        gasRuntime.connected = true;
+        const cloudData = res.data || { counters: [] };
         const cloudNewer = (cloudData.updatedAt || 0) > (state.updatedAt || 0);
 
         const mergedMap = new Map();
@@ -2328,7 +1944,6 @@
             });
             return;
           }
-          // 合併 logs 並依 id 去重
           const logMap = new Map();
           existing.logs.forEach(l => logMap.set(l.id, l));
           (c.logs || []).forEach(l => {
@@ -2338,8 +1953,6 @@
             }
           });
           const mergedLogs = Array.from(logMap.values()).sort((a, b) => b.timestamp - a.timestamp);
-
-          // 若兩邊各自有新增點擊，以合併後的總變動差或較新狀態為主
           const preferIncoming = isCloud && cloudNewer;
           mergedMap.set(c.id, {
             id: c.id,
@@ -2352,55 +1965,54 @@
         };
 
         state.counters.forEach(c => addCounter(c, false));
-        cloudData.counters.forEach(c => addCounter(c, true));
+        (cloudData.counters || []).forEach(c => addCounter(c, true));
 
         state.counters = Array.from(mergedMap.values());
         saveState({ skipCloudSync: true });
-        await uploadCloudDbData(state);
-        gdriveAuth.syncState = 'synced';
+        await gasPostAction('save', state);
+
+        gasRuntime.syncState = 'synced';
         render();
         if (singleCounterId) renderSingleMode();
         updateCloudStatusUI();
-        showToast('🔀 已智慧合併本機與雲端紀錄並同步');
+        showToast('🔀 已智慧合併並同步至雲端');
       } catch (err) {
-        gdriveAuth.syncState = 'error';
+        gasRuntime.syncState = 'error';
         updateCloudStatusUI();
         showToast(err.message || '合併失敗');
       }
     }
 
-    function scheduleAutoCloudSync(delayMs = 2000) {
-      if (!gdriveCfg.autoSync || !isGdriveConnected()) return;
-      clearTimeout(gdriveAuth.autoSyncTimer);
-      gdriveAuth.autoSyncTimer = setTimeout(async () => {
-        if (!gdriveCfg.autoSync || !isGdriveConnected()) return;
-        gdriveAuth.syncState = 'syncing';
+    function scheduleAutoGasSync(delayMs = 1500) {
+      if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured()) return;
+      clearTimeout(gasRuntime.autoSyncTimer);
+      gasRuntime.autoSyncTimer = setTimeout(async () => {
+        if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured()) return;
+        gasRuntime.syncState = 'syncing';
         updateCloudStatusUI();
         try {
-          await uploadCloudDbData(state);
-          gdriveAuth.syncState = 'synced';
+          await gasPostAction('save', state);
+          gasRuntime.syncState = 'synced';
         } catch (err) {
           console.warn('自動同步失敗:', err);
-          if (gdriveAuth.syncState !== 'expired') gdriveAuth.syncState = 'error';
+          gasRuntime.syncState = 'error';
         }
         updateCloudStatusUI();
       }, delayMs);
     }
 
-    /* ==================== Render Main Grid & Sync Controls ==================== */
+    /* ==================== Render & App Logic ==================== */
     function render() {
       applyTheme();
       updateCloudStatusUI();
       const grid = document.getElementById('counterGrid');
       grid.className = `counter-grid ${state.viewMode} ${isReorderMode ? 'reorder-active' : ''}`;
 
-      // Desktop toolbar sync
       document.getElementById('btnToggleView').textContent = state.viewMode === 'large' ? '🖼 大圖模式' : '📋 小圖模式';
       document.getElementById('btnToggleReorder').classList.toggle('active', isReorderMode);
       document.getElementById('btnToggleTTS').textContent = state.ttsEnabled ? '🔊 語音：開' : '🔇 語音：關';
       document.getElementById('btnToggleTTS').classList.toggle('active', state.ttsEnabled);
 
-      // Mobile bottom nav & sheet menu sync
       document.getElementById('navViewLabel').textContent = state.viewMode === 'large' ? '大圖' : '小圖';
       document.getElementById('navReorderBtn').classList.toggle('active', isReorderMode);
       document.getElementById('mobileViewBadge').textContent = state.viewMode === 'large' ? '大圖模式' : '小圖模式';
@@ -2466,7 +2078,6 @@
       if (isReorderMode) bindDragEvents();
     }
 
-    /* Tap Logic */
     function tapCounter(id, delta) {
       const c = state.counters.find(x => x.id === id);
       if (!c) return;
@@ -2487,8 +2098,7 @@
     function resetCounter(id) {
       const c = state.counters.find(x => x.id === id);
       if (!c) return;
-      const choice = confirm(`確定要重置「${c.name}」的計數嗎？\n\n按「確定」將計數歸零（歷史點擊時間紀錄仍會保留）。`);
-      if (!choice) return;
+      if (!confirm(`確定要重置「${c.name}」的計數嗎？\n\n按「確定」將計數歸零（歷史點擊時間紀錄仍會保留）。`)) return;
       c.count = 0;
       saveState();
       render();
@@ -2506,7 +2116,6 @@
       showToast('已刪除計數器');
     }
 
-    /* Reorder */
     function moveCounter(index, dir) {
       const target = index + dir;
       if (target < 0 || target >= state.counters.length) return;
@@ -2540,7 +2149,6 @@
       });
     }
 
-    /* Mobile Menu & Nav Actions */
     function toggleViewFromMenu() {
       state.viewMode = state.viewMode === 'large' ? 'small' : 'large';
       saveState();
@@ -2568,7 +2176,6 @@
       openModal('dataModal');
     }
 
-    /* Add / Edit Modal */
     function renderColorPalette() {
       const el = document.getElementById('colorPalette');
       el.innerHTML = COLORS.map(color => `
@@ -2638,7 +2245,6 @@
       closeModal('counterModal');
     });
 
-    /* History & Calendar Modal */
     function openHistoryModal(id) {
       const c = state.counters.find(x => x.id === id);
       if (!c) return;
@@ -2772,7 +2378,6 @@
       else renderCalendar();
     }
 
-    /* Calendar Mode */
     function changeMonth(offset) {
       calMonth += offset;
       if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -2860,13 +2465,8 @@
       `;
     }
 
-    /* Mini Calculator with Parentheses Precedence */
     function evaluateExpression(expr) {
-      const clean = expr
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/−/g, '-')
-        .replace(/\s+/g, '');
+      const clean = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
       if (!clean) return null;
 
       const tokens = [];
@@ -2947,9 +2547,7 @@
           consume();
           const val = parseExpr();
           const closing = peek();
-          if (!closing || closing.type !== 'op' || closing.value !== ')') {
-            throw new Error('缺少右括號 )');
-          }
+          if (!closing || closing.type !== 'op' || closing.value !== ')') throw new Error('缺少右括號 )');
           consume();
           return val;
         }
@@ -3090,9 +2688,7 @@
       try {
         const val = getCalcCurrentValue();
         if (val === null) return showToast('目前沒有可複製的數值');
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(String(val));
-        }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(String(val));
         showToast(`已複製結果：${val}`);
       } catch (err) {
         showToast(err.message || '請先完成有效算式');
@@ -3127,7 +2723,6 @@
       }
     }
 
-    /* Single Fullscreen Mode */
     function enterSingleMode(id) {
       singleCounterId = id;
       renderSingleMode();
@@ -3169,7 +2764,6 @@
 
     document.getElementById('singleTapArea').addEventListener('click', () => tapFromSingle(1));
 
-    /* Export / Import */
     function downloadFile(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
@@ -3246,7 +2840,6 @@
       reader.readAsText(file);
     });
 
-    /* Modal Helpers */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -3266,11 +2859,10 @@
       });
     });
 
-    /* Toolbar Events */
     document.getElementById('btnAddCounter').addEventListener('click', openAddCounterModal);
     document.getElementById('btnDataMenu').addEventListener('click', () => openModal('dataModal'));
     document.getElementById('btnOpenCalc').addEventListener('click', openCalcModal);
-    document.getElementById('btnCloudSync').addEventListener('click', openGdriveModal);
+    document.getElementById('btnCloudSync').addEventListener('click', openGasModal);
 
     document.getElementById('btnToggleTheme').addEventListener('click', () => {
       state.darkMode = !state.darkMode;
@@ -3298,7 +2890,6 @@
       if (state.ttsEnabled) speakText('語音播報已開啟');
     });
 
-    /* Keyboard Shortcuts (Calculator, Modals & Single Mode) */
     document.addEventListener('keydown', e => {
       const topModal = getTopOpenModal();
       const anyModalOpen = Boolean(topModal);
@@ -3359,8 +2950,14 @@
       checkAndroidDesktopMode();
       fitCalcModal();
     });
+
     checkAndroidDesktopMode();
     render();
+
+    // 若已設定過 GAS URL，開啟頁面時在背景自動連線檢查狀態
+    if (isGasConfigured()) {
+      connectGasCloud(true);
+    }
   </script>
 </body>
 </html>
