@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" id="metaThemeColor" content="#ffffff" />
-  <title>點擊計數管理器 (Tap Counter Manager)</title>
+  <title>Tap counter</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -178,7 +178,7 @@
 
     .container {
       max-width: 1100px;
-      margin: 16px auto;
+      margin: 14px auto;
       padding: 0 14px;
     }
 
@@ -193,22 +193,22 @@
 
     .counter-grid.large {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+      gap: 12px;
     }
 
     .counter-grid.small {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card {
       background: var(--surface);
-      border-radius: var(--radius);
+      border-radius: 14px;
       box-shadow: var(--shadow);
       overflow: hidden;
-      border-top: 6px solid var(--accent, #3b82f6);
+      border-top: 5px solid var(--accent, #3b82f6);
       display: flex;
       flex-direction: column;
       transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
@@ -220,18 +220,18 @@
     }
 
     .card-body {
-      padding: 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
       flex: 1;
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
     .card-title-wrap {
@@ -240,38 +240,39 @@
     }
 
     .card-title {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       margin: 0;
       word-break: break-word;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .card-note {
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
     .card-actions-mini {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
+      align-items: center;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      font-size: 1.1rem;
+      font-size: 1rem;
     }
 
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
@@ -281,15 +282,15 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.86rem;
+      gap: 6px;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .stat-pill {
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -298,28 +299,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface-alt);
-      padding: 10px;
-      border-radius: 14px;
+      padding: 6px 8px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
 
     .count-number {
-      font-size: 2.65rem;
+      font-size: 2.2rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent, #3b82f6);
       text-align: center;
       flex: 1;
       user-select: none;
-      min-width: 64px;
+      min-width: 56px;
+      line-height: 1.1;
     }
 
     .tap-btn {
-      height: 60px;
-      border-radius: 14px;
-      font-size: 1.7rem;
+      height: 48px;
+      border-radius: 12px;
+      font-size: 1.5rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -331,41 +333,27 @@
     .tap-btn:active { transform: scale(0.92); }
 
     .tap-btn.plus {
-      width: 96px;
+      width: 82px;
       background: var(--accent, #3b82f6);
       color: #fff;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
 
     .tap-btn.minus {
-      width: 58px;
+      width: 52px;
       background: var(--btn-bg);
       color: var(--text);
     }
 
-    .card-footer {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr auto;
-      gap: 8px;
-      padding: 10px 14px 12px 14px;
-      background: var(--surface-footer);
-      border-top: 1px solid var(--border);
-    }
-
-    .card-footer .btn {
-      min-height: 42px;
-      padding: 6px 10px;
-      font-size: 0.9rem;
-    }
-
+    /* Small View Layout Override */
     .counter-grid.small .card {
       border-top: none;
-      border-left: 6px solid var(--accent, #3b82f6);
+      border-left: 5px solid var(--accent, #3b82f6);
     }
 
     .counter-grid.small .card-body {
-      padding: 12px 14px;
-      gap: 10px;
+      padding: 10px 12px;
+      gap: 7px;
     }
 
     .counter-grid.small .stats-row {
@@ -373,27 +361,23 @@
     }
 
     .counter-grid.small .count-display-box {
-      padding: 4px;
-      gap: 8px;
+      padding: 5px 6px;
+      gap: 6px;
     }
 
     .counter-grid.small .count-number {
       font-size: 1.75rem;
-      min-width: 52px;
+      min-width: 48px;
     }
 
     .counter-grid.small .tap-btn {
-      height: 48px;
-      border-radius: 12px;
+      height: 44px;
+      border-radius: 10px;
       font-size: 1.35rem;
     }
 
     .counter-grid.small .tap-btn.minus { width: 48px; }
-    .counter-grid.small .tap-btn.plus { width: 68px; }
-
-    .counter-grid.small .card-footer {
-      padding: 8px 14px;
-    }
+    .counter-grid.small .tap-btn.plus { width: 72px; }
 
     .fab {
       position: fixed;
@@ -1000,7 +984,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .reorder-controls { display: none; gap: 6px; }
+    .reorder-controls { display: none; gap: 5px; }
     .reorder-active .reorder-controls { display: inline-flex; }
     .reorder-active .card { cursor: grab; }
 
@@ -1010,13 +994,13 @@
       body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
       .app-header { padding: calc(12px + env(safe-area-inset-top)) 14px 12px 14px; }
       .app-title { font-size: 1.2rem; }
-      .container { margin: 12px auto; padding: 0 12px; }
-      .card-title { font-size: 1.22rem; }
-      .card-note { font-size: 0.96rem; }
-      .count-number { font-size: 2.9rem; }
-      .tap-btn { height: 62px; }
-      .tap-btn.minus { width: 64px; }
-      .tap-btn.plus { width: 112px; }
+      .container { margin: 10px auto; padding: 0 10px; }
+      .card-title { font-size: 1.15rem; }
+      .card-note { font-size: 0.88rem; }
+      .count-number { font-size: 2.3rem; }
+      .tap-btn { height: 50px; }
+      .tap-btn.minus { width: 54px; }
+      .tap-btn.plus { width: 92px; }
 
       .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal, .modal.wide, .modal.calc-modal {
@@ -1056,7 +1040,7 @@
   <header class="app-header">
     <div class="app-title">
       <span>🔢</span>
-      <span>點擊計數管理器</span>
+      <span>Tap counter</span>
     </div>
     <div class="toolbar">
       <button class="btn" id="btnToggleTheme" title="切換深色 / 淺色模式">🌙 深色</button>
@@ -1214,7 +1198,7 @@
     </div>
   </div>
 
-  <!-- 新增 / 編輯計數器 Modal -->
+  <!-- 新增 / 編輯計數器 Modal（編輯模式含刪除按鈕） -->
   <div class="modal-backdrop" id="counterModal">
     <div class="modal">
       <div class="modal-header">
@@ -1241,6 +1225,7 @@
         </div>
       </div>
       <div class="modal-footer">
+        <button class="btn btn-danger" id="btnDeleteCounterInModal" style="display:none; margin-right:auto;">🗑 刪除</button>
         <button class="btn" onclick="closeModal('counterModal')">取消</button>
         <button class="btn btn-primary" id="btnSaveCounter">儲存</button>
       </div>
@@ -1435,10 +1420,10 @@
     let gasCfg = loadGasCfg();
     let gasRuntime = {
       connected: false,
-      adminVerified: false, // 必須由後端 verifyKey / save 成功驗證才為 true
-      authError: false,     // 密碼驗證失敗時為 true
-      syncState: 'idle',    // idle | syncing | synced | error
-      backend: '',          // drive_json | google_sheets
+      adminVerified: false,
+      authError: false,
+      syncState: 'idle',
+      backend: '',
       fileName: '',
       sheetUrl: '',
       cloudModifiedTime: null,
@@ -1917,7 +1902,6 @@
         const res = await gasGetState();
         gasRuntime.connected = true;
 
-        // 若有填管理密碼，同步向後端 verifyKey 驗證密碼是否正確
         if (hasAdminKey()) {
           try {
             await gasPostAction('verifyKey', null);
@@ -2047,7 +2031,6 @@
       gasRuntime.syncState = 'syncing';
       updateCloudStatusUI();
       try {
-        // 先驗證管理密碼，避免密碼錯誤卻修改本機合併狀態
         await gasPostAction('verifyKey', null);
 
         const res = await gasGetState();
@@ -2170,8 +2153,9 @@
                     <button class="icon-btn" onclick="moveCounter(${idx}, -1)" title="上移" ${idx === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
                     <button class="icon-btn" onclick="moveCounter(${idx}, 1)" title="下移" ${idx === state.counters.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
                   </span>
+                  <button class="icon-btn" onclick="openHistoryModal('${c.id}')" title="紀錄 / 月曆">📅</button>
                   <button class="icon-btn" onclick="enterSingleMode('${c.id}')" title="單一全螢幕模式">⛶</button>
-                  <button class="icon-btn" onclick="openEditCounterModal('${c.id}')" title="編輯設定與顏色">✎</button>
+                  <button class="icon-btn" onclick="openEditCounterModal('${c.id}')" title="編輯與刪除">✎</button>
                 </div>
               </div>
 
@@ -2186,12 +2170,6 @@
                 <div class="count-number">${c.count}</div>
                 <button class="tap-btn plus" onclick="tapCounter('${c.id}', 1)" title="+1">＋</button>
               </div>
-            </div>
-
-            <div class="card-footer">
-              <button class="btn" onclick="openHistoryModal('${c.id}')">📅 紀錄 / 月曆</button>
-              <button class="btn" onclick="resetCounter('${c.id}')">↺ 歸零</button>
-              <button class="btn btn-danger" onclick="deleteCounter('${c.id}')" title="刪除">🗑</button>
             </div>
           </div>
         `;
@@ -2230,12 +2208,13 @@
 
     function deleteCounter(id) {
       const c = state.counters.find(x => x.id === id);
-      if (!c) return;
-      if (!confirm(`確定要刪除「${c.name}」及其所有歷史紀錄嗎？此動作無法復原。`)) return;
+      if (!c) return false;
+      if (!confirm(`確定要刪除「${c.name}」及其所有歷史紀錄嗎？此動作無法復原。`)) return false;
       state.counters = state.counters.filter(x => x.id !== id);
       saveState();
       render();
       showToast('已刪除計數器');
+      return true;
     }
 
     function moveCounter(index, dir) {
@@ -2318,6 +2297,7 @@
       document.getElementById('counterName').value = '';
       document.getElementById('counterNote').value = '';
       document.getElementById('counterInitialCount').value = '0';
+      document.getElementById('btnDeleteCounterInModal').style.display = 'none';
       selectedColor = COLORS[state.counters.length % COLORS.length];
       renderColorPalette();
       openModal('counterModal');
@@ -2331,10 +2311,18 @@
       document.getElementById('counterName').value = c.name;
       document.getElementById('counterNote').value = c.note || '';
       document.getElementById('counterInitialCount').value = c.count;
+      document.getElementById('btnDeleteCounterInModal').style.display = 'inline-flex';
       selectedColor = c.color || COLORS[0];
       renderColorPalette();
       openModal('counterModal');
     }
+
+    document.getElementById('btnDeleteCounterInModal').addEventListener('click', () => {
+      const id = document.getElementById('editCounterId').value;
+      if (id && deleteCounter(id)) {
+        closeModal('counterModal');
+      }
+    });
 
     document.getElementById('btnSaveCounter').addEventListener('click', () => {
       const id = document.getElementById('editCounterId').value;
@@ -2929,7 +2917,7 @@
     }
 
     function exportAllCSV() {
-      downloadFile(`點擊計數管理器_全部紀錄_${formatDateKey(Date.now())}.csv`, buildCSV(state.counters), 'text/csv;charset=utf-8;');
+      downloadFile(`Tap_counter_全部紀錄_${formatDateKey(Date.now())}.csv`, buildCSV(state.counters), 'text/csv;charset=utf-8;');
       showToast('已匯出全部 CSV');
     }
 
@@ -3076,7 +3064,6 @@
     checkAndroidDesktopMode();
     render();
 
-    // 若已設定過 GAS URL，開啟頁面時自動連線並同步最新雲端資料
     if (isGasConfigured()) {
       connectGasCloud(true);
     }
