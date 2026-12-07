@@ -399,6 +399,41 @@
     .fab:hover { background: var(--primary-hover); }
     .fab:active { transform: scale(0.95); }
 
+    /* 返回最上層浮動圖標 */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 90px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .back-to-top:active {
+      transform: scale(0.92);
+    }
+
     .mobile-bottom-nav {
       display: none;
       position: fixed;
@@ -1074,6 +1109,10 @@
     @media (max-width: 820px), (hover: none) and (pointer: coarse) {
       .desktop-toolbar, .fab { display: none !important; }
       .mobile-bottom-nav { display: grid; }
+      .back-to-top {
+        right: 14px;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+      }
       body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
       .app-header { padding: calc(9px + env(safe-area-inset-top)) 14px 9px 14px; }
       .app-title { font-size: 0.95rem; gap: 6px; }
@@ -1200,6 +1239,12 @@
   </main>
 
   <button class="fab" id="btnAddCounter">＋ 新增計數器</button>
+
+  <button class="back-to-top" id="btnBackToTop" title="返回最上層" aria-label="返回最上層">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
 
   <nav class="mobile-bottom-nav" aria-label="手機操作選單">
     <button class="nav-item primary" onclick="openAddCounterModal()">
@@ -3059,6 +3104,13 @@
       return '\uFEFF' + rows.join('\r\n');
     }
 
+    function exportSingleCSV() {
+      const c = state.counters.find(x => x.id === currentHistoryCounterId);
+      if (!c) return;
+      downloadFile(`${c.name}_紀錄.csv`, buildCSV([c]), 'text/csv;charset=utf-8;');
+      showToast('已匯出 CSV 檔案');
+    }
+
     function exportAllCSV() {
       downloadFile(`Tap_counter_全部紀錄_${formatDateKey(Date.now())}.csv`, buildCSV(state.counters), 'text/csv;charset=utf-8;');
       showToast('已匯出全部 CSV');
@@ -3116,6 +3168,18 @@
     document.getElementById('btnDataMenu').addEventListener('click', () => openModal('dataModal'));
     document.getElementById('btnOpenCalc').addEventListener('click', openCalcModal);
     document.getElementById('btnCloudSync').addEventListener('click', openGasModal);
+
+    /* 返回最上層浮動圖標 */
+    const btnBackToTop = document.getElementById('btnBackToTop');
+    function updateBackToTopVisibility() {
+      if (!btnBackToTop) return;
+      btnBackToTop.classList.toggle('visible', window.scrollY > 180);
+    }
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    btnBackToTop.addEventListener('click', () => {
+      hapticFeedback();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     document.getElementById('btnToggleTheme').addEventListener('click', () => {
       state.darkMode = !state.darkMode;
@@ -3205,6 +3269,7 @@
     });
 
     checkAndroidDesktopMode();
+    updateBackToTopVisibility();
     render();
 
     if (isGasConfigured()) {
