@@ -1,3 +1,6 @@
+更新版程式碼 (`tap.html`)
+
+```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -200,7 +203,7 @@
     .counter-grid.small {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .card {
@@ -362,15 +365,31 @@
       color: var(--text);
     }
 
-    /* Small View Layout Override */
+    /* Small View Layout Override（黃框高度縮小20%、綠框高度縮小10%且內部物件等比縮小） */
     .counter-grid.small .card {
       border-top: none;
       border-left: 5px solid var(--accent, #3b82f6);
     }
 
     .counter-grid.small .card-body {
-      padding: 10px 12px;
-      gap: 7px;
+      padding: 7px 12px 8px 12px;
+      gap: 5px;
+    }
+
+    .counter-grid.small .card-top {
+      gap: 4px 8px;
+    }
+
+    .counter-grid.small .card-title {
+      font-size: 1.12rem;
+      line-height: 1.25;
+    }
+
+    .counter-grid.small .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 0.85rem;
     }
 
     .counter-grid.small .card-meta-row {
@@ -378,23 +397,24 @@
     }
 
     .counter-grid.small .count-display-box {
-      padding: 5px 6px;
-      gap: 6px;
+      padding: 4px 6px;
+      gap: 5px;
+      border-radius: 11px;
     }
 
     .counter-grid.small .count-number {
-      font-size: 1.75rem;
-      min-width: 48px;
+      font-size: 1.58rem;
+      min-width: 44px;
     }
 
     .counter-grid.small .tap-btn {
-      height: 44px;
-      border-radius: 10px;
-      font-size: 1.35rem;
+      height: 40px;
+      border-radius: 9px;
+      font-size: 1.22rem;
     }
 
-    .counter-grid.small .tap-btn.minus { width: 48px; }
-    .counter-grid.small .tap-btn.plus { width: 72px; }
+    .counter-grid.small .tap-btn.minus { width: 43px; }
+    .counter-grid.small .tap-btn.plus { width: 65px; }
 
     .fab {
       position: fixed;
