@@ -293,7 +293,7 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48);
     }
 
-    /* 關閉鈕（電腦版位於小卡右下角，尺寸放大 15%） */
+    /* 關閉鈕（電腦版位於小卡右下角） */
     .viewer-close-corner {
       position: absolute;
       bottom: 10px;
@@ -713,11 +713,14 @@
         width: min(88vw, 100%, calc(66dvh * 55 / 85));
         margin: 0 auto;
       }
-      /* 手機版關閉鈕維持在左下角 */
+      /* 手機版關閉鈕維持在左下角，再放大 10% */
       .viewer-close-corner {
         bottom: 10px;
         left: 10px;
         right: auto;
+        width: 43px;
+        height: 43px;
+        font-size: 1.58rem;
       }
       .viewer-right {
         padding: 10px 14px 14px;
@@ -763,7 +766,10 @@
       </div>
 
       <div class="header-actions">
-        <button class="btn-add-ig" id="openAddBtn">＋POCA</button>
+        <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudStatusText">Off</span>
+        </button>
 
         <div class="size-switcher" id="sizeSwitcher" title="調整小卡顯示大小">
           <button class="size-btn" data-size="S">S 小</button>
@@ -773,10 +779,7 @@
 
         <button class="fav-filter-btn" id="favFilterBtn" title="只看最愛小卡">💖</button>
 
-        <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
-          <span class="cloud-dot" id="cloudDot"></span>
-          <span id="cloudStatusText">Off</span>
-        </button>
+        <button class="btn-add-ig" id="openAddBtn">＋POCA</button>
       </div>
 
       <div class="theme-picker" title="切換網頁底色">
