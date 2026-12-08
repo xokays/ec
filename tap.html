@@ -1226,7 +1226,7 @@
       <div class="toolbar desktop-toolbar">
         <button class="btn" id="btnCloudSync" title="Google Apps Script 雲端資料庫">☁️ 雲端</button>
         <button class="btn" id="btnOpenCalc" title="開啟小計算機 (支援括號優先運算)">🧮 計算機</button>
-        <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">🖼 大圖模式</button>
+        <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">📋 小圖模式</button>
         <button class="btn" id="btnToggleReorder" title="調整計數器順序">↕️ 排序</button>
         <button class="btn" id="btnToggleTTS" title="點擊語音播報">🔇 語音：關</button>
         <button class="btn" id="btnDataMenu" title="匯出 CSV 或 JSON 備份">💾 匯出/備份</button>
@@ -1235,7 +1235,7 @@
   </header>
 
   <main class="container">
-    <div id="counterGrid" class="counter-grid large"></div>
+    <div id="counterGrid" class="counter-grid small"></div>
   </main>
 
   <button class="fab" id="btnAddCounter">＋ 新增計數器</button>
@@ -1257,7 +1257,7 @@
     </button>
     <button class="nav-item" id="navViewBtn" onclick="toggleViewFromMenu()">
       <span class="nav-icon">🖼</span>
-      <span id="navViewLabel">大圖</span>
+      <span id="navViewLabel">小圖</span>
     </button>
     <button class="nav-item" id="navReorderBtn" onclick="toggleReorderFromMobile()">
       <span class="nav-icon">↕️</span>
@@ -1288,7 +1288,7 @@
           </button>
           <button class="sheet-item" onclick="toggleViewFromMenu(); closeModal('mobileMenuModal');">
             <span>🖼 切換顯示模式</span>
-            <span class="sheet-badge" id="mobileViewBadge">大圖模式</span>
+            <span class="sheet-badge" id="mobileViewBadge">小圖模式</span>
           </button>
           <button class="sheet-item" onclick="openDataFromMenu()">
             <span>💾 匯出 CSV / JSON 備份還原</span>
@@ -1635,6 +1635,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.counters)) {
+            if (!parsed.viewMode) parsed.viewMode = 'small';
             if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = prefersDark;
             if (typeof parsed.updatedAt !== 'number') parsed.updatedAt = 0;
             return parsed;
@@ -1642,7 +1643,7 @@
         }
       } catch (e) { console.error(e); }
       return {
-        viewMode: 'large',
+        viewMode: 'small',
         ttsEnabled: false,
         darkMode: prefersDark,
         updatedAt: 0,
