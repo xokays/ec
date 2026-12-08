@@ -112,7 +112,7 @@
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; order: 1; }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px;
       background: var(--ig-gradient);
@@ -128,7 +128,14 @@
       display: block; font-size: 0.68rem; color: var(--text-sub); font-weight: 600; margin-top: -2px;
     }
 
-    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-actions {
+      order: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
 
     .cloud-badge {
       background: var(--bg-soft);
@@ -143,6 +150,7 @@
       align-items: center;
       gap: 5px;
       transition: transform 0.15s;
+      white-space: nowrap;
     }
     .cloud-badge:hover { transform: scale(1.03); }
     .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; }
@@ -152,9 +160,11 @@
     @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
 
     .theme-picker {
+      order: 3;
       display: flex; align-items: center; gap: 6px;
       background: var(--bg-soft); padding: 5px 9px; border-radius: 99px;
       border: 1px solid var(--border-light);
+      flex-shrink: 0;
     }
     .theme-dot {
       width: 18px; height: 18px; border-radius: 50%;
@@ -169,8 +179,8 @@
 
     .btn-add-ig {
       background: var(--ig-gradient); color: white; border: none;
-      padding: 8px 15px; border-radius: 99px; font-weight: 700; font-size: 0.84rem;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 14px; border-radius: 99px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
       box-shadow: 0 4px 14px rgba(221, 42, 123, 0.3); white-space: nowrap;
     }
     .btn-add-ig:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -179,18 +189,18 @@
       background: var(--bg-soft);
       border: 1px solid var(--border-light);
       color: var(--text-main);
-      padding: 7px 13px;
+      padding: 5px 10px;
       border-radius: 99px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.2;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
       white-space: nowrap;
       transition: all 0.15s;
     }
-    .fav-filter-btn:hover { transform: scale(1.03); }
+    .fav-filter-btn:hover { transform: scale(1.06); }
     .fav-filter-btn.active {
       background: var(--kpop-pink);
       color: #FFFFFF;
@@ -216,8 +226,8 @@
     }
     .pill-btn.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
 
-    .size-switcher { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 99px; padding: 2px; gap: 2px; }
-    .size-btn { border: none; background: transparent; color: var(--text-sub); font-size: 0.75rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+    .size-switcher { display: inline-flex; background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 99px; padding: 2px; gap: 2px; white-space: nowrap; }
+    .size-btn { border: none; background: transparent; color: var(--text-sub); font-size: 0.74rem; font-weight: 800; padding: 5px 9px; border-radius: 99px; cursor: pointer; }
     .size-btn.active { background: var(--text-main); color: var(--bg-card); }
 
     .binder-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
@@ -408,7 +418,7 @@
     .detail-tags { display: flex; flex-wrap: wrap; gap: 7px; }
     .detail-tag { background: var(--bg-soft); color: var(--text-main); padding: 5px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; }
 
-    /* 追星筆記區塊（支援檢視／編輯切換） */
+    /* 圖卡筆記區塊（支援檢視／編輯切換） */
     .detail-note-box {
       background: var(--bg-soft);
       border: 1px solid var(--border-light);
@@ -545,8 +555,22 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* ========= 手機版優化 (< 768px)：直向單欄、小卡約 88% 寬度並左右置中 ========= */
+    /* ========= 手機版優化 (< 768px) ========= */
     @media (max-width: 767px) {
+      .header-inner { padding: 10px 12px; gap: 8px; }
+      .brand-text span { display: none; }
+      .theme-picker { order: 2; margin-left: auto; }
+      .header-actions {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        gap: 6px;
+      }
+      .btn-add-ig { padding: 6px 11px; font-size: 0.78rem; }
+      .size-btn { padding: 4px 7px; font-size: 0.72rem; }
+      .fav-filter-btn { padding: 5px 9px; font-size: 0.85rem; margin-left: auto; }
+      .cloud-badge { padding: 6px 10px; font-size: 0.74rem; }
+
       .modal-overlay { padding: 6px; }
       .ig-modal-card {
         max-width: 480px;
@@ -579,8 +603,6 @@
     }
 
     @media (max-width: 600px) {
-      .header-inner { padding: 10px 12px; }
-      .brand-text span { display: none; }
       main { padding: 12px 12px 30px; }
       [data-size="S"] .binder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       [data-size="M"] .binder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -605,22 +627,29 @@
         </div>
       </div>
 
-      <div class="header-right">
-        <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
-          <span class="cloud-dot" id="cloudDot"></span>
-          <span id="cloudStatusText">offline</span>
-        </button>
+      <div class="header-actions">
+        <button class="btn-add-ig" id="openAddBtn">＋POCA</button>
 
-        <div class="theme-picker" title="切換網頁底色">
-          <button class="theme-dot" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
-          <button class="theme-dot active" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
-          <button class="theme-dot" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
-          <button class="theme-dot" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
-          <button class="theme-dot" data-theme="sky" style="background:#BAE6FD;" title="冰川蘇打藍"></button>
+        <div class="size-switcher" id="sizeSwitcher" title="調整小卡顯示大小">
+          <button class="size-btn" data-size="S">S 小</button>
+          <button class="size-btn active" data-size="M">M 中</button>
+          <button class="size-btn" data-size="L">L 大</button>
         </div>
 
-        <button class="btn-add-ig" id="openAddBtn">＋POCA</button>
-        <button class="fav-filter-btn" id="favFilterBtn" title="只看最愛小卡">💖 最愛</button>
+        <button class="fav-filter-btn" id="favFilterBtn" title="只看最愛小卡">💖</button>
+
+        <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudStatusText">Off</span>
+        </button>
+      </div>
+
+      <div class="theme-picker" title="切換網頁底色">
+        <button class="theme-dot" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
+        <button class="theme-dot active" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
+        <button class="theme-dot" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
+        <button class="theme-dot" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
+        <button class="theme-dot" data-theme="sky" style="background:#BAE6FD;" title="冰川蘇打藍"></button>
       </div>
     </div>
   </header>
@@ -631,13 +660,7 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="搜尋偶像、專輯、通路或筆記...">
-      </div>
-
-      <div class="size-switcher" id="sizeSwitcher" title="調整小卡顯示大小">
-        <button class="size-btn" data-size="S">S 小</button>
-        <button class="size-btn active" data-size="M">M 中</button>
-        <button class="size-btn" data-size="L">L 大</button>
+        <input type="text" id="searchInput" placeholder="搜尋圖卡名稱、日期/時間、背面記事或筆記...">
       </div>
     </section>
 
@@ -674,15 +697,15 @@
                 <div class="back-autograph" id="backSign">Idol</div>
               </div>
               <div class="back-info-list">
-                <span id="backAlbum">Album</span>
-                <span id="backStore">Store</span>
+                <span id="backAlbum">Date</span>
+                <span id="backStore">Back Note</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 右側（手機下方）：卡套選單、標籤、可編輯追星筆記與操作鈕 -->
+      <!-- 右側（手機下方）：卡套選單、標籤、可編輯圖卡筆記與操作鈕 -->
       <div class="viewer-right">
         <div class="viewer-right-top">
           <div class="deco-row">
@@ -694,18 +717,18 @@
           </div>
 
           <div class="detail-tags">
-            <span class="detail-tag" id="tagAlbum">專輯</span>
-            <span class="detail-tag" id="tagStore">通路</span>
+            <span class="detail-tag" id="tagAlbum">日期/時間</span>
+            <span class="detail-tag" id="tagStore">背面記事</span>
           </div>
 
           <div class="detail-note-box">
             <div class="note-box-head">
-              <span class="note-box-title">📝 追星筆記</span>
+              <span class="note-box-title">📝 圖卡筆記</span>
               <button type="button" class="btn-edit-note" id="editNoteBtn">✏️ 編輯</button>
             </div>
             <div class="note-display-text" id="viewerNote"></div>
             <div class="note-edit-area" id="noteEditArea">
-              <textarea id="editNoteInput" rows="3" placeholder="寫下小卡故事、入手心得或備註..."></textarea>
+              <textarea id="editNoteInput" rows="3" placeholder="紀錄小卡心情故事...."></textarea>
               <div class="note-edit-actions">
                 <button type="button" class="btn-note-cancel" id="cancelNoteBtn">取消</button>
                 <button type="button" class="btn-note-save" id="saveNoteBtn">💾 儲存</button>
@@ -733,20 +756,19 @@
       <form id="addCardForm">
         <div class="add-form-body">
           <div class="f-group">
-            <label>偶像 / 成員名稱</label>
-            <input type="text" id="inpIdol" placeholder="例：Minji / 張員瑛（選填）">
+            <label>圖卡名稱</label>
+            <input type="text" id="inpIdol">
           </div>
           <div class="f-group">
-            <label>專輯 / 活動名稱</label>
-            <input type="text" id="inpAlbum" placeholder="例：Get Up / Supernova（選填）">
+            <label>日期/時間</label>
+            <input type="text" id="inpAlbum">
           </div>
           <div class="f-group full">
-            <label>通路 / 版本備註</label>
-            <input type="text" id="inpStore" placeholder="例：Weverse 特典">
+            <label>背面記事</label>
+            <input type="text" id="inpStore">
           </div>
 
           <div class="f-group full">
-            <label>小卡圖片（上傳會自動壓縮並存進 Google 雲端硬碟）</label>
             <div class="upload-preview-row">
               <div class="upload-thumb" id="uploadThumb">預覽</div>
               <div class="upload-inputs">
@@ -757,8 +779,8 @@
           </div>
 
           <div class="f-group full">
-            <label>追星筆記</label>
-            <textarea id="inpNote" rows="2" placeholder="記錄小卡故事或入手心得..."></textarea>
+            <label>圖卡筆記</label>
+            <textarea id="inpNote" rows="2" placeholder="紀錄小卡心情故事...."></textarea>
           </div>
         </div>
         <div class="add-form-foot">
@@ -912,26 +934,26 @@
     async function fetchFromCloud() {
       const url = getGasUrl();
       if (!url) {
-        setCloudState("", "offline");
+        setCloudState("", "Off");
         const local = localStorage.getItem(LOCAL_CARDS_KEY);
         pocas = local ? JSON.parse(local) : [...DEMO_POCAS];
         renderBinder();
         return;
       }
-      setCloudState("syncing", "同步中...");
+      setCloudState("syncing", "Sync");
       try {
         const res = await fetch(`${url}?action=list&_t=${Date.now()}`);
         const data = await res.json();
         if (data.ok) {
           pocas = data.cards || [];
           localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
-          setCloudState("online", "online");
+          setCloudState("online", "On");
           renderBinder();
         } else {
           throw new Error(data.error || "讀取失敗");
         }
       } catch (err) {
-        setCloudState("", "offline");
+        setCloudState("", "Off");
         const local = localStorage.getItem(LOCAL_CARDS_KEY);
         pocas = local ? JSON.parse(local) : [...DEMO_POCAS];
         renderBinder();
@@ -956,7 +978,7 @@
       const pin = await ensurePin();
       if (!pin) throw new Error("已取消輸入密碼");
 
-      setCloudState("syncing", "上傳中...");
+      setCloudState("syncing", "Sync");
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -967,10 +989,10 @@
         if (data.error && data.error.includes("密碼")) {
           localStorage.removeItem(PIN_KEY);
         }
-        setCloudState("online", "online");
+        setCloudState("online", "On");
         throw new Error(data.error || "雲端寫入失敗");
       }
-      setCloudState("online", "online");
+      setCloudState("online", "On");
       return data;
     }
 
@@ -1013,13 +1035,15 @@
         binderGrid.innerHTML = `
           <div class="empty-binder">
             <h3 style="margin-bottom:6px;">${filterFavOnly ? '還沒有加入最愛的小卡 💖' : '卡冊目前是空的 ✨'}</h3>
-            <p style="color:var(--text-sub); font-size:0.88rem; margin-bottom:14px;">點擊右上角「＋POCA」，或點「雲端設定」寫入範例卡！</p>
+            <p style="color:var(--text-sub); font-size:0.88rem; margin-bottom:14px;">點擊上方「＋POCA」，或點「Off / On」寫入範例卡！</p>
             <button class="pill-btn" onclick="resetFilters()">顯示全部</button>
           </div>`;
         return;
       }
 
-      binderGrid.innerHTML = list.map(p => `
+      binderGrid.innerHTML = list.map(p => {
+        const subText = [p.album, p.store].filter(Boolean).join(" · ");
+        return `
         <article class="poca-item" onclick="openViewer('${p.id}')">
           <div class="poca-frame">
             <div class="poca-badges-top">
@@ -1032,10 +1056,11 @@
             <div class="poca-caption-top">
               <span class="poca-idol">${p.idol}</span>
             </div>
-            <div class="poca-album">${p.album}${p.store ? ' · ' + p.store : ''}</div>
+            ${subText ? `<div class="poca-album">${subText}</div>` : ''}
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     window.resetFilters = function() {
@@ -1082,7 +1107,7 @@
       await syncCardUpdate(id, { favorite: nextFav });
     };
 
-    // ========= 賞卡 Modal & 編輯追星筆記 =========
+    // ========= 賞卡 Modal & 編輯圖卡筆記 =========
     const viewerModal = document.getElementById("viewerModal");
     const poca3dCard = document.getElementById("poca3dCard");
     const poca3dScene = document.getElementById("poca3dScene");
@@ -1117,13 +1142,15 @@
       toploaderDeco.className = "toploader-deco " + activeDeco;
       document.querySelectorAll(".deco-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.deco === activeDeco));
 
-      document.getElementById("tagAlbum").textContent = "💿 " + p.album;
-      document.getElementById("tagStore").textContent = "🛍 " + (p.store || "一般版");
-      viewerNoteEl.textContent = p.note || "還沒有寫追星小日記～";
+      const tagAlbum = document.getElementById("tagAlbum");
+      const tagStore = document.getElementById("tagStore");
+      tagAlbum.textContent = "📅 " + (p.album || "未填日期");
+      tagStore.textContent = "📌 " + (p.store || "無背面記事");
+      viewerNoteEl.textContent = p.note || "還沒有寫圖卡筆記～";
 
       document.getElementById("backSign").textContent = p.idol;
-      document.getElementById("backAlbum").textContent = p.album;
-      document.getElementById("backStore").textContent = p.store || "Standard";
+      document.getElementById("backAlbum").textContent = p.album || "";
+      document.getElementById("backStore").textContent = p.store || "";
       document.getElementById("toggleFavBtn").textContent = p.favorite ? "💔 取消最愛" : "💖 最愛";
       viewerModal.classList.add("open");
     };
@@ -1150,9 +1177,9 @@
       saveNoteBtn.disabled = false;
       saveNoteBtn.textContent = "💾 儲存";
       if (ok) {
-        viewerNoteEl.textContent = newNote || "還沒有寫追星小日記～";
+        viewerNoteEl.textContent = newNote || "還沒有寫圖卡筆記～";
         closeNoteEditor();
-        showToast("📝 追星筆記已更新！");
+        showToast("📝 圖卡筆記已更新！");
       }
     });
 
@@ -1236,12 +1263,12 @@
       submitAddBtn.disabled = true;
       submitAddBtn.textContent = "上傳雲端中...";
 
-      const idol = document.getElementById("inpIdol").value.trim() || "MY BIAS";
-      const album = document.getElementById("inpAlbum").value.trim() || "Special Edition";
+      const idol = document.getElementById("inpIdol").value.trim() || "POCA";
+      const album = document.getElementById("inpAlbum").value.trim();
       const store = document.getElementById("inpStore").value.trim();
       const note = document.getElementById("inpNote").value.trim();
 
-      const fallbackSvg = createKpopPocaSVG(idol, album, "#FBCFE8", "#C4B5FD", "✨");
+      const fallbackSvg = createKpopPocaSVG(idol, album || "POCA.GRAM", "#FBCFE8", "#C4B5FD", "✨");
       const newCard = {
         id: "poca-" + Date.now(),
         idol,
