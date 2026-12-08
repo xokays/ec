@@ -241,7 +241,7 @@
     }
     .poca-item:hover .poca-frame::after { transform: translateX(100%); }
 
-    .poca-badges-top { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: flex-end; align-items: center; z-index: 2; }
+    .poca-badges-top { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: flex-end; align-items: center; z-index: 8; }
     .btn-heart-mini { width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.88); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; }
 
     .poca-caption { padding: 8px 4px 2px; }
@@ -293,24 +293,26 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48);
     }
 
+    /* 電腦版關閉鈕位於小卡右下角 */
     .viewer-close-corner {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 25;
+      bottom: 10px;
+      right: 10px;
+      left: auto;
+      z-index: 30;
       width: 34px;
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border-light);
-      background: var(--bg-soft);
-      color: var(--text-main);
+      background: rgba(45, 48, 54, 0.88);
+      color: #F4F4F5;
       font-size: 1.25rem;
       line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
       transition: transform 0.15s, background 0.15s;
     }
     .viewer-close-corner:hover {
@@ -334,6 +336,7 @@
     }
 
     .poca-3d-scene {
+      position: relative;
       width: min(90%, calc(78dvh * 55 / 85));
       aspect-ratio: 55 / 85;
       perspective: 1100px;
@@ -345,10 +348,62 @@
     .poca-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24); background: #FFFFFF; }
     .poca-face-front img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
+    /* 蝴蝶結卡套（右下角僅顯示 ✨，無愛心） */
     .toploader-deco { position: absolute; inset: 0; pointer-events: none; border-radius: 14px; z-index: 5; }
     .deco-ribbon { border: 5px solid #FBCFE8; }
     .deco-ribbon::before { content: "🎀"; position: absolute; top: 6px; left: 8px; font-size: 1.5rem; }
-    .deco-ribbon::after { content: "🤍✨"; position: absolute; bottom: 6px; right: 8px; font-size: 1.15rem; }
+    .deco-ribbon::after { content: "✨"; position: absolute; bottom: 6px; right: 8px; font-size: 1.15rem; line-height: 1; }
+    .poca-frame.is-fav .deco-ribbon::before,
+    .poca-face-front.is-fav .deco-ribbon::before { left: 38px; }
+    [data-size="S"] .poca-frame.is-fav .deco-ribbon::before { left: 28px; font-size: 1.2rem; }
+
+    /* 電腦版賞卡右下角為 X 關閉鈕，微調 ✨ 位置避免被遮擋 */
+    @media (min-width: 768px) {
+      #viewerModal .deco-ribbon::after {
+        bottom: 12px;
+        right: 50px;
+      }
+    }
+
+    /* 最愛卡片裝飾：淺桃紅色邊框 + 左上角立體紅色愛心 */
+    .fav-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 11px;
+      z-index: 6;
+      display: none;
+    }
+    .poca-face-front .fav-deco {
+      border-radius: 14px;
+    }
+    .fav-deco.active {
+      display: block;
+      border: 4px solid #FF9BB3;
+      box-shadow: inset 0 0 12px rgba(255, 133, 169, 0.34);
+    }
+    .fav-deco.active::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 26px;
+      height: 26px;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27h3d%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2772%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23FF9EBB%27%2F%3E%3Cstop%20offset%3D%2736%25%27%20stop-color%3D%27%23EF233C%27%2F%3E%3Cstop%20offset%3D%2782%25%27%20stop-color%3D%27%23B91C1C%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%237F1D1D%27%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M16%2028.5%20C16%2028.5%203%2020.4%203%2011%20C3%206.5%206.6%203.2%2011%203.2%20C13.6%203.2%2015.3%204.6%2016%206.3%20C16.7%204.6%2018.4%203.2%2021%203.2%20C25.4%203.2%2029%206.5%2029%2011%20C29%2020.4%2016%2028.5%2016%2028.5%20Z%27%20fill%3D%27url(%23h3d)%27%20stroke%3D%27rgba(127%2C29%2C29%2C0.45)%27%20stroke-width%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%2710.3%27%20cy%3D%279.1%27%20rx%3D%273.1%27%20ry%3D%271.7%27%20transform%3D%27rotate(-26%2010.3%209.1)%27%20fill%3D%27rgba(255%2C255%2C255%2C0.72)%27%2F%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%278.4%27%20rx%3D%271.5%27%20ry%3D%270.9%27%20transform%3D%27rotate(22%2022%208.4)%27%20fill%3D%27rgba(255%2C255%2C255%2C0.38)%27%2F%3E%3C%2Fsvg%3E");
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
+    }
+    [data-size="S"] .fav-deco.active {
+      border-width: 3px;
+    }
+    [data-size="S"] .fav-deco.active::before {
+      top: 5px;
+      left: 5px;
+      width: 20px;
+      height: 20px;
+    }
 
     .poca-face-back {
       transform: rotateY(180deg); background: linear-gradient(160deg, #FFFFFF, #FDF2F8); padding: 18px 16px;
@@ -392,7 +447,7 @@
     .back-info-list { font-size: 0.8rem; color: #52525B; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
 
     .viewer-right {
-      padding: 52px 24px 22px;
+      padding: 24px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -403,7 +458,7 @@
     .viewer-right-top {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .deco-row {
@@ -412,12 +467,12 @@
       justify-content: flex-start;
       flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 10px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--border-light);
     }
 
     .deco-selector { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-    .deco-chip { font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--text-main); cursor: pointer; transition: all 0.15s; }
+    .deco-chip { font-size: 0.76rem; font-weight: 700; line-height: 1.2; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--text-main); cursor: pointer; transition: all 0.15s; }
     .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
 
     .tags-action-row {
@@ -426,20 +481,22 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: -5px;
     }
     .detail-tags { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
-    .detail-tag { background: var(--bg-soft); color: var(--text-main); padding: 5px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; }
+    .detail-tag { background: var(--bg-soft); color: var(--text-main); padding: 7px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; line-height: 1.2; }
 
     .btn-delete-inline {
       margin-left: auto;
       flex-shrink: 0;
-      padding: 5px 12px;
+      padding: 7px 12px;
       border-radius: 9px;
       border: 1px solid rgba(239, 68, 68, 0.38);
       background: var(--bg-card);
       color: #EF4444;
       font-size: 0.8rem;
       font-weight: 700;
+      line-height: 1.2;
       cursor: pointer;
       transition: background 0.15s, transform 0.15s;
     }
@@ -678,19 +735,26 @@
         width: min(88vw, 100%, calc(66dvh * 55 / 85));
         margin: 0 auto;
       }
-      .viewer-right {
-        padding: 12px 14px 14px;
-        gap: 10px;
+      /* 手機版關閉鈕維持在左下角 */
+      .viewer-close-corner {
+        bottom: 10px;
+        left: 10px;
+        right: auto;
       }
-      .viewer-right-top { gap: 9px; }
+      .viewer-right {
+        padding: 10px 14px 14px;
+        gap: 8px;
+      }
+      .viewer-right-top { gap: 8px; }
       .deco-row {
         justify-content: center;
-        padding-bottom: 8px;
+        padding-bottom: 6px;
       }
       .deco-selector { justify-content: center; }
+      .tags-action-row { margin-top: -4px; }
       .detail-tags { gap: 5px; }
-      .detail-tag { padding: 4px 9px; font-size: 0.75rem; }
-      .btn-delete-inline { padding: 4px 10px; font-size: 0.75rem; }
+      .detail-tag { padding: 6px 9px; font-size: 0.75rem; }
+      .btn-delete-inline { padding: 6px 10px; font-size: 0.75rem; }
       .detail-note-box { padding: 10px 12px; }
       .note-display-text { min-height: 36px; font-size: 0.84rem; }
     }
@@ -773,15 +837,15 @@
   <!-- 賞卡與咕卡 Modal -->
   <div class="modal-overlay" id="viewerModal">
     <div class="ig-modal-card">
-      <button class="viewer-close-corner" id="closeViewerBtn" title="關閉">&times;</button>
-
       <!-- 左側（手機上方）：純粹大圖展示區（點擊卡片可翻面） -->
       <div class="viewer-left">
         <div class="poca-3d-scene" id="poca3dScene">
+          <button class="viewer-close-corner" id="closeViewerBtn" title="關閉">&times;</button>
           <div class="poca-3d-card" id="poca3dCard">
-            <div class="poca-face poca-face-front">
+            <div class="poca-face poca-face-front" id="pocaFaceFront">
               <img id="viewerImg" src="" alt="Photocard">
               <div class="toploader-deco" id="toploaderDeco"></div>
+              <div class="fav-deco" id="favDeco"></div>
             </div>
             <div class="poca-face poca-face-back">
               <div class="back-logo">POCA.GRAM ARCHIVE</div>
@@ -1190,12 +1254,13 @@
         const subText = [getDisplayDate(p), p.store].filter(Boolean).join(" · ");
         return `
         <article class="poca-item" onclick="openViewer('${p.id}')">
-          <div class="poca-frame">
+          <div class="poca-frame ${p.favorite ? 'is-fav' : ''}">
             <div class="poca-badges-top">
               <button class="btn-heart-mini" onclick="quickFav(event, '${p.id}')">${p.favorite ? '💖' : '🤍'}</button>
             </div>
             <img src="${p.photo}" alt="${p.idol}" loading="lazy" onerror="handleImgError(this, '${p.driveFileId || ''}')">
             <div class="toploader-deco ${safeDeco}"></div>
+            <div class="fav-deco ${p.favorite ? 'active' : ''}"></div>
           </div>
           <div class="poca-caption">
             <div class="poca-caption-top">
@@ -1236,15 +1301,20 @@
         Object.assign(target, oldState);
         localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
         renderBinder();
+        if (activeViewerId === id) {
+          updateViewerFavUI(!!oldState.favorite);
+        }
         alert(err.message);
         return false;
       }
     }
 
-    function updateViewerFavBtn(isFav) {
+    function updateViewerFavUI(isFav) {
       const btn = document.getElementById("toggleFavBtn");
       btn.textContent = isFav ? "💖 最愛" : "🤍 最愛";
       btn.classList.toggle("active", !!isFav);
+      document.getElementById("pocaFaceFront").classList.toggle("is-fav", !!isFav);
+      document.getElementById("favDeco").classList.toggle("active", !!isFav);
     }
 
     window.quickFav = async function(e, id) {
@@ -1253,7 +1323,7 @@
       if (!target) return;
       const nextFav = !target.favorite;
       if (activeViewerId === id) {
-        updateViewerFavBtn(nextFav);
+        updateViewerFavUI(nextFav);
       }
       await syncCardUpdate(id, { favorite: nextFav });
     };
@@ -1281,26 +1351,6 @@
       editNoteBtn.style.display = "inline-block";
     }
 
-    function updateViewerMeta(p) {
-      const displayDate = getDisplayDate(p);
-      const storeText = (p.store || "").trim();
-      const idolText = p.idol || "POCA";
-
-      document.getElementById("tagAlbum").textContent = "📅 " + displayDate;
-      document.getElementById("tagStore").textContent = "📌 " + (storeText || "無背面記事");
-
-      document.getElementById("viewIdol").textContent = idolText;
-      document.getElementById("viewAlbum").textContent = displayDate;
-      document.getElementById("viewStore").textContent = storeText || "無背面記事";
-      viewerNoteEl.textContent = p.note || "還沒有寫圖卡筆記～";
-
-      document.getElementById("backSign").textContent = idolText;
-      const backStoreEl = document.getElementById("backStore");
-      backStoreEl.textContent = storeText || "📌";
-      backStoreEl.classList.toggle("is-empty", !storeText);
-      document.getElementById("backAlbum").textContent = displayDate;
-    }
-
     window.openViewer = function(id) {
       const p = pocas.find(item => item.id === id);
       if (!p) return;
@@ -1320,9 +1370,29 @@
       });
 
       updateViewerMeta(p);
-      updateViewerFavBtn(p.favorite);
+      updateViewerFavUI(p.favorite);
       viewerModal.classList.add("open");
     };
+
+    function updateViewerMeta(p) {
+      const displayDate = getDisplayDate(p);
+      const storeText = (p.store || "").trim();
+      const idolText = p.idol || "POCA";
+
+      document.getElementById("tagAlbum").textContent = "📅 " + displayDate;
+      document.getElementById("tagStore").textContent = "📌 " + (storeText || "無背面記事");
+
+      document.getElementById("viewIdol").textContent = idolText;
+      document.getElementById("viewAlbum").textContent = displayDate;
+      document.getElementById("viewStore").textContent = storeText || "無背面記事";
+      viewerNoteEl.textContent = p.note || "還沒有寫圖卡筆記～";
+
+      document.getElementById("backSign").textContent = idolText;
+      const backStoreEl = document.getElementById("backStore");
+      backStoreEl.textContent = storeText || "📌";
+      backStoreEl.classList.toggle("is-empty", !storeText);
+      document.getElementById("backAlbum").textContent = displayDate;
+    }
 
     editNoteBtn.addEventListener("click", () => {
       if (!activeViewerId) return;
@@ -1397,7 +1467,10 @@
       }
     });
 
-    document.getElementById("closeViewerBtn").addEventListener("click", () => viewerModal.classList.remove("open"));
+    document.getElementById("closeViewerBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      viewerModal.classList.remove("open");
+    });
     viewerModal.addEventListener("click", (e) => { if (e.target === viewerModal) viewerModal.classList.remove("open"); });
 
     // ========= 新增小卡 Modal =========
