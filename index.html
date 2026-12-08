@@ -174,6 +174,12 @@
       .preview-audio-name { font-size: 16px; font-weight: 600; text-align: center; word-break: break-all; }
       .preview-audio { width: 100%; max-width: 560px; }
       .preview-pdf { width: 100%; height: 78vh; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: #18181b; }
+      .pdf-viewer-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+      .pdf-viewer-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 14px; background: rgba(24, 26, 32, 0.72); border: 1px solid rgba(255, 255, 255, 0.1); }
+      .pdf-viewer-info { font-size: 13px; color: #cbd5e1; font-weight: 600; }
+      .pdf-zoom-group { display: inline-flex; align-items: center; gap: 6px; }
+      .pdf-pages-container { display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 76vh; overflow-y: auto; padding: 14px; border-radius: 16px; background: rgba(20, 22, 27, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); }
+      .pdf-page-canvas { max-width: 100%; height: auto !important; border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); background: #ffffff; }
       .preview-audio-iframe { width: 100%; height: 240px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: #18181b; }
       .preview-text { margin: 0; padding: 24px; border-radius: 20px; background: rgba(24, 26, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); color: #e4e4e7; font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-wrap: break-word; max-height: 76vh; overflow: auto; }
       .error-wrap { min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; }
@@ -209,6 +215,7 @@
       <div class="preview-toolbar">
         <div class="preview-title-wrap"><span id="previewBadge" class="category-pill pill-document">DOC</span><h1 id="previewTitle" class="preview-title">檔案預覽</h1></div>
         <div class="preview-actions">
+          <a id="previewOpenDriveBtn" href="#" class="preview-action-btn hidden" target="_blank" rel="noopener noreferrer">雲端硬碟開啟</a>
           <a id="previewDownloadBtn" href="#" class="preview-action-btn primary hidden" target="_blank" rel="noopener noreferrer">下載 / 開啟原檔</a>
           <a id="previewBackBtn" href="#" class="preview-action-btn">返回列表</a>
         </div>
@@ -247,8 +254,8 @@
     <button id="backToTopBtn" class="back-to-top" type="button" aria-label="返回最上層" title="返回最上層"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 
     <script>
-      // 請將此處替換為您部署完成的 Google Apps Script Web App 網址（結尾為 /exec）
-      var API_URL = "https://script.google.com/macros/s/AKfycbzjDtVp7NbucucTe01sEMezCS6O5PSfyP5WvPxLhpJOOKQepDcbGVclKP6TWtfTQ3x0/exec";
+      // ★ 請填入你部署後端 Google Apps Script 產生的「網頁應用程式網址 (/exec)」
+      var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzmYrs6tUMhKDO3PqPjd6AW52LpDvJ4qzlGKQ5va8JIqe23H1bd9vnRjsj5LZJsbirejQ/exec";
 
       var VALID_CATEGORIES = { all: 1, audio: 1, video: 1, photo: 1, html: 1, download: 1, document: 1 };
       var urlParams = new URLSearchParams(window.location.search);
@@ -257,6 +264,7 @@
       var INITIAL_ID = urlParams.get("id") || "";
       var IS_FILE_PROTOCOL = window.location.protocol === "file:";
       var BASE_PAGE_URL = window.location.href.split("?")[0];
+      var OPEN_IN_NEW_TAB = !IS_FILE_PROTOCOL;
 
       var savedDefaultCategory = "all";
       try {
@@ -276,50 +284,40 @@
       var isAudioLoading = false;
       var activeLoadToken = 0;
 
-      function isApiConfigured() {
-        return API_URL && /^https?:\/\//i.test(API_URL);
-      }
-
-      function parseApiResponse(res) {
-        return res.text().then(function(text) {
-          try {
-            return JSON.parse(text);
-          } catch (e) {
-            throw new Error("API 回傳非 JSON 格式，請確認 GAS 部署權限是否設為「任何人」。");
-          }
-        });
-      }
-
       function apiGet(action, params) {
-        if (!isApiConfigured()) {
-          return Promise.reject(new Error("尚未設定 API_URL，請在 index.html 中填入 Google Apps Script 部署網址。"));
+        if (!GAS_API_URL || GAS_API_URL.indexOf("請填入") !== -1) {
+          return Promise.reject(new Error("尚未設定 GAS_API_URL，請先在 index.html 填入 Google Apps Script 部署網址。"));
         }
-        var qs = ["action=" + encodeURIComponent(action)];
+        var url = new URL(GAS_API_URL);
+        url.searchParams.set("action", action);
         if (params) {
           Object.keys(params).forEach(function(key) {
             if (params[key] !== undefined && params[key] !== null && params[key] !== "") {
-              qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(params[key]));
+              url.searchParams.set(key, params[key]);
             }
           });
         }
-        var sep = API_URL.indexOf("?") === -1 ? "?" : "&";
-        return fetch(API_URL + sep + qs.join("&"), {
-          method: "GET",
-          redirect: "follow"
-        }).then(parseApiResponse);
+        return fetch(url.toString(), { method: "GET", redirect: "follow" })
+          .then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          });
       }
 
       function apiPost(payload) {
-        if (!isApiConfigured()) {
-          return Promise.reject(new Error("尚未設定 API_URL，請在 index.html 中填入 Google Apps Script 部署網址。"));
+        if (!GAS_API_URL || GAS_API_URL.indexOf("請填入") !== -1) {
+          return Promise.reject(new Error("尚未設定 GAS_API_URL，請先在 index.html 填入 Google Apps Script 部署網址。"));
         }
-        // 使用 text/plain 以避免觸發 GAS 不支援的 CORS OPTIONS preflight
-        return fetch(API_URL, {
+        // 使用 text/plain 避免觸發瀏覽器 CORS OPTIONS 預檢請求
+        return fetch(GAS_API_URL, {
           method: "POST",
-          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload || {})
-        }).then(parseApiResponse);
+          body: JSON.stringify(payload || {}),
+          redirect: "follow"
+        }).then(function(res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
       }
 
       function escapeHtml(str) {
@@ -344,7 +342,7 @@
         if (lowerName.endsWith(".zip")) return "zip";
         if (lowerName.endsWith(".rar")) return "rar";
         if (lowerName.endsWith(".7z")) return "7z";
-        if (lowerName.endsWith(".pdf")) return "pdf";
+        if (lowerName.endsWith(".pdf") || mimeType === "application/pdf") return "pdf";
         if (lowerName.endsWith(".txt")) return "txt";
         if (/\.(doc|docx|xls|xlsx|ppt|pptx)$/.test(lowerName)) return lowerName.split(".").pop();
         if (lowerName.endsWith(".png")) return "png";
@@ -396,7 +394,8 @@
         var keys = [];
         if (!cachedDriveData) return keys;
         var targetFiles = [];
-        if (!folderName) {
+        var currentRootFolder = (cachedDriveData && cachedDriveData.currentFolder) || "";
+        if ((folderName || "") === currentRootFolder) {
           targetFiles = cachedDriveData.rootFiles || [];
         } else {
           var folders = cachedDriveData.folders || [];
@@ -665,6 +664,7 @@
               iframeEl.classList.remove("hidden");
               noteEl.textContent = "此檔案超過 15MB 或為非原生串流格式，需手動點「下一首」切換。";
               noteEl.classList.remove("hidden");
+              syncAudioBarLayoutSpace();
               syncAudioSelectionUI();
             } else {
               noteEl.textContent = "此音訊格式無法直接於頁面內播放。";
@@ -841,10 +841,15 @@
       }
 
       function setupBackButtons() {
+        var backUrl = INITIAL_FOLDER
+          ? (BASE_PAGE_URL + "?folder=" + encodeURIComponent(INITIAL_FOLDER))
+          : BASE_PAGE_URL;
+
         [document.getElementById("previewBackBtn"), document.getElementById("backBtn")].forEach(function(btn) {
           if (!btn) return;
-          if (!IS_FILE_PROTOCOL && INITIAL_FILE) {
-            btn.setAttribute("href", BASE_PAGE_URL);
+          if (OPEN_IN_NEW_TAB && (INITIAL_FILE || INITIAL_ID)) {
+            btn.setAttribute("href", backUrl);
+            btn.setAttribute("target", "_top");
           } else {
             btn.setAttribute("href", "#");
             btn.addEventListener("click", function(e) {
@@ -853,7 +858,7 @@
               document.getElementById("errorView").classList.add("hidden");
               document.getElementById("viewerLoadingView").classList.add("hidden");
               document.getElementById("appView").classList.remove("hidden");
-              document.title = "MQxGoogle";
+              document.title = "MQxGoo";
               if (!cachedDriveData) loadFileList();
             });
           }
@@ -903,13 +908,13 @@
           var query = folderName ? "?folder=" + encodeURIComponent(folderName) + "&file=" + encodeURIComponent(file.name) : "?file=" + encodeURIComponent(file.name);
           var targetUrl = isDownload
             ? (file.downloadUrl || file.viewUrl || "#")
-            : (!IS_FILE_PROTOCOL ? (BASE_PAGE_URL + query) : "#");
+            : (OPEN_IN_NEW_TAB ? (BASE_PAGE_URL + query) : "#");
           var sizeStr = formatFileSize(file.size);
           var typeLabel = getTypeLabel(fileType);
           var icons = getIconSvgs(category);
           var metaText = category === "download" ? (sizeStr ? (typeLabel + " • " + sizeStr) : typeLabel) : (category !== "html" ? (sizeStr ? (typeLabel + " • " + sizeStr) : typeLabel) : "");
           var btnTitle = isDownload ? "點擊下載 " + safeDisplayName + (sizeStr ? " (" + sizeStr + ")" : "") : safeDisplayName + (metaText ? " (" + metaText + ")" : "");
-          var targetAttr = (isDownload || !IS_FILE_PROTOCOL) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          var targetAttr = (isDownload || OPEN_IN_NEW_TAB) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
           var buttonHtml =
             '<a href="' + escapeHtml(targetUrl) + '"' + targetAttr + ' class="fancy-button is-' + category + '" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" data-fileid="' + safeFileId + '" title="' + btnTitle + '">' +
@@ -954,9 +959,16 @@
 
       function getSortedSectionsForCategory(data, category) {
         var sections = [];
+        var currentFolder = (data && data.currentFolder) || "";
         var rootFiles = data.rootFiles || [];
         if (rootFiles.length > 0) {
-          sections.push({ title: "Main Folder", folderName: "", isRoot: true, createdTime: 0, files: rootFiles });
+          sections.push({
+            title: currentFolder || "Main Folder",
+            folderName: currentFolder,
+            isRoot: true,
+            createdTime: 0,
+            files: rootFiles
+          });
         }
         (data.folders || []).forEach(function(folder) {
           sections.push({ title: folder.name, folderName: folder.name, isRoot: false, createdTime: folder.createdTime || 0, files: folder.files || [] });
@@ -1064,7 +1076,7 @@
         for (var t = 0; t < toggleBtns.length; t++) {
           toggleBtns[t].addEventListener("click", function() { toggleFolderCollapse(this.getAttribute("data-folder") || ""); });
         }
-        if (IS_FILE_PROTOCOL) {
+        if (!OPEN_IN_NEW_TAB) {
           var buttons = contentArea.querySelectorAll(".fancy-button:not(.is-download)");
           for (var k = 0; k < buttons.length; k++) {
             buttons[k].addEventListener("click", function(e) {
@@ -1120,7 +1132,7 @@
       }
 
       function loadFileList() {
-        apiGet("list")
+        apiGet("list", { folder: INITIAL_FOLDER })
           .then(function(data) {
             if (!data || !data.ok) {
               document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>' + escapeHtml((data && data.errorMessage) || "讀取失敗") + '</p></div>';
@@ -1143,12 +1155,124 @@
           });
       }
 
-      function base64ToBlobUrl(base64Str, mimeType) {
+      function base64ToUint8Array(base64Str) {
         var cleanBase64 = String(base64Str || "").replace(/\s/g, "");
         var byteChars = atob(cleanBase64);
-        var byteNumbers = new Array(byteChars.length);
-        for (var i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
-        return URL.createObjectURL(new Blob([new Uint8Array(byteNumbers)], { type: mimeType }));
+        var bytes = new Uint8Array(byteChars.length);
+        for (var i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+        return bytes;
+      }
+
+      function base64ToBlobUrl(base64Str, mimeType) {
+        return URL.createObjectURL(new Blob([base64ToUint8Array(base64Str)], { type: mimeType }));
+      }
+
+      var pdfJsLoadPromise = null;
+      function loadPdfJsLib() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsLoadPromise) return pdfJsLoadPromise;
+        pdfJsLoadPromise = new Promise(function(resolve, reject) {
+          function loadScript(src) {
+            return new Promise(function(res, rej) {
+              var s = document.createElement("script");
+              s.src = src;
+              s.onload = res;
+              s.onerror = function() { rej(new Error("無法載入 " + src)); };
+              document.head.appendChild(s);
+            });
+          }
+          var base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+          loadScript(base + "pdf.min.js")
+            .then(function() { return loadScript(base + "pdf.worker.min.js"); })
+            .then(function() {
+              if (!window.pdfjsLib) return reject(new Error("PDF.js 初始化失敗"));
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
+              resolve(window.pdfjsLib);
+            })
+            .catch(reject);
+        });
+        return pdfJsLoadPromise;
+      }
+
+      function renderPdfWithPdfJs(base64Content, bodyEl, fallbackPreviewUrl, fileName) {
+        bodyEl.innerHTML = '<div class="loading-state"><div class="spinner"></div><div>正在解析 PDF 內容...</div></div>';
+        loadPdfJsLib()
+          .then(function(pdfjsLib) {
+            var bytes = base64ToUint8Array(base64Content);
+            return pdfjsLib.getDocument({ data: bytes }).promise;
+          })
+          .then(function(pdfDoc) {
+            var totalPages = pdfDoc.numPages;
+            var currentScale = window.innerWidth <= 640 ? 1.1 : 1.35;
+
+            bodyEl.innerHTML =
+              '<div class="pdf-viewer-wrap">' +
+                '<div class="pdf-viewer-controls">' +
+                  '<span id="pdfPageInfo" class="pdf-viewer-info">共 ' + totalPages + ' 頁（載入中...）</span>' +
+                  '<div class="pdf-zoom-group">' +
+                    '<button id="pdfZoomOutBtn" type="button" class="player-ctrl-btn">－</button>' +
+                    '<span id="pdfZoomLabel" class="pdf-viewer-info">' + Math.round(currentScale * 100) + '%</span>' +
+                    '<button id="pdfZoomInBtn" type="button" class="player-ctrl-btn">＋</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="pdfPagesContainer" class="pdf-pages-container"></div>' +
+              '</div>';
+
+            var container = document.getElementById("pdfPagesContainer");
+            var infoEl = document.getElementById("pdfPageInfo");
+            var zoomLabel = document.getElementById("pdfZoomLabel");
+            var renderToken = 0;
+
+            function renderAllPages() {
+              var token = ++renderToken;
+              container.innerHTML = "";
+              zoomLabel.textContent = Math.round(currentScale * 100) + "%";
+              var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+              var chain = Promise.resolve();
+              for (var p = 1; p <= totalPages; p++) {
+                (function(pageNum) {
+                  chain = chain.then(function() {
+                    if (token !== renderToken) return;
+                    infoEl.textContent = "共 " + totalPages + " 頁（繪製第 " + pageNum + " 頁）";
+                    return pdfDoc.getPage(pageNum).then(function(page) {
+                      if (token !== renderToken) return;
+                      var viewport = page.getViewport({ scale: currentScale });
+                      var canvas = document.createElement("canvas");
+                      canvas.className = "pdf-page-canvas";
+                      canvas.width = Math.floor(viewport.width * dpr);
+                      canvas.height = Math.floor(viewport.height * dpr);
+                      canvas.style.width = Math.floor(viewport.width) + "px";
+                      container.appendChild(canvas);
+
+                      var ctx = canvas.getContext("2d");
+                      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                      return page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                    });
+                  });
+                })(p);
+              }
+              chain.then(function() {
+                if (token === renderToken) infoEl.textContent = "共 " + totalPages + " 頁";
+              });
+            }
+
+            document.getElementById("pdfZoomOutBtn").addEventListener("click", function() {
+              if (currentScale > 0.6) { currentScale = Math.max(0.6, +(currentScale - 0.2).toFixed(2)); renderAllPages(); }
+            });
+            document.getElementById("pdfZoomInBtn").addEventListener("click", function() {
+              if (currentScale < 2.6) { currentScale = Math.min(2.6, +(currentScale + 0.2).toFixed(2)); renderAllPages(); }
+            });
+
+            renderAllPages();
+          })
+          .catch(function() {
+            if (fallbackPreviewUrl) {
+              bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(fallbackPreviewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
+            } else {
+              bodyEl.innerHTML = '<div class="empty-state"><p>PDF 線上預覽載入失敗，請點擊上方「下載 PDF」或「雲端硬碟開啟」。</p></div>';
+            }
+          });
       }
 
       function showPreviewView(data) {
@@ -1163,12 +1287,14 @@
         var badgeEl = document.getElementById("previewBadge");
         var titleEl = document.getElementById("previewTitle");
         var downloadBtn = document.getElementById("previewDownloadBtn");
+        var openDriveBtn = document.getElementById("previewOpenDriveBtn");
         var bodyEl = document.getElementById("previewBody");
 
         document.title = fileName;
         titleEl.textContent = fileName;
         downloadBtn.classList.add("hidden");
         downloadBtn.removeAttribute("download");
+        if (openDriveBtn) openDriveBtn.classList.add("hidden");
 
         badgeEl.className = "category-pill";
         if (category === "photo") {
@@ -1198,10 +1324,14 @@
           }
         } else if (fileType === "pdf") {
           badgeEl.classList.add("pill-document"); badgeEl.textContent = "PDF";
+          if (openDriveBtn && (data.viewUrl || data.previewUrl)) {
+            openDriveBtn.href = data.viewUrl || data.previewUrl;
+            openDriveBtn.classList.remove("hidden");
+          }
           if (data.encoding === "base64" && data.content) {
-            var pdfBlobUrl = base64ToBlobUrl(data.content, mimeType || "application/pdf");
-            bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + pdfBlobUrl + '" title="' + escapeHtml(fileName) + '"></iframe>';
+            var pdfBlobUrl = base64ToBlobUrl(data.content, "application/pdf");
             downloadBtn.href = pdfBlobUrl; downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載 PDF"; downloadBtn.classList.remove("hidden");
+            renderPdfWithPdfJs(data.content, bodyEl, data.previewUrl, fileName);
           } else if (data.previewUrl) {
             bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
             if (data.downloadUrl || data.viewUrl) { downloadBtn.href = data.downloadUrl || data.viewUrl; downloadBtn.textContent = "下載 PDF"; downloadBtn.classList.remove("hidden"); }
