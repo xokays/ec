@@ -293,20 +293,20 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48);
     }
 
-    /* 電腦版關閉鈕位於小卡右下角 */
+    /* 關閉鈕（電腦版位於小卡右下角，尺寸放大 15%） */
     .viewer-close-corner {
       position: absolute;
       bottom: 10px;
       right: 10px;
       left: auto;
       z-index: 30;
-      width: 34px;
-      height: 34px;
+      width: 39px;
+      height: 39px;
       border-radius: 50%;
       border: 1px solid var(--border-light);
       background: rgba(45, 48, 54, 0.88);
       color: #F4F4F5;
-      font-size: 1.25rem;
+      font-size: 1.44rem;
       line-height: 1;
       display: flex;
       align-items: center;
@@ -353,19 +353,16 @@
     .deco-ribbon { border: 5px solid #FBCFE8; }
     .deco-ribbon::before { content: "🎀"; position: absolute; top: 6px; left: 8px; font-size: 1.5rem; }
     .deco-ribbon::after { content: "✨"; position: absolute; bottom: 6px; right: 8px; font-size: 1.15rem; line-height: 1; }
-    .poca-frame.is-fav .deco-ribbon::before,
-    .poca-face-front.is-fav .deco-ribbon::before { left: 38px; }
-    [data-size="S"] .poca-frame.is-fav .deco-ribbon::before { left: 28px; font-size: 1.2rem; }
 
     /* 電腦版賞卡右下角為 X 關閉鈕，微調 ✨ 位置避免被遮擋 */
     @media (min-width: 768px) {
       #viewerModal .deco-ribbon::after {
-        bottom: 12px;
-        right: 50px;
+        bottom: 14px;
+        right: 56px;
       }
     }
 
-    /* 最愛卡片裝飾：淺桃紅色邊框 + 左上角立體紅色愛心 */
+    /* 最愛卡片裝飾：淺桃紅色邊框 */
     .fav-deco {
       position: absolute;
       inset: 0;
@@ -382,27 +379,8 @@
       border: 4px solid #FF9BB3;
       box-shadow: inset 0 0 12px rgba(255, 133, 169, 0.34);
     }
-    .fav-deco.active::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 26px;
-      height: 26px;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27h3d%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2772%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23FF9EBB%27%2F%3E%3Cstop%20offset%3D%2736%25%27%20stop-color%3D%27%23EF233C%27%2F%3E%3Cstop%20offset%3D%2782%25%27%20stop-color%3D%27%23B91C1C%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%237F1D1D%27%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M16%2028.5%20C16%2028.5%203%2020.4%203%2011%20C3%206.5%206.6%203.2%2011%203.2%20C13.6%203.2%2015.3%204.6%2016%206.3%20C16.7%204.6%2018.4%203.2%2021%203.2%20C25.4%203.2%2029%206.5%2029%2011%20C29%2020.4%2016%2028.5%2016%2028.5%20Z%27%20fill%3D%27url(%23h3d)%27%20stroke%3D%27rgba(127%2C29%2C29%2C0.45)%27%20stroke-width%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%2710.3%27%20cy%3D%279.1%27%20rx%3D%273.1%27%20ry%3D%271.7%27%20transform%3D%27rotate(-26%2010.3%209.1)%27%20fill%3D%27rgba(255%2C255%2C255%2C0.72)%27%2F%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%278.4%27%20rx%3D%271.5%27%20ry%3D%270.9%27%20transform%3D%27rotate(22%2022%208.4)%27%20fill%3D%27rgba(255%2C255%2C255%2C0.38)%27%2F%3E%3C%2Fsvg%3E");
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
-    }
     [data-size="S"] .fav-deco.active {
       border-width: 3px;
-    }
-    [data-size="S"] .fav-deco.active::before {
-      top: 5px;
-      left: 5px;
-      width: 20px;
-      height: 20px;
     }
 
     .poca-face-back {
