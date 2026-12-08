@@ -15,29 +15,18 @@
       .header-wrap { position: relative; overflow: hidden; display: flex; align-items: center; margin-bottom: 14px; padding: 13px 22px; border-radius: 18px; background: linear-gradient(180deg, #4b5261 0%, #383d49 55%, #2d313b 100%); border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.3); border-bottom: 4px solid #181a20; box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.22), inset 0 -4px 8px rgba(0, 0, 0, 0.3); }
       .header-wrap::before { content: ''; position: absolute; top: 2px; left: 12px; right: 12px; height: 46%; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; }
       .header { margin: 0; position: relative; z-index: 1; line-height: 1.25; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
-      .category-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; width: 100%; }
-      .category-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: rgba(24, 26, 32, 0.72); border-radius: 999px; padding: 4px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(255, 255, 255, 0.05); }
-      .cat-btn { border: none; cursor: pointer; padding: 5px 11px; font-size: 12px; font-weight: 600; font-family: inherit; background: transparent; color: #9ca3af; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-      .cat-btn:hover { color: #f8fafc; transform: scale(1.04); }
-      .cat-btn:active { transform: scale(0.95, 1.03); }
-      .cat-btn.active { color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-      #catAll.active { background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); border-bottom: 2px solid rgba(88, 28, 135, 0.8); box-shadow: 0 6px 16px rgba(168, 85, 247, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(88, 28, 135, 0.35); }
-      #catAudio.active { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); border-bottom: 2px solid rgba(76, 29, 149, 0.85); box-shadow: 0 6px 16px rgba(124, 58, 237, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(76, 29, 149, 0.35); }
-      #catVideo.active { background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); border-bottom: 2px solid rgba(136, 19, 55, 0.85); box-shadow: 0 6px 16px rgba(225, 29, 72, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(136, 19, 55, 0.35); }
-      #catPhoto.active { background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%); border-bottom: 2px solid rgba(19, 78, 74, 0.85); box-shadow: 0 6px 16px rgba(13, 148, 136, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(19, 78, 74, 0.35); }
-      #catHtml.active { background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #18181b; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); border-bottom: 2px solid rgba(161, 98, 7, 0.9); box-shadow: 0 6px 16px rgba(255, 215, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.78), inset 0 -3px 6px rgba(180, 83, 9, 0.32); }
-      #catHtml.active .cat-count { background: rgba(24, 24, 27, 0.16); color: #18181b; }
-      #catDownload.active { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); border-bottom: 2px solid rgba(12, 74, 110, 0.85); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(12, 74, 110, 0.35); }
-      #catDocument.active { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); border-bottom: 2px solid rgba(124, 45, 18, 0.85); box-shadow: 0 6px 16px rgba(234, 88, 12, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.62), inset 0 -3px 6px rgba(124, 45, 18, 0.35); }
-      .cat-count { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
-      .cat-btn.active .cat-count { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
-      .set-default-btn { border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #181a20; background: linear-gradient(180deg, #434957 0%, #303540 100%); color: #ef4444; font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1; min-width: 38px; height: 24px; padding: 0 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.18); }
-      .set-default-btn:hover { background: linear-gradient(180deg, #525969 0%, #3a404d 100%); transform: translateY(-1px); }
-      .set-default-btn:active { transform: translateY(1px); border-bottom-width: 1px; }
-      .set-default-btn.is-default { color: #FFD700; text-shadow: 0 1px 4px rgba(255, 215, 0, 0.45); }
-      .set-default-btn.is-pin { color: #ef4444; text-shadow: 0 1px 3px rgba(239, 68, 68, 0.35); }
-      .set-default-btn.is-saved { color: #38bdf8; text-shadow: 0 1px 4px rgba(56, 189, 248, 0.45); }
-      .set-default-btn.is-saving { color: #cbd5e1; letter-spacing: 0.08em; }
+      .search-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; width: 100%; }
+      .search-input-wrap { flex: 1 1 320px; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(24, 26, 32, 0.78); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(255, 255, 255, 0.04); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+      .search-input-wrap:focus-within { border-color: rgba(192, 132, 252, 0.7); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(168, 85, 247, 0.22); }
+      .search-icon { color: #a78bfa; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .search-input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: #f8fafc; font-family: inherit; font-size: 13.5px; line-height: 1.4; }
+      .search-input::placeholder { color: #94a3b8; }
+      .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+      .search-clear-btn { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(71, 85, 105, 0.55); color: #e2e8f0; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: all 0.2s ease; }
+      .search-clear-btn:hover { background: rgba(244, 63, 94, 0.75); color: #ffffff; }
+      .search-status-badge { font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #1a1c22; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.14); }
+      .search-status-badge.is-indexing { color: #fde047; border-color: rgba(250, 204, 21, 0.35); }
+      .search-status-badge.is-filtering { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.45); background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(124, 58, 237, 0.28)); }
       .folder-section { margin-bottom: 13px; padding: 14px 16px; background: rgba(31, 34, 41, 0.72); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.1); border-top-color: rgba(255, 255, 255, 0.16); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.08), inset 0 -4px 12px rgba(0, 0, 0, 0.25); transition: all 0.25s ease; }
       .folder-section.is-folder-selected { border-color: rgba(192, 132, 252, 0.45); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32), 0 0 16px rgba(124, 58, 237, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.12); }
       .folder-section.is-collapsed .folder-header { margin-bottom: 0; padding-bottom: 0; border-bottom-color: transparent; }
@@ -77,6 +66,9 @@
       .category-pill.pill-audio { background: linear-gradient(135deg, rgba(192, 132, 252, 0.26), rgba(124, 58, 237, 0.26)); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.35); }
       .category-group-count { font-size: 11px; font-weight: 600; color: #a8b0be; opacity: 0.85; white-space: nowrap; }
       .buttons-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .file-item-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+      .search-snippet { font-size: 11.5px; line-height: 1.45; color: #cbd5e1; padding: 5px 10px; border-radius: 10px; background: rgba(24, 26, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); word-break: break-word; overflow-wrap: anywhere; }
+      mark.search-highlight { background: rgba(250, 204, 21, 0.28); color: #fde047; padding: 0 2px; border-radius: 4px; font-weight: 600; }
       .audio-item-row { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
       .audio-item-row .fancy-button { flex: 1; min-width: 0; }
       .audio-check-btn { width: 20px; flex-shrink: 0; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.26); border-bottom: 3px solid #1b1d24; background: linear-gradient(180deg, #474d5b 0%, #363b47 55%, #2f333e 100%); color: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.25); transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -86,19 +78,15 @@
       .audio-item-row.is-selected .audio-check-btn { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); border-color: rgba(255, 255, 255, 0.35); border-bottom-color: rgba(76, 29, 149, 0.85); box-shadow: 0 8px 18px rgba(124, 58, 237, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.5); }
       .audio-item-row.is-selected .audio-check-box { border-color: #ffffff; background: rgba(255, 255, 255, 0.22); color: #ffffff; }
       .audio-item-row.is-playing .fancy-button { border-color: rgba(192, 132, 252, 0.72); box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.45), 0 12px 24px rgba(124, 58, 237, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.26); }
-      @media (max-width: 840px) { .category-tabs { width: 100%; border-radius: 16px; padding: 6px; gap: 5px; } }
       @media (max-width: 640px) {
         body { padding: 12px 10px 64px; }
         body.has-audio-player { padding-bottom: 220px; }
         .main-container { padding: 16px 14px 22px; border-radius: 26px; }
         .header-wrap { padding: 11px 16px; border-radius: 16px; margin-bottom: 12px; }
         .header { font-size: 20px; }
-        .category-bar { margin-bottom: 12px; }
-        .category-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 16px; padding: 6px; gap: 5px; }
-        .cat-btn { width: 100%; justify-content: space-between; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-        .cat-btn:hover { transform: none; }
-        #catAll { grid-column: 1 / -1; justify-content: center; }
-        .set-default-btn { margin-left: auto; }
+        .search-bar { margin-bottom: 12px; gap: 8px; }
+        .search-input-wrap { flex: 1 1 100%; }
+        .search-status-badge { margin-left: auto; }
         .folder-section { padding: 11px 12px; border-radius: 16px; }
         .buttons-grid { grid-template-columns: 1fr; }
         .audio-check-btn { width: 19px; }
@@ -194,17 +182,15 @@
   <body>
     <div id="appView" class="main-container">
       <div class="header-wrap"><h1 class="header">MQxGoo</h1></div>
-      <div id="categoryBar" class="category-bar hidden">
-        <div class="category-tabs" role="group" aria-label="檔案類型分類">
-          <button id="catAll" class="cat-btn active" type="button"><span>ALL</span><span id="countAll" class="cat-count">0</span></button>
-          <button id="catAudio" class="cat-btn" type="button"><span>Audio</span><span id="countAudio" class="cat-count">0</span></button>
-          <button id="catVideo" class="cat-btn" type="button"><span>Video</span><span id="countVideo" class="cat-count">0</span></button>
-          <button id="catPhoto" class="cat-btn" type="button"><span>Photo</span><span id="countPhoto" class="cat-count">0</span></button>
-          <button id="catHtml" class="cat-btn" type="button"><span>HTML</span><span id="countHtml" class="cat-count">0</span></button>
-          <button id="catDownload" class="cat-btn" type="button"><span>Download</span><span id="countDownload" class="cat-count">0</span></button>
-          <button id="catDocument" class="cat-btn" type="button"><span>Document</span><span id="countDocument" class="cat-count">0</span></button>
+      <div id="searchBar" class="search-bar hidden">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input id="searchInput" class="search-input" type="search" placeholder="即時搜尋資料夾、檔名或文字內容（支援空白分隔多關鍵字）..." autocomplete="off" aria-label="即時搜尋資料夾、檔案名稱與檔案內容">
+          <button id="searchClearBtn" class="search-clear-btn hidden" type="button" title="清除搜尋" aria-label="清除搜尋">✕</button>
         </div>
-        <button id="setDefaultCatBtn" class="set-default-btn is-pin" type="button" title="將目前選取的分類設為每次開啟網頁的預設分類" aria-label="設為預設分類">📌</button>
+        <span id="searchStatusBadge" class="search-status-badge">準備中...</span>
       </div>
       <div id="contentArea"><div class="loading-state"><div class="spinner"></div><div>Loading list...</div></div></div>
     </div>
@@ -257,7 +243,6 @@
       // ★ 請填入你部署後端 Google Apps Script 產生的「網頁應用程式網址 (/exec)」
       var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzmYrs6tUMhKDO3PqPjd6AW52LpDvJ4qzlGKQ5va8JIqe23H1bd9vnRjsj5LZJsbirejQ/exec";
 
-      var VALID_CATEGORIES = { all: 1, audio: 1, video: 1, photo: 1, html: 1, download: 1, document: 1 };
       var urlParams = new URLSearchParams(window.location.search);
       var INITIAL_FILE = urlParams.get("file") || "";
       var INITIAL_FOLDER = urlParams.get("folder") || "";
@@ -266,15 +251,13 @@
       var BASE_PAGE_URL = window.location.href.split("?")[0];
       var OPEN_IN_NEW_TAB = !IS_FILE_PROTOCOL;
 
-      var savedDefaultCategory = "all";
-      try {
-        var localCat = localStorage.getItem("MQX_DEFAULT_CATEGORY");
-        if (localCat && VALID_CATEGORIES[localCat]) savedDefaultCategory = localCat;
-      } catch (e) {}
-
-      var currentCategory = savedDefaultCategory;
-      var hasUserSwitchedCategory = false;
       var cachedDriveData = null;
+      var currentSearchQuery = "";
+      var fileContentIndex = {};
+      var isIndexingContent = false;
+      var indexedTextCount = 0;
+      var totalTextFilesCount = 0;
+
       var selectedAudioMap = {};
       var folderCollapseState = {};
       var audioBlobCache = {};
@@ -304,25 +287,54 @@
           });
       }
 
-      function apiPost(payload) {
-        if (!GAS_API_URL || GAS_API_URL.indexOf("請填入") !== -1) {
-          return Promise.reject(new Error("尚未設定 GAS_API_URL，請先在 index.html 填入 Google Apps Script 部署網址。"));
-        }
-        // 使用 text/plain 避免觸發瀏覽器 CORS OPTIONS 預檢請求
-        return fetch(GAS_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload || {}),
-          redirect: "follow"
-        }).then(function(res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        });
-      }
-
       function escapeHtml(str) {
         if (!str) return "";
         return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function parseSearchTerms(query) {
+        return String(query || "")
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(function(t) { return t.length > 0; });
+      }
+
+      function highlightTextHtml(text, terms) {
+        var str = String(text || "");
+        if (!terms || terms.length === 0) return escapeHtml(str);
+        var escapedTerms = terms
+          .filter(function(t) { return t.length > 0; })
+          .map(function(t) { return t.replace(/[.*+?^{}()|[\]\\$]/g, "\\$&"); });
+        if (escapedTerms.length === 0) return escapeHtml(str);
+        var regex = new RegExp("(" + escapedTerms.join("|") + ")", "gi");
+        var out = "";
+        var lastIndex = 0;
+        var match;
+        while ((match = regex.exec(str)) !== null) {
+          if (match.index > lastIndex) out += escapeHtml(str.slice(lastIndex, match.index));
+          out += '<mark class="search-highlight">' + escapeHtml(match[0]) + '</mark>';
+          lastIndex = regex.lastIndex;
+          if (match[0].length === 0) regex.lastIndex++;
+        }
+        if (lastIndex < str.length) out += escapeHtml(str.slice(lastIndex));
+        return out;
+      }
+
+      function buildContentSnippet(contentText, terms) {
+        if (!contentText || !terms || terms.length === 0) return "";
+        var lower = contentText.toLowerCase();
+        var bestIdx = -1;
+        for (var i = 0; i < terms.length; i++) {
+          var idx = lower.indexOf(terms[i]);
+          if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) bestIdx = idx;
+        }
+        if (bestIdx === -1) return "";
+        var start = Math.max(0, bestIdx - 24);
+        var end = Math.min(contentText.length, bestIdx + 68);
+        var prefix = start > 0 ? "..." : "";
+        var suffix = end < contentText.length ? "..." : "";
+        return prefix + contentText.slice(start, end) + suffix;
       }
 
       function formatFileSize(bytes) {
@@ -378,7 +390,7 @@
       function getOrderedSelectedPlaylist() {
         var playlist = [];
         if (!cachedDriveData) return playlist;
-        var sections = getSortedSectionsForCategory(cachedDriveData, currentCategory);
+        var sections = getFilteredSections(cachedDriveData, "");
         sections.forEach(function(sec) {
           sec.files.forEach(function(file) {
             if (getFileCategory(file) === "audio") {
@@ -442,16 +454,18 @@
       }
 
       function getCollapseKey(folderName) {
-        return currentCategory + "::" + (folderName || "__ROOT__");
+        return folderName || "__ROOT__";
       }
 
       function isFolderCollapsed(folderName) {
+        if (parseSearchTerms(currentSearchQuery).length > 0) return false;
         var key = getCollapseKey(folderName);
         if (folderCollapseState[key] !== undefined) return !!folderCollapseState[key];
-        return currentCategory === "audio";
+        return false;
       }
 
       function toggleFolderCollapse(folderName) {
+        if (parseSearchTerms(currentSearchQuery).length > 0) return;
         var key = getCollapseKey(folderName);
         var nextState = !isFolderCollapsed(folderName);
         folderCollapseState[key] = nextState;
@@ -755,77 +769,127 @@
         updatePlayModeButton();
       }
 
-      function updateDefaultButtonUI(statusState) {
-        var btn = document.getElementById("setDefaultCatBtn");
-        if (!btn) return;
-        btn.classList.remove("is-default", "is-pin", "is-saved", "is-saving");
-        if (statusState === "saving") {
-          btn.textContent = "····";
-          btn.classList.add("is-saving");
-          btn.setAttribute("title", "儲存中");
-          btn.setAttribute("aria-label", "儲存中");
+      function updateSearchStatusBadge(matchedFilesCount, totalFilesCount) {
+        var badge = document.getElementById("searchStatusBadge");
+        if (!badge) return;
+        badge.classList.remove("is-indexing", "is-filtering");
+        var terms = parseSearchTerms(currentSearchQuery);
+
+        if (terms.length > 0) {
+          badge.classList.add("is-filtering");
+          if (isIndexingContent) {
+            badge.textContent = "找到 " + matchedFilesCount + " 筆（索引中 " + indexedTextCount + "/" + totalTextFilesCount + "）";
+          } else {
+            badge.textContent = "找到 " + matchedFilesCount + " 筆結果";
+          }
           return;
         }
-        if (statusState === "saved") {
-          btn.textContent = "✓";
-          btn.classList.add("is-saved");
-          btn.setAttribute("title", "已設為預設");
-          btn.setAttribute("aria-label", "已設為預設");
-          return;
-        }
-        var isDefault = (currentCategory === savedDefaultCategory);
-        if (isDefault) {
-          btn.classList.add("is-default");
-          btn.textContent = "★";
-          btn.setAttribute("title", "目前預設分類");
-          btn.setAttribute("aria-label", "目前預設分類");
+
+        if (isIndexingContent) {
+          badge.classList.add("is-indexing");
+          badge.textContent = "內容索引中 " + indexedTextCount + "/" + totalTextFilesCount;
+        } else if (totalTextFilesCount > 0) {
+          badge.textContent = "共 " + totalFilesCount + " 檔（已索引 " + indexedTextCount + " 份內文）";
         } else {
-          btn.classList.add("is-pin");
-          btn.textContent = "📌";
-          btn.setAttribute("title", "將目前選取的分類設為每次開啟網頁的預設分類");
-          btn.setAttribute("aria-label", "設為預設分類");
+          badge.textContent = "共 " + totalFilesCount + " 個檔案";
         }
       }
 
-      function switchCategory(category, isUserAction) {
-        if (isUserAction) hasUserSwitchedCategory = true;
-        currentCategory = category;
-        var catBtns = document.querySelectorAll(".cat-btn");
-        for (var i = 0; i < catBtns.length; i++) catBtns[i].classList.remove("active");
-        var idMap = { all: "catAll", audio: "catAudio", video: "catVideo", photo: "catPhoto", html: "catHtml", download: "catDownload", document: "catDocument" };
-        var activeBtn = document.getElementById(idMap[category] || "catAll");
-        if (activeBtn) activeBtn.classList.add("active");
-        updateDefaultButtonUI();
-        if (cachedDriveData) renderFileList(cachedDriveData);
-      }
+      function initSearchBar() {
+        var inputEl = document.getElementById("searchInput");
+        var clearBtn = document.getElementById("searchClearBtn");
+        if (!inputEl) return;
 
-      function initCategoryFilter() {
-        var idMap = { catAll: "all", catAudio: "audio", catVideo: "video", catPhoto: "photo", catHtml: "html", catDownload: "download", catDocument: "document" };
-        Object.keys(idMap).forEach(function(btnId) {
-          var btn = document.getElementById(btnId);
-          if (btn) btn.addEventListener("click", function() { switchCategory(idMap[btnId], true); });
+        function applySearch() {
+          currentSearchQuery = inputEl.value || "";
+          if (clearBtn) clearBtn.classList.toggle("hidden", currentSearchQuery.length === 0);
+          if (cachedDriveData) renderFileList(cachedDriveData);
+        }
+
+        inputEl.addEventListener("input", applySearch);
+        inputEl.addEventListener("keydown", function(e) {
+          if (e.key === "Escape") {
+            inputEl.value = "";
+            applySearch();
+          }
         });
 
-        var setDefBtn = document.getElementById("setDefaultCatBtn");
-        if (setDefBtn) {
-          setDefBtn.addEventListener("click", function() {
-            var targetCat = currentCategory;
-            updateDefaultButtonUI("saving");
-            apiPost({ action: "setDefaultCategory", category: targetCat })
-              .then(function(res) {
-                if (res && res.ok) {
-                  savedDefaultCategory = res.defaultCategory;
-                  try { localStorage.setItem("MQX_DEFAULT_CATEGORY", savedDefaultCategory); } catch (e) {}
-                  updateDefaultButtonUI("saved");
-                  setTimeout(function() { updateDefaultButtonUI(); }, 1400);
-                } else {
-                  updateDefaultButtonUI();
-                }
-              })
-              .catch(function() { updateDefaultButtonUI(); });
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function() {
+            inputEl.value = "";
+            applySearch();
+            inputEl.focus();
           });
         }
-        switchCategory(currentCategory, false);
+      }
+
+      function startContentIndexing(data) {
+        if (!data) return;
+        var allFiles = (data.rootFiles || []).slice();
+        (data.folders || []).forEach(function(folder) {
+          allFiles = allFiles.concat(folder.files || []);
+        });
+
+        var seenIds = {};
+        var targetIds = [];
+        allFiles.forEach(function(file) {
+          if (!file || !file.id || seenIds[file.id]) return;
+          seenIds[file.id] = true;
+          var ft = getFileType(file);
+          if (ft === "txt" || ft === "html" || ft === "gdoc" || ft === "gsheet" || ft === "gslide") {
+            if (fileContentIndex[file.id] === undefined) {
+              targetIds.push(file.id);
+            }
+          }
+        });
+
+        totalTextFilesCount = targetIds.length;
+        indexedTextCount = 0;
+
+        if (totalTextFilesCount === 0) {
+          isIndexingContent = false;
+          if (cachedDriveData) renderFileList(cachedDriveData);
+          return;
+        }
+
+        isIndexingContent = true;
+        if (cachedDriveData) renderFileList(cachedDriveData);
+
+        var batchSize = 12;
+        var offset = 0;
+
+        function nextBatch() {
+          if (offset >= targetIds.length) {
+            isIndexingContent = false;
+            if (cachedDriveData) renderFileList(cachedDriveData);
+            return;
+          }
+          var batch = targetIds.slice(offset, offset + batchSize);
+          offset += batch.length;
+
+          apiGet("searchcontent", { ids: batch.join(",") })
+            .then(function(res) {
+              if (res && res.ok && res.contents) {
+                Object.keys(res.contents).forEach(function(id) {
+                  fileContentIndex[id] = res.contents[id] || "";
+                });
+              }
+              indexedTextCount += batch.length;
+              if (cachedDriveData && (parseSearchTerms(currentSearchQuery).length > 0 || indexedTextCount >= totalTextFilesCount)) {
+                renderFileList(cachedDriveData);
+              } else {
+                var totalCount = allFiles.length;
+                updateSearchStatusBadge(totalCount, totalCount);
+              }
+              nextBatch();
+            })
+            .catch(function() {
+              indexedTextCount += batch.length;
+              nextBatch();
+            });
+        }
+
+        nextBatch();
       }
 
       function initBackToTop() {
@@ -895,10 +959,12 @@
         return { left: leftIconSvg, right: rightArrowSvg };
       }
 
-      function generateButtonsHtml(files, folderName) {
+      function generateButtonsHtml(files, folderName, searchTerms) {
         var html = "";
         files.forEach(function(file) {
-          var safeDisplayName = escapeHtml(file.displayName || file.name);
+          var rawDisplayName = file.displayName || file.name;
+          var safeDisplayName = escapeHtml(rawDisplayName);
+          var highlightedDisplayName = highlightTextHtml(rawDisplayName, searchTerms);
           var safeFileName = escapeHtml(file.name);
           var safeFolderName = escapeHtml(folderName || "");
           var safeFileId = escapeHtml(file.id || "");
@@ -916,9 +982,15 @@
           var btnTitle = isDownload ? "點擊下載 " + safeDisplayName + (sizeStr ? " (" + sizeStr + ")" : "") : safeDisplayName + (metaText ? " (" + metaText + ")" : "");
           var targetAttr = (isDownload || OPEN_IN_NEW_TAB) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
+          var contentText = (file.id && fileContentIndex[file.id]) ? fileContentIndex[file.id] : "";
+          var snippetText = (searchTerms && searchTerms.length > 0) ? buildContentSnippet(contentText, searchTerms) : "";
+          var snippetHtml = snippetText
+            ? '<div class="search-snippet">內容：' + highlightTextHtml(snippetText, searchTerms) + '</div>'
+            : "";
+
           var buttonHtml =
             '<a href="' + escapeHtml(targetUrl) + '"' + targetAttr + ' class="fancy-button is-' + category + '" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" data-fileid="' + safeFileId + '" title="' + btnTitle + '">' +
-              '<span class="btn-left"><span class="btn-icon-box" aria-hidden="true">' + icons.left + '</span><span class="button-text">' + safeDisplayName + '</span></span>' +
+              '<span class="btn-left"><span class="btn-icon-box" aria-hidden="true">' + icons.left + '</span><span class="button-text">' + highlightedDisplayName + '</span></span>' +
               '<span class="btn-right"><span class="btn-arrow" aria-hidden="true">' + icons.right + '</span></span>' +
             '</a>';
 
@@ -927,21 +999,22 @@
             var safeAudioKey = escapeHtml(audioKey);
             var selectedClass = selectedAudioMap[audioKey] ? " is-selected" : "";
             var playingClass = currentPlayingKey === audioKey ? " is-playing" : "";
-            html +=
+            var audioRowHtml =
               '<div class="audio-item-row' + selectedClass + playingClass + '" data-audio-key="' + safeAudioKey + '">' +
                 '<button type="button" class="audio-check-btn" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" aria-pressed="' + (selectedAudioMap[audioKey] ? "true" : "false") + '" title="勾選加入播放清單">' +
                   '<span class="audio-check-box"><svg width="7" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' +
                 '</button>' +
                 buttonHtml +
               '</div>';
+            html += snippetHtml ? ('<div class="file-item-wrap">' + audioRowHtml + snippetHtml + '</div>') : audioRowHtml;
           } else {
-            html += buttonHtml;
+            html += snippetHtml ? ('<div class="file-item-wrap">' + buttonHtml + snippetHtml + '</div>') : buttonHtml;
           }
         });
         return html;
       }
 
-      function renderCategoryGroup(category, files, folderName) {
+      function renderCategoryGroup(category, files, folderName, searchTerms) {
         var metaMap = {
           audio: { label: "Audio", pill: "pill-audio" }, video: { label: "Video", pill: "pill-video" },
           photo: { label: "Photo", pill: "pill-photo" }, html: { label: "HTML", pill: "pill-html" },
@@ -952,12 +1025,12 @@
         return (
           '<div class="category-group">' +
             '<div class="category-sub-header"><span class="category-pill ' + info.pill + '">' + info.label + '</span><span class="category-sub-right"><span class="category-group-count">' + groupCountText + '</span></span></div>' +
-            '<div class="buttons-grid">' + generateButtonsHtml(files, folderName) + '</div>' +
+            '<div class="buttons-grid">' + generateButtonsHtml(files, folderName, searchTerms) + '</div>' +
           '</div>'
         );
       }
 
-      function getSortedSectionsForCategory(data, category) {
+      function getFilteredSections(data, query) {
         var sections = [];
         var currentFolder = (data && data.currentFolder) || "";
         var rootFiles = data.rootFiles || [];
@@ -974,9 +1047,22 @@
           sections.push({ title: folder.name, folderName: folder.name, isRoot: false, createdTime: folder.createdTime || 0, files: folder.files || [] });
         });
 
+        var terms = parseSearchTerms(query);
         var enriched = [];
+
         sections.forEach(function(sec) {
-          var matched = category === "all" ? sec.files.slice() : sec.files.filter(function(f) { return getFileCategory(f) === category; });
+          var matched = sec.files.filter(function(file) {
+            if (terms.length === 0) return true;
+            var folderSearchStr = ((sec.title || "") + " " + (sec.folderName || "")).toLowerCase();
+            var nameSearchStr = ((file.displayName || "") + " " + (file.name || "")).toLowerCase();
+            var contentSearchStr = (file.id && fileContentIndex[file.id]) ? fileContentIndex[file.id].toLowerCase() : "";
+            var combined = folderSearchStr + " " + nameSearchStr + " " + contentSearchStr;
+            for (var i = 0; i < terms.length; i++) {
+              if (combined.indexOf(terms[i]) === -1) return false;
+            }
+            return true;
+          });
+
           if (matched.length === 0) return;
           matched.sort(function(a, b) {
             if ((b.createdTime || 0) !== (a.createdTime || 0)) return (b.createdTime || 0) - (a.createdTime || 0);
@@ -996,7 +1082,7 @@
         return enriched;
       }
 
-      function renderFolderSection(sec) {
+      function renderFolderSection(sec, searchTerms) {
         var buckets = { audio: [], video: [], photo: [], html: [], download: [], document: [] };
         sec.files.forEach(function(file) {
           var cat = getFileCategory(file);
@@ -1004,16 +1090,9 @@
         });
 
         var bodyHtml = "";
-        var visibleCount = sec.files.length;
-        var headerSelectAllHtml = "";
-
-        if (currentCategory === "all") {
-          ["audio", "video", "photo", "html", "download", "document"].forEach(function(catKey) {
-            if (buckets[catKey].length > 0) bodyHtml += renderCategoryGroup(catKey, buckets[catKey], sec.folderName);
-          });
-        } else {
-          bodyHtml = '<div class="buttons-grid">' + generateButtonsHtml(sec.files, sec.folderName) + '</div>';
-        }
+        ["audio", "video", "photo", "html", "download", "document"].forEach(function(catKey) {
+          if (buckets[catKey].length > 0) bodyHtml += renderCategoryGroup(catKey, buckets[catKey], sec.folderName, searchTerms);
+        });
 
         var safeFolderName = escapeHtml(sec.folderName || "");
         var folderKey = (sec.folderName || "__ROOT__");
@@ -1023,13 +1102,9 @@
         var isAudioOnlyFolder = hasAudio && buckets.audio.length === sec.files.length;
         var rawTitle = String(sec.title || "");
         var displayTitle = rawTitle.replace(/\//g, " / ");
-        if ((currentCategory === "audio" || (currentCategory === "all" && hasAudio)) && !sec.isRoot) {
-          var titleParts = rawTitle.split("/").filter(function(part) {
-            return part && part.toLowerCase() !== "audio";
-          });
-          if (titleParts.length > 0) displayTitle = titleParts.join(" / ");
-        }
-        var fileCountText = (currentCategory === "audio" || (currentCategory === "all" && isAudioOnlyFolder)) ? String(visibleCount) : (visibleCount + ' files');
+        var highlightedTitle = highlightTextHtml(displayTitle, searchTerms);
+        var visibleCount = sec.files.length;
+        var fileCountText = isAudioOnlyFolder ? String(visibleCount) : (visibleCount + ' files');
 
         var folderCheckHtml = "";
         if (hasAudio) {
@@ -1049,10 +1124,10 @@
               '<div class="folder-title-wrap">' + folderCheckHtml +
                 '<h2 class="folder-title" data-folder="' + safeFolderName + '" title="點擊展開 / 收合">' +
                   '<span class="folder-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>' +
-                  '<span class="folder-name-text">' + escapeHtml(displayTitle) + '</span>' +
+                  '<span class="folder-name-text">' + highlightedTitle + '</span>' +
                 '</h2>' +
               '</div>' +
-              '<span class="folder-header-right">' + headerSelectAllHtml + '<span class="file-count">' + fileCountText + '</span>' + toggleBtnHtml + '</span>' +
+              '<span class="folder-header-right"><span class="file-count">' + fileCountText + '</span>' + toggleBtnHtml + '</span>' +
             '</div>' +
             '<div class="folder-body">' + bodyHtml + '</div>' +
           '</section>'
@@ -1093,36 +1168,24 @@
         var allFiles = rootFiles.slice();
         folders.forEach(function(folder) { allFiles = allFiles.concat(folder.files || []); });
 
-        var counts = { html: 0, download: 0, document: 0, photo: 0, video: 0, audio: 0 };
-        allFiles.forEach(function(file) { var cat = getFileCategory(file); if (counts[cat] !== undefined) counts[cat]++; });
+        var totalFiles = allFiles.length;
+        document.getElementById("searchBar").classList.toggle("hidden", totalFiles === 0);
 
-        var totalFiles = counts.html + counts.download + counts.document + counts.photo + counts.video + counts.audio;
-        document.getElementById("countAll").textContent = totalFiles;
-        document.getElementById("countAudio").textContent = counts.audio;
-        document.getElementById("countVideo").textContent = counts.video;
-        document.getElementById("countPhoto").textContent = counts.photo;
-        document.getElementById("countHtml").textContent = counts.html;
-        document.getElementById("countDownload").textContent = counts.download;
-        document.getElementById("countDocument").textContent = counts.document;
-
-        document.getElementById("categoryBar").classList.toggle("hidden", totalFiles === 0);
-
-        var sortedSections = getSortedSectionsForCategory(data, currentCategory);
+        var searchTerms = parseSearchTerms(currentSearchQuery);
+        var filteredSections = getFilteredSections(data, currentSearchQuery);
+        var matchedFilesCount = 0;
         var html = "";
-        sortedSections.forEach(function(sec) { html += renderFolderSection(sec); });
+        filteredSections.forEach(function(sec) {
+          matchedFilesCount += sec.files.length;
+          html += renderFolderSection(sec, searchTerms);
+        });
+
+        updateSearchStatusBadge(matchedFilesCount, totalFiles);
 
         if (totalFiles === 0) {
           html = '<div class="empty-state"><p>目前資料夾及子資料夾中尚未找到任何支援的檔案。</p></div>';
         } else if (!html) {
-          var emptyMsgMap = {
-            audio: "目前沒有 <code>Audio</code>（<code>.mp3</code> / <code>.wav</code> / <code>.m4a</code> 等）音訊檔案。",
-            video: "目前沒有 <code>Video</code>（<code>.mp4</code> / <code>.webm</code> / <code>.mov</code> 等）影片檔案。",
-            photo: "目前沒有 <code>Photo</code>（<code>.png</code> / <code>.jpg</code> / <code>.gif</code>）圖片檔案。",
-            html: "目前沒有 <code>HTML</code> 檔案。",
-            download: "目前沒有 <code>Download</code>（<code>.zip</code> / <code>.rar</code> / <code>.7z</code>）檔案。",
-            document: "目前沒有 <code>Document</code>（<code>.pdf</code> / <code>.txt</code> / MS Office / Google 文件・試算表・簡報）檔案。"
-          };
-          html = '<div class="empty-state"><p>' + (emptyMsgMap[currentCategory] || "目前沒有符合條件的檔案。") + '</p></div>';
+          html = '<div class="empty-state"><p>找不到符合「<code>' + escapeHtml(currentSearchQuery.trim()) + '</code>」的資料夾、檔案名稱或內文。</p></div>';
         }
 
         var contentArea = document.getElementById("contentArea");
@@ -1139,16 +1202,8 @@
               return;
             }
             cachedDriveData = data;
-            if (data.defaultCategory && VALID_CATEGORIES[data.defaultCategory]) {
-              savedDefaultCategory = data.defaultCategory;
-              try { localStorage.setItem("MQX_DEFAULT_CATEGORY", savedDefaultCategory); } catch (e) {}
-              if (!hasUserSwitchedCategory) {
-                switchCategory(savedDefaultCategory, false);
-                return;
-              }
-              updateDefaultButtonUI();
-            }
             renderFileList(data);
+            startContentIndexing(data);
           })
           .catch(function(err) {
             document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>無法讀取雲端硬碟清單（' + escapeHtml(err && err.message ? err.message : String(err)) + '）。</p></div>';
@@ -1385,7 +1440,7 @@
 
       function startApp() {
         try {
-          initCategoryFilter();
+          initSearchBar();
           initBackToTop();
           setupBackButtons();
           initAudioPlayerBar();
