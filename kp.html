@@ -175,23 +175,30 @@
     }
     .btn-add-ig:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 16px 16px 36px; flex: 1; }
-
-    .stories-bar {
-      background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 18px;
-      padding: 14px 16px; margin-bottom: 16px; display: flex; gap: 16px;
-      overflow-x: auto; scrollbar-width: none;
+    .fav-filter-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s;
     }
-    .stories-bar::-webkit-scrollbar { display: none; }
+    .fav-filter-btn:hover { transform: scale(1.03); }
+    .fav-filter-btn.active {
+      background: var(--kpop-pink);
+      color: #FFFFFF;
+      border-color: var(--kpop-pink);
+      box-shadow: 0 4px 12px rgba(255, 77, 148, 0.35);
+    }
 
-    .story-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; min-width: 60px; }
-    .story-ring { width: 58px; height: 58px; border-radius: 50%; padding: 2.5px; background: var(--border-light); transition: transform 0.2s; }
-    .story-item:hover .story-ring { transform: scale(1.06); }
-    .story-item.active .story-ring { background: var(--ig-gradient); }
-    .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-card); padding: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .story-avatar-inner { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.74rem; color: #FFFFFF; text-transform: uppercase; }
-    .story-name { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .story-item.active .story-name { color: var(--text-main); font-weight: 800; }
+    main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 16px 16px 36px; flex: 1; }
 
     .controls-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .search-pill { position: relative; flex: 1; min-width: 210px; }
@@ -203,17 +210,11 @@
     .search-pill input::placeholder { color: var(--text-sub); }
     .search-pill svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
 
-    .toolbar-right-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .status-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill-btn {
       padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border-light);
       background: var(--bg-card); font-size: 0.82rem; font-weight: 700; color: var(--text-sub); cursor: pointer;
     }
     .pill-btn.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
-    .type-select {
-      padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border-light);
-      background: var(--bg-card); font-size: 0.82rem; font-weight: 600; color: var(--text-main); outline: none;
-    }
 
     .size-switcher { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 99px; padding: 2px; gap: 2px; }
     .size-btn { border: none; background: transparent; color: var(--text-sub); font-size: 0.75rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
@@ -241,17 +242,13 @@
       transform: translateX(-100%); transition: transform 0.65s ease; pointer-events: none;
     }
     .poca-item:hover .poca-frame::after { transform: translateX(100%); }
-    .poca-item.is-wishlist .poca-frame img { filter: grayscale(35%) brightness(0.9); }
 
-    .poca-badges-top { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
-    .badge-tag { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(6px); color: #FFFFFF; font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
-    .badge-wish { background: rgba(255, 77, 148, 0.92); }
+    .poca-badges-top { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: flex-end; align-items: center; z-index: 2; }
     .btn-heart-mini { width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.88); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; }
 
     .poca-caption { padding: 8px 4px 2px; }
     .poca-caption-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2px; }
     .poca-idol { font-weight: 800; font-size: 0.9rem; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .poca-group { font-size: 0.7rem; font-weight: 700; color: var(--kpop-pink); flex-shrink: 0; }
     .poca-album { font-size: 0.74rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     [data-size="S"] .poca-caption { padding: 6px 2px 0; }
@@ -505,8 +502,8 @@
       cursor: pointer;
     }
 
-    .viewer-footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid var(--border-light); padding-top: 14px; }
-    .btn-action-soft { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .viewer-footer-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--border-light); padding-top: 14px; }
+    .btn-action-soft { padding: 10px 10px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
     .btn-action-soft:hover { background: var(--bg-soft); }
     .btn-action-danger { color: #EF4444; border-color: rgba(239, 68, 68, 0.35); }
 
@@ -578,7 +575,7 @@
       .detail-note-box { padding: 10px 12px; }
       .note-display-text { min-height: 44px; font-size: 0.84rem; }
       .viewer-footer-actions { padding-top: 10px; gap: 6px; }
-      .btn-action-soft { padding: 9px 8px; font-size: 0.8rem; }
+      .btn-action-soft { padding: 9px 6px; font-size: 0.8rem; }
     }
 
     @media (max-width: 600px) {
@@ -589,7 +586,7 @@
       [data-size="M"] .binder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       [data-size="L"] .binder-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
       [data-size="S"] .poca-item { padding: 5px; border-radius: 12px; }
-      [data-size="S"] .poca-album, [data-size="S"] .poca-group, [data-size="S"] .badge-tag { display: none; }
+      [data-size="S"] .poca-album { display: none; }
       [data-size="S"] .btn-heart-mini { width: 22px; height: 22px; font-size: 0.72rem; }
       .add-form-body { grid-template-columns: 1fr; padding: 14px; }
       .back-to-top { right: 14px; bottom: 18px; width: 42px; height: 42px; }
@@ -611,7 +608,7 @@
       <div class="header-right">
         <button class="cloud-badge" id="openCloudBtn" title="設定與同步 Google 雲端硬碟">
           <span class="cloud-dot" id="cloudDot"></span>
-          <span id="cloudStatusText">雲端設定</span>
+          <span id="cloudStatusText">offline</span>
         </button>
 
         <div class="theme-picker" title="切換網頁底色">
@@ -622,42 +619,25 @@
           <button class="theme-dot" data-theme="sky" style="background:#BAE6FD;" title="冰川蘇打藍"></button>
         </div>
 
-        <button class="btn-add-ig" id="openAddBtn">＋ 新增小卡</button>
+        <button class="btn-add-ig" id="openAddBtn">＋POCA</button>
+        <button class="fav-filter-btn" id="favFilterBtn" title="只看最愛小卡">💖 最愛</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="stories-bar" id="storiesBar"></section>
-
     <section class="controls-bar">
       <div class="search-pill">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="搜尋偶像、團體、專輯、通路或筆記...">
+        <input type="text" id="searchInput" placeholder="搜尋偶像、專輯、通路或筆記...">
       </div>
 
-      <div class="toolbar-right-group">
-        <div class="status-pills" id="statusPills">
-          <button class="pill-btn active" data-status="ALL">全部</button>
-          <button class="pill-btn" data-status="OWNED">✨ 已擁有 (<span id="countOwned">0</span>)</button>
-          <button class="pill-btn" data-status="WISH">🥺 許願 (<span id="countWish">0</span>)</button>
-          <button class="pill-btn" data-status="FAV">💖 最愛</button>
-          <select class="type-select" id="typeFilter" aria-label="小卡類型">
-            <option value="ALL">所有卡種</option>
-            <option value="專卡">專輯專卡</option>
-            <option value="通路特典">通路特典 POB</option>
-            <option value="簽售卡">簽售卡 Fansign</option>
-            <option value="週邊卡">演唱會/週邊卡</option>
-          </select>
-        </div>
-
-        <div class="size-switcher" id="sizeSwitcher" title="調整小卡顯示大小">
-          <button class="size-btn" data-size="S">S 小</button>
-          <button class="size-btn active" data-size="M">M 中</button>
-          <button class="size-btn" data-size="L">L 大</button>
-        </div>
+      <div class="size-switcher" id="sizeSwitcher" title="調整小卡顯示大小">
+        <button class="size-btn" data-size="S">S 小</button>
+        <button class="size-btn active" data-size="M">M 中</button>
+        <button class="size-btn" data-size="L">L 大</button>
       </div>
     </section>
 
@@ -691,12 +671,11 @@
             <div class="poca-face poca-face-back">
               <div class="back-logo">POCA.GRAM ARCHIVE</div>
               <div>
-                <div style="font-size:0.75rem; color:#71717A;" id="backGroup">GROUP</div>
                 <div class="back-autograph" id="backSign">Idol</div>
               </div>
               <div class="back-info-list">
                 <span id="backAlbum">Album</span>
-                <span id="backStore">Store / Type</span>
+                <span id="backStore">Store</span>
               </div>
             </div>
           </div>
@@ -715,10 +694,8 @@
           </div>
 
           <div class="detail-tags">
-            <span class="detail-tag" id="tagType">專卡</span>
             <span class="detail-tag" id="tagAlbum">專輯</span>
             <span class="detail-tag" id="tagStore">通路</span>
-            <span class="detail-tag" id="tagStatus">已擁有</span>
           </div>
 
           <div class="detail-note-box">
@@ -739,7 +716,6 @@
 
         <div class="viewer-footer-actions">
           <button class="btn-action-soft" id="flipCardBtn">🔄 翻轉看背面</button>
-          <button class="btn-action-soft" id="toggleStatusBtn">⇄ 切換擁有/許願</button>
           <button class="btn-action-soft" id="toggleFavBtn">💖 最愛</button>
           <button class="btn-action-soft btn-action-danger" id="deleteCardBtn">🗑 刪除</button>
         </div>
@@ -761,32 +737,12 @@
             <input type="text" id="inpIdol" placeholder="例：Minji / 張員瑛（選填）">
           </div>
           <div class="f-group">
-            <label>所屬團體</label>
-            <input type="text" id="inpGroup" placeholder="例：NewJeans / IVE（選填）">
-          </div>
-          <div class="f-group">
             <label>專輯 / 活動名稱</label>
             <input type="text" id="inpAlbum" placeholder="例：Get Up / Supernova（選填）">
           </div>
-          <div class="f-group">
-            <label>小卡類型</label>
-            <select id="inpType">
-              <option value="專卡">專輯專卡</option>
-              <option value="通路特典">通路特典 POB</option>
-              <option value="簽售卡">簽售卡 Fansign</option>
-              <option value="週邊卡">演唱會/週邊卡</option>
-            </select>
-          </div>
-          <div class="f-group">
+          <div class="f-group full">
             <label>通路 / 版本備註</label>
             <input type="text" id="inpStore" placeholder="例：Weverse 特典">
-          </div>
-          <div class="f-group">
-            <label>收藏狀態</label>
-            <select id="inpStatus">
-              <option value="OWNED">✨ 已擁有</option>
-              <option value="WISH">🥺 許願清單</option>
-            </select>
           </div>
 
           <div class="f-group full">
@@ -879,7 +835,7 @@
     const DEMO_POCAS = [
       { id: "poca-1", idol: "MINJI", group: "NewJeans", album: "Get Up", type: "專卡", store: "Weverse Ver.", status: "OWNED", favorite: true, deco: "deco-ribbon", photo: createKpopPocaSVG("MINJI", "NewJeans", "#A5F3FC", "#F9A8D4", "🐰"), note: "清爽 Y2K 丹寧造型！", createdAt: 1710000004 },
       { id: "poca-2", idol: "KARINA", group: "aespa", album: "Armageddon", type: "通路特典", store: "Makestar 貓耳", status: "OWNED", favorite: true, deco: "deco-y2k", photo: createKpopPocaSVG("KARINA", "aespa", "#C4B5FD", "#3B82F6", "🦋"), note: "人間AI神顏！必收對鏡自拍。", createdAt: 1710000003 },
-      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "IVE SWITCH", type: "簽售卡", store: "Withmuu 四葉草", status: "WISH", favorite: true, deco: "deco-y2k", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002 },
+      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "IVE SWITCH", type: "簽售卡", store: "Withmuu 四葉草", status: "OWNED", favorite: true, deco: "deco-y2k", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002 },
       { id: "poca-4", idol: "FELIX", group: "Stray Kids", album: "ATE", type: "通路特典", store: "Soundwave 雀斑卡", status: "OWNED", favorite: false, deco: "deco-y2k", photo: createKpopPocaSVG("FELIX", "Stray Kids", "#E4E4E7", "#818CF8", "🐥"), note: "精靈王子本精！", createdAt: 1710000001 }
     ];
 
@@ -890,15 +846,13 @@
     const SIZE_KEY = "kpop_pocagram_size";
 
     let pocas = [];
-    let selectedGroup = "ALL";
-    let selectedStatus = "ALL";
+    let filterFavOnly = false;
     let activeViewerId = null;
     let compressedBase64 = "";
 
-    const storiesBar = document.getElementById("storiesBar");
     const binderGrid = document.getElementById("binderGrid");
     const searchInput = document.getElementById("searchInput");
-    const typeFilter = document.getElementById("typeFilter");
+    const favFilterBtn = document.getElementById("favFilterBtn");
     const cloudDot = document.getElementById("cloudDot");
     const cloudStatusText = document.getElementById("cloudStatusText");
     const backToTopBtn = document.getElementById("backToTopBtn");
@@ -958,10 +912,10 @@
     async function fetchFromCloud() {
       const url = getGasUrl();
       if (!url) {
-        setCloudState("", "未設雲端(僅本機)");
+        setCloudState("", "offline");
         const local = localStorage.getItem(LOCAL_CARDS_KEY);
         pocas = local ? JSON.parse(local) : [...DEMO_POCAS];
-        renderAll();
+        renderBinder();
         return;
       }
       setCloudState("syncing", "同步中...");
@@ -971,16 +925,16 @@
         if (data.ok) {
           pocas = data.cards || [];
           localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
-          setCloudState("online", "雲端已連線");
-          renderAll();
+          setCloudState("online", "online");
+          renderBinder();
         } else {
           throw new Error(data.error || "讀取失敗");
         }
       } catch (err) {
-        setCloudState("", "離線快取");
+        setCloudState("", "offline");
         const local = localStorage.getItem(LOCAL_CARDS_KEY);
         pocas = local ? JSON.parse(local) : [...DEMO_POCAS];
-        renderAll();
+        renderBinder();
         showToast("⚠️ 無法連線雲端，暫顯示本機快取");
       }
     }
@@ -1013,10 +967,10 @@
         if (data.error && data.error.includes("密碼")) {
           localStorage.removeItem(PIN_KEY);
         }
-        setCloudState("online", "雲端已連線");
+        setCloudState("online", "online");
         throw new Error(data.error || "雲端寫入失敗");
       }
-      setCloudState("online", "雲端已連線");
+      setCloudState("online", "online");
       return data;
     }
 
@@ -1034,29 +988,6 @@
     }
     document.querySelectorAll(".size-btn").forEach(btn => btn.addEventListener("click", () => applySize(btn.dataset.size)));
 
-    function renderAll() {
-      renderStories();
-      renderBinder();
-    }
-
-    function renderStories() {
-      const groups = ["ALL", ...new Set(pocas.map(p => p.group))];
-      const colors = ["#FF4D94", "#8B5CF6", "#3B82F6", "#EC4899", "#F59E0B", "#10B981"];
-      storiesBar.innerHTML = groups.map((grp, idx) => {
-        const isAll = grp === "ALL";
-        const shortText = isAll ? "ALL" : grp.slice(0, 3).toUpperCase();
-        const bg = isAll ? "linear-gradient(45deg, #F58529, #DD2A7B, #8134AF)" : colors[idx % colors.length];
-        return `
-          <div class="story-item ${selectedGroup === grp ? 'active' : ''}" onclick="selectGroup('${grp.replace(/'/g, "\\'")}')">
-            <div class="story-ring"><div class="story-avatar"><div class="story-avatar-inner" style="background:${bg}">${shortText}</div></div></div>
-            <span class="story-name">${isAll ? '全部團體' : grp}</span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.selectGroup = function(grp) { selectedGroup = grp; renderAll(); };
-
     window.handleImgError = function(img, fileId) {
       if (!fileId || img.dataset.triedFallback) return;
       img.dataset.triedFallback = "1";
@@ -1065,41 +996,33 @@
 
     function getFilteredPocas() {
       const q = searchInput.value.trim().toLowerCase();
-      const typeVal = typeFilter.value;
       return pocas.filter(p => {
         const matchQ = !q ||
-          p.idol.toLowerCase().includes(q) ||
-          p.group.toLowerCase().includes(q) ||
-          p.album.toLowerCase().includes(q) ||
+          (p.idol && p.idol.toLowerCase().includes(q)) ||
+          (p.album && p.album.toLowerCase().includes(q)) ||
           (p.store && p.store.toLowerCase().includes(q)) ||
           (p.note && p.note.toLowerCase().includes(q));
-        const matchGroup = selectedGroup === "ALL" || p.group === selectedGroup;
-        const matchType = typeVal === "ALL" || p.type === typeVal;
-        const matchStatus = selectedStatus === "ALL" || (selectedStatus === "OWNED" && p.status === "OWNED") || (selectedStatus === "WISH" && p.status === "WISH") || (selectedStatus === "FAV" && p.favorite);
-        return matchQ && matchGroup && matchType && matchStatus;
+        const matchFav = !filterFavOnly || p.favorite;
+        return matchQ && matchFav;
       });
     }
 
     function renderBinder() {
-      document.getElementById("countOwned").textContent = pocas.filter(p => p.status === "OWNED").length;
-      document.getElementById("countWish").textContent = pocas.filter(p => p.status === "WISH").length;
-
       const list = getFilteredPocas();
       if (list.length === 0) {
         binderGrid.innerHTML = `
           <div class="empty-binder">
-            <h3 style="margin-bottom:6px;">卡冊目前是空的 ✨</h3>
-            <p style="color:var(--text-sub); font-size:0.88rem; margin-bottom:14px;">點擊右上角「＋ 新增小卡」，或點「雲端設定」寫入範例卡！</p>
+            <h3 style="margin-bottom:6px;">${filterFavOnly ? '還沒有加入最愛的小卡 💖' : '卡冊目前是空的 ✨'}</h3>
+            <p style="color:var(--text-sub); font-size:0.88rem; margin-bottom:14px;">點擊右上角「＋POCA」，或點「雲端設定」寫入範例卡！</p>
             <button class="pill-btn" onclick="resetFilters()">顯示全部</button>
           </div>`;
         return;
       }
 
       binderGrid.innerHTML = list.map(p => `
-        <article class="poca-item ${p.status === 'WISH' ? 'is-wishlist' : ''}" onclick="openViewer('${p.id}')">
+        <article class="poca-item" onclick="openViewer('${p.id}')">
           <div class="poca-frame">
             <div class="poca-badges-top">
-              <span class="badge-tag ${p.status === 'WISH' ? 'badge-wish' : ''}">${p.status === 'WISH' ? '🥺 許願' : p.type}</span>
               <button class="btn-heart-mini" onclick="quickFav(event, '${p.id}')">${p.favorite ? '💖' : '🤍'}</button>
             </div>
             <img src="${p.photo}" alt="${p.idol}" loading="lazy" onerror="handleImgError(this, '${p.driveFileId || ''}')">
@@ -1108,7 +1031,6 @@
           <div class="poca-caption">
             <div class="poca-caption-top">
               <span class="poca-idol">${p.idol}</span>
-              <span class="poca-group">${p.group}</span>
             </div>
             <div class="poca-album">${p.album}${p.store ? ' · ' + p.store : ''}</div>
           </div>
@@ -1117,10 +1039,17 @@
     }
 
     window.resetFilters = function() {
-      searchInput.value = ""; typeFilter.value = "ALL"; selectedGroup = "ALL"; selectedStatus = "ALL";
-      document.querySelectorAll("#statusPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.status === "ALL"));
-      renderAll();
+      searchInput.value = "";
+      filterFavOnly = false;
+      favFilterBtn.classList.remove("active");
+      renderBinder();
     };
+
+    favFilterBtn.addEventListener("click", () => {
+      filterFavOnly = !filterFavOnly;
+      favFilterBtn.classList.toggle("active", filterFavOnly);
+      renderBinder();
+    });
 
     async function syncCardUpdate(id, updates) {
       const target = pocas.find(p => p.id === id);
@@ -1188,16 +1117,13 @@
       toploaderDeco.className = "toploader-deco " + activeDeco;
       document.querySelectorAll(".deco-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.deco === activeDeco));
 
-      document.getElementById("tagType").textContent = "🏷 " + p.type;
       document.getElementById("tagAlbum").textContent = "💿 " + p.album;
       document.getElementById("tagStore").textContent = "🛍 " + (p.store || "一般版");
-      document.getElementById("tagStatus").textContent = p.status === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
       viewerNoteEl.textContent = p.note || "還沒有寫追星小日記～";
 
-      document.getElementById("backGroup").textContent = p.group;
       document.getElementById("backSign").textContent = p.idol;
       document.getElementById("backAlbum").textContent = p.album;
-      document.getElementById("backStore").textContent = `${p.type} · ${p.store || "Standard"}`;
+      document.getElementById("backStore").textContent = p.store || "Standard";
       document.getElementById("toggleFavBtn").textContent = p.favorite ? "💔 取消最愛" : "💖 最愛";
       viewerModal.classList.add("open");
     };
@@ -1246,14 +1172,6 @@
     });
 
     document.getElementById("flipCardBtn").addEventListener("click", () => poca3dCard.classList.toggle("flipped"));
-    document.getElementById("toggleStatusBtn").addEventListener("click", async () => {
-      if (!activeViewerId) return;
-      const p = pocas.find(item => item.id === activeViewerId);
-      if (!p) return;
-      const nextStatus = p.status === "OWNED" ? "WISH" : "OWNED";
-      document.getElementById("tagStatus").textContent = nextStatus === "OWNED" ? "✨ 已擁有" : "🥺 許願清單";
-      await syncCardUpdate(activeViewerId, { status: nextStatus });
-    });
     document.getElementById("toggleFavBtn").addEventListener("click", (e) => { if (activeViewerId) quickFav(e, activeViewerId); });
 
     document.getElementById("deleteCardBtn").addEventListener("click", async () => {
@@ -1263,7 +1181,7 @@
         await postToCloud({ action: "deleteCard", id: activeViewerId });
         pocas = pocas.filter(p => p.id !== activeViewerId);
         localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
-        renderAll();
+        renderBinder();
         viewerModal.classList.remove("open");
         showToast("🗑 已從雲端刪除");
       } catch (err) {
@@ -1319,17 +1237,19 @@
       submitAddBtn.textContent = "上傳雲端中...";
 
       const idol = document.getElementById("inpIdol").value.trim() || "MY BIAS";
-      const group = document.getElementById("inpGroup").value.trim() || "K-POP";
       const album = document.getElementById("inpAlbum").value.trim() || "Special Edition";
-      const type = document.getElementById("inpType").value;
       const store = document.getElementById("inpStore").value.trim();
-      const status = document.getElementById("inpStatus").value;
       const note = document.getElementById("inpNote").value.trim();
 
-      const fallbackSvg = createKpopPocaSVG(idol, group, "#FBCFE8", "#C4B5FD", "✨");
+      const fallbackSvg = createKpopPocaSVG(idol, album, "#FBCFE8", "#C4B5FD", "✨");
       const newCard = {
         id: "poca-" + Date.now(),
-        idol, group, album, type, store, status,
+        idol,
+        group: "",
+        album,
+        type: "",
+        store,
+        status: "OWNED",
         favorite: false,
         deco: "",
         photo: compressedBase64 || inpUrl.value.trim() || fallbackSvg,
@@ -1346,7 +1266,7 @@
         const savedCard = res.card || newCard;
         pocas.unshift(savedCard);
         localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
-        renderAll();
+        renderBinder();
         closeAdd();
         showToast(getGasUrl() ? "☁️ 已同步至 Google 雲端硬碟！" : "✨ 已儲存至本機");
       } catch (err) {
@@ -1391,7 +1311,7 @@
         await postToCloud({ action: "replaceAll", cards: DEMO_POCAS });
         pocas = [...DEMO_POCAS];
         localStorage.setItem(LOCAL_CARDS_KEY, JSON.stringify(pocas));
-        renderAll();
+        renderBinder();
         cloudModal.classList.remove("open");
         showToast("✨ 範例小卡已寫入雲端");
       } catch (err) {
@@ -1399,17 +1319,8 @@
       }
     });
 
-    // 篩選綁定
+    // 搜尋篩選綁定
     searchInput.addEventListener("input", renderBinder);
-    typeFilter.addEventListener("change", renderBinder);
-    document.getElementById("statusPills").addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill-btn");
-      if (!btn) return;
-      selectedStatus = btn.dataset.status;
-      document.querySelectorAll("#statusPills .pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderBinder();
-    });
 
     // 初始化（預設底色為鐵灰色 irongray）
     applyTheme(localStorage.getItem(THEME_KEY) || "irongray");
