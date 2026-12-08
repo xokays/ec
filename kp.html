@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>POCA.GRAM雲端小卡</title>
+  <title>POCA.GRAM | K-Pop 明星小卡雲端卡冊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ========= 5 款流行主題色系 ========= */
+    /* ========= 4 款流行主題色系 ========= */
     :root,
     [data-theme="light"] {
       --bg-page: #FAFAFA;
@@ -58,18 +58,6 @@
       --border-light: #DDD6FE;
       --viewer-left-bg: linear-gradient(135deg, #EDE9FE, #FCE7F3);
       --shadow-card: 0 10px 24px rgba(139, 92, 246, 0.12);
-    }
-    [data-theme="sky"] {
-      --bg-page: #E0F2FE;
-      --bg-card: #FFFFFF;
-      --bg-header: rgba(224, 242, 254, 0.9);
-      --bg-soft: #CCFBF1;
-      --bg-input: #FFFFFF;
-      --text-main: #0C4A6E;
-      --text-sub: #0284C7;
-      --border-light: #BAE6FD;
-      --viewer-left-bg: linear-gradient(135deg, #E0F2FE, #ECFDF5);
-      --shadow-card: 0 10px 24px rgba(14, 165, 233, 0.12);
     }
 
     :root {
@@ -649,7 +637,6 @@
         <button class="theme-dot active" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
         <button class="theme-dot" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
         <button class="theme-dot" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
-        <button class="theme-dot" data-theme="sky" style="background:#BAE6FD;" title="冰川蘇打藍"></button>
       </div>
     </div>
   </header>
@@ -866,6 +853,7 @@
     const PIN_KEY = "kpop_pocagram_pin";
     const THEME_KEY = "kpop_pocagram_theme";
     const SIZE_KEY = "kpop_pocagram_size";
+    const VALID_THEMES = ["light", "irongray", "blush", "lavender"];
 
     let pocas = [];
     let filterFavOnly = false;
@@ -997,9 +985,10 @@
     }
 
     function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
-      document.querySelectorAll(".theme-dot").forEach(dot => dot.classList.toggle("active", dot.dataset.theme === theme));
+      const safeTheme = VALID_THEMES.includes(theme) ? theme : "irongray";
+      document.documentElement.setAttribute("data-theme", safeTheme);
+      localStorage.setItem(THEME_KEY, safeTheme);
+      document.querySelectorAll(".theme-dot").forEach(dot => dot.classList.toggle("active", dot.dataset.theme === safeTheme));
     }
     document.querySelectorAll(".theme-dot").forEach(dot => dot.addEventListener("click", () => applyTheme(dot.dataset.theme)));
 
