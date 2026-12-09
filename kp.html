@@ -11,6 +11,7 @@
     /* ========= 4 款流行主題色系 ========= */
     :root,
     [data-theme="light"] {
+      color-scheme: light;
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-header: rgba(255, 255, 255, 0.9);
@@ -24,6 +25,7 @@
     }
     /* 預設：鐵灰色 */
     [data-theme="irongray"] {
+      color-scheme: dark;
       --bg-page: #222428;
       --bg-card: #2D3036;
       --bg-header: rgba(34, 36, 40, 0.92);
@@ -36,6 +38,7 @@
       --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     [data-theme="blush"] {
+      color-scheme: light;
       --bg-page: #FFF0F5;
       --bg-card: #FFFFFF;
       --bg-header: rgba(255, 240, 245, 0.9);
@@ -48,6 +51,7 @@
       --shadow-card: 0 10px 24px rgba(236, 72, 153, 0.1);
     }
     [data-theme="lavender"] {
+      color-scheme: light;
       --bg-page: #F3E8FF;
       --bg-card: #FFFFFF;
       --bg-header: rgba(243, 232, 255, 0.9);
@@ -400,24 +404,47 @@
       min-height: 0;
     }
     .back-autograph { font-style: italic; font-size: 1.45rem; font-weight: 800; color: var(--kpop-pink); margin: 0; word-break: break-word; }
+
+    /* 陳年破舊老信紙樣式（不規則撕裂紙邊 + 泛黃斑駁紙紋） */
+    .back-memo-wrap {
+      width: 100%;
+      filter: drop-shadow(1px 3px 5px rgba(92, 58, 25, 0.28));
+    }
     .back-memo {
       width: 100%;
-      min-height: 92px;
-      max-height: 195px;
+      min-height: 110px;
+      max-height: 205px;
       overflow-y: auto;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1.5px dashed #F9A8D4;
-      color: #3F3F46;
-      font-size: 0.84rem;
-      line-height: 1.5;
+      padding: 16px 16px 18px;
+      color: #4A321B;
+      font-size: 0.82rem;
+      line-height: 1.55;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       text-align: center;
       white-space: pre-wrap;
       word-break: break-word;
+      clip-path: polygon(
+        1.5% 3.5%, 9% 1.2%, 18% 3.2%, 29% 0.8%, 41% 2.6%, 54% 1%, 66% 3%, 79% 0.8%, 90% 2.8%, 98.5% 1.5%,
+        97.2% 14%, 99.4% 27%, 97.6% 42%, 99.2% 58%, 97.2% 74%, 99% 88%, 96.8% 97.5%,
+        87% 99%, 75% 96.8%, 62% 99.2%, 49% 97%, 35% 99%, 21% 96.6%, 10% 98.8%, 2% 96.5%,
+        0.8% 83%, 2.6% 68%, 0.8% 52%, 2.4% 37%, 0.8% 21%
+      );
+      background:
+        radial-gradient(circle at 86% 14%, rgba(161, 98, 42, 0.2), transparent 36%),
+        radial-gradient(circle at 14% 86%, rgba(140, 78, 26, 0.22), transparent 42%),
+        radial-gradient(circle at 55% 48%, rgba(180, 128, 66, 0.08), transparent 60%),
+        repeating-linear-gradient(transparent, transparent 21px, rgba(139, 98, 57, 0.13) 22px),
+        linear-gradient(155deg, #F7EAD0 0%, #EEDAB4 52%, #DFC18E 100%);
+      box-shadow:
+        inset 0 0 22px rgba(133, 84, 36, 0.36),
+        inset 0 0 6px rgba(92, 54, 18, 0.28);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139, 98, 57, 0.45) transparent;
+    }
+    .back-memo-inner {
+      margin: auto 0;
+      width: 100%;
     }
     .back-memo.is-empty {
       font-size: 1.5rem;
@@ -482,7 +509,7 @@
       background: rgba(239, 68, 68, 0.12);
     }
 
-    /* 圖卡筆記區塊（支援檢視／編輯切換） */
+    /* 小卡故事區塊（支援檢視／編輯切換） */
     .detail-note-box {
       background: var(--bg-soft);
       border: 1px solid var(--border-light);
@@ -598,6 +625,7 @@
       font-family: inherit;
       font-size: 0.84rem;
       outline: none;
+      min-height: 35px;
     }
     .note-edit-field input:focus {
       border-color: var(--kpop-pink);
@@ -646,6 +674,10 @@
       cursor: pointer;
     }
 
+    input[type="date"] {
+      cursor: pointer;
+    }
+
     /* 新增 & 雲端設定彈窗 */
     .add-modal-box {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-light);
@@ -662,9 +694,9 @@
     .f-group input, .f-group select, .f-group textarea {
       width: 100%; max-width: 100%; padding: 8px 10px; border-radius: 10px;
       border: 1px solid var(--border-light); background: var(--bg-input); color: var(--text-main);
-      font-size: 0.88rem; font-family: inherit; outline: none;
+      font-size: 0.88rem; font-family: inherit; outline: none; min-height: 38px;
     }
-    .f-group input[type="file"] { padding: 6px; font-size: 0.8rem; }
+    .f-group input[type="file"] { padding: 6px; font-size: 0.8rem; min-height: auto; }
     .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--kpop-pink); }
 
     .upload-preview-row { display: flex; align-items: center; gap: 12px; background: var(--bg-soft); padding: 10px; border-radius: 12px; border: 1px dashed var(--border-light); }
@@ -797,7 +829,7 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="搜尋圖卡名稱、日期/時間、背面記事或筆記...">
+        <input type="text" id="searchInput" placeholder="搜尋小卡名稱、日期、小卡筆記或故事...">
       </div>
     </section>
 
@@ -831,8 +863,12 @@
             <div class="poca-face poca-face-back">
               <div class="back-logo">POCA.GRAM ARCHIVE</div>
               <div class="back-center">
-                <div class="back-autograph" id="backSign">圖卡名稱</div>
-                <div class="back-memo is-empty" id="backStore">📌</div>
+                <div class="back-autograph" id="backSign">小卡名稱</div>
+                <div class="back-memo-wrap">
+                  <div class="back-memo is-empty" id="backMemoBox">
+                    <div class="back-memo-inner" id="backStore">📌</div>
+                  </div>
+                </div>
               </div>
               <div class="back-info-list">
                 <span id="backAlbum">Date</span>
@@ -842,7 +878,7 @@
         </div>
       </div>
 
-      <!-- 右側（手機下方）：卡套與最愛、標籤+刪除、可編輯圖卡筆記 -->
+      <!-- 右側（手機下方）：卡套與最愛、標籤+刪除、可編輯小卡故事 -->
       <div class="viewer-right">
         <div class="viewer-right-top">
           <div class="deco-row">
@@ -855,53 +891,53 @@
 
           <div class="tags-action-row">
             <div class="detail-tags">
-              <span class="detail-tag" id="tagAlbum">日期/時間</span>
-              <span class="detail-tag" id="tagStore">背面記事</span>
+              <span class="detail-tag" id="tagAlbum">日期</span>
+              <span class="detail-tag" id="tagStore">小卡筆記</span>
             </div>
             <button class="btn-delete-inline" id="deleteCardBtn">🗑 刪除</button>
           </div>
 
           <div class="detail-note-box">
             <div class="note-box-head">
-              <span class="note-box-title">📝 圖卡筆記</span>
+              <span class="note-box-title">📝 小卡故事</span>
               <button type="button" class="btn-edit-note" id="editNoteBtn">✏️ 編輯</button>
             </div>
 
             <div id="noteViewArea">
               <div class="note-meta-grid">
                 <div class="note-meta-item">
-                  <span class="note-meta-label">圖卡名稱</span>
+                  <span class="note-meta-label">小卡名稱</span>
                   <span class="note-meta-val" id="viewIdol"></span>
                 </div>
                 <div class="note-meta-item">
-                  <span class="note-meta-label">日期/時間</span>
+                  <span class="note-meta-label">日期</span>
                   <span class="note-meta-val" id="viewAlbum"></span>
                 </div>
                 <div class="note-meta-item full">
-                  <span class="note-meta-label">背面記事</span>
+                  <span class="note-meta-label">小卡筆記</span>
                   <span class="note-meta-val" id="viewStore"></span>
                 </div>
               </div>
-              <div class="note-display-label">圖卡筆記</div>
+              <div class="note-display-label">小卡故事</div>
               <div class="note-display-text" id="viewerNote"></div>
             </div>
 
             <div class="note-edit-area" id="noteEditArea">
               <div class="note-edit-grid">
                 <div class="note-edit-field">
-                  <label>圖卡名稱</label>
+                  <label>小卡名稱</label>
                   <input type="text" id="editIdolInput">
                 </div>
                 <div class="note-edit-field">
-                  <label>日期/時間</label>
-                  <input type="text" id="editAlbumInput">
+                  <label>日期</label>
+                  <input type="date" id="editAlbumInput">
                 </div>
                 <div class="note-edit-field full">
-                  <label>背面記事</label>
+                  <label>小卡筆記</label>
                   <input type="text" id="editStoreInput">
                 </div>
                 <div class="note-edit-field full">
-                  <label>圖卡筆記</label>
+                  <label>小卡故事</label>
                   <textarea id="editNoteInput" rows="3" placeholder="紀錄小卡心情故事...."></textarea>
                 </div>
               </div>
@@ -926,15 +962,15 @@
       <form id="addCardForm">
         <div class="add-form-body">
           <div class="f-group">
-            <label>圖卡名稱</label>
+            <label>小卡名稱</label>
             <input type="text" id="inpIdol">
           </div>
           <div class="f-group">
-            <label>日期/時間</label>
-            <input type="text" id="inpAlbum">
+            <label>日期</label>
+            <input type="date" id="inpAlbum">
           </div>
           <div class="f-group full">
-            <label>背面記事</label>
+            <label>小卡筆記</label>
             <input type="text" id="inpStore">
           </div>
 
@@ -949,7 +985,7 @@
           </div>
 
           <div class="f-group full">
-            <label>圖卡筆記</label>
+            <label>小卡故事</label>
             <textarea id="inpNote" rows="2" placeholder="紀錄小卡心情故事...."></textarea>
           </div>
         </div>
@@ -1073,6 +1109,31 @@
       if (val && val !== "Special Edition") return val;
       return formatUploadDate(p.createdAt);
     }
+
+    // 日期格式轉換：input[type=date] 用 YYYY-MM-DD，儲存與顯示統一用 YYYY/MM/DD
+    function toSlashDate(val) {
+      const v = (val || "").trim();
+      return v ? v.replace(/-/g, "/") : "";
+    }
+
+    function toInputDate(val) {
+      const v = (val || "").trim();
+      const m = v.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+      if (!m) return "";
+      return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    }
+
+    function attachDatePicker(inputEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener("click", () => {
+        if (typeof inputEl.showPicker === "function") {
+          try { inputEl.showPicker(); } catch {}
+        }
+      });
+    }
+
+    attachDatePicker(document.getElementById("inpAlbum"));
+    attachDatePicker(document.getElementById("editAlbumInput"));
 
     window.addEventListener("scroll", () => {
       if (window.scrollY > 220) backToTopBtn.classList.add("visible");
@@ -1309,7 +1370,7 @@
       await syncCardUpdate(id, { favorite: nextFav });
     };
 
-    // ========= 賞卡 Modal & 編輯圖卡資訊／筆記 =========
+    // ========= 賞卡 Modal & 編輯小卡資訊／故事 =========
     const viewerModal = document.getElementById("viewerModal");
     const poca3dCard = document.getElementById("poca3dCard");
     const poca3dScene = document.getElementById("poca3dScene");
@@ -1358,20 +1419,25 @@
     function updateViewerMeta(p) {
       const displayDate = getDisplayDate(p);
       const storeText = (p.store || "").trim();
+      const noteText = (p.note || "").trim();
       const idolText = p.idol || "POCA";
 
       document.getElementById("tagAlbum").textContent = "📅 " + displayDate;
-      document.getElementById("tagStore").textContent = "📌 " + (storeText || "無背面記事");
+      document.getElementById("tagStore").textContent = "📌 " + (storeText || "無小卡筆記");
 
       document.getElementById("viewIdol").textContent = idolText;
       document.getElementById("viewAlbum").textContent = displayDate;
-      document.getElementById("viewStore").textContent = storeText || "無背面記事";
-      viewerNoteEl.textContent = p.note || "還沒有寫圖卡筆記～";
+      document.getElementById("viewStore").textContent = storeText || "無小卡筆記";
+      viewerNoteEl.textContent = noteText || "還沒有寫小卡故事～";
 
       document.getElementById("backSign").textContent = idolText;
+
+      // 背面老信紙內容：抓取「小卡筆記 + 小卡故事」
+      const backCombined = [storeText, noteText].filter(Boolean).join("\n\n");
+      const backMemoBox = document.getElementById("backMemoBox");
       const backStoreEl = document.getElementById("backStore");
-      backStoreEl.textContent = storeText || "📌";
-      backStoreEl.classList.toggle("is-empty", !storeText);
+      backStoreEl.textContent = backCombined || "📌";
+      backMemoBox.classList.toggle("is-empty", !backCombined);
       document.getElementById("backAlbum").textContent = displayDate;
     }
 
@@ -1380,7 +1446,7 @@
       const p = pocas.find(item => item.id === activeViewerId);
       if (!p) return;
       editIdolInput.value = p.idol || "";
-      editAlbumInput.value = (p.album && p.album !== "Special Edition") ? p.album : "";
+      editAlbumInput.value = toInputDate((p.album && p.album !== "Special Edition") ? p.album : "");
       editStoreInput.value = p.store || "";
       editNoteInput.value = p.note || "";
       noteViewArea.style.display = "none";
@@ -1394,7 +1460,7 @@
     saveNoteBtn.addEventListener("click", async () => {
       if (!activeViewerId) return;
       const newIdol = editIdolInput.value.trim() || "POCA";
-      const newAlbum = editAlbumInput.value.trim();
+      const newAlbum = toSlashDate(editAlbumInput.value);
       const newStore = editStoreInput.value.trim();
       const newNote = editNoteInput.value.trim();
 
@@ -1412,7 +1478,7 @@
         const updatedCard = pocas.find(item => item.id === activeViewerId);
         if (updatedCard) updateViewerMeta(updatedCard);
         closeNoteEditor();
-        showToast("📝 圖卡資訊與筆記已更新！");
+        showToast("📝 小卡資訊與故事已更新！");
       }
     });
 
@@ -1499,7 +1565,7 @@
       submitAddBtn.textContent = "上傳雲端中...";
 
       const idol = document.getElementById("inpIdol").value.trim() || "POCA";
-      const album = document.getElementById("inpAlbum").value.trim();
+      const album = toSlashDate(document.getElementById("inpAlbum").value);
       const store = document.getElementById("inpStore").value.trim();
       const note = document.getElementById("inpNote").value.trim();
       const now = Date.now();
