@@ -205,12 +205,43 @@
     .controls-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .search-pill { position: relative; flex: 1; min-width: 210px; }
     .search-pill input {
-      width: 100%; padding: 10px 14px 10px 38px; border-radius: 99px;
+      width: 100%; padding: 10px 38px 10px 38px; border-radius: 99px;
       border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main);
       font-size: 0.88rem; outline: none;
     }
     .search-pill input::placeholder { color: var(--text-sub); }
-    .search-pill svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
+    .search-pill svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-sub); pointer-events: none; }
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.48;
+      transition: opacity 0.15s, background 0.15s, color 0.15s;
+    }
+    .search-clear-btn.has-text {
+      opacity: 1;
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+    .search-clear-btn:hover {
+      opacity: 1;
+      background: var(--kpop-pink);
+      color: #FFFFFF;
+    }
 
     .pill-btn {
       padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border-light);
@@ -830,6 +861,7 @@
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
         <input type="text" id="searchInput" placeholder="搜尋小卡名稱、日期、小卡筆記或故事...">
+        <button type="button" class="search-clear-btn" id="clearSearchBtn" title="清除搜尋" aria-label="清除搜尋">✕</button>
       </div>
     </section>
 
@@ -837,7 +869,7 @@
   </main>
 
   <footer>
-    POCA.GRAM — 支援 Google 雲端硬碟跨裝置同步之數位小卡冊
+    POCA.GRAM-Supports automatic cloud syncing
   </footer>
 
   <!-- 回到最上面浮動按鈕 -->
@@ -1081,6 +1113,7 @@
 
     const binderGrid = document.getElementById("binderGrid");
     const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const favFilterBtn = document.getElementById("favFilterBtn");
     const cloudDot = document.getElementById("cloudDot");
     const cloudStatusText = document.getElementById("cloudStatusText");
@@ -1315,8 +1348,13 @@
       }).join("");
     }
 
+    function updateClearSearchBtn() {
+      clearSearchBtn.classList.toggle("has-text", searchInput.value.length > 0);
+    }
+
     window.resetFilters = function() {
       searchInput.value = "";
+      updateClearSearchBtn();
       filterFavOnly = false;
       favFilterBtn.classList.remove("active");
       renderBinder();
@@ -1648,8 +1686,17 @@
       }
     });
 
-    // 搜尋篩選綁定
-    searchInput.addEventListener("input", renderBinder);
+    // 搜尋篩選 & 一鍵清除綁定
+    searchInput.addEventListener("input", () => {
+      updateClearSearchBtn();
+      renderBinder();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      updateClearSearchBtn();
+      renderBinder();
+      searchInput.focus();
+    });
 
     // 初始化（預設底色為鐵灰色 irongray）
     applyTheme(localStorage.getItem(THEME_KEY) || "irongray");
