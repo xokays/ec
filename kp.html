@@ -276,8 +276,53 @@
     }
     .poca-item:hover .poca-frame::after { transform: translateX(100%); }
 
-    .poca-badges-top { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: flex-end; align-items: center; z-index: 8; }
-    .btn-heart-mini { width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.88); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; }
+    /* 卡片左上角置頂圖釘 + 右上角最愛愛心 */
+    .poca-badges-top {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 8;
+    }
+    .btn-heart-mini,
+    .btn-pin-mini {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .btn-heart-mini:hover,
+    .btn-pin-mini:hover {
+      transform: scale(1.1);
+    }
+    .btn-pin-mini {
+      color: #9CA3AF;
+    }
+    .btn-pin-mini .pin-svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      opacity: 0.55;
+      transition: opacity 0.15s;
+    }
+    .btn-pin-mini.is-pinned {
+      background: #FFFFFF;
+      color: #E11D48;
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.35);
+    }
+    .btn-pin-mini.is-pinned .pin-svg {
+      opacity: 1;
+    }
 
     .poca-caption { padding: 8px 4px 2px; }
     .poca-caption-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2px; }
@@ -388,6 +433,18 @@
     .deco-ribbon { border: 5px solid #FBCFE8; }
     .deco-ribbon::before { content: "🎀"; position: absolute; top: 6px; left: 8px; font-size: 1.5rem; }
     .deco-ribbon::after { content: "✨"; position: absolute; bottom: 6px; right: 8px; font-size: 1.15rem; line-height: 1; }
+
+    /* 卡冊縮圖上避開左上角圖釘按鈕 */
+    .poca-frame .deco-ribbon::before {
+      left: 36px;
+      top: 5px;
+      font-size: 1.3rem;
+    }
+    [data-size="S"] .poca-frame .deco-ribbon::before {
+      left: 30px;
+      top: 4px;
+      font-size: 1.05rem;
+    }
 
     /* 電腦版賞卡右下角為 X 關閉鈕，微調 ✨ 位置避免被遮擋 */
     @media (min-width: 768px) {
@@ -508,8 +565,9 @@
     }
 
     .deco-selector { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-    .deco-chip { font-size: 0.76rem; font-weight: 700; line-height: 1.2; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--text-main); cursor: pointer; transition: all 0.15s; }
+    .deco-chip { font-size: 0.76rem; font-weight: 700; line-height: 1.2; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--text-main); cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 4px; }
     .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
+    .deco-chip.is-pinned { background: #E11D48; color: #FFFFFF; border-color: #E11D48; }
 
     .tags-action-row {
       display: flex;
@@ -810,7 +868,9 @@
       [data-size="L"] .binder-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
       [data-size="S"] .poca-item { padding: 5px; border-radius: 12px; }
       [data-size="S"] .poca-album { display: none; }
-      [data-size="S"] .btn-heart-mini { width: 22px; height: 22px; font-size: 0.72rem; }
+      [data-size="S"] .btn-heart-mini,
+      [data-size="S"] .btn-pin-mini { width: 22px; height: 22px; font-size: 0.72rem; }
+      [data-size="S"] .btn-pin-mini .pin-svg { width: 12px; height: 12px; }
       .add-form-body { grid-template-columns: 1fr; padding: 14px; }
       .back-to-top { right: 14px; bottom: 18px; width: 42px; height: 42px; }
     }
@@ -910,7 +970,7 @@
         </div>
       </div>
 
-      <!-- 右側（手機下方）：卡套與最愛、標籤+刪除、可編輯小卡故事 -->
+      <!-- 右側（手機下方）：卡套與最愛／置頂、標籤+刪除、可編輯小卡故事 -->
       <div class="viewer-right">
         <div class="viewer-right-top">
           <div class="deco-row">
@@ -918,6 +978,7 @@
               <button class="deco-chip active" data-deco="">無卡套</button>
               <button class="deco-chip" data-deco="deco-ribbon">🎀 蝴蝶結</button>
               <button class="deco-chip" id="toggleFavBtn">💖 最愛</button>
+              <button class="deco-chip" id="togglePinBtn">置頂</button>
             </div>
           </div>
 
@@ -1069,6 +1130,14 @@
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzi09gTcZ6xnDK9zl4sX9q3GjrBe7geugSkoYXOVtCjqz2RyVPIxhmCDleAMZGfPJjYDA/exec"; 
     // =========================================================================
 
+    // 圓白底圖釘 SVG 圖示
+    const PIN_SVG_HTML = `
+      <svg class="pin-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>
+        <polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>
+      </svg>
+    `;
+
     function createKpopPocaSVG(idol, group, bg1, bg2, sticker) {
       const safeId = idol.replace(/[^a-zA-Z0-9]/g, "") + Math.floor(Math.random() * 999);
       const svg = `
@@ -1093,10 +1162,10 @@
     }
 
     const DEMO_POCAS = [
-      { id: "poca-1", idol: "MINJI", group: "NewJeans", album: "2024/03/10", type: "專卡", store: "Weverse Ver.", status: "OWNED", favorite: true, deco: "deco-ribbon", photo: createKpopPocaSVG("MINJI", "NewJeans", "#A5F3FC", "#F9A8D4", "🐰"), note: "清爽 Y2K 丹寧造型！", createdAt: 1710000004000 },
-      { id: "poca-2", idol: "KARINA", group: "aespa", album: "2024/05/27", type: "通路特典", store: "Makestar 貓耳", status: "OWNED", favorite: true, deco: "", photo: createKpopPocaSVG("KARINA", "aespa", "#C4B5FD", "#3B82F6", "🦋"), note: "人間AI神顏！必收對鏡自拍。", createdAt: 1710000003000 },
-      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "2024/04/29", type: "簽售卡", store: "Withmuu 四葉草", status: "OWNED", favorite: true, deco: "", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002000 },
-      { id: "poca-4", idol: "FELIX", group: "Stray Kids", album: "2024/07/19", type: "通路特典", store: "Soundwave 雀斑卡", status: "OWNED", favorite: false, deco: "", photo: createKpopPocaSVG("FELIX", "Stray Kids", "#E4E4E7", "#818CF8", "🐥"), note: "精靈王子本精！", createdAt: 1710000001000 }
+      { id: "poca-1", idol: "MINJI", group: "NewJeans", album: "2024/03/10", type: "專卡", store: "Weverse Ver.", status: "OWNED", favorite: true, pinned: true, pinnedAt: 1710000004000, deco: "deco-ribbon", photo: createKpopPocaSVG("MINJI", "NewJeans", "#A5F3FC", "#F9A8D4", "🐰"), note: "清爽 Y2K 丹寧造型！", createdAt: 1710000004000 },
+      { id: "poca-2", idol: "KARINA", group: "aespa", album: "2024/05/27", type: "通路特典", store: "Makestar 貓耳", status: "OWNED", favorite: true, pinned: false, pinnedAt: 0, deco: "", photo: createKpopPocaSVG("KARINA", "aespa", "#C4B5FD", "#3B82F6", "🦋"), note: "人間AI神顏！必收對鏡自拍。", createdAt: 1710000003000 },
+      { id: "poca-3", idol: "張員瑛 WONYOUNG", group: "IVE", album: "2024/04/29", type: "簽售卡", store: "Withmuu 四葉草", status: "OWNED", favorite: true, pinned: false, pinnedAt: 0, deco: "", photo: createKpopPocaSVG("WONYOUNG", "IVE", "#FBCFE8", "#FDE047", "🍓"), note: "Lucky Vicky 魔法少女感！", createdAt: 1710000002000 },
+      { id: "poca-4", idol: "FELIX", group: "Stray Kids", album: "2024/07/19", type: "通路特典", store: "Soundwave 雀斑卡", status: "OWNED", favorite: false, pinned: false, pinnedAt: 0, deco: "", photo: createKpopPocaSVG("FELIX", "Stray Kids", "#E4E4E7", "#818CF8", "🐥"), note: "精靈王子本精！", createdAt: 1710000001000 }
     ];
 
     const LOCAL_CARDS_KEY = "kpop_pocagram_v2";
@@ -1143,7 +1212,6 @@
       return formatUploadDate(p.createdAt);
     }
 
-    // 日期格式轉換：input[type=date] 用 YYYY-MM-DD，儲存與顯示統一用 YYYY/MM/DD
     function toSlashDate(val) {
       const v = (val || "").trim();
       return v ? v.replace(/-/g, "/") : "";
@@ -1301,7 +1369,7 @@
 
     function getFilteredPocas() {
       const q = searchInput.value.trim().toLowerCase();
-      return pocas.filter(p => {
+      const filtered = pocas.filter(p => {
         const matchQ = !q ||
           (p.idol && p.idol.toLowerCase().includes(q)) ||
           (p.album && p.album.toLowerCase().includes(q)) ||
@@ -1309,6 +1377,17 @@
           (p.note && p.note.toLowerCase().includes(q));
         const matchFav = !filterFavOnly || p.favorite;
         return matchQ && matchFav;
+      });
+
+      // 已置頂小卡排序在最上方（越晚置頂者排越前面）
+      return filtered.sort((a, b) => {
+        const ap = a.pinned ? 1 : 0;
+        const bp = b.pinned ? 1 : 0;
+        if (ap !== bp) return bp - ap;
+        if (ap && bp) {
+          return (b.pinnedAt || 0) - (a.pinnedAt || 0);
+        }
+        return 0;
       });
     }
 
@@ -1331,6 +1410,7 @@
         <article class="poca-item" onclick="openViewer('${p.id}')">
           <div class="poca-frame ${p.favorite ? 'is-fav' : ''}">
             <div class="poca-badges-top">
+              <button class="btn-pin-mini ${p.pinned ? 'is-pinned' : ''}" onclick="quickPin(event, '${p.id}')" title="${p.pinned ? '取消置頂' : '置頂小卡'}" aria-label="${p.pinned ? '取消置頂' : '置頂小卡'}">${PIN_SVG_HTML}</button>
               <button class="btn-heart-mini" onclick="quickFav(event, '${p.id}')">${p.favorite ? '💖' : '🤍'}</button>
             </div>
             <img src="${p.photo}" alt="${p.idol}" loading="lazy" onerror="handleImgError(this, '${p.driveFileId || ''}')">
@@ -1383,6 +1463,7 @@
         renderBinder();
         if (activeViewerId === id) {
           updateViewerFavUI(!!oldState.favorite);
+          updateViewerPinUI(!!oldState.pinned);
         }
         alert(err.message);
         return false;
@@ -1397,6 +1478,12 @@
       document.getElementById("favDeco").classList.toggle("active", !!isFav);
     }
 
+    function updateViewerPinUI(isPinned) {
+      const btn = document.getElementById("togglePinBtn");
+      btn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:4px;color:${isPinned ? '#FFFFFF' : '#E11D48'}">${PIN_SVG_HTML}</span><span>${isPinned ? '已置頂' : '置頂'}</span>`;
+      btn.classList.toggle("is-pinned", !!isPinned);
+    }
+
     window.quickFav = async function(e, id) {
       e.stopPropagation();
       const target = pocas.find(p => p.id === id);
@@ -1406,6 +1493,21 @@
         updateViewerFavUI(nextFav);
       }
       await syncCardUpdate(id, { favorite: nextFav });
+    };
+
+    window.quickPin = async function(e, id) {
+      e.stopPropagation();
+      const target = pocas.find(p => p.id === id);
+      if (!target) return;
+      const nextPinned = !target.pinned;
+      const nextPinnedAt = nextPinned ? Date.now() : 0;
+      if (activeViewerId === id) {
+        updateViewerPinUI(nextPinned);
+      }
+      const ok = await syncCardUpdate(id, { pinned: nextPinned, pinnedAt: nextPinnedAt });
+      if (ok) {
+        showToast(nextPinned ? "已將小卡置頂" : "已取消置頂");
+      }
     };
 
     // ========= 賞卡 Modal & 編輯小卡資訊／故事 =========
@@ -1451,6 +1553,7 @@
 
       updateViewerMeta(p);
       updateViewerFavUI(p.favorite);
+      updateViewerPinUI(p.pinned);
       viewerModal.classList.add("open");
     };
 
@@ -1470,7 +1573,6 @@
 
       document.getElementById("backSign").textContent = idolText;
 
-      // 背面老信紙內容：抓取「小卡筆記 + 小卡故事」
       const backCombined = [storeText, noteText].filter(Boolean).join("\n\n");
       const backMemoBox = document.getElementById("backMemoBox");
       const backStoreEl = document.getElementById("backStore");
@@ -1536,6 +1638,7 @@
     });
 
     document.getElementById("toggleFavBtn").addEventListener("click", (e) => { if (activeViewerId) quickFav(e, activeViewerId); });
+    document.getElementById("togglePinBtn").addEventListener("click", (e) => { if (activeViewerId) quickPin(e, activeViewerId); });
 
     document.getElementById("deleteCardBtn").addEventListener("click", async () => {
       if (!activeViewerId) return;
@@ -1618,6 +1721,8 @@
         store,
         status: "OWNED",
         favorite: false,
+        pinned: false,
+        pinnedAt: 0,
         deco: "",
         photo: compressedBase64 || inpUrl.value.trim() || fallbackSvg,
         note,
