@@ -1,0 +1,2029 @@
+<!--前端html檔
+將**`1006行的 GAS_API_URL`** 改成你部署後端gs產生的exec網址。 
+-->
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="irongray" data-size="M">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>PViewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+      /* ========= 4 款流行主題色系 ========= */
+      :root,
+      [data-theme="light"] {
+        color-scheme: light;
+        --bg-page: #FAFAFA;
+        --bg-card: #FFFFFF;
+        --bg-header: rgba(255, 255, 255, 0.9);
+        --bg-soft: #F4F4F5;
+        --bg-input: #FFFFFF;
+        --text-main: #18181B;
+        --text-sub: #71717A;
+        --border-light: #E4E4E7;
+        --viewer-left-bg: linear-gradient(135deg, #FDF2F8, #F5F3FF);
+        --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.06);
+      }
+      /* 預設：鐵灰色 */
+      [data-theme="irongray"] {
+        color-scheme: dark;
+        --bg-page: #222428;
+        --bg-card: #2D3036;
+        --bg-header: rgba(34, 36, 40, 0.92);
+        --bg-soft: #3A3E46;
+        --bg-input: #222428;
+        --text-main: #F4F4F5;
+        --text-sub: #A1A1AA;
+        --border-light: #3F434D;
+        --viewer-left-bg: linear-gradient(135deg, #27292E, #332F44);
+        --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+      [data-theme="blush"] {
+        color-scheme: light;
+        --bg-page: #FFF0F5;
+        --bg-card: #FFFFFF;
+        --bg-header: rgba(255, 240, 245, 0.9);
+        --bg-soft: #FCE7F3;
+        --bg-input: #FFFFFF;
+        --text-main: #3B1224;
+        --text-sub: #9D4E73;
+        --border-light: #FBCFE8;
+        --viewer-left-bg: linear-gradient(135deg, #FCE7F3, #FFF1F2);
+        --shadow-card: 0 10px 24px rgba(236, 72, 153, 0.1);
+      }
+      [data-theme="lavender"] {
+        color-scheme: light;
+        --bg-page: #F3E8FF;
+        --bg-card: #FFFFFF;
+        --bg-header: rgba(243, 232, 255, 0.9);
+        --bg-soft: #EDE9FE;
+        --bg-input: #FFFFFF;
+        --text-main: #2E1065;
+        --text-sub: #6D28D9;
+        --border-light: #DDD6FE;
+        --viewer-left-bg: linear-gradient(135deg, #EDE9FE, #FCE7F3);
+        --shadow-card: 0 10px 24px rgba(139, 92, 246, 0.12);
+      }
+
+      :root {
+        --ig-gradient: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4);
+        --kpop-pink: #FF4D94;
+        --holo-gradient: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255,182,255,0.45) 40%, rgba(160,240,255,0.5) 55%, rgba(255,255,255,0) 75%);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+      .hidden { display: none !important; }
+
+      body {
+        font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* ========= Header ========= */
+      header {
+        background: var(--bg-header);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-light);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand { display: flex; align-items: center; gap: 10px; order: 1; cursor: pointer; min-width: 0; }
+      .brand-icon {
+        width: 34px; height: 34px; border-radius: 10px;
+        background: var(--ig-gradient);
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-weight: 800; font-size: 1.05rem; flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(221, 42, 123, 0.28);
+      }
+      .brand-text { min-width: 0; }
+      .brand-text h1 {
+        font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px;
+        background: var(--ig-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        white-space: nowrap;
+      }
+      .brand-text span {
+        display: block; font-size: 0.68rem; color: var(--text-sub); font-weight: 600; margin-top: -2px;
+        white-space: nowrap;
+      }
+
+      .header-actions {
+        order: 2;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: nowrap;
+        margin-left: auto;
+      }
+
+      .cloud-badge {
+        background: var(--bg-soft);
+        border: 1px solid var(--border-light);
+        color: var(--text-main);
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 99px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.15s;
+        white-space: nowrap;
+        font-family: inherit;
+      }
+      .cloud-badge:hover { transform: scale(1.03); }
+      .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; flex-shrink: 0; }
+      .cloud-dot.online { background: #10B981; box-shadow: 0 0 6px #10B981; }
+      .cloud-dot.syncing { background: #F59E0B; animation: pulse 1s infinite; }
+      .cloud-dot.error { background: #EF4444; }
+      @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+      .size-switcher {
+        display: inline-flex;
+        align-items: center;
+        background: var(--bg-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 99px;
+        height: 30px;
+        padding: 2px;
+        gap: 2px;
+        white-space: nowrap;
+      }
+      .size-btn {
+        border: none; background: transparent; color: var(--text-sub);
+        font-size: 0.74rem; font-weight: 800; padding: 0 8px; height: 24px;
+        border-radius: 99px; cursor: pointer; font-family: inherit;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .size-btn.active { background: var(--text-main); color: var(--bg-card); }
+
+      /* 置頂篩選鈕：圖釘放大 40%（20px），底圖寬高維持不變 */
+      .pin-filter-btn {
+        background: var(--bg-soft);
+        border: 1px solid var(--border-light);
+        color: #E11D48;
+        height: 30px;
+        padding: 0 6px;
+        border-radius: 99px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .pin-filter-btn .pin-svg { width: 20px; height: 20px; }
+      .pin-filter-btn:hover { transform: scale(1.06); }
+      .pin-filter-btn.active {
+        background: #E11D48;
+        color: #FFFFFF;
+        border-color: #E11D48;
+        box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+      }
+
+      .fav-filter-btn {
+        background: var(--bg-soft);
+        border: 1px solid var(--border-light);
+        color: var(--text-main);
+        height: 30px;
+        padding: 0 9px;
+        border-radius: 99px;
+        font-size: 0.88rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .fav-filter-btn:hover { transform: scale(1.06); }
+      .fav-filter-btn.active {
+        background: var(--kpop-pink);
+        color: #FFFFFF;
+        border-color: var(--kpop-pink);
+        box-shadow: 0 4px 12px rgba(255, 77, 148, 0.35);
+      }
+
+      .all-filter-btn {
+        background: var(--bg-soft);
+        border: 1px solid var(--border-light);
+        color: var(--text-sub);
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 99px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        font-family: inherit;
+        transition: all 0.15s;
+      }
+      .all-filter-btn:hover { border-color: var(--kpop-pink); color: var(--text-main); }
+      .all-filter-btn.active {
+        background: var(--kpop-pink);
+        color: #FFFFFF;
+        border-color: var(--kpop-pink);
+        box-shadow: 0 4px 12px rgba(255, 77, 148, 0.28);
+      }
+
+      .theme-picker {
+        order: 3;
+        display: flex; align-items: center; gap: 6px;
+        background: var(--bg-soft); padding: 5px 9px; border-radius: 99px;
+        border: 1px solid var(--border-light);
+        flex-shrink: 0;
+      }
+      .theme-dot {
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 2px solid rgba(128, 128, 128, 0.35);
+        cursor: pointer; transition: transform 0.15s;
+      }
+      .theme-dot:hover { transform: scale(1.15); }
+      .theme-dot.active {
+        border-color: var(--kpop-pink); transform: scale(1.15);
+        box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--kpop-pink);
+      }
+
+      /* ========= Main & Controls ========= */
+      main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 16px 16px 36px; flex: 1; }
+
+      .controls-bar {
+        display: flex; flex-wrap: wrap; gap: 10px;
+        align-items: center; justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .search-pill { position: relative; flex: 1; min-width: 220px; }
+      .search-pill input {
+        width: 100%; padding: 10px 38px 10px 38px; border-radius: 99px;
+        border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-main);
+        font-size: 0.88rem; outline: none; font-family: inherit;
+      }
+      .search-pill input:focus { border-color: var(--kpop-pink); }
+      .search-pill input::placeholder { color: var(--text-sub); }
+      .search-pill svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-sub); pointer-events: none; }
+
+      .search-clear-btn {
+        position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+        width: 24px; height: 24px; border-radius: 50%; border: none;
+        background: transparent; color: var(--text-sub);
+        font-size: 0.82rem; font-weight: 700; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; opacity: 0.45;
+        transition: opacity 0.15s, background 0.15s, color 0.15s;
+      }
+      .search-clear-btn.has-text { opacity: 1; background: var(--bg-soft); color: var(--text-main); }
+      .search-clear-btn:hover { opacity: 1; background: var(--kpop-pink); color: #FFFFFF; }
+
+      /* 資料夾快速篩選膠囊列 */
+      .folder-pills-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+        align-items: center;
+      }
+      .pill-btn {
+        padding: 4px 13px;
+        line-height: 1.2;
+        border-radius: 99px;
+        border: 1px solid var(--border-light);
+        background: var(--bg-card);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .pill-btn:hover { border-color: var(--kpop-pink); color: var(--text-main); }
+      .pill-btn.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); box-shadow: 0 4px 12px rgba(255, 77, 148, 0.28); }
+      .pill-count { opacity: 0.78; font-size: 0.72rem; }
+
+      /* 資料夾標題列 */
+      .folder-section { margin-bottom: 20px; }
+      .folder-section:last-child { margin-bottom: 0; }
+      .folder-section.is-collapsed .binder-grid { display: none; }
+      .folder-section.is-collapsed .folder-chevron { transform: rotate(-90deg); }
+
+      .folder-section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 4px 14px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        cursor: pointer;
+        user-select: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .folder-section-header:hover { border-color: var(--kpop-pink); }
+      .folder-section-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .folder-section-icon { color: var(--kpop-pink); display: inline-flex; flex-shrink: 0; }
+      .folder-section-title {
+        font-size: 0.94rem; font-weight: 800; color: var(--text-main);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .folder-section-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .folder-count-badge {
+        background: var(--bg-soft); color: var(--text-sub);
+        border: 1px solid var(--border-light);
+        padding: 2px 10px; line-height: 1.2; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+      }
+      .folder-chevron { color: var(--text-sub); display: inline-flex; transition: transform 0.2s ease; }
+
+      mark.search-highlight {
+        background: rgba(255, 77, 148, 0.24);
+        color: var(--kpop-pink);
+        padding: 0 2px;
+        border-radius: 4px;
+        font-weight: 800;
+      }
+
+      /* ========= 大/中/小版面（保持完整圖片不裁切） ========= */
+      .binder-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+      [data-size="S"] .binder-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+      [data-size="M"] .binder-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+      [data-size="L"] .binder-grid { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
+
+      .poca-item {
+        background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px;
+        padding: 8px; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; position: relative; min-width: 0;
+      }
+      .poca-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+
+      .poca-frame {
+        position: relative; width: 100%; aspect-ratio: 55 / 85; border-radius: 11px;
+        overflow: hidden; background: var(--bg-soft); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+      }
+      .poca-frame img {
+        width: 100%; height: 100%; object-fit: contain;
+        transition: transform 0.4s ease, opacity 0.25s ease;
+        display: block;
+      }
+      .poca-item:hover .poca-frame img { transform: scale(1.04); }
+      .poca-frame::after {
+        content: ""; position: absolute; inset: 0; background: var(--holo-gradient);
+        transform: translateX(-100%); transition: transform 0.65s ease; pointer-events: none;
+      }
+      .poca-item:hover .poca-frame::after { transform: translateX(100%); }
+
+      .pin-svg { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+
+      /* 卡片左上角圖釘：圖示放大 40%（21px），圓白底圖維持 26px */
+      .poca-badges-top {
+        position: absolute; top: 7px; left: 7px; right: 7px;
+        display: flex; justify-content: space-between; align-items: center; z-index: 8;
+        pointer-events: none;
+      }
+      .btn-pin-mini,
+      .btn-heart-mini {
+        pointer-events: auto;
+        width: 26px; height: 26px; border-radius: 50%; border: none;
+        background: rgba(255, 255, 255, 0.88);
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; font-size: 0.85rem;
+        transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+      }
+      .btn-pin-mini:hover,
+      .btn-heart-mini:hover { transform: scale(1.1); }
+      .btn-pin-mini { color: #9CA3AF; }
+      .btn-pin-mini .pin-svg { width: 21px; height: 21px; opacity: 0.55; transition: opacity 0.15s; }
+      .btn-pin-mini.is-pinned {
+        background: #FFFFFF;
+        color: #E11D48;
+        box-shadow: 0 2px 8px rgba(225, 29, 72, 0.35);
+      }
+      .btn-pin-mini.is-pinned .pin-svg { opacity: 1; }
+
+      .fav-deco {
+        position: absolute; inset: 0; pointer-events: none; border-radius: 11px; z-index: 6; display: none;
+      }
+      .fav-deco.active {
+        display: block;
+        border: 4px solid #FF9BB3;
+        box-shadow: inset 0 0 12px rgba(255, 133, 169, 0.34);
+      }
+      [data-size="S"] .fav-deco.active { border-width: 3px; }
+
+      .poca-caption {
+        padding: 8px 4px 2px;
+        text-align: center;
+      }
+      .poca-idol {
+        font-weight: 800; font-size: 0.9rem; color: var(--text-main);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px;
+      }
+      .poca-album {
+        font-size: 0.74rem; color: var(--text-sub);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+
+      [data-size="S"] .poca-caption { padding: 6px 2px 0; }
+      [data-size="S"] .poca-idol { font-size: 0.8rem; }
+      [data-size="S"] .poca-album { font-size: 0.68rem; }
+
+      .state-box {
+        text-align: center; padding: 54px 20px;
+        background: var(--bg-card); border-radius: 20px; border: 1px dashed var(--border-light);
+        color: var(--text-sub);
+      }
+      .api-config-box {
+        max-width: 520px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 10px;
+      }
+      .api-config-box input {
+        width: 100%; padding: 10px 14px; border-radius: 12px;
+        border: 1px solid var(--border-light); background: var(--bg-input); color: var(--text-main);
+        font-size: 0.86rem; outline: none; font-family: inherit;
+      }
+      .api-config-box input:focus { border-color: var(--kpop-pink); }
+
+      .spinner {
+        width: 34px; height: 34px; margin: 0 auto 14px;
+        border: 3px solid var(--border-light); border-top-color: var(--kpop-pink);
+        border-radius: 50%; animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .back-to-top {
+        position: fixed; right: 20px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%;
+        background: var(--ig-gradient); color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.65);
+        box-shadow: 0 8px 24px rgba(221, 42, 123, 0.42);
+        display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 90;
+        opacity: 0; transform: translateY(20px) scale(0.9); pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .back-to-top.visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+      .back-to-top:hover { transform: translateY(-4px) scale(1.06); }
+
+      /* ========= 全螢幕預覽彈窗 ========= */
+      .lightbox-overlay {
+        position: fixed; inset: 0; z-index: 1200;
+        background: rgba(10, 10, 14, 0.94);
+        backdrop-filter: blur(8px);
+        display: none; flex-direction: column;
+      }
+      .lightbox-overlay.open { display: flex; }
+
+      .lightbox-stage-wrap {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .lightbox-stage {
+        flex: 1;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 48px 4px;
+      }
+
+      .stage-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 25;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(34, 36, 40, 0.82);
+        color: #F4F4F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        transition: transform 0.15s, background 0.15s, opacity 0.15s;
+      }
+      .stage-nav-btn.prev { left: 12px; }
+      .stage-nav-btn.next { right: 12px; }
+      .stage-nav-btn:hover:not(:disabled) {
+        transform: translateY(-50%) scale(1.08);
+        background: var(--kpop-pink);
+        color: #FFFFFF;
+        border-color: var(--kpop-pink);
+      }
+      .stage-nav-btn:disabled { opacity: 0.22; cursor: not-allowed; }
+
+      .viewer-close-corner {
+        position: absolute;
+        bottom: 8px;
+        right: 12px;
+        left: auto;
+        top: auto;
+        z-index: 30;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(34, 36, 40, 0.86);
+        color: #F4F4F5;
+        font-size: 1.52rem;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+        transition: transform 0.15s, background 0.15s;
+      }
+      .viewer-close-corner:hover {
+        transform: scale(1.08);
+        background: var(--kpop-pink);
+        color: #FFFFFF;
+        border-color: var(--kpop-pink);
+      }
+
+      .poca-3d-scene {
+        position: relative;
+        perspective: 1200px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        max-height: 100%;
+      }
+      .poca-3d-card {
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .poca-3d-card.flipped { transform: rotateY(180deg); }
+
+      .poca-face {
+        backface-visibility: hidden;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .poca-face-front {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .poca-face-front img {
+        max-width: calc(100vw - 96px);
+        max-height: calc(100dvh - 122px);
+        object-fit: contain;
+        border-radius: 6px;
+        transition: transform 0.22s ease;
+        display: block;
+      }
+
+      .viewer-img-loading {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: rgba(24, 24, 27, 0.55); color: #FFFFFF; font-size: 0.8rem; font-weight: 700;
+        z-index: 4; backdrop-filter: blur(2px); border-radius: 8px;
+      }
+
+      .poca-face-back {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(86vw, 400px);
+        height: min(70dvh, 480px);
+        transform: translate(-50%, -50%) rotateY(180deg);
+        background: linear-gradient(160deg, #FFFFFF, #FDF2F8);
+        padding: 20px 18px;
+        display: flex; flex-direction: column; justify-content: space-between;
+        border: 3px solid #FBCFE8; border-radius: 16px;
+        text-align: center; color: #18181B;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      }
+      .back-logo {
+        font-weight: 800; font-size: 0.95rem;
+        background: var(--ig-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      }
+      .back-center {
+        flex: 1; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 12px; width: 100%; padding: 8px 0; min-height: 0;
+      }
+      .back-autograph {
+        font-style: italic; font-size: 1.2rem; font-weight: 800;
+        color: var(--kpop-pink); word-break: break-word; max-width: 100%;
+      }
+      .back-memo-wrap {
+        width: 100%;
+        filter: drop-shadow(1px 3px 5px rgba(92, 58, 25, 0.28));
+      }
+      .back-memo {
+        width: 100%; min-height: 140px; max-height: 240px; overflow-y: auto;
+        padding: 16px 16px 18px; color: #4A321B; font-size: 0.82rem; line-height: 1.65;
+        text-align: center; white-space: pre-wrap; word-break: break-word;
+        clip-path: polygon(
+          1.5% 3.5%, 9% 1.2%, 18% 3.2%, 29% 0.8%, 41% 2.6%, 54% 1%, 66% 3%, 79% 0.8%, 90% 2.8%, 98.5% 1.5%,
+          97.2% 14%, 99.4% 27%, 97.6% 42%, 99.2% 58%, 97.2% 74%, 99% 88%, 96.8% 97.5%,
+          87% 99%, 75% 96.8%, 62% 99.2%, 49% 97%, 35% 99%, 21% 96.6%, 10% 98.8%, 2% 96.5%,
+          0.8% 83%, 2.6% 68%, 0.8% 52%, 2.4% 37%, 0.8% 21%
+        );
+        background:
+          radial-gradient(circle at 86% 14%, rgba(161, 98, 42, 0.2), transparent 36%),
+          radial-gradient(circle at 14% 86%, rgba(140, 78, 26, 0.22), transparent 42%),
+          repeating-linear-gradient(transparent, transparent 21px, rgba(139, 98, 57, 0.13) 22px),
+          linear-gradient(155deg, #F7EAD0 0%, #EEDAB4 52%, #DFC18E 100%);
+        box-shadow: inset 0 0 22px rgba(133, 84, 36, 0.36), inset 0 0 6px rgba(92, 54, 18, 0.28);
+      }
+      .back-info-list { font-size: 0.78rem; color: #52525B; font-weight: 600; word-break: break-all; }
+
+      .viewer-caption-bar {
+        padding: 4px 16px 8px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .viewer-caption-name {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #F4F4F5;
+        line-height: 1.35;
+        word-break: break-all;
+      }
+      .viewer-caption-time {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #A1A1AA;
+        line-height: 1.35;
+        margin-top: 2px;
+      }
+
+      .lightbox-bottom-bar {
+        padding: 13px 18px;
+        background: rgba(24, 24, 27, 0.88);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .deco-chip {
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.25;
+        padding: 8px 16px;
+        border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.1);
+        color: #F4F4F5;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: inherit;
+      }
+      /* 預覽下方置頂圖釘放大 40%（22px），底圖高度不變 */
+      .deco-chip .pin-svg { width: 22px; height: 22px; margin: -2px 0; }
+      .deco-chip:hover { border-color: var(--kpop-pink); }
+      .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
+      .deco-chip.is-pinned { background: #E11D48; color: #FFFFFF; border-color: #E11D48; }
+
+      /* ========= 管理密碼驗證彈窗 ========= */
+      .pin-modal-overlay {
+        position: fixed; inset: 0; z-index: 1600;
+        background: rgba(10, 10, 14, 0.78);
+        backdrop-filter: blur(8px);
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .pin-modal-overlay.open { display: flex; }
+      .pin-modal-card {
+        background: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-light);
+        border-radius: 22px;
+        max-width: 380px;
+        width: 100%;
+        padding: 22px 20px 18px;
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      }
+      .pin-modal-title {
+        font-size: 1.05rem; font-weight: 800; margin-bottom: 6px;
+      }
+      .pin-modal-desc {
+        font-size: 0.8rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 14px;
+      }
+      .pin-modal-input {
+        width: 100%; padding: 10px 14px; border-radius: 12px;
+        border: 1px solid var(--border-light); background: var(--bg-input); color: var(--text-main);
+        font-size: 0.94rem; outline: none; font-family: inherit;
+      }
+      .pin-modal-input:focus { border-color: var(--kpop-pink); }
+      .pin-modal-error {
+        margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: #FB7185; min-height: 18px;
+      }
+      .pin-modal-actions {
+        margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;
+      }
+      .pin-btn-cancel {
+        background: var(--bg-soft); color: var(--text-sub);
+        border: 1px solid var(--border-light); border-radius: 99px;
+        padding: 8px 16px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      }
+      .pin-btn-submit {
+        background: var(--ig-gradient); color: #FFFFFF; border: none; border-radius: 99px;
+        padding: 8px 18px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+        box-shadow: 0 4px 12px rgba(221, 42, 123, 0.35);
+      }
+      .pin-btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+      footer { text-align: center; padding: 18px 16px; font-size: 0.78rem; color: var(--text-sub); }
+
+      .toast {
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+        background: #18181B; color: #FFFFFF; padding: 10px 18px; border-radius: 16px;
+        font-size: 0.84rem; font-weight: 700; z-index: 2000; opacity: 0;
+        transition: transform 0.3s, opacity 0.3s; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        pointer-events: none; max-width: calc(100vw - 32px);
+        white-space: normal; text-align: center; line-height: 1.4; word-break: break-word;
+      }
+      .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+      /* ========= 手機版優化 (< 768px) ========= */
+      @media (max-width: 767px) {
+        .header-inner { padding: 8px 12px; gap: 8px 6px; }
+        .brand { order: 1; gap: 8px; flex: 1 1 auto; }
+        .brand-icon { width: 30px; height: 30px; font-size: 0.95rem; }
+        .brand-text h1 { font-size: 1.05rem; }
+        .brand-text span { display: none; }
+
+        .theme-picker { order: 2; margin-left: auto; padding: 4px 7px; gap: 5px; }
+        .theme-dot { width: 15px; height: 15px; }
+
+        .header-actions { order: 3; width: 100%; margin-left: 0; gap: 4px; }
+        .cloud-badge { height: 28px; padding: 0 8px; font-size: 0.72rem; }
+        .size-switcher { height: 28px; padding: 2px; gap: 1px; }
+        .size-btn { height: 22px; padding: 0 6px; font-size: 0.71rem; }
+        .pin-filter-btn { height: 28px; padding: 0 5.5px; margin-left: auto; }
+        .pin-filter-btn .pin-svg { width: 18px; height: 18px; }
+        .fav-filter-btn { height: 28px; padding: 0 8px; font-size: 0.82rem; }
+        .all-filter-btn { height: 28px; padding: 0 8px; font-size: 0.71rem; }
+
+        .lightbox-stage { padding: 8px 26px 4px; }
+        .stage-nav-btn { width: 34px; height: 34px; }
+        .stage-nav-btn.prev { left: 6px; }
+        .stage-nav-btn.next { right: 6px; }
+        .poca-face-front img {
+          max-width: calc(100vw - 52px);
+          max-height: calc(100dvh - 114px);
+        }
+        .viewer-close-corner {
+          right: auto;
+          left: 6px;
+          bottom: 8px;
+          width: 40px;
+          height: 40px;
+          font-size: 1.48rem;
+        }
+        .viewer-caption-bar { padding: 2px 12px 6px; }
+        .viewer-caption-name { font-size: 0.86rem; }
+        .viewer-caption-time { font-size: 0.74rem; }
+        .lightbox-bottom-bar { padding: 11px 10px; gap: 8px; }
+        .deco-chip { padding: 7px 14px; font-size: 0.86rem; gap: 5px; }
+        .deco-chip .pin-svg { width: 21px; height: 21px; margin: -2px 0; }
+      }
+
+      /* ========= 手機版大/中/小 1/2/3 欄切換 ========= */
+      @media (max-width: 600px) {
+        main { padding: 12px 12px 30px; }
+        [data-size="S"] .binder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        [data-size="M"] .binder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        [data-size="L"] .binder-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        [data-size="S"] .poca-item { padding: 5px; border-radius: 12px; }
+        [data-size="S"] .poca-album { display: none; }
+        [data-size="S"] .btn-heart-mini,
+        [data-size="S"] .btn-pin-mini { width: 22px; height: 22px; font-size: 0.72rem; }
+        [data-size="S"] .btn-pin-mini .pin-svg { width: 17px; height: 17px; }
+        .back-to-top { right: 14px; bottom: 18px; width: 42px; height: 42px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <div class="header-inner">
+        <div class="brand" id="brandHomeBtn" title="回到全部圖片">
+          <div class="brand-icon">✦</div>
+          <div class="brand-text">
+            <h1>POCA.VIEWER</h1>
+            <span>Supports cloud syncing</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="cloud-badge" id="refreshBtn" type="button" title="重新同步 Google 雲端硬碟圖片與最愛/置頂狀態">
+            <span class="cloud-dot syncing" id="cloudDot"></span>
+            <span id="cloudStatusText">Sync</span>
+          </button>
+
+          <div class="size-switcher" id="sizeSwitcher" title="調整圖片縮圖顯示大小">
+            <button class="size-btn" type="button" data-size="S">S 小</button>
+            <button class="size-btn active" type="button" data-size="M">M 中</button>
+            <button class="size-btn" type="button" data-size="L">L 大</button>
+          </div>
+
+          <button class="pin-filter-btn" id="pinFilterBtn" type="button" title="只看已置頂圖片" aria-label="只看已置頂圖片">
+            <svg class="pin-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>
+              <polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>
+            </svg>
+          </button>
+
+          <button class="fav-filter-btn" id="favFilterBtn" type="button" title="只看已收藏圖片">💖</button>
+
+          <button class="all-filter-btn active" id="allFilterBtn" type="button" title="顯示全部圖片">ALL</button>
+        </div>
+
+        <div class="theme-picker" title="切換網頁底色">
+          <button class="theme-dot" type="button" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
+          <button class="theme-dot active" type="button" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
+          <button class="theme-dot" type="button" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
+          <button class="theme-dot" type="button" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls-bar">
+        <div class="search-pill">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="搜尋資料夾、圖片名稱或副檔名（空白分隔多關鍵字）..." autocomplete="off">
+          <button type="button" class="search-clear-btn" id="clearSearchBtn" title="清除搜尋" aria-label="清除搜尋">✕</button>
+        </div>
+      </section>
+
+      <section class="folder-pills-bar hidden" id="folderPillsBar"></section>
+
+      <section id="contentArea">
+        <div class="state-box">
+          <div class="spinner"></div>
+          <div>正在讀取 Google 雲端硬碟圖片...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      POCA.VIEWER · Google Drive Multi-Folder Online Image Viewer
+    </footer>
+
+    <!-- 回到最上面浮動按鈕 -->
+    <button class="back-to-top" id="backToTopBtn" type="button" title="回到最上面" aria-label="回到最上面">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6"/>
+      </svg>
+    </button>
+
+    <!-- 全螢幕預覽彈窗 -->
+    <div class="lightbox-overlay" id="viewerModal">
+      <div class="lightbox-stage-wrap">
+        <button class="stage-nav-btn prev" id="prevImgBtn" type="button" aria-label="上一張">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button class="stage-nav-btn next" id="nextImgBtn" type="button" aria-label="下一張">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <button class="viewer-close-corner" id="closeViewerBtn" type="button" aria-label="關閉">&times;</button>
+
+        <div class="lightbox-stage" id="viewerStage">
+          <div class="poca-3d-scene" id="poca3dScene">
+            <div class="poca-3d-card" id="poca3dCard">
+              <div class="poca-face poca-face-front" id="pocaFaceFront">
+                <div class="viewer-img-loading hidden" id="viewerImgLoading">
+                  <div class="spinner"></div>
+                  <div>載入高畫質原圖中...</div>
+                </div>
+                <img id="viewerImg" src="" alt="Image Preview">
+              </div>
+              <div class="poca-face poca-face-back">
+                <div class="back-logo">POCA.VIEWER ARCHIVE</div>
+                <div class="back-center">
+                  <div class="back-autograph" id="backTitle">圖片名稱</div>
+                  <div class="back-memo-wrap">
+                    <div class="back-memo" id="backMemoText">載入中...</div>
+                  </div>
+                </div>
+                <div class="back-info-list" id="backDate">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-caption-bar">
+        <div class="viewer-caption-name" id="viewerFileName">-</div>
+        <div class="viewer-caption-time" id="viewerCreatedTime">-</div>
+      </div>
+
+      <div class="lightbox-bottom-bar">
+        <button class="deco-chip" id="rotateImgBtn" type="button">↻ 旋轉</button>
+        <button class="deco-chip" id="toggleFavBtn" type="button">🤍 最愛</button>
+        <button class="deco-chip" id="togglePinBtn" type="button">
+          <span style="display:inline-flex;align-items:center;color:#E11D48">
+            <svg class="pin-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>
+              <polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>
+            </svg>
+          </span>
+          <span>置頂</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 單次記憶管理密碼驗證視窗 -->
+    <div class="pin-modal-overlay" id="pinModal">
+      <div class="pin-modal-card">
+        <div class="pin-modal-title">🔐 雲端同步密碼驗證</div>
+        <div class="pin-modal-desc" id="pinModalDesc">請輸入管理密碼以同步「置頂」與「最愛」至雲端。此裝置驗證一次後將自動記住，後續操作不需重複輸入。</div>
+        <form id="pinForm">
+          <input type="password" class="pin-modal-input" id="pinInput" placeholder="請輸入管理密碼" autocomplete="current-password">
+          <div class="pin-modal-error" id="pinErrorMsg"></div>
+          <div class="pin-modal-actions">
+            <button type="button" class="pin-btn-cancel" id="pinCancelBtn">取消</button>
+            <button type="submit" class="pin-btn-submit" id="pinSubmitBtn">驗證並同步</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /**
+       * 【重要設定】請填入您部署 Google Apps Script 後取得的網頁應用程式 URL（以 /exec 結尾）
+       * 範例： "https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxxx/exec"
+       */
+      var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzG-KeXZmnKpc5VOoZHT4DsRb0awizfX1njVBETlvi_8uQUYf7qnRtwYzeehGFi0ygssA/exec";
+
+      var API_URL_STORAGE_KEY = "pocaviewer_api_url";
+      var urlParams = new URLSearchParams(window.location.search);
+      var INITIAL_FILE = urlParams.get("file") || "";
+      var INITIAL_FOLDER = urlParams.get("folder") || "";
+      var INITIAL_ID = urlParams.get("id") || "";
+
+      var THEME_KEY = "pocaviewer_theme";
+      var SIZE_KEY = "pocaviewer_size";
+      var ADMIN_PIN_KEY = "pocaviewer_admin_pin";
+      var VALID_THEMES = ["light", "irongray", "blush", "lavender"];
+
+      var PIN_SVG_HTML =
+        '<svg class="pin-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>' +
+          '<polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>' +
+        '</svg>';
+
+      var cachedDriveData = null;
+      var currentSearchQuery = "";
+      var activeFolderFilter = "";
+      var filterFavOnly = false;
+      var filterPinOnly = false;
+      var folderCollapseState = {};
+      var flatVisibleImages = [];
+      var activeViewerIndex = -1;
+      var viewerRotation = 0;
+      var activeImageToken = 0;
+      var fullImageCache = {};
+      var thumbFallbackCache = {};
+
+      var thumbQueue = [];
+      var activeThumbJobs = 0;
+
+      var favMap = {};
+      var pinMap = {};
+      var requirePin = true;
+      var pendingMetaAction = null;
+
+      function getApiBaseUrl() {
+        var fromCode = String(GAS_API_URL || "").trim();
+        if (fromCode && fromCode.indexOf("http") === 0) return fromCode;
+        var fromQuery = String(urlParams.get("api") || "").trim();
+        if (fromQuery && fromQuery.indexOf("http") === 0) {
+          try { localStorage.setItem(API_URL_STORAGE_KEY, fromQuery); } catch (e) {}
+          return fromQuery;
+        }
+        try {
+          var fromStorage = String(localStorage.getItem(API_URL_STORAGE_KEY) || "").trim();
+          if (fromStorage && fromStorage.indexOf("http") === 0) return fromStorage;
+        } catch (e) {}
+        return "";
+      }
+
+      function renderApiSetupPrompt(customMsg) {
+        setCloudState("error", "Off");
+        var html =
+          '<div class="state-box">' +
+            '<h3>尚未設定後端 GAS API 網址 🔗</h3>' +
+            '<p style="margin-top:8px;font-size:0.86rem;">' +
+              escapeHtml(customMsg || "請在 index.html 中設定 GAS_API_URL，或在下方直接貼上您的 Apps Script 網頁應用程式網址（/exec）。") +
+            '</p>' +
+            '<div class="api-config-box">' +
+              '<input type="url" id="apiSetupInput" placeholder="https://script.google.com/macros/s/.../exec">' +
+              '<button type="button" class="pin-btn-submit" id="apiSetupSaveBtn">儲存並連線</button>' +
+            '</div>' +
+          '</div>';
+        document.getElementById("contentArea").innerHTML = html;
+        var saveBtn = document.getElementById("apiSetupSaveBtn");
+        var inputEl = document.getElementById("apiSetupInput");
+        if (saveBtn && inputEl) {
+          saveBtn.addEventListener("click", function() {
+            var val = String(inputEl.value || "").trim();
+            if (val.indexOf("http") !== 0) {
+              showToast("⚠️ 請輸入有效的 https:// 網址");
+              return;
+            }
+            try { localStorage.setItem(API_URL_STORAGE_KEY, val); } catch (e) {}
+            location.reload();
+          });
+        }
+      }
+
+      function apiGet(action, params) {
+        var baseUrl = getApiBaseUrl();
+        if (!baseUrl) return Promise.reject(new Error("NO_API_URL"));
+
+        var query = new URLSearchParams();
+        query.set("action", action);
+        if (params && typeof params === "object") {
+          Object.keys(params).forEach(function(k) {
+            if (params[k] !== undefined && params[k] !== null && params[k] !== "") {
+              query.set(k, String(params[k]));
+            }
+          });
+        }
+        var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+        return fetch(baseUrl + sep + query.toString(), {
+          method: "GET",
+          redirect: "follow"
+        }).then(function(res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+      }
+
+      function apiPost(action, payload) {
+        var baseUrl = getApiBaseUrl();
+        if (!baseUrl) return Promise.reject(new Error("NO_API_URL"));
+
+        var bodyObj = Object.assign({ action: action }, payload || {});
+        // 使用 text/plain 避免瀏覽器送出 CORS OPTIONS 預檢請求（GAS Web App 不支援 OPTIONS）
+        return fetch(baseUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(bodyObj)
+        }).then(function(res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+      }
+
+      function getSavedPin() {
+        try {
+          return localStorage.getItem(ADMIN_PIN_KEY) || "";
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function savePinToDevice(pin) {
+        try {
+          if (pin) localStorage.setItem(ADMIN_PIN_KEY, pin);
+          else localStorage.removeItem(ADMIN_PIN_KEY);
+        } catch (err) {}
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function() { t.classList.remove("show"); }, 2500);
+      }
+
+      function setCloudState(state, text) {
+        var dot = document.getElementById("cloudDot");
+        var label = document.getElementById("cloudStatusText");
+        if (dot) dot.className = "cloud-dot " + state;
+        if (label) label.textContent = text;
+      }
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatFileSize(bytes) {
+        if (typeof bytes !== "number" || bytes <= 0) return "0 B";
+        var units = ["B", "KB", "MB", "GB"], i = 0, size = bytes;
+        while (size >= 1024 && i < units.length - 1) { size /= 1024; i++; }
+        return (i === 0 ? size : size.toFixed(1)) + " " + units[i];
+      }
+
+      function formatDate(ts) {
+        if (!ts) return "-";
+        var d = new Date(ts);
+        if (isNaN(d.getTime())) return "-";
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        var hh = String(d.getHours()).padStart(2, "0");
+        var mm = String(d.getMinutes()).padStart(2, "0");
+        return y + "/" + m + "/" + day + " " + hh + ":" + mm;
+      }
+
+      function formatShortDate(ts) {
+        if (!ts) return "";
+        var d = new Date(ts);
+        if (isNaN(d.getTime())) return "";
+        return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function parseSearchTerms(query) {
+        return String(query || "")
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(function(t) { return t.length > 0; });
+      }
+
+      function highlightTextHtml(text, terms) {
+        var str = String(text || "");
+        if (!terms || terms.length === 0) return escapeHtml(str);
+        var escapedTerms = terms
+          .filter(function(t) { return t.length > 0; })
+          .map(function(t) { return t.replace(/[.*+?^{}()|[\]\\$]/g, "\\$&"); });
+        if (escapedTerms.length === 0) return escapeHtml(str);
+        var regex = new RegExp("(" + escapedTerms.join("|") + ")", "gi");
+        var out = "";
+        var lastIndex = 0;
+        var match;
+        while ((match = regex.exec(str)) !== null) {
+          if (match.index > lastIndex) out += escapeHtml(str.slice(lastIndex, match.index));
+          out += '<mark class="search-highlight">' + escapeHtml(match[0]) + '</mark>';
+          lastIndex = regex.lastIndex;
+          if (match[0].length === 0) regex.lastIndex++;
+        }
+        if (lastIndex < str.length) out += escapeHtml(str.slice(lastIndex));
+        return out;
+      }
+
+      function applyTheme(theme) {
+        var safeTheme = VALID_THEMES.indexOf(theme) !== -1 ? theme : "irongray";
+        document.documentElement.setAttribute("data-theme", safeTheme);
+        try { localStorage.setItem(THEME_KEY, safeTheme); } catch (e) {}
+        var dots = document.querySelectorAll(".theme-dot");
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("active", dots[i].getAttribute("data-theme") === safeTheme);
+        }
+      }
+
+      function applySize(size) {
+        var safeSize = (size === "S" || size === "M" || size === "L") ? size : "M";
+        document.documentElement.setAttribute("data-size", safeSize);
+        try { localStorage.setItem(SIZE_KEY, safeSize); } catch (e) {}
+        var btns = document.querySelectorAll(".size-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-size") === safeSize);
+        }
+      }
+
+      function base64ToBlobUrl(base64Str, mimeType) {
+        var cleanBase64 = String(base64Str || "").replace(/\s/g, "");
+        var byteChars = atob(cleanBase64);
+        var bytes = new Uint8Array(byteChars.length);
+        for (var i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: mimeType || "image/jpeg" }));
+      }
+
+      /* ========= 縮圖雙重備援載入 ========= */
+      function pumpThumbQueue() {
+        while (activeThumbJobs < 3 && thumbQueue.length > 0) {
+          (function(task) {
+            activeThumbJobs++;
+            apiGet("imagedata", { id: task.fileId })
+              .then(function(res) {
+                if (res && res.ok && res.content) {
+                  var url = base64ToBlobUrl(res.content, res.mimeType || "image/jpeg");
+                  thumbFallbackCache[task.fileId] = url;
+                  if (task.imgEl && document.body.contains(task.imgEl)) {
+                    task.imgEl.src = url;
+                  }
+                }
+              })
+              .catch(function() {})
+              .then(function() {
+                activeThumbJobs--;
+                pumpThumbQueue();
+              });
+          })(thumbQueue.shift());
+        }
+      }
+
+      window.handleThumbError = function(imgEl, fileId, lh3Url) {
+        if (!fileId) return;
+        var stage = imgEl.getAttribute("data-err-stage") || "0";
+        if (stage === "0" && lh3Url) {
+          imgEl.setAttribute("data-err-stage", "1");
+          imgEl.src = lh3Url;
+          return;
+        }
+        if (stage !== "2") {
+          imgEl.setAttribute("data-err-stage", "2");
+          if (thumbFallbackCache[fileId]) {
+            imgEl.src = thumbFallbackCache[fileId];
+            return;
+          }
+          thumbQueue.push({ fileId: fileId, imgEl: imgEl });
+          pumpThumbQueue();
+        }
+      };
+
+      /* ========= 篩選與資料整理（含置頂排序） ========= */
+      function getAllSections(data) {
+        var sections = [];
+        var currentFolder = (data && data.currentFolder) || "";
+        var rootFiles = (data && data.rootFiles) || [];
+        if (rootFiles.length > 0) {
+          sections.push({
+            title: currentFolder || "主資料夾",
+            folderName: currentFolder,
+            isRoot: true,
+            createdTime: 0,
+            latestTime: (data && data.rootLatestTime) || 0,
+            files: rootFiles
+          });
+        }
+        ((data && data.folders) || []).forEach(function(folder) {
+          sections.push({
+            title: folder.name,
+            folderName: folder.name,
+            isRoot: false,
+            createdTime: folder.createdTime || 0,
+            latestTime: folder.latestTime || 0,
+            files: folder.files || []
+          });
+        });
+        return sections;
+      }
+
+      function syncHeaderFilterButtons() {
+        var allBtn = document.getElementById("allFilterBtn");
+        var pinBtn = document.getElementById("pinFilterBtn");
+        var favBtn = document.getElementById("favFilterBtn");
+        if (allBtn) {
+          allBtn.classList.toggle("active", activeFolderFilter === "" && !filterPinOnly && !filterFavOnly);
+        }
+        if (pinBtn) pinBtn.classList.toggle("active", filterPinOnly);
+        if (favBtn) favBtn.classList.toggle("active", filterFavOnly);
+      }
+
+      function renderFolderPills(data) {
+        syncHeaderFilterButtons();
+
+        var bar = document.getElementById("folderPillsBar");
+        var sections = getAllSections(data);
+        if (sections.length <= 1) {
+          bar.classList.add("hidden");
+          bar.innerHTML = "";
+          return;
+        }
+
+        var html = "";
+        sections.forEach(function(s) {
+          var key = s.folderName || "__ROOT__";
+          var fullName = String(s.title || "").replace(/\//g, " / ");
+          var shortName = fullName.slice(0, 6);
+          var activeCls = activeFolderFilter === key ? " active" : "";
+          html += '<button type="button" class="pill-btn' + activeCls + '" data-folder-pill="' + escapeHtml(key) + '" title="' + escapeHtml(fullName) + '">📁 ' + escapeHtml(shortName) + ' <span class="pill-count">' + s.files.length + '</span></button>';
+        });
+
+        bar.innerHTML = html;
+        bar.classList.remove("hidden");
+
+        var pills = bar.querySelectorAll(".pill-btn");
+        for (var i = 0; i < pills.length; i++) {
+          pills[i].addEventListener("click", function() {
+            var targetKey = this.getAttribute("data-folder-pill") || "";
+            activeFolderFilter = (activeFolderFilter === targetKey) ? "" : targetKey;
+            if (cachedDriveData) renderGallery(cachedDriveData);
+          });
+        }
+      }
+
+      function sortFilesWithPins(files) {
+        return files.slice().sort(function(a, b) {
+          var ap = pinMap[a.id] ? 1 : 0;
+          var bp = pinMap[b.id] ? 1 : 0;
+          if (ap !== bp) return bp - ap;
+          if (ap && bp) {
+            return (pinMap[b.id] || 0) - (pinMap[a.id] || 0);
+          }
+          if ((b.createdTime || 0) !== (a.createdTime || 0)) return (b.createdTime || 0) - (a.createdTime || 0);
+          if ((b.updatedTime || 0) !== (a.updatedTime || 0)) return (b.updatedTime || 0) - (a.updatedTime || 0);
+          return (a.displayName || a.name).localeCompare(b.displayName || b.name, "zh-Hant");
+        });
+      }
+
+      function renderGallery(data) {
+        var allSections = getAllSections(data);
+        var totalImages = 0;
+        allSections.forEach(function(s) { totalImages += s.files.length; });
+
+        renderFolderPills(data);
+
+        var terms = parseSearchTerms(currentSearchQuery);
+        var matchedSections = [];
+        flatVisibleImages = [];
+
+        allSections.forEach(function(sec) {
+          var folderKey = sec.folderName || "__ROOT__";
+          if (activeFolderFilter && activeFolderFilter !== folderKey) return;
+
+          var matchedFiles = sec.files.filter(function(file) {
+            if (filterPinOnly && !pinMap[file.id]) return false;
+            if (filterFavOnly && !favMap[file.id]) return false;
+            if (terms.length === 0) return true;
+            var combined = ((sec.title || "") + " " + (file.name || "") + " " + (file.fileType || "")).toLowerCase();
+            for (var i = 0; i < terms.length; i++) {
+              if (combined.indexOf(terms[i]) === -1) return false;
+            }
+            return true;
+          });
+
+          if (matchedFiles.length > 0) {
+            var sortedFiles = sortFilesWithPins(matchedFiles);
+            var maxPinnedAt = 0;
+            sortedFiles.forEach(function(f) {
+              if (pinMap[f.id] && pinMap[f.id] > maxPinnedAt) maxPinnedAt = pinMap[f.id];
+            });
+            matchedSections.push({
+              title: sec.title,
+              folderName: sec.folderName,
+              folderKey: folderKey,
+              maxPinnedAt: maxPinnedAt,
+              latestTime: sec.latestTime || 0,
+              files: sortedFiles
+            });
+          }
+        });
+
+        // 含置頂小卡的資料夾優先排到上方
+        matchedSections.sort(function(a, b) {
+          var aHasPin = a.maxPinnedAt > 0 ? 1 : 0;
+          var bHasPin = b.maxPinnedAt > 0 ? 1 : 0;
+          if (aHasPin !== bHasPin) return bHasPin - aHasPin;
+          if (aHasPin && bHasPin && b.maxPinnedAt !== a.maxPinnedAt) return b.maxPinnedAt - a.maxPinnedAt;
+          if (b.latestTime !== a.latestTime) return b.latestTime - a.latestTime;
+          return a.title.localeCompare(b.title, "zh-Hant");
+        });
+
+        var matchedCount = 0;
+        var html = "";
+        matchedSections.forEach(function(sec) {
+          var isCollapsed = terms.length === 0 && !activeFolderFilter && !filterPinOnly && !filterFavOnly && !!folderCollapseState[sec.folderKey];
+          var displayTitle = String(sec.title || "").replace(/\//g, " / ");
+
+          html += '<section class="folder-section' + (isCollapsed ? " is-collapsed" : "") + '" data-folder-key="' + escapeHtml(sec.folderKey) + '">';
+          html +=   '<div class="folder-section-header" data-folder-toggle="' + escapeHtml(sec.folderKey) + '">';
+          html +=     '<div class="folder-section-left">';
+          html +=       '<span class="folder-section-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>';
+          html +=       '<span class="folder-section-title">' + highlightTextHtml(displayTitle, terms) + '</span>';
+          html +=     '</div>';
+          html +=     '<div class="folder-section-right">';
+          html +=       '<span class="folder-count-badge">' + sec.files.length + ' 張</span>';
+          html +=       '<span class="folder-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>';
+          html +=     '</div>';
+          html +=   '</div>';
+          html +=   '<div class="binder-grid">';
+
+          sec.files.forEach(function(file) {
+            var idx = flatVisibleImages.length;
+            flatVisibleImages.push({ file: file, folderTitle: displayTitle, folderName: sec.folderName });
+            matchedCount++;
+
+            var isFav = !!favMap[file.id];
+            var isPinned = !!pinMap[file.id];
+            var srcUrl = thumbFallbackCache[file.id] || file.thumbnailUrl || file.lh3Url;
+            var dateStr = formatShortDate(file.createdTime);
+
+            html += '<article class="poca-item" data-img-idx="' + idx + '">';
+            html +=   '<div class="poca-frame">';
+            html +=     '<div class="poca-badges-top">';
+            html +=       '<button type="button" class="btn-pin-mini' + (isPinned ? " is-pinned" : "") + '" data-pin-id="' + escapeHtml(file.id) + '" title="' + (isPinned ? "取消置頂" : "置頂小卡") + '" aria-label="' + (isPinned ? "取消置頂" : "置頂小卡") + '">' + PIN_SVG_HTML + '</button>';
+            html +=       '<button type="button" class="btn-heart-mini" data-fav-id="' + escapeHtml(file.id) + '" title="' + (isFav ? "取消最愛" : "加入最愛") + '">' + (isFav ? "💖" : "🤍") + '</button>';
+            html +=     '</div>';
+            html +=     '<img src="' + escapeHtml(srcUrl) + '" alt="' + escapeHtml(file.name) + '" loading="lazy" onerror="handleThumbError(this, \'' + escapeHtml(file.id) + '\', \'' + escapeHtml(file.lh3Url || "") + '\')">';
+            html +=     '<div class="fav-deco' + (isFav ? " active" : "") + '"></div>';
+            html +=   '</div>';
+            html +=   '<div class="poca-caption">';
+            html +=     '<div class="poca-idol" title="' + escapeHtml(file.name) + '">' + highlightTextHtml(file.displayName || file.name, terms) + '</div>';
+            html +=     (dateStr ? '<div class="poca-album">' + escapeHtml(dateStr) + '</div>' : '');
+            html +=   '</div>';
+            html += '</article>';
+          });
+
+          html +=   '</div>';
+          html += '</section>';
+        });
+
+        var contentArea = document.getElementById("contentArea");
+        if (totalImages === 0) {
+          contentArea.innerHTML = '<div class="state-box"><h3>尚未找到任何圖片檔案 🖼️</h3><p style="margin-top:8px;font-size:0.86rem;">請確認主資料夾及子資料夾內是否有 PNG、JPG、GIF、WEBP 等圖片。</p></div>';
+          return;
+        }
+        if (matchedCount === 0) {
+          var emptyTitle = filterPinOnly ? "目前沒有已置頂的圖片 📌" : (filterFavOnly ? "目前沒有已加入最愛的圖片 💖" : "找不到符合條件的圖片 ✨");
+          contentArea.innerHTML = '<div class="state-box"><h3>' + emptyTitle + '</h3><p style="margin-top:8px;margin-bottom:14px;font-size:0.86rem;">試試清除搜尋關鍵字或切換篩選條件。</p><button type="button" class="pill-btn" id="resetFiltersBtn">顯示全部圖片</button></div>';
+          var resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+          return;
+        }
+
+        contentArea.innerHTML = html;
+        bindGalleryEvents(contentArea);
+      }
+
+      function bindGalleryEvents(container) {
+        var headers = container.querySelectorAll(".folder-section-header");
+        for (var i = 0; i < headers.length; i++) {
+          headers[i].addEventListener("click", function() {
+            if (parseSearchTerms(currentSearchQuery).length > 0) return;
+            var key = this.getAttribute("data-folder-toggle");
+            folderCollapseState[key] = !folderCollapseState[key];
+            var sec = this.closest(".folder-section");
+            if (sec) sec.classList.toggle("is-collapsed", !!folderCollapseState[key]);
+          });
+        }
+
+        var pinBtns = container.querySelectorAll(".btn-pin-mini");
+        for (var p = 0; p < pinBtns.length; p++) {
+          pinBtns[p].addEventListener("click", function(e) {
+            e.stopPropagation();
+            requestToggleMeta("pin", this.getAttribute("data-pin-id"));
+          });
+        }
+
+        var favBtns = container.querySelectorAll(".btn-heart-mini");
+        for (var j = 0; j < favBtns.length; j++) {
+          favBtns[j].addEventListener("click", function(e) {
+            e.stopPropagation();
+            requestToggleMeta("fav", this.getAttribute("data-fav-id"));
+          });
+        }
+
+        var cards = container.querySelectorAll(".poca-item");
+        for (var k = 0; k < cards.length; k++) {
+          cards[k].addEventListener("click", function() {
+            var idx = parseInt(this.getAttribute("data-img-idx"), 10);
+            if (!isNaN(idx)) openViewerByIndex(idx);
+          });
+        }
+      }
+
+      /* ========= 雲端同步置頂 & 最愛（單次密碼記憶） ========= */
+      function openPinModal(reasonMsg, actionObj) {
+        pendingMetaAction = actionObj || null;
+        document.getElementById("pinErrorMsg").textContent = reasonMsg || "";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinSubmitBtn").disabled = false;
+        document.getElementById("pinSubmitBtn").textContent = "驗證並同步";
+        document.getElementById("pinModal").classList.add("open");
+        setTimeout(function() { document.getElementById("pinInput").focus(); }, 60);
+      }
+
+      function closePinModal() {
+        pendingMetaAction = null;
+        document.getElementById("pinModal").classList.remove("open");
+      }
+
+      function syncActiveViewerAfterRender(fileId) {
+        var viewerOpen = document.getElementById("viewerModal").classList.contains("open");
+        if (!viewerOpen) return;
+        if ((filterFavOnly && !favMap[fileId]) || (filterPinOnly && !pinMap[fileId])) {
+          closeViewer();
+          return;
+        }
+        var newIdx = -1;
+        for (var i = 0; i < flatVisibleImages.length; i++) {
+          if (flatVisibleImages[i].file.id === fileId) { newIdx = i; break; }
+        }
+        if (newIdx >= 0) activeViewerIndex = newIdx;
+        syncViewerBadges(fileId);
+      }
+
+      function requestToggleMeta(type, fileId) {
+        if (!fileId) return;
+        var savedPin = getSavedPin();
+        if (requirePin && !savedPin) {
+          openPinModal("", { type: type, fileId: fileId });
+          return;
+        }
+        executeToggleMeta(type, fileId, savedPin);
+      }
+
+      function executeToggleMeta(type, fileId, pin) {
+        var prevFavMap = Object.assign({}, favMap);
+        var prevPinMap = Object.assign({}, pinMap);
+        var nextActive = false;
+
+        if (type === "fav") {
+          nextActive = !favMap[fileId];
+          if (nextActive) favMap[fileId] = true;
+          else delete favMap[fileId];
+        } else {
+          nextActive = !pinMap[fileId];
+          if (nextActive) pinMap[fileId] = Date.now();
+          else delete pinMap[fileId];
+        }
+
+        if (cachedDriveData) renderGallery(cachedDriveData);
+        syncActiveViewerAfterRender(fileId);
+        setCloudState("syncing", "Sync");
+
+        apiPost("updatemeta", {
+          pin: pin,
+          type: type,
+          fileId: fileId,
+          active: nextActive
+        })
+          .then(function(res) {
+            if (!res || !res.ok) {
+              favMap = prevFavMap;
+              pinMap = prevPinMap;
+              if (cachedDriveData) renderGallery(cachedDriveData);
+              syncActiveViewerAfterRender(fileId);
+              setCloudState("online", "On");
+
+              if (res && res.needPin) {
+                savePinToDevice("");
+                openPinModal(res.errorMessage || "管理密碼錯誤，請重新輸入。", { type: type, fileId: fileId });
+                return;
+              }
+              showToast("⚠️ " + ((res && res.errorMessage) || "雲端同步失敗"));
+              return;
+            }
+
+            favMap = res.favs || {};
+            pinMap = res.pins || {};
+            setCloudState("online", "On");
+            if (cachedDriveData) renderGallery(cachedDriveData);
+            syncActiveViewerAfterRender(fileId);
+
+            if (type === "fav") {
+              showToast(nextActive ? "💖 已加入最愛並同步雲端" : "🤍 已取消最愛並同步雲端");
+            } else {
+              showToast(nextActive ? "📌 已置頂並同步雲端" : "已取消置頂並同步雲端");
+            }
+          })
+          .catch(function(err) {
+            favMap = prevFavMap;
+            pinMap = prevPinMap;
+            if (cachedDriveData) renderGallery(cachedDriveData);
+            syncActiveViewerAfterRender(fileId);
+            setCloudState("error", "Off");
+            showToast("⚠️ 同步失敗：" + (err && err.message ? err.message : String(err)));
+          });
+      }
+
+      function syncViewerBadges(fileId) {
+        var isFav = !!favMap[fileId];
+        var isPinned = !!pinMap[fileId];
+
+        var favBtn = document.getElementById("toggleFavBtn");
+        favBtn.textContent = isFav ? "💖 最愛" : "🤍 最愛";
+        favBtn.classList.toggle("active", isFav);
+
+        var pinBtn = document.getElementById("togglePinBtn");
+        pinBtn.innerHTML = '<span style="display:inline-flex;align-items:center;color:' + (isPinned ? '#FFFFFF' : '#E11D48') + '">' + PIN_SVG_HTML + '</span><span>' + (isPinned ? '已置頂' : '置頂') + '</span>';
+        pinBtn.classList.toggle("is-pinned", isPinned);
+      }
+
+      function resetFilters() {
+        currentSearchQuery = "";
+        activeFolderFilter = "";
+        filterFavOnly = false;
+        filterPinOnly = false;
+        var inp = document.getElementById("searchInput");
+        inp.value = "";
+        document.getElementById("clearSearchBtn").classList.remove("has-text");
+        syncHeaderFilterButtons();
+        if (cachedDriveData) renderGallery(cachedDriveData);
+      }
+
+      /* ========= 全螢幕預覽資訊與 3D 翻面 ========= */
+      function populateViewerInfo(file, folderTitle, resText) {
+        var ext = String(file.fileType || "IMG").toUpperCase();
+        var sizeStr = formatFileSize(file.size);
+        var createdStr = formatDate(file.createdTime);
+        var updatedStr = formatDate(file.updatedTime);
+
+        document.getElementById("viewerFileName").textContent = file.name || "-";
+        document.getElementById("viewerCreatedTime").textContent = createdStr;
+
+        document.getElementById("backTitle").textContent = file.displayName || file.name || "IMAGE";
+        document.getElementById("backMemoText").textContent =
+          "📁 資料夾：" + (folderTitle || "主資料夾") + "\n" +
+          (resText ? ("📐 解析度：" + resText + "\n") : "") +
+          "🖼️ 格式：" + ext + "　📦 大小：" + sizeStr + "\n" +
+          "📅 建立：" + createdStr + "\n" +
+          "🕒 更新：" + updatedStr;
+        document.getElementById("backDate").textContent = file.name || "";
+      }
+
+      function openViewerByIndex(index) {
+        if (index < 0 || index >= flatVisibleImages.length) return;
+        activeViewerIndex = index;
+        var item = flatVisibleImages[index];
+        var file = item.file;
+        var folderTitle = item.folderTitle;
+
+        var modal = document.getElementById("viewerModal");
+        var card3d = document.getElementById("poca3dCard");
+        var imgEl = document.getElementById("viewerImg");
+        var loadingOverlay = document.getElementById("viewerImgLoading");
+
+        viewerRotation = 0;
+        imgEl.style.transform = "rotate(0deg)";
+        card3d.classList.remove("flipped");
+
+        document.getElementById("prevImgBtn").disabled = flatVisibleImages.length <= 1;
+        document.getElementById("nextImgBtn").disabled = flatVisibleImages.length <= 1;
+
+        populateViewerInfo(file, folderTitle, "");
+        syncViewerBadges(file.id);
+        modal.classList.add("open");
+
+        var token = ++activeImageToken;
+        var quickThumb = fullImageCache[file.id] || thumbFallbackCache[file.id] || file.lh3Url || file.thumbnailUrl || "";
+        imgEl.onload = function() {
+          if (imgEl.naturalWidth && imgEl.naturalHeight) {
+            populateViewerInfo(file, folderTitle, imgEl.naturalWidth + " × " + imgEl.naturalHeight);
+          }
+        };
+
+        if (fullImageCache[file.id]) {
+          loadingOverlay.classList.add("hidden");
+          imgEl.src = fullImageCache[file.id];
+          return;
+        }
+
+        if (quickThumb) imgEl.src = quickThumb;
+        loadingOverlay.classList.remove("hidden");
+
+        apiGet("file", {
+          file: file.name || "",
+          folder: item.folderName || "",
+          id: file.id || ""
+        })
+          .then(function(data) {
+            if (token !== activeImageToken) return;
+            loadingOverlay.classList.add("hidden");
+            if (!data || !data.ok) return;
+
+            if (data.encoding === "base64" && data.content) {
+              var blobUrl = base64ToBlobUrl(data.content, data.mimeType || "image/jpeg");
+              fullImageCache[file.id] = blobUrl;
+              imgEl.src = blobUrl;
+            } else if (data.previewUrl) {
+              fullImageCache[file.id] = data.previewUrl;
+              imgEl.src = data.previewUrl;
+            }
+          })
+          .catch(function() {
+            if (token !== activeImageToken) return;
+            loadingOverlay.classList.add("hidden");
+          });
+      }
+
+      function openDirectSingleImage(fileName, folderName, fileId) {
+        if (!getApiBaseUrl()) return;
+        var modal = document.getElementById("viewerModal");
+        var loadingOverlay = document.getElementById("viewerImgLoading");
+        var imgEl = document.getElementById("viewerImg");
+        viewerRotation = 0;
+        imgEl.style.transform = "rotate(0deg)";
+        document.getElementById("poca3dCard").classList.remove("flipped");
+        document.getElementById("prevImgBtn").disabled = true;
+        document.getElementById("nextImgBtn").disabled = true;
+        loadingOverlay.classList.remove("hidden");
+        modal.classList.add("open");
+
+        apiGet("file", {
+          file: fileName || "",
+          folder: folderName || "",
+          id: fileId || ""
+        })
+          .then(function(data) {
+            loadingOverlay.classList.add("hidden");
+            if (!data || !data.ok) {
+              showToast((data && data.errorMessage) || "無法載入圖片");
+              return;
+            }
+            var folderText = data.folder || folderName || "主資料夾";
+            imgEl.onload = function() {
+              if (imgEl.naturalWidth && imgEl.naturalHeight) {
+                populateViewerInfo(data, folderText, imgEl.naturalWidth + " × " + imgEl.naturalHeight);
+              }
+            };
+            populateViewerInfo(data, folderText, "");
+            syncViewerBadges(data.id);
+            if (data.encoding === "base64" && data.content) {
+              var blobUrl = base64ToBlobUrl(data.content, data.mimeType || "image/jpeg");
+              fullImageCache[data.id] = blobUrl;
+              imgEl.src = blobUrl;
+            } else if (data.previewUrl) {
+              imgEl.src = data.previewUrl;
+            }
+          })
+          .catch(function(err) {
+            loadingOverlay.classList.add("hidden");
+            showToast("載入失敗：" + (err && err.message ? err.message : String(err)));
+          });
+      }
+
+      function closeViewer() {
+        activeImageToken++;
+        document.getElementById("viewerModal").classList.remove("open");
+      }
+
+      function navigateViewer(delta) {
+        if (flatVisibleImages.length <= 1 || activeViewerIndex < 0) return;
+        var nextIdx = (activeViewerIndex + delta + flatVisibleImages.length) % flatVisibleImages.length;
+        openViewerByIndex(nextIdx);
+      }
+
+      /* ========= 讀取圖片清單與雲端最愛/置頂狀態 ========= */
+      function loadGalleryList() {
+        if (!getApiBaseUrl()) {
+          renderApiSetupPrompt();
+          return;
+        }
+        setCloudState("syncing", "Sync");
+        apiGet("list", { folder: INITIAL_FOLDER })
+          .then(function(data) {
+            if (!data || !data.ok) {
+              setCloudState("error", "Off");
+              document.getElementById("contentArea").innerHTML =
+                '<div class="state-box"><h3>' + escapeHtml((data && data.errorTitle) || "讀取失敗") + '</h3><p style="margin-top:8px;">' + escapeHtml((data && data.errorMessage) || "請檢查資料夾權限與 ID 設定。") + '</p></div>';
+              return;
+            }
+            cachedDriveData = data;
+            if (typeof data.requirePin === "boolean") {
+              requirePin = data.requirePin;
+            }
+            if (data.meta) {
+              favMap = data.meta.favs || {};
+              pinMap = data.meta.pins || {};
+            }
+            setCloudState("online", "On");
+            renderGallery(data);
+          })
+          .catch(function(err) {
+            if (err && err.message === "NO_API_URL") {
+              renderApiSetupPrompt();
+              return;
+            }
+            setCloudState("error", "Off");
+            document.getElementById("contentArea").innerHTML =
+              '<div class="state-box"><h3>無法連線至後端 GAS API</h3><p style="margin-top:8px;">' + escapeHtml(err && err.message ? err.message : String(err)) + '</p></div>';
+          });
+      }
+
+      /* ========= 事件初始化 ========= */
+      function initEvents() {
+        var themeDots = document.querySelectorAll(".theme-dot");
+        for (var i = 0; i < themeDots.length; i++) {
+          themeDots[i].addEventListener("click", function() {
+            applyTheme(this.getAttribute("data-theme"));
+          });
+        }
+
+        var sizeBtns = document.querySelectorAll(".size-btn");
+        for (var j = 0; j < sizeBtns.length; j++) {
+          sizeBtns[j].addEventListener("click", function() {
+            applySize(this.getAttribute("data-size"));
+          });
+        }
+
+        document.getElementById("brandHomeBtn").addEventListener("click", resetFilters);
+
+        document.getElementById("allFilterBtn").addEventListener("click", function() {
+          activeFolderFilter = "";
+          filterPinOnly = false;
+          filterFavOnly = false;
+          if (cachedDriveData) renderGallery(cachedDriveData);
+        });
+
+        document.getElementById("refreshBtn").addEventListener("click", function() {
+          fullImageCache = {};
+          thumbFallbackCache = {};
+          loadGalleryList();
+          showToast("🔄 正在同步雲端圖片與最愛/置頂狀態...");
+        });
+
+        document.getElementById("pinFilterBtn").addEventListener("click", function() {
+          filterPinOnly = !filterPinOnly;
+          if (cachedDriveData) renderGallery(cachedDriveData);
+        });
+
+        document.getElementById("favFilterBtn").addEventListener("click", function() {
+          filterFavOnly = !filterFavOnly;
+          if (cachedDriveData) renderGallery(cachedDriveData);
+        });
+
+        var searchInput = document.getElementById("searchInput");
+        var clearSearchBtn = document.getElementById("clearSearchBtn");
+        searchInput.addEventListener("input", function() {
+          currentSearchQuery = this.value || "";
+          clearSearchBtn.classList.toggle("has-text", currentSearchQuery.length > 0);
+          if (cachedDriveData) renderGallery(cachedDriveData);
+        });
+        clearSearchBtn.addEventListener("click", function() {
+          searchInput.value = "";
+          currentSearchQuery = "";
+          this.classList.remove("has-text");
+          if (cachedDriveData) renderGallery(cachedDriveData);
+          searchInput.focus();
+        });
+
+        var backToTopBtn = document.getElementById("backToTopBtn");
+        window.addEventListener("scroll", function() {
+          backToTopBtn.classList.toggle("visible", window.scrollY > 220);
+        }, { passive: true });
+        backToTopBtn.addEventListener("click", function() {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // 全螢幕預覽控制
+        document.getElementById("closeViewerBtn").addEventListener("click", function(e) {
+          e.stopPropagation();
+          closeViewer();
+        });
+        document.getElementById("viewerStage").addEventListener("click", function(e) {
+          if (e.target === this) closeViewer();
+        });
+        document.getElementById("poca3dScene").addEventListener("click", function(e) {
+          e.stopPropagation();
+          document.getElementById("poca3dCard").classList.toggle("flipped");
+        });
+        document.getElementById("prevImgBtn").addEventListener("click", function(e) {
+          e.stopPropagation();
+          navigateViewer(-1);
+        });
+        document.getElementById("nextImgBtn").addEventListener("click", function(e) {
+          e.stopPropagation();
+          navigateViewer(1);
+        });
+
+        document.getElementById("rotateImgBtn").addEventListener("click", function() {
+          document.getElementById("poca3dCard").classList.remove("flipped");
+          viewerRotation = (viewerRotation + 90) % 360;
+          document.getElementById("viewerImg").style.transform = "rotate(" + viewerRotation + "deg)";
+        });
+
+        document.getElementById("toggleFavBtn").addEventListener("click", function() {
+          if (activeViewerIndex >= 0 && flatVisibleImages[activeViewerIndex]) {
+            requestToggleMeta("fav", flatVisibleImages[activeViewerIndex].file.id);
+          }
+        });
+        document.getElementById("togglePinBtn").addEventListener("click", function() {
+          if (activeViewerIndex >= 0 && flatVisibleImages[activeViewerIndex]) {
+            requestToggleMeta("pin", flatVisibleImages[activeViewerIndex].file.id);
+          }
+        });
+
+        // 密碼驗證彈窗事件
+        document.getElementById("pinCancelBtn").addEventListener("click", closePinModal);
+        document.getElementById("pinModal").addEventListener("click", function(e) {
+          if (e.target === this) closePinModal();
+        });
+        document.getElementById("pinForm").addEventListener("submit", function(e) {
+          e.preventDefault();
+          var inputPin = (document.getElementById("pinInput").value || "").trim();
+          var errEl = document.getElementById("pinErrorMsg");
+          var submitBtn = document.getElementById("pinSubmitBtn");
+
+          if (!inputPin) {
+            errEl.textContent = "請輸入管理密碼";
+            return;
+          }
+
+          errEl.textContent = "";
+          submitBtn.disabled = true;
+          submitBtn.textContent = "驗證中...";
+
+          apiPost("verifypin", { pin: inputPin })
+            .then(function(res) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "驗證並同步";
+              if (!res || !res.ok) {
+                errEl.textContent = (res && res.errorMessage) || "管理密碼錯誤，請再試一次。";
+                return;
+              }
+              savePinToDevice(inputPin);
+              var action = pendingMetaAction;
+              closePinModal();
+              if (action) {
+                executeToggleMeta(action.type, action.fileId, inputPin);
+              }
+            })
+            .catch(function(err) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "驗證並同步";
+              errEl.textContent = "驗證失敗：" + (err && err.message ? err.message : String(err));
+            });
+        });
+
+        // 鍵盤快捷鍵（Esc / 左 / 右）
+        document.addEventListener("keydown", function(e) {
+          var pinOpen = document.getElementById("pinModal").classList.contains("open");
+          if (pinOpen) {
+            if (e.key === "Escape") closePinModal();
+            return;
+          }
+          var viewerOpen = document.getElementById("viewerModal").classList.contains("open");
+          if (!viewerOpen) return;
+          if (e.key === "Escape") closeViewer();
+          else if (e.key === "ArrowLeft") navigateViewer(-1);
+          else if (e.key === "ArrowRight") navigateViewer(1);
+        });
+      }
+
+      function startApp() {
+        try {
+          applyTheme(localStorage.getItem(THEME_KEY) || "irongray");
+        } catch (e) {
+          applyTheme("irongray");
+        }
+        try {
+          applySize(localStorage.getItem(SIZE_KEY) || "M");
+        } catch (e) {
+          applySize("M");
+        }
+        initEvents();
+        loadGalleryList();
+        if (INITIAL_FILE || INITIAL_ID) {
+          openDirectSingleImage(INITIAL_FILE, INITIAL_FOLDER, INITIAL_ID);
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startApp);
+      else startApp();
+    </script>
+  </body>
+</html>
