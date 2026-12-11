@@ -241,7 +241,9 @@
 
     <script>
       // ★ 請填入你部署後端 Google Apps Script 產生的「網頁應用程式網址 (/exec)」
-      var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzPKZKn0yoeh27I6bCr5IiZZ51kKBRoXStHk9IRVRctC9uBzu0sAATSbHs9w9dcpoDK/exec?folder=download&photo";
+      var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzPKZKn0yoeh27I6bCr5IiZZ51kKBRoXStHk9IRVRctC9uBzu0sAATSbHs9w9dcpoDK/exec";
+      var ALLOWED_FOLDERS = ["music", "photo"]; // ★ 只想顯示的資料夾名稱（若要全部顯示改為 []）
+      var SHOW_ROOT_FILES = false;   // ★ false = 不顯示主資料夾直屬檔案，只顯示上方指定的資料夾
       var urlParams = new URLSearchParams(window.location.search);
       var INITIAL_FILE = urlParams.get("file") || "";
       var INITIAL_FOLDER = urlParams.get("folder") || "";
