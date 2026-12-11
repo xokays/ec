@@ -1,9 +1,9 @@
 <!--
 * 已移除 `GAS_API_URL` 尾端的 `?folder=music`，
-* 改由 `ALLOWED_FOLDERS = ["music", "ccccc", "ddddd"]` 只顯示這 3 個子資料夾（包含它們底下的子資料夾）
+* 改由 `ALLOWED_FOLDERS = ["Download", "ccccc", "Photo"]` 只顯示這 3 個子資料夾（包含它們底下的子資料夾）
 * 隱藏主資料夾直屬檔案（`SHOW_ROOT_FILES = false`）。
 * 將 `setupBackButtons()` 的「返回列表」連結固定為 `BASE_PAGE_URL`，點擊後會回到同時顯示 `Download`、`Photo` 與 `ccccc`的首頁。
-* 修改主資料夾，須改後端 var ROOT_FOLDER_ID = "u4nI-ol0qc1I10";
+* 若要修改主資料夾，須從後端改 var ROOT_FOLDER_ID = "u4nI-ol0qc1I10";
 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
@@ -249,7 +249,7 @@
     <script>
       // ★ 請填入你部署後端 Google Apps Script 產生的「網頁應用程式網址 (/exec)」
       var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzPKZKn0yoeh27I6bCr5IiZZ51kKBRoXStHk9IRVRctC9uBzu0sAATSbHs9w9dcpoDK/exec";
-      var ALLOWED_FOLDERS = ["music", "photo", "ddddd"];
+      var ALLOWED_FOLDERS = ["Download", "ccccc", "Photo"];
       var SHOW_ROOT_FILES = false;
 
       var urlParams = new URLSearchParams(window.location.search);
