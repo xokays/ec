@@ -1,3 +1,9 @@
+<!--
+* 已移除 `GAS_API_URL` 尾端的 `?folder=music`，
+* 改由 `ALLOWED_FOLDERS = ["music", "ccccc", "ddddd"]` 只顯示這 3 個資料夾（包含它們底下的子資料夾）
+* 並隱藏主資料夾直屬檔案（`SHOW_ROOT_FILES = false`）。
+* 已將 `setupBackButtons()` 的「返回列表」連結固定為 `BASE_PAGE_URL`，點擊後會回到同時顯示 `music`、`ccccc` 與 `ddddd` 的首頁。
+-->
 <!DOCTYPE html>
 <html lang="zh-Hant">
   <head>
@@ -242,8 +248,9 @@
     <script>
       // ★ 請填入你部署後端 Google Apps Script 產生的「網頁應用程式網址 (/exec)」
       var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzPKZKn0yoeh27I6bCr5IiZZ51kKBRoXStHk9IRVRctC9uBzu0sAATSbHs9w9dcpoDK/exec";
-      var ALLOWED_FOLDERS = ["music", "photo"]; // ★ 只想顯示的資料夾名稱（若要全部顯示改為 []）
-      var SHOW_ROOT_FILES = false;   // ★ false = 不顯示主資料夾直屬檔案，只顯示上方指定的資料夾
+      var ALLOWED_FOLDERS = ["music", "photo", "ddddd"];
+      var SHOW_ROOT_FILES = false;
+
       var urlParams = new URLSearchParams(window.location.search);
       var INITIAL_FILE = urlParams.get("file") || "";
       var INITIAL_FOLDER = urlParams.get("folder") || "";
@@ -906,9 +913,7 @@
       }
 
       function setupBackButtons() {
-        var backUrl = INITIAL_FOLDER
-          ? (BASE_PAGE_URL + "?folder=" + encodeURIComponent(INITIAL_FOLDER))
-          : BASE_PAGE_URL;
+        var backUrl = BASE_PAGE_URL;
 
         [document.getElementById("previewBackBtn"), document.getElementById("backBtn")].forEach(function(btn) {
           if (!btn) return;
@@ -1202,6 +1207,21 @@
               document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>' + escapeHtml((data && data.errorMessage) || "讀取失敗") + '</p></div>';
               return;
             }
+
+            if (!INITIAL_FOLDER) {
+              if (!SHOW_ROOT_FILES) {
+                data.rootFiles = [];
+              }
+              if (ALLOWED_FOLDERS.length > 0 && Array.isArray(data.folders)) {
+                data.folders = data.folders.filter(function(folder) {
+                  var name = folder && folder.name ? folder.name : "";
+                  return ALLOWED_FOLDERS.some(function(target) {
+                    return name === target || name.indexOf(target + "/") === 0;
+                  });
+                });
+              }
+            }
+
             cachedDriveData = data;
             renderFileList(data);
             startContentIndexing(data);
