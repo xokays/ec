@@ -1,16 +1,12 @@
-<!--
-* 已移除 `GAS_API_URL` 尾端的 `?folder=music`，
-* 改由 `ALLOWED_FOLDERS = ["Download", "ccccc", "Photo"]` 只顯示這 3 個子資料夾（包含它們底下的子資料夾）
-* 隱藏主資料夾直屬檔案（`SHOW_ROOT_FILES = false`）。
-* 將 `setupBackButtons()` 的「返回列表」連結固定為 `BASE_PAGE_URL`，點擊後會回到同時顯示 `Download`、`Photo` 與 `ccccc`的首頁。
-* 若要修改主資料夾，須從後端改 var ROOT_FOLDER_ID = "u4nI-ol0qc1I10";
+<!--前端html檔
+將**`GAS_API_URL`** 改成你部署後端gs產生的exec網址。 
 -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MQxGoo</title>
+    <title>FViewer</title>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
       *, *::before, *::after { box-sizing: border-box; }
@@ -19,19 +15,33 @@
       body.has-audio-player { padding-bottom: 180px; }
       .hidden { display: none !important; }
       .main-container { max-width: 980px; margin: 0 auto; padding: 24px 32px 34px; position: relative; background: linear-gradient(165deg, rgba(56, 61, 72, 0.92) 0%, rgba(40, 44, 52, 0.94) 100%); backdrop-filter: blur(26px) saturate(135%); -webkit-backdrop-filter: blur(26px) saturate(135%); border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.24); border-bottom: 3px solid #181a20; box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.14), inset 0 -8px 20px rgba(0, 0, 0, 0.25); }
-      .header-wrap { position: relative; overflow: hidden; display: flex; align-items: center; margin-bottom: 14px; padding: 13px 22px; border-radius: 18px; background: linear-gradient(180deg, #4b5261 0%, #383d49 55%, #2d313b 100%); border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.3); border-bottom: 4px solid #181a20; box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.22), inset 0 -4px 8px rgba(0, 0, 0, 0.3); }
+      #previewView.main-container { padding-top: 12px; }
+      .header-wrap { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 11px 18px; border-radius: 18px; background: linear-gradient(180deg, #4b5261 0%, #383d49 55%, #2d313b 100%); border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.3); border-bottom: 4px solid #181a20; box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.22), inset 0 -4px 8px rgba(0, 0, 0, 0.3); }
       .header-wrap::before { content: ''; position: absolute; top: 2px; left: 12px; right: 12px; height: 46%; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; }
-      .header { margin: 0; position: relative; z-index: 1; line-height: 1.25; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
-      .search-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; width: 100%; }
-      .search-input-wrap { flex: 1 1 320px; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(24, 26, 32, 0.78); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(255, 255, 255, 0.04); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+      .header { margin: 0; position: relative; z-index: 1; line-height: 1.25; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
+      .header-filter-actions { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .header-filter-btn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 2px solid #181a20; background: linear-gradient(180deg, #434957 0%, #2f3440 100%); color: #cbd5e1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 15px; line-height: 1; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2); transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .header-filter-btn:hover { transform: translateY(-1px) scale(1.06); }
+      .header-filter-btn:active { transform: translateY(1px) scale(0.95); }
+      .header-filter-btn.pin-filter-btn { color: #ef4444; }
+      .header-filter-btn.pin-filter-btn.active { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(12, 74, 110, 0.85); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.65); }
+      .header-filter-btn.pin-filter-btn.active svg { width: 22px; height: 22px; filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.85)); }
+      .header-filter-btn.fav-filter-btn { opacity: 0.78; }
+      .header-filter-btn.fav-filter-btn.active { opacity: 1; background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(12, 74, 110, 0.85); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.65); }
+      .header-filter-btn.all-filter-btn { width: auto; min-width: 40px; padding: 0 11px; font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #cbd5e1; }
+      .header-filter-btn.all-filter-btn.active { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(12, 74, 110, 0.85); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.65); }
+      .search-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; margin-bottom: 14px; width: 100%; }
+      .search-input-wrap { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(24, 26, 32, 0.78); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(255, 255, 255, 0.04); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
       .search-input-wrap:focus-within { border-color: rgba(192, 132, 252, 0.7); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(168, 85, 247, 0.22); }
       .search-icon { color: #a78bfa; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
       .search-input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: #f8fafc; font-family: inherit; font-size: 13.5px; line-height: 1.4; }
       .search-input::placeholder { color: #94a3b8; }
       .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
       .search-clear-btn { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(71, 85, 105, 0.55); color: #e2e8f0; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: all 0.2s ease; }
-      .search-clear-btn:hover { background: rgba(244, 63, 94, 0.75); color: #ffffff; }
-      .search-status-badge { font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #1a1c22; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.14); }
+      .search-clear-btn.is-empty { opacity: 0.45; }
+      .search-clear-btn.is-empty:hover { opacity: 0.95; }
+      .search-clear-btn:hover { background: rgba(244, 63, 94, 0.75); color: #ffffff; opacity: 1; }
+      .search-status-badge { flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px; white-space: nowrap; background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #1a1c22; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.14); }
       .search-status-badge.is-indexing { color: #fde047; border-color: rgba(250, 204, 21, 0.35); }
       .search-status-badge.is-filtering { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.45); background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(124, 58, 237, 0.28)); }
       .folder-section { margin-bottom: 13px; padding: 14px 16px; background: rgba(31, 34, 41, 0.72); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.1); border-top-color: rgba(255, 255, 255, 0.16); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.08), inset 0 -4px 12px rgba(0, 0, 0, 0.25); transition: all 0.25s ease; }
@@ -53,7 +63,13 @@
       .folder-title { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: #f8fafc; min-width: 0; cursor: pointer; user-select: none; }
       .folder-title:hover .folder-name-text { color: #e9d5ff; }
       .folder-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .folder-icon { display: inline-flex; align-items: center; justify-content: center; color: #f472b6; flex-shrink: 0; }
+      .folder-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; color: #f472b6; flex-shrink: 0; padding: 2px; border-radius: 8px; cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease; }
+      .folder-icon svg.folder-svg { width: 23.15px; height: 23.15px; display: block; }
+      .folder-section.is-folder-pinned .folder-icon { color: #FFD700; }
+      .folder-pin-mark { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; justify-content: center; color: #ef4444; pointer-events: none; }
+      .folder-pin-mark svg { width: 16.1px; height: 16.1px; display: block; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.85)); }
+      .folder-icon:hover { transform: scale(1.12); background: rgba(255, 255, 255, 0.08); }
+      .folder-icon:active { transform: scale(0.95); }
       .folder-toggle-btn { width: 24px; height: 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 2px solid #1a1c22; background: linear-gradient(180deg, #3c414d 0%, #2d313a 100%); color: #cbd5e1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: transform 0.2s ease, background 0.2s ease; }
       .folder-toggle-btn:hover { color: #ffffff; background: linear-gradient(180deg, #4b5261 0%, #363b47 100%); }
       .folder-section.is-collapsed .folder-toggle-btn svg { transform: rotate(-90deg); }
@@ -89,37 +105,47 @@
         body { padding: 12px 10px 64px; }
         body.has-audio-player { padding-bottom: 220px; }
         .main-container { padding: 16px 14px 22px; border-radius: 26px; }
-        .header-wrap { padding: 11px 16px; border-radius: 16px; margin-bottom: 12px; }
+        #previewView.main-container { padding-top: 12px; }
+        .header-wrap { padding: 10px 14px; border-radius: 16px; margin-bottom: 12px; }
         .header { font-size: 20px; }
-        .search-bar { margin-bottom: 12px; gap: 8px; }
-        .search-input-wrap { flex: 1 1 100%; }
-        .search-status-badge { margin-left: auto; }
+        .header-filter-btn { width: 31px; height: 31px; font-size: 14px; }
+        .header-filter-btn.all-filter-btn { width: auto; min-width: 36px; padding: 0 9px; font-size: 10.5px; }
+        .search-bar { margin-bottom: 12px; gap: 6px; }
+        .search-input-wrap { padding: 6px 10px; }
+        .search-input { font-size: 13px; }
+        .search-status-badge { font-size: 11px; padding: 6px 10px; }
         .folder-section { padding: 11px 12px; border-radius: 16px; }
         .buttons-grid { grid-template-columns: 1fr; }
         .audio-check-btn { width: 19px; }
       }
       .fancy-button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; text-decoration: none; position: relative; overflow: hidden; background: linear-gradient(180deg, #474d5b 0%, #363b47 55%, #2f333e 100%); color: #f8fafc; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.28); border-bottom: 3px solid #1b1d24; box-shadow: 0 9px 18px -5px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.2), inset 0 -3px 6px rgba(0, 0, 0, 0.28); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
+      .fancy-button.is-faved { border-color: rgba(255, 107, 157, 0.65); box-shadow: 0 9px 18px -5px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 77, 148, 0.24), inset 0 2px 3px rgba(255, 255, 255, 0.2); }
+      .fancy-button.is-pinned { border-top-color: rgba(251, 113, 133, 0.7); }
       .fancy-button::before { content: ''; position: absolute; top: 2px; left: 10px; right: 10px; height: 44%; border-radius: 12px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; z-index: 1; }
       .fancy-button:hover { animation: jellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; background: linear-gradient(180deg, #525969 0%, #3d4351 55%, #343945 100%); border-top-color: rgba(255, 255, 255, 0.38); border-bottom-color: #16181e; box-shadow: 0 16px 28px -6px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(244, 114, 182, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.28), inset 0 -3px 6px rgba(0, 0, 0, 0.25); }
       .fancy-button:active { animation: none; transform: translateY(2px) scale(0.985, 0.975); border-bottom-width: 2px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.35); transition: transform 0.08s ease, box-shadow 0.08s ease; }
       @keyframes jellyBounce { 0% { transform: scale(1, 1) translateY(0); } 30% { transform: scale(1.04, 0.95) translateY(-3px); } 55% { transform: scale(0.98, 1.025) translateY(-5px); } 78% { transform: scale(1.015, 0.99) translateY(-4px); } 100% { transform: scale(1.02, 1.02) translateY(-4px); } }
       .btn-left { display: flex; align-items: center; gap: 9px; min-width: 0; position: relative; z-index: 2; }
-      .btn-icon-box { width: 28px; height: 28px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; border-bottom: 2px solid rgba(0, 0, 0, 0.28); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #18181b; box-shadow: 0 4px 10px rgba(255, 215, 0, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.78), inset 0 -2px 4px rgba(161, 98, 7, 0.35); }
+      .btn-icon-box { width: 28px; height: 28px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 3; cursor: pointer; border-bottom: 2px solid rgba(0, 0, 0, 0.28); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease; background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #18181b; box-shadow: 0 4px 10px rgba(255, 215, 0, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.78), inset 0 -2px 4px rgba(161, 98, 7, 0.35); }
       .fancy-button.is-download .btn-icon-box { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.38), inset 0 1.5px 2px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(12, 74, 110, 0.35); }
       .fancy-button.is-document .btn-icon-box { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: #ffffff; box-shadow: 0 4px 10px rgba(234, 88, 12, 0.36), inset 0 1.5px 2px rgba(255, 255, 255, 0.68), inset 0 -2px 4px rgba(124, 45, 18, 0.35); }
       .fancy-button.is-photo .btn-icon-box { background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%); color: #ffffff; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.36), inset 0 1.5px 2px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(19, 78, 74, 0.35); }
       .fancy-button.is-video .btn-icon-box { background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); color: #ffffff; box-shadow: 0 4px 10px rgba(225, 29, 72, 0.36), inset 0 1.5px 2px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(136, 19, 55, 0.35); }
       .fancy-button.is-audio .btn-icon-box { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.38), inset 0 1.5px 2px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(76, 29, 149, 0.35); }
-      .fancy-button:hover .btn-icon-box { transform: scale(1.12) rotate(-6deg); }
+      .fancy-button.is-faved .btn-icon-box { font-size: 14px; }
+      .btn-icon-box:hover { transform: scale(1.16) rotate(-6deg); }
       .button-text { font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
-      .btn-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; z-index: 2; }
-      .btn-arrow { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 2; background: linear-gradient(180deg, #525866 0%, #3a3f4b 100%); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #1b1e24; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.25); transition: all 0.25s ease; }
-      .fancy-button:hover .btn-arrow { background: linear-gradient(135deg, #ffe44d, #FFD700); border-color: rgba(255, 255, 255, 0.45); border-bottom-color: rgba(161, 98, 7, 0.85); color: #18181b; transform: scale(1.12) translate(1px, -1px); box-shadow: 0 5px 12px rgba(255, 215, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.65); }
-      .fancy-button.is-download:hover .btn-arrow { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; border-bottom-color: rgba(12, 74, 110, 0.85); box-shadow: 0 5px 12px rgba(14, 165, 233, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); transform: scale(1.12) translateY(1px); }
-      .fancy-button.is-document:hover .btn-arrow { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; border-bottom-color: rgba(124, 45, 18, 0.85); box-shadow: 0 5px 12px rgba(234, 88, 12, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
-      .fancy-button.is-photo:hover .btn-arrow { background: linear-gradient(135deg, #14b8a6, #0f766e); color: #ffffff; border-bottom-color: rgba(19, 78, 74, 0.85); box-shadow: 0 5px 12px rgba(13, 148, 136, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
-      .fancy-button.is-video:hover .btn-arrow { background: linear-gradient(135deg, #fb7185, #e11d48); color: #ffffff; border-bottom-color: rgba(136, 19, 55, 0.85); box-shadow: 0 5px 12px rgba(225, 29, 72, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
-      .fancy-button.is-audio:hover .btn-arrow { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #ffffff; border-bottom-color: rgba(76, 29, 149, 0.85); box-shadow: 0 5px 12px rgba(124, 58, 237, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+      .btn-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; z-index: 3; }
+      .btn-arrow { width: 25px; height: 25px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 3; cursor: pointer; background: linear-gradient(180deg, #525866 0%, #3a3f4b 100%); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #1b1e24; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.25); transition: all 0.22s ease; }
+      .btn-arrow:hover { transform: scale(1.18); background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.45); border-bottom-color: rgba(161, 98, 7, 0.85); box-shadow: 0 5px 12px rgba(255, 215, 0, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.78); }
+      .fancy-button.is-pinned .btn-arrow { background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.45); border-bottom-color: rgba(161, 98, 7, 0.85); box-shadow: 0 5px 12px rgba(255, 215, 0, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.78); }
+      .fancy-button.is-download.is-pinned .btn-arrow, .fancy-button.is-download .btn-arrow:hover { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(12, 74, 110, 0.85); box-shadow: 0 5px 12px rgba(2, 132, 199, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.65); }
+      .fancy-button.is-document.is-pinned .btn-arrow, .fancy-button.is-document .btn-arrow:hover { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(124, 45, 18, 0.85); box-shadow: 0 5px 12px rgba(234, 88, 12, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.68); }
+      .fancy-button.is-photo.is-pinned .btn-arrow, .fancy-button.is-photo .btn-arrow:hover { background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(19, 78, 74, 0.85); box-shadow: 0 5px 12px rgba(13, 148, 136, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.65); }
+      .fancy-button.is-video.is-pinned .btn-arrow, .fancy-button.is-video .btn-arrow:hover { background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(136, 19, 55, 0.85); box-shadow: 0 5px 12px rgba(225, 29, 72, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.65); }
+      .fancy-button.is-audio.is-pinned .btn-arrow, .fancy-button.is-audio .btn-arrow:hover { background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%); color: #ef4444; border-color: rgba(255, 255, 255, 0.4); border-bottom-color: rgba(76, 29, 149, 0.85); box-shadow: 0 5px 12px rgba(124, 58, 237, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.65); }
+      .fancy-button.is-pinned .btn-arrow svg { width: 17px; height: 17px; }
+      .fancy-button.is-pinned .btn-arrow svg, .btn-arrow:hover svg { filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.85)); }
       .empty-state, .loading-state { text-align: center; padding: 48px 20px; font-size: 15px; color: #cbd5e1; background: rgba(31, 34, 41, 0.65); border-radius: 26px; border: 1.5px dashed rgba(255, 255, 255, 0.16); }
       .spinner { width: 34px; height: 34px; margin: 0 auto 16px; border: 3px solid rgba(255, 255, 255, 0.14); border-top-color: #ec4899; border-radius: 50%; animation: spin 0.8s linear infinite; }
       @keyframes spin { to { transform: rotate(360deg); } }
@@ -153,15 +179,22 @@
         .audio-controls-row { width: 100%; gap: 6px; }
         .player-ctrl-btn { flex: 1 1 auto; padding: 7px 10px; font-size: 12px; }
       }
-      .preview-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-      .preview-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
-      .preview-title { margin: 0; font-size: 18px; font-weight: 700; word-break: break-all; }
-      .preview-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .preview-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #1b1d24; background: linear-gradient(180deg, #474d5b 0%, #343945 100%); color: #f8fafc; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.2); transition: all 0.2s ease; }
+      .preview-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); width: 100%; }
+      .preview-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 200px; }
+      .preview-title { margin: 0; font-size: 18px; font-weight: 700; word-break: break-word; overflow-wrap: anywhere; }
+      .preview-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; min-width: 0; }
+      .preview-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; max-width: 100%; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 2px solid #1b1d24; background: linear-gradient(180deg, #474d5b 0%, #343945 100%); color: #f8fafc; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.2); transition: all 0.2s ease; }
       .preview-action-btn:hover { transform: translateY(-1px); background: linear-gradient(180deg, #525969 0%, #3d4351 100%); }
       .preview-action-btn.primary { background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); border-color: rgba(255, 255, 255, 0.25); border-bottom-color: rgba(88, 28, 135, 0.8); color: #ffffff; }
       .preview-action-btn.primary:hover { box-shadow: 0 8px 18px rgba(168, 85, 247, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45); }
-      .preview-body { width: 100%; }
+      @media (max-width: 640px) {
+        .preview-toolbar { gap: 10px; }
+        .preview-title-wrap { flex: 1 1 100%; }
+        .preview-title { font-size: 16px; }
+        .preview-actions { width: 100%; max-width: 100%; justify-content: flex-end; gap: 8px; }
+        .preview-action-btn { padding: 7px 13px; font-size: 12.5px; }
+      }
+      .preview-body { width: 100%; position: relative; }
       .preview-media-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; border-radius: 20px; background: rgba(24, 26, 32, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); }
       .preview-image { max-width: 100%; max-height: 78vh; border-radius: 12px; object-fit: contain; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45); }
       .preview-video { width: 100%; max-height: 76vh; border-radius: 12px; background: #000000; outline: none; }
@@ -169,11 +202,11 @@
       .preview-audio-name { font-size: 16px; font-weight: 600; text-align: center; word-break: break-all; }
       .preview-audio { width: 100%; max-width: 560px; }
       .preview-pdf { width: 100%; height: 78vh; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: #18181b; }
-      .pdf-viewer-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; }
-      .pdf-viewer-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 14px; background: rgba(24, 26, 32, 0.72); border: 1px solid rgba(255, 255, 255, 0.1); }
-      .pdf-viewer-info { font-size: 13px; color: #cbd5e1; font-weight: 600; }
-      .pdf-zoom-group { display: inline-flex; align-items: center; gap: 6px; }
-      .pdf-pages-container { display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 76vh; overflow-y: auto; padding: 14px; border-radius: 16px; background: rgba(20, 22, 27, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); }
+      .pdf-viewer-wrap { position: relative; display: flex; flex-direction: column; width: 100%; }
+      .preview-popout-btn { position: absolute; top: 8px; left: 6px; z-index: 25; width: 40px; height: 40px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; background: rgba(32, 33, 36, 0.72); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); text-decoration: none; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+      .preview-popout-btn:hover { background: rgba(32, 33, 36, 0.92); border-color: rgba(255, 255, 255, 0.36); color: #ffffff; }
+      .preview-popout-btn:active { opacity: 0.85; }
+      .pdf-pages-container { display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 80vh; overflow-y: auto; padding: 14px; border-radius: 16px; background: rgba(20, 22, 27, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); }
       .pdf-page-canvas { max-width: 100%; height: auto !important; border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); background: #ffffff; }
       .preview-audio-iframe { width: 100%; height: 240px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: #18181b; }
       .preview-text { margin: 0; padding: 24px; border-radius: 20px; background: rgba(24, 26, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); color: #e4e4e7; font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-wrap: break-word; max-height: 76vh; overflow: auto; }
@@ -184,22 +217,48 @@
       .error-card p { margin: 0 0 28px; font-size: 15px; line-height: 1.6; color: #cbd5e1; }
       .back-button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 26px; background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); color: #ffffff; text-decoration: none; border-radius: 999px; font-size: 14px; font-weight: 600; border-bottom: 2px solid rgba(88, 28, 135, 0.8); transition: all 0.2s ease; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.45); }
       .back-button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(168, 85, 247, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+      .pin-modal-overlay { position: fixed; inset: 0; z-index: 1600; background: rgba(10, 10, 14, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+      .pin-modal-overlay.open { display: flex; }
+      .pin-modal-card { background: linear-gradient(165deg, rgba(56, 61, 72, 0.97) 0%, rgba(36, 40, 48, 0.98) 100%); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 3px solid #181a20; border-radius: 24px; max-width: 380px; width: 100%; padding: 22px 20px 18px; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65); }
+      .pin-modal-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+      .pin-modal-desc { font-size: 13px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
+      .pin-modal-input { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(20, 22, 27, 0.85); color: #f8fafc; font-size: 14px; outline: none; font-family: inherit; }
+      .pin-modal-input:focus { border-color: #c084fc; }
+      .pin-modal-error { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #fb7185; min-height: 18px; }
+      .pin-modal-actions { margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px; }
+      .pin-btn-cancel { background: rgba(71, 85, 105, 0.55); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+      .pin-btn-submit { background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%); color: #ffffff; border: none; border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35); }
+      .pin-btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+      .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #18181b; color: #ffffff; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600; z-index: 2000; opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); pointer-events: none; max-width: calc(100vw - 32px); text-align: center; }
+      .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     </style>
   </head>
   <body>
     <div id="appView" class="main-container">
-      <div class="header-wrap"><h1 class="header">MQxGoo</h1></div>
+      <div class="header-wrap">
+        <h1 class="header" id="brandHomeBtn" title="顯示全部檔案">FViewer</h1>
+        <div class="header-filter-actions">
+          <button id="pinFilterBtn" class="header-filter-btn pin-filter-btn" type="button" title="只看已置頂檔案與資料夾" aria-label="只看已置頂檔案與資料夾">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>
+              <polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>
+            </svg>
+          </button>
+          <button id="favFilterBtn" class="header-filter-btn fav-filter-btn" type="button" title="只看已加入最愛檔案" aria-label="只看已加入最愛檔案">💖</button>
+          <button id="allFilterBtn" class="header-filter-btn all-filter-btn active" type="button" title="顯示全部檔案" aria-label="顯示全部檔案">ALL</button>
+        </div>
+      </div>
       <div id="searchBar" class="search-bar hidden">
         <div class="search-input-wrap">
           <span class="search-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </span>
-          <input id="searchInput" class="search-input" type="search" placeholder="即時搜尋資料夾、檔名或文字內容（支援空白分隔多關鍵字）..." autocomplete="off" aria-label="即時搜尋資料夾、檔案名稱與檔案內容">
-          <button id="searchClearBtn" class="search-clear-btn hidden" type="button" title="清除搜尋" aria-label="清除搜尋">✕</button>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋資料夾、檔名或內文..." autocomplete="off" aria-label="即時搜尋資料夾、檔案名稱與檔案內容">
+          <button id="searchClearBtn" class="search-clear-btn is-empty" type="button" title="一鍵清除搜尋" aria-label="一鍵清除搜尋">✕</button>
         </div>
-        <span id="searchStatusBadge" class="search-status-badge">準備中...</span>
+        <span id="searchStatusBadge" class="search-status-badge">0 files</span>
       </div>
-      <div id="contentArea"><div class="loading-state"><div class="spinner"></div><div>Loading list...</div></div></div>
+      <div id="contentArea"><div class="loading-state"><div class="spinner"></div><div>LOADING...</div></div></div>
     </div>
 
     <div id="viewerLoadingView" class="main-container hidden"><div class="loading-state"><div class="spinner"></div><div id="viewerLoadingText">正在開啟檔案...</div></div></div>
@@ -208,7 +267,6 @@
       <div class="preview-toolbar">
         <div class="preview-title-wrap"><span id="previewBadge" class="category-pill pill-document">DOC</span><h1 id="previewTitle" class="preview-title">檔案預覽</h1></div>
         <div class="preview-actions">
-          <a id="previewOpenDriveBtn" href="#" class="preview-action-btn hidden" target="_blank" rel="noopener noreferrer">雲端硬碟開啟</a>
           <a id="previewDownloadBtn" href="#" class="preview-action-btn primary hidden" target="_blank" rel="noopener noreferrer">下載 / 開啟原檔</a>
           <a id="previewBackBtn" href="#" class="preview-action-btn">返回列表</a>
         </div>
@@ -244,24 +302,77 @@
       <div id="playlistStatusNote" class="playlist-status-note hidden"></div>
     </div>
 
+    <div class="pin-modal-overlay" id="pinModal">
+      <div class="pin-modal-card">
+        <div class="pin-modal-title">🔐 雲端同步密碼驗證</div>
+        <div class="pin-modal-desc">請輸入管理密碼以同步「置頂」與「最愛」至雲端。此裝置驗證一次後將自動記住，後續操作不需重複輸入。</div>
+        <form id="pinForm">
+          <input type="password" class="pin-modal-input" id="pinInput" placeholder="請輸入管理密碼" autocomplete="current-password">
+          <div class="pin-modal-error" id="pinErrorMsg"></div>
+          <div class="pin-modal-actions">
+            <button type="button" class="pin-btn-cancel" id="pinCancelBtn">取消</button>
+            <button type="submit" class="pin-btn-submit" id="pinSubmitBtn">驗證並同步</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
     <button id="backToTopBtn" class="back-to-top" type="button" aria-label="返回最上層" title="返回最上層"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 
     <script>
-      // ★ 請填入你部署後端 Google Apps Script 產生的「網頁應用程式網址 (/exec)」
+      /**
+       * 請將下方網址替換為你部署 Code.gs 後取得的 Google Apps Script Web App URL（結尾為 /exec）
+       */
       var GAS_API_URL = "https://script.google.com/macros/s/AKfycbzPKZKn0yoeh27I6bCr5IiZZ51kKBRoXStHk9IRVRctC9uBzu0sAATSbHs9w9dcpoDK/exec";
-      var ALLOWED_FOLDERS = ["Download", "Document", "ccc"];
+
+      var ALLOWED_FOLDERS = ["Download", "XMAS", "Photo", "Document"];
+      var DEFAULT_PINNED_FOLDERS = ["XMAS"];
       var SHOW_ROOT_FILES = false;
 
       var urlParams = new URLSearchParams(window.location.search);
       var INITIAL_FILE = urlParams.get("file") || "";
       var INITIAL_FOLDER = urlParams.get("folder") || "";
       var INITIAL_ID = urlParams.get("id") || "";
+      var INITIAL_PIN = urlParams.get("pin") || "";
+      var INITIAL_FAV = urlParams.get("fav") || "";
+      var INITIAL_Q = urlParams.get("q") || "";
       var IS_FILE_PROTOCOL = window.location.protocol === "file:";
       var BASE_PAGE_URL = window.location.href.split("?")[0];
       var OPEN_IN_NEW_TAB = !IS_FILE_PROTOCOL;
 
+      var ADMIN_PIN_KEY = "multfolder_admin_pin";
+      var PIN_SVG_MINI =
+        '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>' +
+          '<polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>' +
+        '</svg>';
+      var FOLDER_PIN_MARK_HTML =
+        '<span class="folder-pin-mark" aria-hidden="true">' +
+          '<svg width="16.1" height="16.1" viewBox="0 0 24 24">' +
+            '<path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>' +
+            '<polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>' +
+          '</svg>' +
+        '</span>';
+      var POPOUT_SVG =
+        '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path fill="currentColor" d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>' +
+        '</svg>';
+
       var cachedDriveData = null;
       var currentSearchQuery = "";
+      var filterFavOnly = false;
+      var filterPinOnly = false;
+      var favMap = {};
+      var pinMap = {};
+      var folderPinMap = {};
+      var requirePin = true;
+      var pendingMetaAction = null;
+      var pendingMetaChanges = {};
+      var pendingMetaOrder = [];
+      var isMetaSyncing = false;
+
       var fileContentIndex = {};
       var isIndexingContent = false;
       var indexedTextCount = 0;
@@ -276,24 +387,114 @@
       var isAudioLoading = false;
       var activeLoadToken = 0;
 
+      function ensureApiUrl() {
+        var url = String(GAS_API_URL || "").trim();
+        if (!url || url.indexOf("請填入") !== -1 || !/^https:\/\/script\.google\.com\//i.test(url)) {
+          throw new Error("尚未設定有效的 GAS_API_URL，請於 index.html 填入部署後的 Google Apps Script Web App 網址。");
+        }
+        return url;
+      }
+
       function apiGet(action, params) {
-        if (!GAS_API_URL || GAS_API_URL.indexOf("請填入") !== -1) {
-          return Promise.reject(new Error("尚未設定 GAS_API_URL，請先在 index.html 填入 Google Apps Script 部署網址。"));
-        }
-        var url = new URL(GAS_API_URL);
-        url.searchParams.set("action", action);
-        if (params) {
-          Object.keys(params).forEach(function(key) {
-            if (params[key] !== undefined && params[key] !== null && params[key] !== "") {
-              url.searchParams.set(key, params[key]);
+        return new Promise(function(resolve, reject) {
+          try {
+            var base = ensureApiUrl();
+            var qs = new URLSearchParams();
+            qs.set("action", action);
+            if (params) {
+              Object.keys(params).forEach(function(k) {
+                if (params[k] !== undefined && params[k] !== null && params[k] !== "") {
+                  qs.set(k, params[k]);
+                }
+              });
             }
-          });
+            var sep = base.indexOf("?") === -1 ? "?" : "&";
+            fetch(base + sep + qs.toString(), {
+              method: "GET",
+              redirect: "follow"
+            })
+              .then(function(res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+              })
+              .then(resolve)
+              .catch(reject);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function apiPost(action, payload) {
+        return new Promise(function(resolve, reject) {
+          try {
+            var base = ensureApiUrl();
+            var bodyObj = Object.assign({}, payload || {}, { action: action });
+            fetch(base, {
+              method: "POST",
+              redirect: "follow",
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+              },
+              body: JSON.stringify(bodyObj)
+            })
+              .then(function(res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+              })
+              .then(resolve)
+              .catch(reject);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function isDefaultPinnedFolder(folderName) {
+        var name = String(folderName || "").trim();
+        if (!name || name === "__ROOT__") return false;
+        var segments = name.split("/").map(function(s) { return s.trim().toLowerCase(); }).filter(function(s) { return s !== ""; });
+        var lastSeg = segments.length > 0 ? segments[segments.length - 1] : "";
+        for (var i = 0; i < DEFAULT_PINNED_FOLDERS.length; i++) {
+          var target = String(DEFAULT_PINNED_FOLDERS[i] || "").trim().toLowerCase();
+          if (!target) continue;
+          if (name.toLowerCase() === target || lastSeg === target) return true;
         }
-        return fetch(url.toString(), { method: "GET", redirect: "follow" })
-          .then(function(res) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-          });
+        return false;
+      }
+
+      function getFolderPinnedTime(folderName) {
+        var key = folderName || "__ROOT__";
+        var val = folderPinMap[key];
+        if (val === false || val === 0) return 0;
+        if (typeof val === "number" && val > 0) return val;
+        if (val === true) return 1;
+        if (val === undefined && isDefaultPinnedFolder(key)) return 1;
+        return 0;
+      }
+
+      function isFolderPinned(folderName) {
+        return getFolderPinnedTime(folderName) > 0;
+      }
+
+      function getSavedPin() {
+        try { return localStorage.getItem(ADMIN_PIN_KEY) || ""; } catch (e) { return ""; }
+      }
+
+      function savePinToDevice(pin) {
+        try {
+          if (pin) localStorage.setItem(ADMIN_PIN_KEY, pin);
+          else localStorage.removeItem(ADMIN_PIN_KEY);
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function() { t.classList.remove("show"); }, 2400);
       }
 
       function escapeHtml(str) {
@@ -399,7 +600,7 @@
       function getOrderedSelectedPlaylist() {
         var playlist = [];
         if (!cachedDriveData) return playlist;
-        var sections = getFilteredSections(cachedDriveData, "");
+        var sections = getFilteredSections(cachedDriveData, "", true);
         sections.forEach(function(sec) {
           sec.files.forEach(function(file) {
             if (getFileCategory(file) === "audio") {
@@ -414,14 +615,12 @@
       function getFolderAudioKeys(folderName) {
         var keys = [];
         if (!cachedDriveData) return keys;
+        var filteredSections = getFilteredSections(cachedDriveData, currentSearchQuery, false);
         var targetFiles = [];
-        var currentRootFolder = (cachedDriveData && cachedDriveData.currentFolder) || "";
-        if ((folderName || "") === currentRootFolder) {
-          targetFiles = cachedDriveData.rootFiles || [];
-        } else {
-          var folders = cachedDriveData.folders || [];
-          for (var i = 0; i < folders.length; i++) {
-            if (folders[i].name === folderName) { targetFiles = folders[i].files || []; break; }
+        for (var i = 0; i < filteredSections.length; i++) {
+          if ((filteredSections[i].folderName || "") === (folderName || "")) {
+            targetFiles = filteredSections[i].files || [];
+            break;
           }
         }
         targetFiles.forEach(function(file) {
@@ -778,29 +977,272 @@
         updatePlayModeButton();
       }
 
+      function syncSearchClearBtn() {
+        var clearBtn = document.getElementById("searchClearBtn");
+        if (clearBtn) {
+          clearBtn.classList.toggle("is-empty", currentSearchQuery.length === 0);
+        }
+      }
+
+      function syncHeaderFilterUI() {
+        var pinBtn = document.getElementById("pinFilterBtn");
+        var favBtn = document.getElementById("favFilterBtn");
+        var allBtn = document.getElementById("allFilterBtn");
+        if (pinBtn) pinBtn.classList.toggle("active", filterPinOnly);
+        if (favBtn) favBtn.classList.toggle("active", filterFavOnly);
+        if (allBtn) allBtn.classList.toggle("active", !filterPinOnly && !filterFavOnly);
+      }
+
+      function resetAllFiltersAndSearch() {
+        filterPinOnly = false;
+        filterFavOnly = false;
+        currentSearchQuery = "";
+        var inp = document.getElementById("searchInput");
+        if (inp) inp.value = "";
+        syncSearchClearBtn();
+        syncHeaderFilterUI();
+        if (cachedDriveData) renderFileList(cachedDriveData);
+      }
+
+      function openPinModal(reasonMsg, actionObj) {
+        pendingMetaAction = actionObj || null;
+        document.getElementById("pinErrorMsg").textContent = reasonMsg || "";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinSubmitBtn").disabled = false;
+        document.getElementById("pinSubmitBtn").textContent = "驗證並同步";
+        document.getElementById("pinModal").classList.add("open");
+        setTimeout(function() { document.getElementById("pinInput").focus(); }, 60);
+      }
+
+      function closePinModal() {
+        pendingMetaAction = null;
+        document.getElementById("pinModal").classList.remove("open");
+      }
+
+      function queueMetaChange(type, targetId, active) {
+        var key = type + "::" + targetId;
+        if (!pendingMetaChanges[key]) {
+          pendingMetaOrder.push(key);
+        }
+        pendingMetaChanges[key] = {
+          type: type,
+          targetId: targetId,
+          active: active
+        };
+      }
+
+      function applySingleLocalMeta(type, targetId, active) {
+        if (type === "fav") {
+          if (active) favMap[targetId] = true;
+          else delete favMap[targetId];
+        } else if (type === "pin") {
+          if (active) pinMap[targetId] = Date.now();
+          else delete pinMap[targetId];
+        } else if (type === "folderPin") {
+          if (active) {
+            folderPinMap[targetId] = Date.now();
+          } else if (isDefaultPinnedFolder(targetId)) {
+            folderPinMap[targetId] = false;
+          } else {
+            delete folderPinMap[targetId];
+          }
+        }
+      }
+
+      function flushMetaQueue(pin) {
+        if (isMetaSyncing || pendingMetaOrder.length === 0) return;
+
+        isMetaSyncing = true;
+        var batchKeys = pendingMetaOrder.slice();
+        var batchItems = [];
+        for (var i = 0; i < batchKeys.length; i++) {
+          var item = pendingMetaChanges[batchKeys[i]];
+          if (item) batchItems.push(item);
+          delete pendingMetaChanges[batchKeys[i]];
+        }
+        pendingMetaOrder = [];
+
+        var payloadChanges = batchItems.map(function(item) {
+          return {
+            type: item.type,
+            fileId: item.type === "folderPin" ? "" : item.targetId,
+            folderName: item.type === "folderPin" ? item.targetId : "",
+            active: item.active
+          };
+        });
+
+        apiPost("updateMeta", {
+          pin: pin,
+          changes: payloadChanges
+        })
+          .then(function(res) {
+            isMetaSyncing = false;
+            if (!res || !res.ok) {
+              if (res && res.needPin) {
+                savePinToDevice("");
+                for (var r = batchItems.length - 1; r >= 0; r--) {
+                  var it = batchItems[r];
+                  queueMetaChange(it.type, it.targetId, it.active);
+                }
+                openPinModal(res.errorMessage || "管理密碼錯誤，請重新輸入。", { flushQueue: true });
+                return;
+              }
+              showToast("⚠️ " + ((res && res.errorMessage) || "雲端同步失敗"));
+              loadFileList();
+              return;
+            }
+
+            favMap = res.favs || {};
+            pinMap = res.pins || {};
+            folderPinMap = res.folderPins || {};
+
+            for (var k = 0; k < pendingMetaOrder.length; k++) {
+              var newer = pendingMetaChanges[pendingMetaOrder[k]];
+              if (newer) applySingleLocalMeta(newer.type, newer.targetId, newer.active);
+            }
+
+            if (cachedDriveData) renderFileList(cachedDriveData);
+
+            if (pendingMetaOrder.length > 0) {
+              flushMetaQueue(pin);
+            } else if (batchItems.length === 1) {
+              var single = batchItems[0];
+              if (single.type === "fav") {
+                showToast(single.active ? "💖 已加入最愛並同步雲端" : "🤍 已取消最愛並同步雲端");
+              } else if (single.type === "folderPin") {
+                showToast(single.active ? "📌 已置頂資料夾並同步雲端" : "已取消置頂資料夾並同步雲端");
+              } else {
+                showToast(single.active ? "📌 已置頂並同步雲端" : "已取消置頂並同步雲端");
+              }
+            } else {
+              showToast("✅ 已同步 " + batchItems.length + " 項設定至雲端");
+            }
+          })
+          .catch(function(err) {
+            isMetaSyncing = false;
+            showToast("⚠️ 同步失敗：" + (err && err.message ? err.message : String(err)));
+            loadFileList();
+          });
+      }
+
+      function requestToggleMeta(type, targetId) {
+        if (!targetId) return;
+        var savedPin = getSavedPin();
+        if (requirePin && !savedPin) {
+          openPinModal("", { type: type, targetId: targetId });
+          return;
+        }
+        executeToggleMeta(type, targetId, savedPin);
+      }
+
+      function executeToggleMeta(type, targetId, pin) {
+        var nextActive = false;
+        if (type === "fav") {
+          nextActive = !favMap[targetId];
+        } else if (type === "pin") {
+          nextActive = !pinMap[targetId];
+        } else if (type === "folderPin") {
+          nextActive = !isFolderPinned(targetId);
+        }
+
+        applySingleLocalMeta(type, targetId, nextActive);
+        queueMetaChange(type, targetId, nextActive);
+
+        if (cachedDriveData) renderFileList(cachedDriveData);
+        flushMetaQueue(pin);
+      }
+
+      function initHeaderFiltersAndPin() {
+        var brandBtn = document.getElementById("brandHomeBtn");
+        var pinBtn = document.getElementById("pinFilterBtn");
+        var favBtn = document.getElementById("favFilterBtn");
+        var allBtn = document.getElementById("allFilterBtn");
+
+        if (brandBtn) brandBtn.addEventListener("click", resetAllFiltersAndSearch);
+        if (allBtn) allBtn.addEventListener("click", resetAllFiltersAndSearch);
+
+        if (pinBtn) {
+          pinBtn.addEventListener("click", function() {
+            filterPinOnly = !filterPinOnly;
+            syncHeaderFilterUI();
+            if (cachedDriveData) renderFileList(cachedDriveData);
+          });
+        }
+
+        if (favBtn) {
+          favBtn.addEventListener("click", function() {
+            filterFavOnly = !filterFavOnly;
+            syncHeaderFilterUI();
+            if (cachedDriveData) renderFileList(cachedDriveData);
+          });
+        }
+
+        document.getElementById("pinCancelBtn").addEventListener("click", closePinModal);
+        document.getElementById("pinModal").addEventListener("click", function(e) {
+          if (e.target === this) closePinModal();
+        });
+        document.getElementById("pinForm").addEventListener("submit", function(e) {
+          e.preventDefault();
+          var inputPin = (document.getElementById("pinInput").value || "").trim();
+          var errEl = document.getElementById("pinErrorMsg");
+          var submitBtn = document.getElementById("pinSubmitBtn");
+
+          if (!inputPin) {
+            errEl.textContent = "請輸入管理密碼";
+            return;
+          }
+
+          errEl.textContent = "";
+          submitBtn.disabled = true;
+          submitBtn.textContent = "驗證中...";
+
+          apiPost("verifyPin", { pin: inputPin })
+            .then(function(res) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "驗證並同步";
+              if (!res || !res.ok) {
+                errEl.textContent = (res && res.errorMessage) || "管理密碼錯誤，請再試一次。";
+                return;
+              }
+              savePinToDevice(inputPin);
+              var action = pendingMetaAction;
+              closePinModal();
+              if (action) {
+                if (action.flushQueue) flushMetaQueue(inputPin);
+                else executeToggleMeta(action.type, action.targetId, inputPin);
+              }
+            })
+            .catch(function(err) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "驗證並同步";
+              errEl.textContent = "驗證失敗：" + (err && err.message ? err.message : String(err));
+            });
+        });
+
+        document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape" && document.getElementById("pinModal").classList.contains("open")) {
+            closePinModal();
+          }
+        });
+      }
+
       function updateSearchStatusBadge(matchedFilesCount, totalFilesCount) {
         var badge = document.getElementById("searchStatusBadge");
         if (!badge) return;
         badge.classList.remove("is-indexing", "is-filtering");
         var terms = parseSearchTerms(currentSearchQuery);
 
-        if (terms.length > 0) {
+        if (terms.length > 0 || filterFavOnly || filterPinOnly) {
           badge.classList.add("is-filtering");
-          if (isIndexingContent) {
-            badge.textContent = "找到 " + matchedFilesCount + " 筆（索引中 " + indexedTextCount + "/" + totalTextFilesCount + "）";
-          } else {
-            badge.textContent = "找到 " + matchedFilesCount + " 筆結果";
-          }
+          badge.textContent = matchedFilesCount + " files";
           return;
         }
 
         if (isIndexingContent) {
           badge.classList.add("is-indexing");
-          badge.textContent = "內容索引中 " + indexedTextCount + "/" + totalTextFilesCount;
-        } else if (totalTextFilesCount > 0) {
-          badge.textContent = "共 " + totalFilesCount + " 檔（已索引 " + indexedTextCount + " 份內文）";
+          badge.textContent = totalFilesCount + " files (" + indexedTextCount + "/" + totalTextFilesCount + ")";
         } else {
-          badge.textContent = "共 " + totalFilesCount + " 個檔案";
+          badge.textContent = totalFilesCount + " files";
         }
       }
 
@@ -811,7 +1253,7 @@
 
         function applySearch() {
           currentSearchQuery = inputEl.value || "";
-          if (clearBtn) clearBtn.classList.toggle("hidden", currentSearchQuery.length === 0);
+          syncSearchClearBtn();
           if (cachedDriveData) renderFileList(cachedDriveData);
         }
 
@@ -830,6 +1272,7 @@
             inputEl.focus();
           });
         }
+        syncSearchClearBtn();
       }
 
       function startContentIndexing(data) {
@@ -876,7 +1319,7 @@
           var batch = targetIds.slice(offset, offset + batchSize);
           offset += batch.length;
 
-          apiGet("searchcontent", { ids: batch.join(",") })
+          apiPost("textContent", { fileIds: batch })
             .then(function(res) {
               if (res && res.ok && res.contents) {
                 Object.keys(res.contents).forEach(function(id) {
@@ -914,13 +1357,16 @@
       }
 
       function setupBackButtons() {
-        var backUrl = BASE_PAGE_URL;
+        var backParams = [];
+        if (INITIAL_PIN === "1" || INITIAL_PIN === "true") backParams.push("pin=1");
+        if (INITIAL_FAV === "1" || INITIAL_FAV === "true") backParams.push("fav=1");
+        if (INITIAL_Q) backParams.push("q=" + encodeURIComponent(INITIAL_Q));
+        var backUrl = backParams.length > 0 ? (BASE_PAGE_URL + "?" + backParams.join("&")) : BASE_PAGE_URL;
 
         [document.getElementById("previewBackBtn"), document.getElementById("backBtn")].forEach(function(btn) {
           if (!btn) return;
           if (OPEN_IN_NEW_TAB && (INITIAL_FILE || INITIAL_ID)) {
             btn.setAttribute("href", backUrl);
-            btn.setAttribute("target", "_top");
           } else {
             btn.setAttribute("href", "#");
             btn.addEventListener("click", function(e) {
@@ -929,7 +1375,7 @@
               document.getElementById("errorView").classList.add("hidden");
               document.getElementById("viewerLoadingView").classList.add("hidden");
               document.getElementById("appView").classList.remove("hidden");
-              document.title = "MQxGoo";
+              document.title = "FViewer";
               if (!cachedDriveData) loadFileList();
             });
           }
@@ -978,7 +1424,12 @@
           var fileType = getFileType(file);
           var category = getFileCategory(file);
           var isDownload = (category === "download");
-          var query = folderName ? "?folder=" + encodeURIComponent(folderName) + "&file=" + encodeURIComponent(file.name) : "?file=" + encodeURIComponent(file.name);
+          var query = folderName
+            ? "?folder=" + encodeURIComponent(folderName) + "&file=" + encodeURIComponent(file.name) + "&id=" + encodeURIComponent(file.id || "")
+            : "?file=" + encodeURIComponent(file.name) + "&id=" + encodeURIComponent(file.id || "");
+          if (filterPinOnly) query += "&pin=1";
+          if (filterFavOnly) query += "&fav=1";
+          if (currentSearchQuery && currentSearchQuery.trim()) query += "&q=" + encodeURIComponent(currentSearchQuery.trim());
           var targetUrl = isDownload
             ? (file.downloadUrl || file.viewUrl || "#")
             : (OPEN_IN_NEW_TAB ? (BASE_PAGE_URL + query) : "#");
@@ -989,6 +1440,13 @@
           var btnTitle = isDownload ? "點擊下載 " + safeDisplayName + (sizeStr ? " (" + sizeStr + ")" : "") : safeDisplayName + (metaText ? " (" + metaText + ")" : "");
           var targetAttr = (isDownload || OPEN_IN_NEW_TAB) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
+          var isFaved = !!favMap[file.id];
+          var isPinned = !!pinMap[file.id];
+          var favClass = isFaved ? " is-faved" : "";
+          var pinClass = isPinned ? " is-pinned" : "";
+          var leftBoxContent = isFaved ? "💖" : icons.left;
+          var rightBoxContent = isPinned ? PIN_SVG_MINI : icons.right;
+
           var contentText = (file.id && fileContentIndex[file.id]) ? fileContentIndex[file.id] : "";
           var snippetText = (searchTerms && searchTerms.length > 0) ? buildContentSnippet(contentText, searchTerms) : "";
           var snippetHtml = snippetText
@@ -996,9 +1454,14 @@
             : "";
 
           var buttonHtml =
-            '<a href="' + escapeHtml(targetUrl) + '"' + targetAttr + ' class="fancy-button is-' + category + '" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" data-fileid="' + safeFileId + '" title="' + btnTitle + '">' +
-              '<span class="btn-left"><span class="btn-icon-box" aria-hidden="true">' + icons.left + '</span><span class="button-text">' + highlightedDisplayName + '</span></span>' +
-              '<span class="btn-right"><span class="btn-arrow" aria-hidden="true">' + icons.right + '</span></span>' +
+            '<a href="' + escapeHtml(targetUrl) + '"' + targetAttr + ' class="fancy-button is-' + category + favClass + pinClass + '" data-filename="' + safeFileName + '" data-folder="' + safeFolderName + '" data-fileid="' + safeFileId + '" title="' + btnTitle + '">' +
+              '<span class="btn-left">' +
+                '<span class="btn-icon-box" role="button" tabindex="0" data-fav-id="' + safeFileId + '" title="' + (isFaved ? "取消最愛" : "加入最愛") + '" aria-label="' + (isFaved ? "取消最愛" : "加入最愛") + '">' + leftBoxContent + '</span>' +
+                '<span class="button-text">' + highlightedDisplayName + '</span>' +
+              '</span>' +
+              '<span class="btn-right">' +
+                '<span class="btn-arrow" role="button" tabindex="0" data-pin-id="' + safeFileId + '" title="' + (isPinned ? "取消置頂" : "置頂檔案") + '" aria-label="' + (isPinned ? "取消置頂" : "置頂檔案") + '">' + rightBoxContent + '</span>' +
+              '</span>' +
             '</a>';
 
           if (category === "audio") {
@@ -1037,7 +1500,7 @@
         );
       }
 
-      function getFilteredSections(data, query) {
+      function getFilteredSections(data, query, ignoreMetaFilters) {
         var sections = [];
         var currentFolder = (data && data.currentFolder) || "";
         var rootFiles = data.rootFiles || [];
@@ -1058,7 +1521,13 @@
         var enriched = [];
 
         sections.forEach(function(sec) {
+          var folderKey = sec.folderName || "__ROOT__";
+          var folderPinnedAt = getFolderPinnedTime(folderKey);
           var matched = sec.files.filter(function(file) {
+            if (!ignoreMetaFilters) {
+              if (filterPinOnly && !pinMap[file.id] && folderPinnedAt <= 0) return false;
+              if (filterFavOnly && !favMap[file.id]) return false;
+            }
             if (terms.length === 0) return true;
             var folderSearchStr = ((sec.title || "") + " " + (sec.folderName || "")).toLowerCase();
             var nameSearchStr = ((file.displayName || "") + " " + (file.name || "")).toLowerCase();
@@ -1071,17 +1540,47 @@
           });
 
           if (matched.length === 0) return;
+
           matched.sort(function(a, b) {
+            var ap = pinMap[a.id] ? 1 : 0;
+            var bp = pinMap[b.id] ? 1 : 0;
+            if (ap !== bp) return bp - ap;
+            if (ap && bp && (pinMap[b.id] || 0) !== (pinMap[a.id] || 0)) {
+              return (pinMap[b.id] || 0) - (pinMap[a.id] || 0);
+            }
             if ((b.createdTime || 0) !== (a.createdTime || 0)) return (b.createdTime || 0) - (a.createdTime || 0);
             if ((b.updatedTime || 0) !== (a.updatedTime || 0)) return (b.updatedTime || 0) - (a.updatedTime || 0);
             return (a.displayName || a.name).localeCompare(b.displayName || b.name, "zh-Hant");
           });
+
+          var maxPinnedAt = 0;
+          matched.forEach(function(f) {
+            if (pinMap[f.id] && pinMap[f.id] > maxPinnedAt) maxPinnedAt = pinMap[f.id];
+          });
+
           var newestFileTime = matched[0].createdTime || matched[0].updatedTime || 0;
           var sortTime = Math.max(sec.createdTime || 0, newestFileTime);
-          enriched.push({ title: sec.title, folderName: sec.folderName, isRoot: sec.isRoot, files: matched, sortTime: sortTime });
+          enriched.push({
+            title: sec.title,
+            folderName: sec.folderName,
+            isRoot: sec.isRoot,
+            files: matched,
+            folderPinnedAt: folderPinnedAt,
+            maxPinnedAt: maxPinnedAt,
+            sortTime: sortTime
+          });
         });
 
         enriched.sort(function(a, b) {
+          var aFolderPin = a.folderPinnedAt > 0 ? 1 : 0;
+          var bFolderPin = b.folderPinnedAt > 0 ? 1 : 0;
+          if (aFolderPin !== bFolderPin) return bFolderPin - aFolderPin;
+          if (aFolderPin && bFolderPin && b.folderPinnedAt !== a.folderPinnedAt) return b.folderPinnedAt - a.folderPinnedAt;
+
+          var aHasPin = a.maxPinnedAt > 0 ? 1 : 0;
+          var bHasPin = b.maxPinnedAt > 0 ? 1 : 0;
+          if (aHasPin !== bHasPin) return bHasPin - aHasPin;
+          if (aHasPin && bHasPin && b.maxPinnedAt !== a.maxPinnedAt) return b.maxPinnedAt - a.maxPinnedAt;
           if (b.sortTime !== a.sortTime) return b.sortTime - a.sortTime;
           if (a.isRoot !== b.isRoot) return a.isRoot ? -1 : 1;
           return a.title.localeCompare(b.title, "zh-Hant");
@@ -1096,13 +1595,25 @@
           if (buckets[cat]) buckets[cat].push(file);
         });
 
+        var catOrder = ["audio", "video", "photo", "html", "download", "document"];
+        catOrder.sort(function(a, b) {
+          var aPin = 0, bPin = 0;
+          buckets[a].forEach(function(f) { if (pinMap[f.id] && pinMap[f.id] > aPin) aPin = pinMap[f.id]; });
+          buckets[b].forEach(function(f) { if (pinMap[f.id] && pinMap[f.id] > bPin) bPin = pinMap[f.id]; });
+          if ((aPin > 0) !== (bPin > 0)) return bPin > 0 ? 1 : -1;
+          if (aPin !== bPin) return bPin - aPin;
+          return 0;
+        });
+
         var bodyHtml = "";
-        ["audio", "video", "photo", "html", "download", "document"].forEach(function(catKey) {
+        catOrder.forEach(function(catKey) {
           if (buckets[catKey].length > 0) bodyHtml += renderCategoryGroup(catKey, buckets[catKey], sec.folderName, searchTerms);
         });
 
         var safeFolderName = escapeHtml(sec.folderName || "");
         var folderKey = (sec.folderName || "__ROOT__");
+        var safeFolderKey = escapeHtml(folderKey);
+        var folderPinned = isFolderPinned(folderKey);
         var collapsed = isFolderCollapsed(sec.folderName || "");
         var audioState = getFolderAudioSelectionState(sec.folderName || "");
         var hasAudio = buckets.audio.length > 0;
@@ -1122,15 +1633,22 @@
             '</button>';
         }
 
+        var folderIconTitle = folderPinned ? "已置頂資料夾（點擊取消置頂）" : "點擊置頂資料夾";
+        var folderIconHtml =
+          '<span class="folder-icon" role="button" tabindex="0" data-pin-folder="' + safeFolderKey + '" title="' + folderIconTitle + '" aria-label="' + folderIconTitle + '" aria-pressed="' + (folderPinned ? "true" : "false") + '">' +
+            '<svg class="folder-svg" width="23.15" height="23.15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>' +
+            (folderPinned ? FOLDER_PIN_MARK_HTML : '') +
+          '</span>';
+
         var toggleBtnHtml = '<button type="button" class="folder-toggle-btn" data-folder="' + safeFolderName + '" title="展開 / 收合資料夾"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>';
-        var sectionClasses = "folder-section" + (sec.isRoot ? " root-section" : "") + (audioState !== "none" ? " is-folder-selected" : "") + (collapsed ? " is-collapsed" : "");
+        var sectionClasses = "folder-section" + (sec.isRoot ? " root-section" : "") + (audioState !== "none" ? " is-folder-selected" : "") + (folderPinned ? " is-folder-pinned" : "") + (collapsed ? " is-collapsed" : "");
 
         return (
-          '<section class="' + sectionClasses + '" data-folder-key="' + escapeHtml(folderKey) + '">' +
+          '<section class="' + sectionClasses + '" data-folder-key="' + safeFolderKey + '">' +
             '<div class="folder-header">' +
               '<div class="folder-title-wrap">' + folderCheckHtml +
                 '<h2 class="folder-title" data-folder="' + safeFolderName + '" title="點擊展開 / 收合">' +
-                  '<span class="folder-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>' +
+                  folderIconHtml +
                   '<span class="folder-name-text">' + highlightedTitle + '</span>' +
                 '</h2>' +
               '</div>' +
@@ -1142,6 +1660,40 @@
       }
 
       function bindRenderedEvents(contentArea) {
+        var folderPinBtns = contentArea.querySelectorAll(".folder-icon[data-pin-folder]");
+        for (var fp = 0; fp < folderPinBtns.length; fp++) {
+          folderPinBtns[fp].addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            requestToggleMeta("folderPin", this.getAttribute("data-pin-folder"));
+          });
+          folderPinBtns[fp].addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              requestToggleMeta("folderPin", this.getAttribute("data-pin-folder"));
+            }
+          });
+        }
+
+        var favBtns = contentArea.querySelectorAll(".btn-icon-box[data-fav-id]");
+        for (var fv = 0; fv < favBtns.length; fv++) {
+          favBtns[fv].addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            requestToggleMeta("fav", this.getAttribute("data-fav-id"));
+          });
+        }
+
+        var pinBtns = contentArea.querySelectorAll(".btn-arrow[data-pin-id]");
+        for (var pn = 0; pn < pinBtns.length; pn++) {
+          pinBtns[pn].addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            requestToggleMeta("pin", this.getAttribute("data-pin-id"));
+          });
+        }
+
         var checkBtns = contentArea.querySelectorAll(".audio-check-btn");
         for (var i = 0; i < checkBtns.length; i++) {
           checkBtns[i].addEventListener("click", function() { toggleAudioSelection(this.getAttribute("data-folder") || "", this.getAttribute("data-filename") || ""); });
@@ -1179,7 +1731,7 @@
         document.getElementById("searchBar").classList.toggle("hidden", totalFiles === 0);
 
         var searchTerms = parseSearchTerms(currentSearchQuery);
-        var filteredSections = getFilteredSections(data, currentSearchQuery);
+        var filteredSections = getFilteredSections(data, currentSearchQuery, false);
         var matchedFilesCount = 0;
         var html = "";
         filteredSections.forEach(function(sec) {
@@ -1192,7 +1744,13 @@
         if (totalFiles === 0) {
           html = '<div class="empty-state"><p>目前資料夾及子資料夾中尚未找到任何支援的檔案。</p></div>';
         } else if (!html) {
-          html = '<div class="empty-state"><p>找不到符合「<code>' + escapeHtml(currentSearchQuery.trim()) + '</code>」的資料夾、檔案名稱或內文。</p></div>';
+          if (filterPinOnly) {
+            html = '<div class="empty-state"><p>目前沒有已置頂的檔案或資料夾 📌</p></div>';
+          } else if (filterFavOnly) {
+            html = '<div class="empty-state"><p>目前沒有已加入最愛的檔案 💖</p></div>';
+          } else {
+            html = '<div class="empty-state"><p>找不到符合「<code>' + escapeHtml(currentSearchQuery.trim()) + '</code>」的資料夾、檔案名稱或內文。</p></div>';
+          }
         }
 
         var contentArea = document.getElementById("contentArea");
@@ -1209,6 +1767,10 @@
               return;
             }
 
+            if (Array.isArray(data.allowedFolders)) ALLOWED_FOLDERS = data.allowedFolders;
+            if (Array.isArray(data.defaultPinnedFolders)) DEFAULT_PINNED_FOLDERS = data.defaultPinnedFolders;
+            if (typeof data.showRootFiles === "boolean") SHOW_ROOT_FILES = data.showRootFiles;
+
             if (!INITIAL_FOLDER) {
               if (!SHOW_ROOT_FILES) {
                 data.rootFiles = [];
@@ -1216,14 +1778,27 @@
               if (ALLOWED_FOLDERS.length > 0 && Array.isArray(data.folders)) {
                 data.folders = data.folders.filter(function(folder) {
                   var name = folder && folder.name ? folder.name : "";
+                  var padded = "/" + name + "/";
                   return ALLOWED_FOLDERS.some(function(target) {
-                    return name === target || name.indexOf(target + "/") === 0;
+                    return padded.indexOf("/" + target + "/") !== -1;
                   });
                 });
               }
             }
 
             cachedDriveData = data;
+            if (typeof data.requirePin === "boolean") {
+              requirePin = data.requirePin;
+            }
+            if (data.meta) {
+              favMap = data.meta.favs || {};
+              pinMap = data.meta.pins || {};
+              folderPinMap = data.meta.folderPins || {};
+            }
+            for (var k = 0; k < pendingMetaOrder.length; k++) {
+              var pending = pendingMetaChanges[pendingMetaOrder[k]];
+              if (pending) applySingleLocalMeta(pending.type, pending.targetId, pending.active);
+            }
             renderFileList(data);
             startContentIndexing(data);
           })
@@ -1271,8 +1846,9 @@
         return pdfJsLoadPromise;
       }
 
-      function renderPdfWithPdfJs(base64Content, bodyEl, fallbackPreviewUrl, fileName) {
+      function renderPdfWithPdfJs(base64Content, bodyEl, fallbackPreviewUrl, fileName, popoutUrl) {
         bodyEl.innerHTML = '<div class="loading-state"><div class="spinner"></div><div>正在解析 PDF 內容...</div></div>';
+
         loadPdfJsLib()
           .then(function(pdfjsLib) {
             var bytes = base64ToUint8Array(base64Content);
@@ -1281,73 +1857,45 @@
           .then(function(pdfDoc) {
             var totalPages = pdfDoc.numPages;
             var currentScale = window.innerWidth <= 640 ? 1.1 : 1.35;
+            var popoutHtml = popoutUrl
+              ? '<a class="preview-popout-btn" href="' + escapeHtml(popoutUrl) + '" target="_blank" rel="noopener noreferrer" title="彈出式視窗" aria-label="彈出式視窗">' + POPOUT_SVG + '</a>'
+              : '';
 
             bodyEl.innerHTML =
               '<div class="pdf-viewer-wrap">' +
-                '<div class="pdf-viewer-controls">' +
-                  '<span id="pdfPageInfo" class="pdf-viewer-info">共 ' + totalPages + ' 頁（載入中...）</span>' +
-                  '<div class="pdf-zoom-group">' +
-                    '<button id="pdfZoomOutBtn" type="button" class="player-ctrl-btn">－</button>' +
-                    '<span id="pdfZoomLabel" class="pdf-viewer-info">' + Math.round(currentScale * 100) + '%</span>' +
-                    '<button id="pdfZoomInBtn" type="button" class="player-ctrl-btn">＋</button>' +
-                  '</div>' +
-                '</div>' +
+                popoutHtml +
                 '<div id="pdfPagesContainer" class="pdf-pages-container"></div>' +
               '</div>';
 
             var container = document.getElementById("pdfPagesContainer");
-            var infoEl = document.getElementById("pdfPageInfo");
-            var zoomLabel = document.getElementById("pdfZoomLabel");
-            var renderToken = 0;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            function renderAllPages() {
-              var token = ++renderToken;
-              container.innerHTML = "";
-              zoomLabel.textContent = Math.round(currentScale * 100) + "%";
-              var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var chain = Promise.resolve();
+            for (var p = 1; p <= totalPages; p++) {
+              (function(pageNum) {
+                chain = chain.then(function() {
+                  return pdfDoc.getPage(pageNum).then(function(page) {
+                    var viewport = page.getViewport({ scale: currentScale });
+                    var canvas = document.createElement("canvas");
+                    canvas.className = "pdf-page-canvas";
+                    canvas.width = Math.floor(viewport.width * dpr);
+                    canvas.height = Math.floor(viewport.height * dpr);
+                    canvas.style.width = Math.floor(viewport.width) + "px";
+                    container.appendChild(canvas);
 
-              var chain = Promise.resolve();
-              for (var p = 1; p <= totalPages; p++) {
-                (function(pageNum) {
-                  chain = chain.then(function() {
-                    if (token !== renderToken) return;
-                    infoEl.textContent = "共 " + totalPages + " 頁（繪製第 " + pageNum + " 頁）";
-                    return pdfDoc.getPage(pageNum).then(function(page) {
-                      if (token !== renderToken) return;
-                      var viewport = page.getViewport({ scale: currentScale });
-                      var canvas = document.createElement("canvas");
-                      canvas.className = "pdf-page-canvas";
-                      canvas.width = Math.floor(viewport.width * dpr);
-                      canvas.height = Math.floor(viewport.height * dpr);
-                      canvas.style.width = Math.floor(viewport.width) + "px";
-                      container.appendChild(canvas);
-
-                      var ctx = canvas.getContext("2d");
-                      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                      return page.render({ canvasContext: ctx, viewport: viewport }).promise;
-                    });
+                    var ctx = canvas.getContext("2d");
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    return page.render({ canvasContext: ctx, viewport: viewport }).promise;
                   });
-                })(p);
-              }
-              chain.then(function() {
-                if (token === renderToken) infoEl.textContent = "共 " + totalPages + " 頁";
-              });
+                });
+              })(p);
             }
-
-            document.getElementById("pdfZoomOutBtn").addEventListener("click", function() {
-              if (currentScale > 0.6) { currentScale = Math.max(0.6, +(currentScale - 0.2).toFixed(2)); renderAllPages(); }
-            });
-            document.getElementById("pdfZoomInBtn").addEventListener("click", function() {
-              if (currentScale < 2.6) { currentScale = Math.min(2.6, +(currentScale + 0.2).toFixed(2)); renderAllPages(); }
-            });
-
-            renderAllPages();
           })
           .catch(function() {
             if (fallbackPreviewUrl) {
               bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(fallbackPreviewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
             } else {
-              bodyEl.innerHTML = '<div class="empty-state"><p>PDF 線上預覽載入失敗，請點擊上方「下載 PDF」或「雲端硬碟開啟」。</p></div>';
+              bodyEl.innerHTML = '<div class="empty-state"><p>PDF 線上預覽載入失敗，請點擊上方「下載 PDF」。</p></div>';
             }
           });
       }
@@ -1364,14 +1912,12 @@
         var badgeEl = document.getElementById("previewBadge");
         var titleEl = document.getElementById("previewTitle");
         var downloadBtn = document.getElementById("previewDownloadBtn");
-        var openDriveBtn = document.getElementById("previewOpenDriveBtn");
         var bodyEl = document.getElementById("previewBody");
 
         document.title = fileName;
         titleEl.textContent = fileName;
         downloadBtn.classList.add("hidden");
         downloadBtn.removeAttribute("download");
-        if (openDriveBtn) openDriveBtn.classList.add("hidden");
 
         badgeEl.className = "category-pill";
         if (category === "photo") {
@@ -1401,14 +1947,11 @@
           }
         } else if (fileType === "pdf") {
           badgeEl.classList.add("pill-document"); badgeEl.textContent = "PDF";
-          if (openDriveBtn && (data.viewUrl || data.previewUrl)) {
-            openDriveBtn.href = data.viewUrl || data.previewUrl;
-            openDriveBtn.classList.remove("hidden");
-          }
+          var popoutUrl = data.viewUrl || data.previewUrl || "";
           if (data.encoding === "base64" && data.content) {
             var pdfBlobUrl = base64ToBlobUrl(data.content, "application/pdf");
             downloadBtn.href = pdfBlobUrl; downloadBtn.setAttribute("download", fileName); downloadBtn.textContent = "下載 PDF"; downloadBtn.classList.remove("hidden");
-            renderPdfWithPdfJs(data.content, bodyEl, data.previewUrl, fileName);
+            renderPdfWithPdfJs(data.content, bodyEl, data.previewUrl, fileName, popoutUrl);
           } else if (data.previewUrl) {
             bodyEl.innerHTML = '<iframe class="preview-pdf" src="' + escapeHtml(data.previewUrl) + '" allow="autoplay; fullscreen" allowfullscreen title="' + escapeHtml(fileName) + '"></iframe>';
             if (data.downloadUrl || data.viewUrl) { downloadBtn.href = data.downloadUrl || data.viewUrl; downloadBtn.textContent = "下載 PDF"; downloadBtn.classList.remove("hidden"); }
@@ -1462,12 +2005,25 @@
 
       function startApp() {
         try {
+          initHeaderFiltersAndPin();
           initSearchBar();
           initBackToTop();
           setupBackButtons();
           initAudioPlayerBar();
-          if (INITIAL_FILE || INITIAL_ID) loadSingleFile(INITIAL_FILE, INITIAL_FOLDER, INITIAL_ID);
-          else loadFileList();
+          if (INITIAL_FILE || INITIAL_ID) {
+            loadSingleFile(INITIAL_FILE, INITIAL_FOLDER, INITIAL_ID);
+          } else {
+            if (INITIAL_PIN === "1" || INITIAL_PIN === "true") filterPinOnly = true;
+            if (INITIAL_FAV === "1" || INITIAL_FAV === "true") filterFavOnly = true;
+            if (INITIAL_Q) {
+              currentSearchQuery = INITIAL_Q;
+              var searchInp = document.getElementById("searchInput");
+              if (searchInp) searchInp.value = INITIAL_Q;
+            }
+            syncHeaderFilterUI();
+            syncSearchClearBtn();
+            loadFileList();
+          }
         } catch (err) {
           document.getElementById("contentArea").innerHTML = '<div class="empty-state"><p>初始化失敗：' + escapeHtml(err && err.message ? err.message : String(err)) + '</p></div>';
         }
