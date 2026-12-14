@@ -1,3 +1,6 @@
+<!--前端html檔
+將**`GAS_API_URL`** 改成你部署後端gs產生的exec網址。 
+-->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -120,7 +123,6 @@
       border-bottom: 1px solid #fcd34d;
     }
 
-    /* 黃框標題列高度縮小25%、寬度不變、內部物件等比縮小 */
     .app-header {
       position: sticky;
       top: 0;
@@ -245,9 +247,30 @@
       gap: 4px 8px;
     }
 
-    .card-title-wrap {
-      min-width: 72px;
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
       flex: 1 1 auto;
+    }
+
+    .card-title-wrap {
+      min-width: 0;
+      flex: 0 1 auto;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .card-title-wrap:hover {
+      background: var(--surface-alt);
+    }
+
+    .card-title-wrap:active {
+      opacity: 0.72;
     }
 
     .card-title {
@@ -287,16 +310,31 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
 
+    /* 置頂按鈕底圖顏色與全螢幕按鈕完全一致，選擇時僅圖釘變紅色 */
     .card .icon-btn {
-      width: 32px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 1rem;
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .card .icon-btn.pin-btn svg,
+    .card .icon-btn.history-btn svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+
+    .card .icon-btn.pin-btn.is-pinned,
+    .card .icon-btn.pin-btn.is-pinned:hover {
+      color: #ef4444;
     }
 
     .card-meta-row {
@@ -333,22 +371,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 7px;
+      gap: 8px;
       background: var(--surface-alt);
       padding: 5px 8px;
       border-radius: 11px;
       border: 1px solid var(--border);
     }
 
+    .count-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
     .count-number {
-      font-size: 1.98rem;
+      font-size: 1.86rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent, #3b82f6);
       text-align: center;
       flex: 1;
       user-select: none;
-      min-width: 50px;
+      min-width: 36px;
       line-height: 1.1;
     }
 
@@ -362,21 +408,56 @@
       justify-content: center;
       transition: transform 0.08s, filter 0.15s;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .tap-btn:active { transform: scale(0.92); }
 
     .tap-btn.plus {
-      width: 74px;
+      width: 64px;
       background: var(--accent, #3b82f6);
       color: #fff;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
 
     .tap-btn.minus {
-      width: 47px;
+      width: 44px;
       background: var(--btn-bg);
       color: var(--text);
+    }
+
+    .count-total-box {
+      flex: 0 0 auto;
+      min-width: 74px;
+      max-width: 114px;
+      height: 43px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .count-total-icon {
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .count-total-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--warning);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      min-width: 0;
     }
 
     .fab {
@@ -399,7 +480,6 @@
     .fab:hover { background: var(--primary-hover); }
     .fab:active { transform: scale(0.95); }
 
-    /* 返回最上層浮動圖標 */
     .back-to-top {
       position: fixed;
       right: 24px;
@@ -515,21 +595,10 @@
       max-height: none;
       overflow: visible;
     }
-    .modal.calc-modal .modal-header {
-      padding: 11px 14px;
-    }
-    .modal.calc-modal .modal-header h2 {
-      font-size: 1.04rem;
-    }
-    .modal.calc-modal .icon-btn {
-      width: 34px;
-      height: 34px;
-      font-size: 1rem;
-    }
-    .modal.calc-modal .modal-body {
-      padding: 12px 14px;
-      overflow: visible;
-    }
+    .modal.calc-modal .modal-header { padding: 11px 14px; }
+    .modal.calc-modal .modal-header h2 { font-size: 1.04rem; }
+    .modal.calc-modal .icon-btn { width: 34px; height: 34px; font-size: 1rem; }
+    .modal.calc-modal .modal-body { padding: 12px 14px; overflow: visible; }
 
     .modal-header {
       padding: 15px 18px;
@@ -541,10 +610,7 @@
       flex-shrink: 0;
     }
 
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
+    .modal-header h2 { margin: 0; font-size: 1.15rem; }
 
     .modal-body {
       padding: 16px 18px;
@@ -563,40 +629,113 @@
       flex-shrink: 0;
     }
 
-    /* 詳細點擊紀錄視窗精簡版樣式 */
-    #historyModal .modal-header {
-      padding: 7px 14px;
+    /* 詳細點擊紀錄視窗：電腦版隨螢幕大小自動縮放且整體可向下滑動 */
+    #historyModal .modal {
+      max-width: min(600px, 92vw);
+      height: min(86dvh, 720px);
+      max-height: 88dvh;
     }
-    #historyModal .modal-header h2 {
-      font-size: 1.02rem;
-      line-height: 1.25;
-    }
-    #historyModal .modal-header .icon-btn {
-      width: 26px;
-      height: 26px;
-      font-size: 0.9rem;
-      border-radius: 7px;
-    }
+    #historyModal .modal-header { padding: calc(8px + env(safe-area-inset-top)) 14px 8px 14px; }
+    #historyModal .modal-header h2 { font-size: 1.02rem; line-height: 1.25; }
+    #historyModal .modal-header .icon-btn { width: 26px; height: 26px; font-size: 0.9rem; border-radius: 7px; }
     #historyModal .modal-body {
-      padding: 10px 14px calc(20px + env(safe-area-inset-bottom)) 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+      padding: 8px 14px 0 14px;
     }
     #historyModal .tabs {
+      flex-shrink: 0;
       margin-bottom: 8px;
       gap: 4px;
     }
-    #historyModal .tab-btn {
-      padding: 7px 10px;
-      font-size: 0.92rem;
+    #historyModal .tab-btn { padding: 6px 10px; font-size: 0.92rem; line-height: 1.25; }
+
+    #historyListView {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #logListContainer {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .history-back-to-top {
+      position: absolute;
+      right: 8px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 15;
+    }
+
+    #historyCalendarView {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #historyModal .cal-header {
+      flex-shrink: 0;
+      margin-bottom: 8px;
+      font-size: clamp(0.92rem, 1.5dvh, 1.02rem);
+    }
+    #historyModal .cal-header .btn {
+      min-height: clamp(30px, 4.4dvh, 36px);
+      padding: 4px 11px;
+      font-size: clamp(0.82rem, 1.35dvh, 0.9rem);
+    }
+
+    /* 電腦版月曆滾動區：依螢幕大小縮放並可向下滑動 */
+    .cal-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 18px;
+    }
+    #historyModal .cal-grid {
+      gap: clamp(3px, 0.5dvh, 5px);
+    }
+    #historyModal .cal-weekday {
+      padding: clamp(3px, 0.6dvh, 6px) 0;
+      font-size: clamp(0.78rem, 1.3dvh, 0.86rem);
+    }
+    #historyModal .cal-day {
+      min-height: clamp(40px, 6.2dvh, 56px);
+      padding: 3px 3px;
+      border-radius: 9px;
+    }
+    #historyModal .cal-day-num {
+      font-size: clamp(0.82rem, 1.35dvh, 0.94rem);
+      line-height: 1.2;
+    }
+    #historyModal .cal-day-count {
+      font-size: clamp(0.68rem, 1.1dvh, 0.78rem);
+      padding: 1px 6px;
       line-height: 1.25;
+    }
+    #calDayDetails {
+      margin-top: 14px;
     }
 
     .history-search-bar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 6px;
       width: 100%;
-      height: 32px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 8px 0 10px;
       margin-bottom: 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -627,23 +766,140 @@
     }
     .history-search-input::placeholder {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .history-search-clear {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: var(--btn-bg);
-      color: var(--text-muted);
-      font-size: 0.78rem;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .history-search-clear.is-empty {
+      opacity: 0.45;
+      color: var(--text-muted);
     }
     .history-search-clear:hover {
       background: var(--btn-hover);
       color: var(--text);
+      opacity: 1;
+    }
+
+    /* 編輯時間內嵌月曆樣式 */
+    .edit-time-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .edit-time-preview-text {
+      font-size: 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .edit-cal-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+    .edit-cal-grid {
+      gap: 3px;
+    }
+    .edit-cal-day {
+      min-height: 34px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .edit-cal-day:hover { background: var(--btn-hover); }
+    .edit-cal-day.empty { background: transparent; cursor: default; pointer-events: none; }
+    .edit-cal-day.today { border-color: var(--primary); color: var(--primary); }
+    .edit-cal-day.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .edit-time-pickers {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .edit-time-pickers select {
+      flex: 1;
+      padding: 9px 8px;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .edit-time-sep {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* 編輯點擊紀錄：備註事項與右側總金額欄位（靠右對齊不切邊） */
+    .edit-note-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      width: 100%;
+    }
+    .edit-note-header-row > label {
+      margin-bottom: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .edit-amount-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .edit-amount-label {
+      margin-bottom: 0 !important;
+      font-size: 0.92rem !important;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .edit-amount-input {
+      width: 126px;
+      max-width: 38vw;
+      min-width: 80px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
     }
 
     .sheet-menu {
@@ -671,7 +927,7 @@
       font-weight: 700;
     }
 
-    /* GAS Cloud Sync Styles */
+    /* Cloud & PIN Styles */
     .cloud-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -717,45 +973,13 @@
       line-height: 1.3;
     }
 
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      margin-top: 12px;
+    .pin-error-text {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 20px;
+      margin-top: 6px;
     }
-
-    .switch-toggle {
-      position: relative;
-      width: 48px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .switch-toggle input { opacity: 0; width: 0; height: 0; }
-    .switch-slider {
-      position: absolute;
-      inset: 0;
-      background: var(--btn-hover);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .switch-slider::before {
-      content: "";
-      position: absolute;
-      height: 22px;
-      width: 22px;
-      left: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: transform 0.2s;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-    }
-    .switch-toggle input:checked + .switch-slider { background: var(--primary); }
-    .switch-toggle input:checked + .switch-slider::before { transform: translateX(20px); }
 
     .form-group { margin-bottom: 14px; }
     .form-group label {
@@ -814,18 +1038,29 @@
     .log-item {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       background: var(--surface);
     }
+    .log-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
     .log-main { flex: 1; min-width: 0; }
+    .log-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .log-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px 8px;
       font-size: 0.94rem;
       flex-wrap: wrap;
     }
@@ -837,15 +1072,43 @@
     }
     .log-badge.plus { background: var(--badge-plus-bg); color: var(--badge-plus-text); }
     .log-badge.minus { background: var(--badge-minus-bg); color: var(--badge-minus-text); }
-    .log-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .log-amount-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .log-time {
+      flex-basis: 100%;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
     .log-note-text {
-      margin-top: 8px;
+      width: 100%;
+      margin-top: 0;
       font-size: 0.95rem;
       background: var(--surface-alt);
       padding: 8px 10px;
       border-radius: 8px;
       color: var(--text);
       word-break: break-word;
+    }
+
+    /* 列表模式的刪除與編輯圖示選單（外方框縮小 15%，圖示大小顏色不變） */
+    .log-item .icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      font-size: 1.5rem;
+      line-height: 1;
+      padding: 0;
     }
 
     .cal-header {
@@ -938,6 +1201,13 @@
       gap: 6px;
     }
 
+    .calc-green-group {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
     .calc-btn {
       height: 44px;
       border-radius: 11px;
@@ -950,6 +1220,10 @@
       justify-content: center;
       transition: transform 0.08s, background 0.12s;
       user-select: none;
+    }
+    .calc-green-group .calc-btn {
+      font-size: 1.05rem;
+      padding: 0;
     }
     .calc-btn:hover { background: var(--btn-hover); }
     .calc-btn:active { transform: scale(0.93); }
@@ -967,26 +1241,42 @@
       align-items: center;
     }
     .calc-tools .btn {
-      min-height: 36px;
-      padding: 6px 10px;
-      font-size: 0.86rem;
-      white-space: nowrap;
-    }
-    .calc-tools .form-control {
-      min-height: 36px;
+      flex: 1;
+      min-height: 38px;
       padding: 6px 8px;
       font-size: 0.88rem;
-      border-radius: 10px;
+      white-space: nowrap;
     }
 
-    .calc-history {
+    .calc-history-panel {
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
+    }
+
+    .calc-history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .calc-history-clear-btn {
+      min-height: 26px !important;
+      padding: 2px 9px !important;
+      font-size: 0.78rem !important;
+      border-radius: 7px !important;
+    }
+
+    .calc-history {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 82px;
+      max-height: 110px;
       overflow-y: auto;
     }
 
@@ -1109,7 +1399,7 @@
     @media (max-width: 820px), (hover: none) and (pointer: coarse) {
       .desktop-toolbar, .fab { display: none !important; }
       .mobile-bottom-nav { display: grid; }
-      .back-to-top {
+      .back-to-top:not(.history-back-to-top) {
         right: 14px;
         bottom: calc(76px + env(safe-area-inset-bottom));
       }
@@ -1121,14 +1411,18 @@
       .card-title { font-size: 1.12rem; }
       .card-note { font-size: 0.86rem; }
       .card-actions-mini { gap: 4px; }
-      .card .icon-btn { width: 31px; height: 29px; border-radius: 8px; font-size: 0.95rem; }
+      .card .icon-btn { width: 37px; height: 35px; border-radius: 9px; font-size: 1.24rem; }
+      .card .icon-btn.pin-btn svg,
+      .card .icon-btn.history-btn svg { width: 20px; height: 20px; }
       .stat-pill { font-size: 0.74rem; padding: 1px 8px; }
       .card-meta-row { font-size: 0.75rem; gap: 6px; line-height: 1.15; }
-      .count-display-box { padding: 5px 7px; border-radius: 11px; }
-      .count-number { font-size: 2.02rem; min-width: 50px; }
+      .count-display-box { padding: 5px 7px; border-radius: 11px; gap: 6px; }
+      .count-controls-group { gap: 5px; }
+      .count-number { font-size: 1.85rem; min-width: 34px; }
       .tap-btn { height: 43px; border-radius: 11px; font-size: 1.35rem; }
-      .tap-btn.minus { width: 49px; }
-      .tap-btn.plus { width: 83px; }
+      .tap-btn.minus { width: 42px; }
+      .tap-btn.plus { width: 62px; }
+      .count-total-box { height: 43px; min-width: 70px; max-width: 106px; padding: 0 7px; }
 
       .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal, .modal.wide, .modal.calc-modal {
@@ -1143,11 +1437,83 @@
         transform: none !important;
       }
 
+      #historyModal .modal {
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 14px 14px 0 0;
+      }
+
+      /* 手機版月曆模式：依視窗動態放大填滿畫面並維持同頁呈現 */
+      #historyModal .cal-header {
+        margin-bottom: 8px;
+        font-size: 1.06rem;
+      }
+      #historyModal .cal-header .btn {
+        min-height: 36px;
+        padding: 5px 12px;
+        font-size: 0.92rem;
+      }
+      #historyModal .cal-scroll-area {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: 0;
+      }
+      #historyModal .cal-grid {
+        flex-shrink: 0;
+        gap: 5px;
+      }
+      #historyModal .cal-weekday {
+        padding: 6px 0;
+        font-size: 0.9rem;
+      }
+      #historyModal .cal-day {
+        min-height: clamp(40px, 7.6dvh, 62px);
+        padding: 4px 2px;
+        border-radius: 10px;
+      }
+      #historyModal .cal-day-num {
+        font-size: 0.96rem;
+        line-height: 1.2;
+      }
+      #historyModal .cal-day-count {
+        font-size: 0.8rem;
+        padding: 1px 7px;
+        line-height: 1.25;
+      }
+      #calDayDetails {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 10px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+      #calDayDetails .log-item {
+        padding: 11px 12px;
+        gap: 8px;
+      }
+
+      .modal.calc-modal .modal-header { padding: 9px 14px; }
       .modal.calc-modal .modal-body {
         overflow-y: auto;
-        padding: 14px 16px calc(22px + env(safe-area-inset-bottom)) 16px;
+        min-height: 0;
+        padding: 10px 14px calc(14px + env(safe-area-inset-bottom)) 14px;
       }
-      .modal.calc-modal .calc-btn { height: 52px; font-size: 1.26rem; }
+      .modal.calc-modal .calc-display {
+        min-height: 62px;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+      }
+      .modal.calc-modal .calc-expr { font-size: 1.15rem; min-height: 1.35rem; }
+      .modal.calc-modal .calc-preview { font-size: 1.38rem; margin-top: 1px; }
+      .modal.calc-modal .calc-grid { gap: 5px; }
+      .modal.calc-modal .calc-btn { height: 44px; font-size: 1.2rem; }
+      .modal.calc-modal .calc-green-group .calc-btn { font-size: 1.08rem; }
+      .modal.calc-modal .calc-tools { margin-top: 8px; }
       .modal-body { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
       .modal-footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
       .modal-footer .btn { flex: 1; min-height: 48px; font-size: 1rem; }
@@ -1157,7 +1523,7 @@
       .single-hint-desktop { display: none; }
     }
 
-    /* Small View Layout Override */
+    /* Small View Layout Override（圖示放大30%，置頂按鈕與全螢幕按鈕尺寸與底色完全一致） */
     .counter-grid.small .card {
       border-top: none;
       border-left: 5px solid var(--accent, #3b82f6);
@@ -1178,10 +1544,17 @@
     }
 
     .counter-grid.small .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      font-size: 0.85rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.12rem;
+      line-height: 1;
+    }
+
+    .counter-grid.small .icon-btn.pin-btn svg,
+    .counter-grid.small .icon-btn.history-btn svg {
+      width: 18px;
+      height: 18px;
     }
 
     .counter-grid.small .card-meta-row {
@@ -1190,13 +1563,17 @@
 
     .counter-grid.small .count-display-box {
       padding: 4px 6px;
-      gap: 5px;
+      gap: 6px;
       border-radius: 11px;
     }
 
+    .counter-grid.small .count-controls-group {
+      gap: 5px;
+    }
+
     .counter-grid.small .count-number {
-      font-size: 1.58rem;
-      min-width: 44px;
+      font-size: 1.52rem;
+      min-width: 32px;
     }
 
     .counter-grid.small .tap-btn {
@@ -1205,8 +1582,25 @@
       font-size: 1.22rem;
     }
 
-    .counter-grid.small .tap-btn.minus { width: 43px; }
-    .counter-grid.small .tap-btn.plus { width: 65px; }
+    .counter-grid.small .tap-btn.minus { width: 40px; }
+    .counter-grid.small .tap-btn.plus { width: 56px; }
+
+    .counter-grid.small .count-total-box {
+      height: 40px;
+      min-width: 70px;
+      max-width: 106px;
+      border-radius: 9px;
+      padding: 0 7px;
+      gap: 4px;
+    }
+
+    .counter-grid.small .count-total-icon {
+      font-size: 0.92rem;
+    }
+
+    .counter-grid.small .count-total-value {
+      font-size: 1.25rem;
+    }
   </style>
 </head>
 <body>
@@ -1224,11 +1618,10 @@
     <div class="toolbar">
       <button class="btn" id="btnToggleTheme" title="切換深色 / 淺色模式">🌙 深色</button>
       <div class="toolbar desktop-toolbar">
-        <button class="btn" id="btnCloudSync" title="Google Apps Script 雲端資料庫">☁️ 雲端</button>
+        <button class="btn" id="btnCloudSync" title="Google 試算表雲端狀態">☁️ 同步中</button>
         <button class="btn" id="btnOpenCalc" title="開啟小計算機 (支援括號優先運算)">🧮 計算機</button>
         <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">📋 小圖模式</button>
         <button class="btn" id="btnToggleReorder" title="調整計數器順序">↕️ 排序</button>
-        <button class="btn" id="btnToggleTTS" title="點擊語音播報">🔇 語音：關</button>
         <button class="btn" id="btnDataMenu" title="匯出 CSV 或 JSON 備份">💾 匯出/備份</button>
       </div>
     </div>
@@ -1279,12 +1672,8 @@
       <div class="modal-body">
         <div class="sheet-menu">
           <button class="sheet-item" onclick="openCloudFromMenu()">
-            <span>☁️ Google 雲端資料庫 (GAS)</span>
-            <span class="sheet-badge" id="mobileCloudBadge">未設定</span>
-          </button>
-          <button class="sheet-item" onclick="toggleTTSFromMenu()">
-            <span>🔊 點擊語音播報</span>
-            <span class="sheet-badge" id="mobileTTSBadge">關閉</span>
+            <span>☁️ Google 雲端試算表狀態</span>
+            <span class="sheet-badge" id="mobileCloudBadge">連線中</span>
           </button>
           <button class="sheet-item" onclick="toggleViewFromMenu(); closeModal('mobileMenuModal');">
             <span>🖼 切換顯示模式</span>
@@ -1299,66 +1688,51 @@
     </div>
   </div>
 
-  <!-- GAS 雲端資料庫 Modal -->
+  <!-- 雲端試算表同步狀態 Modal -->
   <div class="modal-backdrop" id="gasModal">
     <div class="modal wide">
       <div class="modal-header">
-        <h2>☁️ Google 雲端資料庫 (GAS Web App)</h2>
+        <h2>☁️ Google 雲端試算表狀態</h2>
         <button class="icon-btn" onclick="closeModal('gasModal')">✕</button>
       </div>
       <div class="modal-body">
         <div class="cloud-card">
-          <div class="cloud-status-row">
-            <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong id="gasBackendTitle">尚未設定雲端連線</strong>
-                <span class="cloud-status-pill disconnected" id="gasStatusPill">未連線</span>
-              </div>
-              <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
-                公開瀏覽免密碼；上傳修改需驗證管理員密碼
-              </div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-primary" onclick="connectGasCloud()">🔗 連線 / 檢查更新</button>
-              <button class="btn btn-danger" id="btnGasDisconnect" onclick="disconnectGasCloud()" style="display:none;">中斷</button>
-            </div>
+          <label for="gasApiUrlInput" style="display:block; font-size:0.9rem; font-weight:700; margin-bottom:6px;">🔗 Google Apps Script API 網址</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="url" id="gasApiUrlInput" class="form-control" style="flex:1; min-width:200px; padding:9px 12px;" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" class="btn btn-primary" onclick="saveGasApiUrlFromModal()">儲存並連線</button>
           </div>
-
-          <div class="switch-row">
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">🔄 自動同步至雲端</div>
-              <div style="font-size:0.83rem; color:var(--text-muted);">管理密碼驗證成功後，每次點擊或編輯約 1.5 秒自動背景同步到雲端</div>
-            </div>
-            <label class="switch-toggle">
-              <input type="checkbox" id="gasAutoSyncToggle" onchange="toggleGasAutoSync(this.checked)" />
-              <span class="switch-slider"></span>
-            </label>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
+            請將後端 <code>tap_one.gs</code> 部署為網頁應用程式（誰可以存取：<strong>所有人</strong>），並貼上 <code>/exec</code> 網址。
           </div>
         </div>
 
         <div class="cloud-card">
-          <div class="form-group" style="margin-bottom:10px;">
-            <label for="gasUrlInput">Google Apps Script 網頁應用程式網址 (URL)</label>
-            <input type="url" id="gasUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label for="gasSecretInput">管理員密碼 (SECRET_KEY) <span style="font-weight:500; font-size:0.84rem; color:var(--text-muted);">— 讀取免密碼，僅修改雲端時需要</span></label>
-            <input type="password" id="gasSecretInput" class="form-control" placeholder="純瀏覽可留空；管理員請輸入與 GAS 一致的 SECRET_KEY" />
-          </div>
-          <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="verifyGasAdminKey()">🔐 驗證管理密碼</button>
-            <button class="btn" onclick="saveGasSettings()">💾 儲存連線設定</button>
+          <div class="cloud-status-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="gasBackendTitle">📊 Google 試算表資料庫</strong>
+                <span class="cloud-status-pill disconnected" id="gasStatusPill">尚未設定</span>
+              </div>
+              <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+                無密碼即可瀏覽；點擊編輯或加減計數時會驗證管理密碼（每台裝置僅需輸入一次）
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="btnVerifyPinInModal" onclick="promptManualPinVerify()">🔐 驗證密碼</button>
+              <button class="btn btn-danger" id="btnClearDevicePin" onclick="clearDevicePin()" style="display:none;">登出密碼</button>
+            </div>
           </div>
         </div>
 
         <div class="cloud-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong style="font-size:0.98rem;">📦 資料庫同步與還原</strong>
+            <strong style="font-size:0.98rem;">📦 資料庫同步與檢視</strong>
             <a id="gasOpenSheetLink" href="#" target="_blank" rel="noopener" class="btn" style="display:none; min-height:34px; padding:4px 10px; font-size:0.84rem; text-decoration:none;">📊 開啟 Google 試算表</a>
           </div>
           <div style="font-size:0.86rem; color:var(--text-muted); margin-top:8px; line-height:1.6;">
             本機最後更新：<span id="localUpdatedLabel">--</span><br />
-            雲端最後同步：<span id="cloudMetaLabel">尚未連線</span>
+            雲端試算表：<span id="cloudMetaLabel">尚未同步</span>
           </div>
 
           <div class="cloud-actions-grid">
@@ -1367,7 +1741,7 @@
               <span style="font-size:0.78rem; opacity:0.88;">需管理密碼</span>
             </button>
             <button class="btn" id="btnGasDownload" onclick="manualGasDownload()">
-              <span>☁️⬇️ 下載覆蓋本機</span>
+              <span>☁️⬇️ 從雲端重載</span>
               <span style="font-size:0.78rem; color:var(--text-muted);">免密碼同步最新</span>
             </button>
             <button class="btn" id="btnGasMerge" onclick="manualGasMerge()">
@@ -1380,6 +1754,29 @@
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('gasModal')">關閉</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 管理密碼驗證 Modal -->
+  <div class="modal-backdrop" id="pinModal" style="z-index: 150;">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <h2>🔐 雲端同步密碼驗證</h2>
+        <button class="icon-btn" onclick="closePinModal()">✕</button>
+      </div>
+      <form id="pinForm">
+        <div class="modal-body">
+          <p style="margin:0 0 12px 0; font-size:0.92rem; color:var(--text-muted);">
+            請輸入管理密碼以修改或加減計數並同步至雲端。此裝置驗證一次後將自動記住，後續操作不需重複輸入。
+          </p>
+          <input type="password" id="pinInput" class="form-control" placeholder="請輸入管理密碼" autocomplete="current-password" />
+          <div class="pin-error-text" id="pinErrorMsg"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closePinModal()">取消</button>
+          <button type="submit" class="btn btn-primary" id="pinSubmitBtn">驗證並執行</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1433,10 +1830,15 @@
         <div id="historyListView">
           <div class="history-search-bar">
             <span class="history-search-icon">🔍</span>
-            <input type="text" id="historySearchInput" class="history-search-input" placeholder="搜尋所有紀錄文字（備註、日期、+1/-1）..." oninput="onHistorySearchInput(this.value)" />
-            <button type="button" id="btnClearHistorySearch" class="history-search-clear" style="display:none;" onclick="clearHistorySearch()" title="清除搜尋">✕</button>
+            <input type="text" id="historySearchInput" class="history-search-input" placeholder="搜尋紀錄（備註、日期、+1/-1、金額）..." oninput="onHistorySearchInput(this.value)" />
+            <button type="button" id="btnClearHistorySearch" class="history-search-clear is-empty" onclick="clearHistorySearch()" title="清除搜尋" aria-label="清除搜尋">✕</button>
           </div>
           <div class="log-list" id="logListContainer"></div>
+          <button type="button" class="back-to-top history-back-to-top" id="btnHistoryBackToTop" title="返回最上層" aria-label="返回最上層">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 15l-6-6-6 6"/>
+            </svg>
+          </button>
         </div>
 
         <div id="historyCalendarView" style="display:none;">
@@ -1445,30 +1847,56 @@
             <strong id="calMonthLabel"></strong>
             <button class="btn" onclick="changeMonth(1)">下月 ▶</button>
           </div>
-          <div class="cal-grid" id="calGrid"></div>
-          <div id="calDayDetails" style="margin-top:16px;"></div>
+          <div class="cal-scroll-area">
+            <div class="cal-grid" id="calGrid"></div>
+            <div id="calDayDetails"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 編輯點擊紀錄 Modal (時間 + 備註) -->
+  <!-- 編輯點擊紀錄 Modal（內嵌月曆 + 快選今天 + 總金額連動計算機） -->
   <div class="modal-backdrop" id="editLogModal" style="z-index: 110;">
     <div class="modal">
       <div class="modal-header">
         <h2>編輯點擊紀錄</h2>
         <button class="icon-btn" onclick="closeModal('editLogModal')">✕</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" id="editLogModalBody">
         <input type="hidden" id="editLogCounterId" />
         <input type="hidden" id="editLogId" />
         <div class="form-group">
-          <label for="editLogTime">紀錄時間</label>
-          <input type="datetime-local" step="1" id="editLogTime" class="form-control" />
+          <label>紀錄時間</label>
+          <div class="edit-time-summary">
+            <span id="editLogTimePreview" class="edit-time-preview-text">--</span>
+            <button type="button" class="btn" id="btnEditLogToday" style="min-height:32px; padding:4px 10px; font-size:0.84rem;" onclick="setEditLogDateToday()">📅 今天</button>
+          </div>
+          <div class="edit-cal-box">
+            <div class="cal-header" style="margin-bottom:6px;">
+              <button type="button" class="btn" style="min-height:32px; padding:4px 10px;" onclick="changeEditLogCalMonth(-1)">◀</button>
+              <strong id="editLogCalMonthLabel" style="font-size:0.95rem;"></strong>
+              <button type="button" class="btn" style="min-height:32px; padding:4px 10px;" onclick="changeEditLogCalMonth(1)">▶</button>
+            </div>
+            <div class="cal-grid edit-cal-grid" id="editLogCalGrid"></div>
+          </div>
+          <div class="edit-time-pickers">
+            <select id="editLogHour" class="form-control" aria-label="時" onchange="updateEditLogTimePreview()"></select>
+            <span class="edit-time-sep">:</span>
+            <select id="editLogMinute" class="form-control" aria-label="分" onchange="updateEditLogTimePreview()"></select>
+            <span class="edit-time-sep">:</span>
+            <select id="editLogSecond" class="form-control" aria-label="秒" onchange="updateEditLogTimePreview()"></select>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="editLogNote">備註事項</label>
-          <textarea id="editLogNote" class="form-control" rows="3" placeholder="輸入此筆點擊的備註內容..."></textarea>
+        <div class="form-group" style="margin-bottom:0;">
+          <div class="edit-note-header-row">
+            <label for="editLogNote">備註事項</label>
+            <div class="edit-amount-group">
+              <label for="editLogAmount" class="edit-amount-label">總金額</label>
+              <input type="text" id="editLogAmount" class="form-control edit-amount-input" inputmode="decimal" placeholder="選填" autocomplete="off" />
+            </div>
+          </div>
+          <textarea id="editLogNote" class="form-control" rows="2" placeholder="輸入此筆點擊的備註內容..."></textarea>
         </div>
       </div>
       <div class="modal-footer">
@@ -1478,11 +1906,11 @@
     </div>
   </div>
 
-  <!-- 小計算機 Modal -->
-  <div class="modal-backdrop" id="calcModal">
+  <!-- 小計算機 Modal（z-index 高於 editLogModal，方便直接帶入總金額） -->
+  <div class="modal-backdrop" id="calcModal" style="z-index: 130;">
     <div class="modal calc-modal" id="calcModalCard">
       <div class="modal-header">
-        <h2>🧮 小計算機 <span style="font-size:0.8rem; font-weight:500; color:var(--text-muted);">(括號優先)</span></h2>
+        <h2>🧮 小計算機</h2>
         <button class="icon-btn" onclick="closeModal('calcModal')">✕</button>
       </div>
       <div class="modal-body">
@@ -1493,8 +1921,12 @@
 
         <div class="calc-grid">
           <button class="calc-btn clear" onclick="calcClear()">C</button>
-          <button class="calc-btn paren" onclick="calcInput('(')">(</button>
-          <button class="calc-btn paren" onclick="calcInput(')')">)</button>
+          <div class="calc-green-group">
+            <button class="calc-btn paren" onclick="calcInput('(')">(</button>
+            <button class="calc-btn paren" onclick="calcInput(')')">)</button>
+            <button class="calc-btn paren" onclick="calcInput('^')" title="次方">^</button>
+            <button class="calc-btn paren" onclick="calcInput('%')" title="百分比">%</button>
+          </div>
           <button class="calc-btn op" onclick="calcInput('÷')">÷</button>
 
           <button class="calc-btn" onclick="calcInput('7')">7</button>
@@ -1520,11 +1952,17 @@
 
         <div class="calc-tools">
           <button class="btn" onclick="calcCopyResult()">📋 複製</button>
-          <select id="calcTargetCounter" class="form-control" style="flex:1; min-width:100px;"></select>
-          <button class="btn btn-primary" onclick="applyCalcToCounter()">套用</button>
+          <button class="btn" id="btnToggleCalcHistory" onclick="toggleCalcHistory()">📜 歷史</button>
+          <button class="btn btn-primary" onclick="applyCalcToAmount()">套用</button>
         </div>
 
-        <div class="calc-history" id="calcHistoryList"></div>
+        <div class="calc-history-panel" id="calcHistoryPanel" style="display:none;">
+          <div class="calc-history-header">
+            <span>計算歷史紀錄</span>
+            <button type="button" class="btn btn-danger calc-history-clear-btn" onclick="clearCalcHistory()">🗑 清除</button>
+          </div>
+          <div class="calc-history" id="calcHistoryList"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1538,8 +1976,8 @@
       </div>
       <div class="modal-body">
         <div class="form-group">
-          <label>雲端資料庫同步 (GAS Web App)</label>
-          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端資料庫設定</button>
+          <label>雲端資料庫同步</label>
+          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端試算表狀態</button>
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
         <div class="form-group">
@@ -1587,53 +2025,160 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'tap_counter_manager_web_v1';
-    const GAS_CFG_KEY = 'tap_counter_gas_cfg_v1';
-    // 若要讓所有人打開網頁免設定直接同步雲端，請在下方填入 GAS 部署網址（密碼請務必留空）
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
-    const DEFAULT_GAS_SECRET = '';
+    // ========= Google Apps Script API 網址設定 =========
+    // 可直接在此填入部署後的 /exec 網址，或留空 '' 後於網頁右上角「☁️」介面輸入並自動記住
+    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
 
-    const COLORS = [
+    var STORAGE_KEY = 'tap_counter_manager_web_v1';
+    var ADMIN_PIN_KEY = 'tap_counter_admin_pin_v1';
+    var GAS_API_URL_KEY = 'tap_counter_gas_api_url_v1';
+
+    var COLORS = [
       '#3b82f6', '#ef4444', '#10b981', '#f59e0b',
       '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16',
       '#f97316', '#64748b'
     ];
 
-    let state = loadState();
-    let gasCfg = loadGasCfg();
-    let gasRuntime = {
+    var PIN_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>' +
+        '<polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>' +
+      '</svg>';
+
+    var PENCIL_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<g transform="rotate(45 12 12)">' +
+          '<rect x="9" y="2" width="6" height="3.2" rx="1.2" fill="#ef4444"/>' +
+          '<rect x="9" y="5" width="6" height="1.8" fill="#cbd5e1"/>' +
+          '<rect x="9" y="6.8" width="6" height="10.2" fill="#facc15"/>' +
+          '<rect x="12" y="6.8" width="3" height="10.2" fill="#eab308"/>' +
+          '<polygon points="9,17 15,17 12,21.5" fill="#fde68a"/>' +
+          '<polygon points="10.9,19.8 13.1,19.8 12,21.8" fill="#1e293b"/>' +
+        '</g>' +
+      '</svg>';
+
+    var state = loadState();
+    var cloudRuntime = {
       connected: false,
-      adminVerified: false,
-      authError: false,
+      requirePin: true,
       syncState: 'idle',
-      backend: '',
       fileName: '',
       sheetUrl: '',
       cloudModifiedTime: null,
       autoSyncTimer: null
     };
 
-    let isReorderMode = false;
-    let selectedColor = COLORS[0];
-    let currentHistoryCounterId = null;
-    let historyTab = 'list';
-    let historySearchQuery = '';
-    let calYear = new Date().getFullYear();
-    let calMonth = new Date().getMonth();
-    let filterDateStr = null;
-    let singleCounterId = null;
-    let dragSrcIndex = null;
+    var pendingAuthCallback = null;
+    var isReorderMode = false;
+    var selectedColor = COLORS[0];
+    var currentHistoryCounterId = null;
+    var historyTab = 'list';
+    var historySearchQuery = '';
+    var calYear = new Date().getFullYear();
+    var calMonth = new Date().getMonth();
+    var filterDateStr = null;
+    var singleCounterId = null;
+    var dragSrcIndex = null;
 
-    let calcExpression = '';
-    let calcJustEvaluated = false;
-    let calcHistory = [];
+    var editCalYear = new Date().getFullYear();
+    var editCalMonth = new Date().getMonth();
+    var editSelYear = new Date().getFullYear();
+    var editSelMonth = new Date().getMonth();
+    var editSelDay = new Date().getDate();
+
+    var calcExpression = '';
+    var calcJustEvaluated = false;
+    var calcLastCompleted = null;
+    var calcHistory = [];
+    var calcHistoryOpen = false;
+    var calcReturnTargetId = null;
+
+    function getGasApiUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = (params.get('api') || '').trim();
+        if (fromQuery && fromQuery.indexOf('https://') === 0) {
+          localStorage.setItem(GAS_API_URL_KEY, fromQuery);
+          return fromQuery;
+        }
+      } catch (e) {}
+      try {
+        var saved = (localStorage.getItem(GAS_API_URL_KEY) || '').trim();
+        if (saved) return saved;
+      } catch (e2) {}
+      return String(DEFAULT_GAS_API_URL || '').trim();
+    }
+
+    function saveGasApiUrl(url) {
+      try {
+        if (url) localStorage.setItem(GAS_API_URL_KEY, url);
+        else localStorage.removeItem(GAS_API_URL_KEY);
+      } catch (e) {}
+    }
+
+    function parseApiJsonResponse(res) {
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status);
+      }
+      return res.text().then(function(text) {
+        try {
+          return JSON.parse(text);
+        } catch (err) {
+          throw new Error('API 回傳非 JSON 格式，請確認 GAS 部署存取權限已設為「所有人」');
+        }
+      });
+    }
+
+    function callGas(methodName, args) {
+      var apiUrl = getGasApiUrl();
+      if (!apiUrl) {
+        return Promise.reject(new Error('尚未設定 Google Apps Script API 網址'));
+      }
+      if (methodName === 'getCloudState') {
+        var sep = apiUrl.indexOf('?') === -1 ? '?' : '&';
+        return fetch(apiUrl + sep + 'action=list&_t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        }).then(parseApiJsonResponse);
+      }
+      if (methodName === 'verifyAdminPin') {
+        return fetch(apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyPin', pin: args[0] })
+        }).then(parseApiJsonResponse);
+      }
+      if (methodName === 'saveCloudState') {
+        var payload = (args && args[0]) ? args[0] : {};
+        return fetch(apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveState', pin: payload.pin, data: payload.data })
+        }).then(parseApiJsonResponse);
+      }
+      return Promise.reject(new Error('不支援的 API 方法：' + methodName));
+    }
+
+    function getSavedPin() {
+      try { return localStorage.getItem(ADMIN_PIN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function savePinToDevice(pin) {
+      try {
+        if (pin) localStorage.setItem(ADMIN_PIN_KEY, pin);
+        else localStorage.removeItem(ADMIN_PIN_KEY);
+      } catch (e) {}
+    }
 
     function loadState() {
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        var raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          var parsed = JSON.parse(raw);
           if (Array.isArray(parsed.counters)) {
             if (!parsed.viewMode) parsed.viewMode = 'small';
             if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = prefersDark;
@@ -1644,64 +2189,43 @@
       } catch (e) { console.error(e); }
       return {
         viewMode: 'small',
-        ttsEnabled: false,
         darkMode: prefersDark,
         updatedAt: 0,
-        counters: [
-          {
-            id: 'c_' + Date.now(),
-            name: '每日喝水紀錄',
-            note: '目標每天 8 杯水，點擊 +1 記錄每次時間',
-            color: '#3b82f6',
-            count: 0,
-            logs: []
-          }
-        ]
+        counters: []
       };
     }
 
-    function saveState(options = {}) {
+    function sortCountersByPin() {
+      state.counters.sort(function(a, b) {
+        var ap = Number(a.pinnedAt) || 0;
+        var bp = Number(b.pinnedAt) || 0;
+        if ((ap > 0) !== (bp > 0)) return bp > 0 ? 1 : -1;
+        if (ap > 0 && bp > 0 && bp !== ap) return bp - ap;
+        return 0;
+      });
+    }
+
+    function saveState(options) {
+      options = options || {};
       if (!options.preserveUpdatedAt) {
         state.updatedAt = Date.now();
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      sortCountersByPin();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
       if (!options.skipCloudSync) {
-        scheduleAutoGasSync();
+        scheduleAutoCloudSync();
       }
       updateCloudStatusUI();
     }
 
-    function loadGasCfg() {
-      try {
-        const raw = localStorage.getItem(GAS_CFG_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            url: parsed.url || DEFAULT_GAS_URL,
-            secret: parsed.secret || DEFAULT_GAS_SECRET,
-            autoSync: typeof parsed.autoSync === 'boolean' ? parsed.autoSync : true,
-            lastSyncAt: parsed.lastSyncAt || null
-          };
-        }
-      } catch (e) { console.error(e); }
-      return {
-        url: DEFAULT_GAS_URL,
-        secret: DEFAULT_GAS_SECRET,
-        autoSync: true,
-        lastSyncAt: null
-      };
-    }
-
-    function saveGasCfg() {
-      localStorage.setItem(GAS_CFG_KEY, JSON.stringify(gasCfg));
-    }
-
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
-      const metaTheme = document.getElementById('metaThemeColor');
+      var metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) metaTheme.setAttribute('content', state.darkMode ? '#1e293b' : '#ffffff');
 
-      const btn = document.getElementById('btnToggleTheme');
+      var btn = document.getElementById('btnToggleTheme');
       if (btn) {
         btn.textContent = state.darkMode ? '☀️ 淺色' : '🌙 深色';
         btn.classList.toggle('active', state.darkMode);
@@ -1709,9 +2233,9 @@
     }
 
     function checkAndroidDesktopMode() {
-      const isTouch = navigator.maxTouchPoints > 0;
-      const smallPhysicalScreen = Math.min(window.screen.width, window.screen.height) < 600;
-      const banner = document.getElementById('desktopSiteBanner');
+      var isTouch = navigator.maxTouchPoints > 0;
+      var smallPhysicalScreen = Math.min(window.screen.width, window.screen.height) < 600;
+      var banner = document.getElementById('desktopSiteBanner');
       if (banner) {
         banner.style.display = (isTouch && smallPhysicalScreen && window.innerWidth >= 850) ? 'flex' : 'none';
       }
@@ -1722,8 +2246,8 @@
     }
 
     function fitCalcModal() {
-      const backdrop = document.getElementById('calcModal');
-      const card = document.getElementById('calcModalCard');
+      var backdrop = document.getElementById('calcModal');
+      var card = document.getElementById('calcModalCard');
       if (!backdrop || !card || !backdrop.classList.contains('open')) return;
 
       if (isMobileViewport()) {
@@ -1735,14 +2259,64 @@
       card.style.transformOrigin = 'center center';
       card.style.transform = 'scale(1)';
 
-      const rect = card.getBoundingClientRect();
+      var rect = card.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
-      const availW = Math.max(240, window.innerWidth - 32);
-      const availH = Math.max(260, window.innerHeight - 32);
-      const scale = Math.min(1, availW / rect.width, availH / rect.height);
+      var availW = Math.max(240, window.innerWidth - 32);
+      var availH = Math.max(260, window.innerHeight - 32);
+      var scale = Math.min(1, availW / rect.width, availH / rect.height);
 
-      card.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : 'scale(1)';
+      card.style.transform = scale < 0.999 ? ('scale(' + scale.toFixed(4) + ')') : 'scale(1)';
+    }
+
+    function fitMobileCalendar() {
+      var grid = document.getElementById('calGrid');
+      var calView = document.getElementById('historyCalendarView');
+      if (!grid || !calView) return;
+      var days = grid.querySelectorAll('.cal-day');
+      if (!isMobileViewport() || !document.getElementById('historyModal').classList.contains('open') || historyTab !== 'calendar') {
+        days.forEach(function(d) {
+          d.style.minHeight = '';
+          d.style.height = '';
+        });
+        return;
+      }
+      var scrollArea = calView.querySelector('.cal-scroll-area');
+      if (!scrollArea) return;
+      var availH = scrollArea.clientHeight;
+      if (!availH) return;
+      var weekdayEl = grid.querySelector('.cal-weekday');
+      var weekdayH = weekdayEl ? weekdayEl.offsetHeight : 26;
+      var rowCount = Math.max(4, Math.ceil(days.length / 7));
+      var gap = 5;
+      var detailsReserve = 138;
+      var targetGridH = Math.max(180, availH - detailsReserve);
+      var dayH = Math.floor((targetGridH - weekdayH - gap * rowCount) / rowCount);
+      dayH = Math.max(36, Math.min(64, dayH));
+      days.forEach(function(d) {
+        d.style.minHeight = dayH + 'px';
+        d.style.height = dayH + 'px';
+      });
+    }
+
+    function fitCountTotalValues() {
+      var boxes = document.querySelectorAll('.count-total-box');
+      boxes.forEach(function(box) {
+        var valEl = box.querySelector('.count-total-value');
+        var iconEl = box.querySelector('.count-total-icon');
+        if (!valEl) return;
+        valEl.style.fontSize = '';
+        if (iconEl) iconEl.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(valEl).fontSize) || 20;
+        var minSize = 8.5;
+        while ((box.scrollWidth > box.clientWidth + 1 || valEl.scrollWidth > valEl.clientWidth + 1) && size > minSize) {
+          size = Math.max(minSize, size - 0.5);
+          valEl.style.fontSize = size + 'px';
+          if (iconEl && size < 14) {
+            iconEl.style.fontSize = Math.max(9.5, size) + 'px';
+          }
+        }
+      });
     }
 
     function hapticFeedback() {
@@ -1759,68 +2333,200 @@
         .replace(/'/g, '&#39;');
     }
 
+    function pad2(n) {
+      return (n < 10 ? '0' : '') + n;
+    }
+
     function formatDateTime(ts) {
-      const d = new Date(ts);
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
     }
 
     function formatTimeShort(ts) {
-      const d = new Date(ts);
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      var d = new Date(ts);
+      return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
     }
 
     function formatDateKey(ts) {
-      const d = new Date(ts);
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
     }
 
-    function toDateTimeLocalValue(ts) {
-      const d = new Date(ts);
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    function sanitizeNumericInput(val) {
+      var s = String(val || '').replace(/[^\d.\-]/g, '');
+      var neg = s.charAt(0) === '-' ? '-' : '';
+      s = s.replace(/-/g, '');
+      var parts = s.split('.');
+      if (parts.length > 2) {
+        s = parts[0] + '.' + parts.slice(1).join('');
+      }
+      return neg + s;
     }
 
-    function parseDateTimeLocalValue(val) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(val);
-      if (!m) return NaN;
-      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6] || 0), 0).getTime();
+    function hasValidAmount(val) {
+      return val !== null && val !== undefined && val !== '' && Number.isFinite(Number(val));
+    }
+
+    function formatAmountNumber(val) {
+      if (!hasValidAmount(val)) return '';
+      return Number(val).toLocaleString('en-US', { maximumFractionDigits: 6 });
+    }
+
+    function getCounterTotalAmount(c) {
+      if (!c || !Array.isArray(c.logs)) return 0;
+      var sum = 0;
+      c.logs.forEach(function(l) {
+        if (hasValidAmount(l.amount)) {
+          sum += Number(l.amount);
+        }
+      });
+      return Math.round(sum * 1e6) / 1e6;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {
+          legacyCopyText(text);
+        });
+      } else {
+        legacyCopyText(text);
+      }
+    }
+
+    function legacyCopyText(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
+      var el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2500);
+      el._timer = setTimeout(function() { el.classList.remove('show'); }, 2500);
     }
 
-    function speakText(text) {
-      if (!state.ttsEnabled || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(String(text));
-      utter.lang = 'zh-TW';
-      utter.rate = 1.1;
-      window.speechSynthesis.speak(utter);
+    /* ==================== PIN 驗證 ==================== */
+    function openPinModal(reasonMsg, callbackFn) {
+      pendingAuthCallback = callbackFn || null;
+      document.getElementById('pinErrorMsg').textContent = reasonMsg || '';
+      document.getElementById('pinInput').value = '';
+      var submitBtn = document.getElementById('pinSubmitBtn');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '驗證並執行';
+      openModal('pinModal');
+      setTimeout(function() { document.getElementById('pinInput').focus(); }, 60);
     }
 
-    /* ==================== GAS Web App Cloud Sync ==================== */
-    function isGasConfigured() {
-      return Boolean(gasCfg.url && gasCfg.url.startsWith('https://'));
+    function closePinModal() {
+      pendingAuthCallback = null;
+      closeModal('pinModal');
     }
 
-    function hasAdminKey() {
-      return Boolean(gasCfg.secret && gasCfg.secret.trim().length > 0);
+    function withAdminAuth(actionFn) {
+      if (!getGasApiUrl()) {
+        actionFn();
+        return;
+      }
+      var savedPin = getSavedPin();
+      if (cloudRuntime.requirePin && !savedPin) {
+        openPinModal('', actionFn);
+        return;
+      }
+      actionFn();
     }
 
+    function promptManualPinVerify() {
+      if (!getGasApiUrl()) {
+        return showToast('請先設定並儲存 GAS API 網址');
+      }
+      openPinModal('', function() {
+        updateCloudStatusUI();
+        showToast('✅ 管理密碼已驗證並記住於此裝置');
+      });
+    }
+
+    function clearDevicePin() {
+      savePinToDevice('');
+      updateCloudStatusUI();
+      showToast('已清除本機記憶的管理密碼，恢復為唯讀瀏覽');
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var inputPin = (document.getElementById('pinInput').value || '').trim();
+      var errEl = document.getElementById('pinErrorMsg');
+      var submitBtn = document.getElementById('pinSubmitBtn');
+
+      if (!inputPin) {
+        errEl.textContent = '請輸入管理密碼';
+        return;
+      }
+
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '驗證中...';
+
+      callGas('verifyAdminPin', [inputPin])
+        .then(function(res) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並執行';
+          if (!res || !res.ok) {
+            errEl.textContent = (res && res.errorMessage) || '管理密碼錯誤，請再試一次。';
+            return;
+          }
+          savePinToDevice(inputPin);
+          var cb = pendingAuthCallback;
+          closePinModal();
+          updateCloudStatusUI();
+          if (typeof cb === 'function') cb();
+        })
+        .catch(function(err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並執行';
+          errEl.textContent = '驗證失敗：' + (err && err.message ? err.message : String(err));
+        });
+    });
+
+    /* ==================== Cloud Sync ==================== */
     function openGasModal() {
-      document.getElementById('gasUrlInput').value = gasCfg.url || '';
-      document.getElementById('gasSecretInput').value = gasCfg.secret || '';
-      document.getElementById('gasAutoSyncToggle').checked = Boolean(gasCfg.autoSync);
+      var inputEl = document.getElementById('gasApiUrlInput');
+      if (inputEl) inputEl.value = getGasApiUrl();
       updateCloudStatusUI();
       openModal('gasModal');
+    }
+
+    function saveGasApiUrlFromModal() {
+      var inputEl = document.getElementById('gasApiUrlInput');
+      var url = (inputEl ? inputEl.value : '').trim();
+      if (!url) {
+        saveGasApiUrl('');
+        cloudRuntime.connected = false;
+        cloudRuntime.syncState = 'idle';
+        cloudRuntime.fileName = '';
+        cloudRuntime.sheetUrl = '';
+        cloudRuntime.cloudModifiedTime = null;
+        updateCloudStatusUI();
+        showToast('已清除 API 網址，目前僅使用本機儲存');
+        return;
+      }
+      if (url.indexOf('https://') !== 0) {
+        showToast('請輸入有效的 https:// 網址');
+        return;
+      }
+      saveGasApiUrl(url);
+      cloudRuntime.connected = false;
+      loadFromCloud(false);
     }
 
     function openCloudFromMenu() {
@@ -1828,100 +2534,19 @@
       openGasModal();
     }
 
-    function readInputsIntoGasCfg() {
-      const urlEl = document.getElementById('gasUrlInput');
-      const secretEl = document.getElementById('gasSecretInput');
-      const nextUrl = urlEl ? (urlEl.value.trim() || DEFAULT_GAS_URL) : gasCfg.url;
-      const nextSecret = secretEl ? secretEl.value.trim() : gasCfg.secret;
-
-      if (nextUrl !== gasCfg.url) {
-        gasRuntime.connected = false;
-        gasRuntime.adminVerified = false;
-        gasRuntime.authError = false;
-        gasRuntime.syncState = 'idle';
-      } else if (nextSecret !== gasCfg.secret) {
-        gasRuntime.adminVerified = false;
-        gasRuntime.authError = false;
-      }
-
-      gasCfg.url = nextUrl;
-      gasCfg.secret = nextSecret;
-      saveGasCfg();
-    }
-
-    async function saveGasSettings() {
-      readInputsIntoGasCfg();
-      if (!gasCfg.url) return showToast('請輸入 GAS 網頁應用程式網址');
-      if (!gasCfg.url.startsWith('https://script.google.com/')) {
-        showToast('網址建議為 https://script.google.com/macros/s/.../exec');
-      }
-
-      if (hasAdminKey()) {
-        await verifyGasAdminKey();
-      } else {
-        gasRuntime.adminVerified = false;
-        gasRuntime.authError = false;
-        updateCloudStatusUI();
-        showToast('已儲存設定（未填管理密碼，目前為唯讀模式）');
-      }
-    }
-
-    async function verifyGasAdminKey() {
-      readInputsIntoGasCfg();
-      if (!isGasConfigured()) return showToast('請先輸入 GAS 網址');
-      if (!hasAdminKey()) {
-        gasRuntime.adminVerified = false;
-        gasRuntime.authError = false;
-        updateCloudStatusUI();
-        return showToast('未填寫管理密碼，目前為唯讀模式');
-      }
-
-      gasRuntime.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        await gasPostAction('verifyKey', null);
-        gasRuntime.connected = true;
-        gasRuntime.adminVerified = true;
-        gasRuntime.authError = false;
-        gasRuntime.syncState = 'synced';
-        updateCloudStatusUI();
-        showToast('✅ 管理密碼驗證成功，已取得寫入權限！');
-      } catch (err) {
-        const msg = err.message || '管理密碼驗證失敗';
-        gasRuntime.adminVerified = false;
-        if (msg.includes('密碼')) {
-          gasRuntime.authError = true;
-          gasRuntime.syncState = gasRuntime.connected ? 'synced' : 'idle';
-        } else {
-          gasRuntime.syncState = 'error';
-        }
-        updateCloudStatusUI();
-        showToast('❌ ' + msg);
-      }
-    }
-
-    function toggleGasAutoSync(checked) {
-      gasCfg.autoSync = Boolean(checked);
-      saveGasCfg();
-      showToast(gasCfg.autoSync ? '已開啟自動雲端同步' : '已關閉自動雲端同步');
-      if (gasCfg.autoSync && gasRuntime.connected && gasRuntime.adminVerified) {
-        scheduleAutoGasSync(500);
-      }
-    }
-
     function updateCloudStatusUI() {
-      const configured = isGasConfigured();
-      const connected = gasRuntime.connected;
-      const verified = gasRuntime.adminVerified;
-      const btnDesktop = document.getElementById('btnCloudSync');
-      const mobileBadge = document.getElementById('mobileCloudBadge');
-      const titleEl = document.getElementById('gasBackendTitle');
-      const descEl = document.getElementById('gasBackendDesc');
-      const pillEl = document.getElementById('gasStatusPill');
-      const disconnectBtn = document.getElementById('btnGasDisconnect');
-      const sheetLink = document.getElementById('gasOpenSheetLink');
-      const localLabel = document.getElementById('localUpdatedLabel');
-      const cloudLabel = document.getElementById('cloudMetaLabel');
+      var hasApi = Boolean(getGasApiUrl());
+      var connected = cloudRuntime.connected;
+      var hasPin = !cloudRuntime.requirePin || Boolean(getSavedPin());
+      var btnDesktop = document.getElementById('btnCloudSync');
+      var mobileBadge = document.getElementById('mobileCloudBadge');
+      var titleEl = document.getElementById('gasBackendTitle');
+      var pillEl = document.getElementById('gasStatusPill');
+      var sheetLink = document.getElementById('gasOpenSheetLink');
+      var localLabel = document.getElementById('localUpdatedLabel');
+      var cloudLabel = document.getElementById('cloudMetaLabel');
+      var verifyBtn = document.getElementById('btnVerifyPinInModal');
+      var clearBtn = document.getElementById('btnClearDevicePin');
 
       if (localLabel) {
         localLabel.textContent = state.updatedAt ? formatDateTime(state.updatedAt) : '尚未本機修改';
@@ -1929,70 +2554,66 @@
 
       if (btnDesktop) {
         btnDesktop.classList.remove('btn-cloud-ok', 'btn-cloud-warn');
-        if (!configured) {
-          btnDesktop.textContent = '☁️ 雲端';
-        } else if (gasRuntime.syncState === 'syncing') {
+        if (!hasApi) {
+          btnDesktop.textContent = '☁️ 未設定 API';
+          btnDesktop.classList.add('btn-cloud-warn');
+        } else if (cloudRuntime.syncState === 'syncing') {
           btnDesktop.textContent = '☁️ 同步中...';
-        } else if (gasRuntime.syncState === 'error') {
+        } else if (cloudRuntime.syncState === 'error') {
           btnDesktop.textContent = '☁️ 同步失敗';
           btnDesktop.classList.add('btn-cloud-warn');
-        } else if (gasRuntime.authError) {
-          btnDesktop.textContent = '☁️ 密碼錯誤';
-          btnDesktop.classList.add('btn-cloud-warn');
         } else if (connected) {
-          btnDesktop.textContent = verified ? '☁️ 已同步' : '☁️ 唯讀瀏覽';
+          btnDesktop.textContent = hasPin ? '☁️ 已同步' : '☁️ 唯讀瀏覽';
           btnDesktop.classList.add('btn-cloud-ok');
         } else {
-          btnDesktop.textContent = '☁️ 未連線';
+          btnDesktop.textContent = '☁️ 連線中';
         }
       }
 
       if (mobileBadge) {
-        if (!configured) mobileBadge.textContent = '未設定';
-        else if (gasRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
-        else if (gasRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
-        else if (gasRuntime.authError) mobileBadge.textContent = '密碼錯';
-        else if (connected) mobileBadge.textContent = verified ? '管理員' : '唯讀';
-        else mobileBadge.textContent = '未連線';
+        if (!hasApi) mobileBadge.textContent = '未設定';
+        else if (cloudRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
+        else if (cloudRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
+        else if (connected) mobileBadge.textContent = hasPin ? '已驗證' : '唯讀';
+        else mobileBadge.textContent = '連線中';
       }
 
-      if (titleEl && descEl && pillEl && disconnectBtn) {
-        const typeLabel = gasRuntime.backend === 'google_sheets'
-          ? '📊 Google 試算表資料庫'
-          : '📁 Google Drive JSON 資料庫';
-
-        if (gasRuntime.syncState === 'error') {
+      if (titleEl && pillEl) {
+        titleEl.textContent = '📊 Google 試算表資料庫' + (cloudRuntime.fileName ? ' (' + cloudRuntime.fileName + ')' : '');
+        if (!hasApi) {
+          pillEl.className = 'cloud-status-pill disconnected';
+          pillEl.textContent = '尚未設定 API';
+        } else if (cloudRuntime.syncState === 'error') {
           pillEl.className = 'cloud-status-pill warning';
-          pillEl.textContent = '連線異常';
-          titleEl.textContent = '雲端連線發生錯誤';
-          descEl.textContent = '請檢查 GAS 網址、管理密碼或網路狀態';
-          disconnectBtn.style.display = configured ? 'inline-flex' : 'none';
-        } else if (gasRuntime.authError) {
-          pillEl.className = 'cloud-status-pill warning';
-          pillEl.textContent = '密碼錯誤（僅唯讀）';
-          titleEl.textContent = connected ? typeLabel : '管理密碼驗證失敗';
-          descEl.textContent = '管理密碼與後端 SECRET_KEY 不符，目前僅供唯讀瀏覽，無法寫入雲端';
-          disconnectBtn.style.display = connected ? 'inline-flex' : 'none';
+          pillEl.textContent = '同步失敗';
+        } else if (cloudRuntime.syncState === 'syncing') {
+          pillEl.className = 'cloud-status-pill connected';
+          pillEl.textContent = '同步中...';
         } else if (connected) {
           pillEl.className = 'cloud-status-pill connected';
-          pillEl.textContent = gasRuntime.syncState === 'syncing'
-            ? '同步中...'
-            : (verified ? '管理員已連線' : '公開瀏覽（唯讀）');
-          titleEl.textContent = typeLabel;
-          descEl.textContent = `雲端檔案：${gasRuntime.fileName || '已就緒'}${verified ? '' : '（未驗證管理密碼，僅供瀏覽與下載）'}`;
-          disconnectBtn.style.display = 'inline-flex';
+          pillEl.textContent = hasPin ? '管理員已驗證' : '無密碼唯讀瀏覽';
         } else {
           pillEl.className = 'cloud-status-pill disconnected';
-          pillEl.textContent = configured ? '待連線' : '未設定';
-          titleEl.textContent = configured ? '已設定 GAS 網址（尚未連線）' : '尚未設定雲端連線';
-          descEl.textContent = '公開瀏覽免密碼；上傳修改需驗證管理員密碼';
-          disconnectBtn.style.display = 'none';
+          pillEl.textContent = '尚未載入';
+        }
+      }
+
+      if (verifyBtn && clearBtn) {
+        if (!hasApi || !cloudRuntime.requirePin) {
+          verifyBtn.style.display = 'none';
+          clearBtn.style.display = 'none';
+        } else if (hasPin) {
+          verifyBtn.style.display = 'none';
+          clearBtn.style.display = 'inline-flex';
+        } else {
+          verifyBtn.style.display = 'inline-flex';
+          clearBtn.style.display = 'none';
         }
       }
 
       if (sheetLink) {
-        if (connected && gasRuntime.sheetUrl && gasRuntime.sheetUrl.startsWith('https://')) {
-          sheetLink.href = gasRuntime.sheetUrl;
+        if (connected && cloudRuntime.sheetUrl && cloudRuntime.sheetUrl.indexOf('https://') === 0) {
+          sheetLink.href = cloudRuntime.sheetUrl;
           sheetLink.style.display = 'inline-flex';
         } else {
           sheetLink.style.display = 'none';
@@ -2000,396 +2621,310 @@
       }
 
       if (cloudLabel) {
-        if (gasRuntime.cloudModifiedTime) {
-          cloudLabel.textContent = `${formatDateTime(gasRuntime.cloudModifiedTime)}`;
-        } else if (gasCfg.lastSyncAt) {
-          cloudLabel.textContent = `上次同步：${formatDateTime(gasCfg.lastSyncAt)}`;
-        } else {
-          cloudLabel.textContent = '尚未同步';
-        }
+        cloudLabel.textContent = cloudRuntime.cloudModifiedTime ? formatDateTime(cloudRuntime.cloudModifiedTime) : '尚未同步';
       }
 
-      ['btnGasUpload', 'btnGasDownload', 'btnGasMerge'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.disabled = !configured || gasRuntime.syncState === 'syncing';
+      ['btnGasUpload', 'btnGasDownload', 'btnGasMerge'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.disabled = !hasApi || cloudRuntime.syncState === 'syncing';
       });
-    }
-
-    async function gasGetState() {
-      const sep = gasCfg.url.includes('?') ? '&' : '?';
-      const url = `${gasCfg.url}${sep}_t=${Date.now()}`;
-      const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || '讀取雲端失敗');
-      gasRuntime.backend = json.backend || '';
-      gasRuntime.fileName = json.fileName || '';
-      gasRuntime.sheetUrl = json.sheetUrl || '';
-      gasRuntime.cloudModifiedTime = json.modifiedTime || null;
-      return json;
-    }
-
-    async function gasPostAction(action, payloadData) {
-      if (!hasAdminKey()) {
-        throw new Error('未輸入管理員密碼，無法修改雲端資料');
-      }
-      const res = await fetch(gasCfg.url, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          key: gasCfg.secret,
-          action: action,
-          data: payloadData
-        })
-      });
-      const json = await res.json();
-      if (!json.ok) {
-        const errMsg = json.error || '寫入雲端失敗';
-        if (errMsg.includes('密碼')) {
-          gasRuntime.adminVerified = false;
-          gasRuntime.authError = true;
-        }
-        throw new Error(errMsg);
-      }
-      gasRuntime.adminVerified = true;
-      gasRuntime.authError = false;
-      gasRuntime.backend = json.backend || gasRuntime.backend;
-      gasRuntime.fileName = json.fileName || gasRuntime.fileName;
-      gasRuntime.sheetUrl = json.sheetUrl || gasRuntime.sheetUrl;
-      gasRuntime.cloudModifiedTime = json.modifiedTime || Date.now();
-      gasCfg.lastSyncAt = Date.now();
-      saveGasCfg();
-      return json;
     }
 
     function applyCloudState(cloudData) {
+      if (!cloudData || !Array.isArray(cloudData.counters)) return;
       if (typeof cloudData.darkMode !== 'boolean') cloudData.darkMode = state.darkMode;
+      if (!cloudData.viewMode) cloudData.viewMode = 'small';
       if (!cloudData.updatedAt) cloudData.updatedAt = Date.now();
       state = cloudData;
       saveState({ preserveUpdatedAt: true, skipCloudSync: true });
-      gasCfg.lastSyncAt = Date.now();
-      saveGasCfg();
       render();
       if (singleCounterId) renderSingleMode();
     }
 
-    async function connectGasCloud(silent = false) {
-      if (!silent) readInputsIntoGasCfg();
-      if (!isGasConfigured()) {
-        if (!silent) showToast('請先填入有效的 GAS 網頁應用程式網址');
-        return;
+    function loadFromCloud(silent) {
+      if (!getGasApiUrl()) {
+        updateCloudStatusUI();
+        return Promise.resolve();
       }
-
-      gasRuntime.syncState = 'syncing';
+      cloudRuntime.syncState = 'syncing';
       updateCloudStatusUI();
-
-      try {
-        const res = await gasGetState();
-        gasRuntime.connected = true;
-
-        if (hasAdminKey()) {
-          try {
-            await gasPostAction('verifyKey', null);
-          } catch (authErr) {
-            gasRuntime.adminVerified = false;
-            gasRuntime.authError = true;
-            if (!silent) showToast('❌ ' + (authErr.message || '管理密碼錯誤，目前僅為唯讀瀏覽'));
+      return callGas('getCloudState', [])
+        .then(function(res) {
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || '讀取雲端失敗');
           }
-        } else {
-          gasRuntime.adminVerified = false;
-          gasRuntime.authError = false;
-        }
+          cloudRuntime.connected = true;
+          cloudRuntime.requirePin = typeof res.requirePin === 'boolean' ? res.requirePin : cloudRuntime.requirePin;
+          cloudRuntime.fileName = res.fileName || '';
+          cloudRuntime.sheetUrl = res.sheetUrl || '';
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || null;
+          cloudRuntime.syncState = 'synced';
+          applyCloudState(res.data);
+          updateCloudStatusUI();
+          if (!silent) showToast('☁️ 已從雲端試算表同步最新資料');
+          return res;
+        })
+        .catch(function(err) {
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          if (!silent) showToast('讀取失敗：' + (err && err.message ? err.message : String(err)));
+        });
+    }
 
-        gasRuntime.syncState = 'synced';
-
-        const cloudData = res.data;
-        const cloudUpdatedAt = cloudData?.updatedAt || res.modifiedTime || 0;
-        const localUpdatedAt = state.updatedAt || 0;
-
-        if (cloudData && Array.isArray(cloudData.counters)) {
-          if (silent) {
-            if (cloudData.counters.length > 0 && (!gasRuntime.adminVerified || cloudUpdatedAt > localUpdatedAt)) {
-              applyCloudState(cloudData);
-            }
-          } else {
-            if (cloudData.counters.length === 0 && state.counters.length > 0 && gasRuntime.adminVerified) {
+    function pushStateToCloud(showSuccessToast) {
+      if (!getGasApiUrl()) {
+        if (showSuccessToast) showToast('請先設定 GAS API 網址');
+        return Promise.resolve();
+      }
+      var pin = getSavedPin();
+      if (cloudRuntime.requirePin && !pin) {
+        openPinModal('', function() { pushStateToCloud(showSuccessToast); });
+        return Promise.resolve();
+      }
+      cloudRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+      return callGas('saveCloudState', [{ pin: pin, data: state }])
+        .then(function(res) {
+          if (!res || !res.ok) {
+            if (res && res.needPin) {
+              savePinToDevice('');
+              cloudRuntime.syncState = 'idle';
               updateCloudStatusUI();
-              if (confirm('雲端目前沒有資料，是否立即將本機計數器上傳建立雲端資料？')) {
-                await manualGasUpload();
-              }
+              loadFromCloud(true);
+              openPinModal(res.error || '管理密碼錯誤，請重新輸入。', function() {
+                pushStateToCloud(showSuccessToast);
+              });
               return;
             }
-            if (cloudUpdatedAt > localUpdatedAt + 2000) {
-              const useCloud = confirm(
-                `雲端連線成功（${gasRuntime.backend === 'google_sheets' ? 'Google 試算表' : 'Drive JSON'}）！\n\n` +
-                `偵測到雲端資料較新：\n` +
-                `☁️ 雲端更新：${formatDateTime(cloudUpdatedAt)}（${cloudData.counters.length} 個計數器）\n` +
-                `📱 本機更新：${localUpdatedAt ? formatDateTime(localUpdatedAt) : '尚未儲存'}（${state.counters.length} 個計數器）\n\n` +
-                `按「確定」下載雲端資料覆蓋本機；按「取消」保留本機資料。`
-              );
-              if (useCloud) {
-                applyCloudState(cloudData);
-                updateCloudStatusUI();
-                showToast('已同步最新雲端資料');
+            throw new Error((res && res.error) || '寫入雲端失敗');
+          }
+          cloudRuntime.connected = true;
+          cloudRuntime.fileName = res.fileName || cloudRuntime.fileName;
+          cloudRuntime.sheetUrl = res.sheetUrl || cloudRuntime.sheetUrl;
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || Date.now();
+          cloudRuntime.syncState = 'synced';
+          updateCloudStatusUI();
+          if (showSuccessToast) showToast('☁️ 已同步至 Google 試算表');
+        })
+        .catch(function(err) {
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          showToast('同步失敗：' + (err && err.message ? err.message : String(err)));
+        });
+    }
+
+    function scheduleAutoCloudSync(delayMs) {
+      if (!getGasApiUrl()) return;
+      if (cloudRuntime.requirePin && !getSavedPin()) return;
+      clearTimeout(cloudRuntime.autoSyncTimer);
+      cloudRuntime.autoSyncTimer = setTimeout(function() {
+        pushStateToCloud(false);
+      }, typeof delayMs === 'number' ? delayMs : 800);
+    }
+
+    function manualGasUpload() {
+      if (!getGasApiUrl()) return showToast('請先設定 GAS API 網址');
+      withAdminAuth(function() {
+        clearTimeout(cloudRuntime.autoSyncTimer);
+        pushStateToCloud(true);
+      });
+    }
+
+    function manualGasDownload() {
+      if (!getGasApiUrl()) return showToast('請先設定 GAS API 網址');
+      loadFromCloud(false);
+    }
+
+    function manualGasMerge() {
+      if (!getGasApiUrl()) return showToast('請先設定 GAS API 網址');
+      withAdminAuth(function() {
+        cloudRuntime.syncState = 'syncing';
+        updateCloudStatusUI();
+        callGas('getCloudState', [])
+          .then(function(res) {
+            if (!res || !res.ok) throw new Error((res && res.error) || '讀取雲端失敗');
+            var cloudData = res.data || { counters: [] };
+            var cloudNewer = (cloudData.updatedAt || 0) > (state.updatedAt || 0);
+            var mergedMap = new Map();
+
+            function addCounter(c, isCloud) {
+              var existing = mergedMap.get(c.id);
+              if (!existing) {
+                mergedMap.set(c.id, {
+                  id: c.id,
+                  name: c.name,
+                  note: c.note || '',
+                  color: c.color || '#3b82f6',
+                  count: Number(c.count) || 0,
+                  pinnedAt: Number(c.pinnedAt) || 0,
+                  logs: Array.isArray(c.logs) ? c.logs.map(function(l) { return Object.assign({}, l); }) : []
+                });
                 return;
               }
+              var logMap = new Map();
+              existing.logs.forEach(function(l) { logMap.set(l.id, l); });
+              (c.logs || []).forEach(function(l) {
+                var prevLog = logMap.get(l.id);
+                if (!prevLog || (isCloud && cloudNewer)) {
+                  logMap.set(l.id, Object.assign({}, l));
+                }
+              });
+              var mergedLogs = Array.from(logMap.values()).sort(function(a, b) { return b.timestamp - a.timestamp; });
+              var preferIncoming = isCloud && cloudNewer;
+              mergedMap.set(c.id, {
+                id: c.id,
+                name: preferIncoming ? c.name : existing.name,
+                note: preferIncoming ? c.note : existing.note,
+                color: preferIncoming ? c.color : existing.color,
+                count: preferIncoming ? c.count : existing.count,
+                pinnedAt: preferIncoming ? (Number(c.pinnedAt) || 0) : (Number(existing.pinnedAt) || 0),
+                logs: mergedLogs
+              });
             }
-            if (!gasRuntime.authError) {
-              showToast(gasRuntime.adminVerified ? '☁️ 管理員連線成功！' : '☁️ 已連線（公開瀏覽唯讀模式）');
-            }
-          }
-        }
-        updateCloudStatusUI();
-      } catch (err) {
-        gasRuntime.connected = false;
-        gasRuntime.adminVerified = false;
-        gasRuntime.syncState = 'error';
-        updateCloudStatusUI();
-        if (!silent) showToast('連線失敗：' + (err.message || '請確認網址是否正確'));
-      }
-    }
 
-    function disconnectGasCloud() {
-      clearTimeout(gasRuntime.autoSyncTimer);
-      gasRuntime.connected = false;
-      gasRuntime.adminVerified = false;
-      gasRuntime.authError = false;
-      gasRuntime.syncState = 'idle';
-      updateCloudStatusUI();
-      showToast('已中斷雲端連線');
-    }
+            state.counters.forEach(function(c) { addCounter(c, false); });
+            (cloudData.counters || []).forEach(function(c) { addCounter(c, true); });
 
-    async function manualGasUpload() {
-      readInputsIntoGasCfg();
-      if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
-      if (!hasAdminKey()) return showToast('請先輸入管理員密碼才能上傳覆蓋雲端');
-      clearTimeout(gasRuntime.autoSyncTimer);
-      gasRuntime.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        await gasPostAction('save', state);
-        gasRuntime.connected = true;
-        gasRuntime.syncState = 'synced';
-        updateCloudStatusUI();
-        showToast('☁️ 已上傳覆蓋雲端資料庫');
-      } catch (err) {
-        const msg = err.message || '上傳失敗';
-        gasRuntime.syncState = (gasRuntime.authError && gasRuntime.connected) ? 'synced' : 'error';
-        updateCloudStatusUI();
-        showToast('❌ ' + msg);
-      }
-    }
-
-    async function manualGasDownload() {
-      readInputsIntoGasCfg();
-      if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
-      gasRuntime.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        const res = await gasGetState();
-        gasRuntime.connected = true;
-        const cloudData = res.data;
-        if (!cloudData || !Array.isArray(cloudData.counters)) {
-          throw new Error('雲端資料格式不正確');
-        }
-        const timeStr = cloudData.updatedAt ? formatDateTime(cloudData.updatedAt) : '未知';
-        if (!confirm(`確定要從雲端下載並覆蓋目前本機資料嗎？\n\n雲端包含 ${cloudData.counters.length} 個計數器\n更新時間：${timeStr}`)) {
-          gasRuntime.syncState = 'synced';
-          updateCloudStatusUI();
-          return;
-        }
-        applyCloudState(cloudData);
-        gasRuntime.syncState = 'synced';
-        updateCloudStatusUI();
-        showToast('☁️ 已從雲端還原資料');
-      } catch (err) {
-        gasRuntime.syncState = 'error';
-        updateCloudStatusUI();
-        showToast(err.message || '下載失敗');
-      }
-    }
-
-    async function manualGasMerge() {
-      readInputsIntoGasCfg();
-      if (!isGasConfigured()) return showToast('請先設定 GAS 網址');
-      if (!hasAdminKey()) return showToast('請先輸入管理員密碼才能執行合併並寫回雲端');
-      gasRuntime.syncState = 'syncing';
-      updateCloudStatusUI();
-      try {
-        await gasPostAction('verifyKey', null);
-
-        const res = await gasGetState();
-        gasRuntime.connected = true;
-        const cloudData = res.data || { counters: [] };
-        const cloudNewer = (cloudData.updatedAt || 0) > (state.updatedAt || 0);
-
-        const mergedMap = new Map();
-        const addCounter = (c, isCloud) => {
-          const existing = mergedMap.get(c.id);
-          if (!existing) {
-            mergedMap.set(c.id, {
-              ...c,
-              logs: Array.isArray(c.logs) ? c.logs.map(l => ({ ...l })) : []
-            });
-            return;
-          }
-          const logMap = new Map();
-          existing.logs.forEach(l => logMap.set(l.id, l));
-          (c.logs || []).forEach(l => {
-            const prevLog = logMap.get(l.id);
-            if (!prevLog || (isCloud && cloudNewer)) {
-              logMap.set(l.id, { ...l });
-            }
+            state.counters = Array.from(mergedMap.values());
+            saveState({ skipCloudSync: true });
+            render();
+            if (singleCounterId) renderSingleMode();
+            return pushStateToCloud(true);
+          })
+          .catch(function(err) {
+            cloudRuntime.syncState = 'error';
+            updateCloudStatusUI();
+            showToast('合併失敗：' + (err && err.message ? err.message : String(err)));
           });
-          const mergedLogs = Array.from(logMap.values()).sort((a, b) => b.timestamp - a.timestamp);
-          const preferIncoming = isCloud && cloudNewer;
-          mergedMap.set(c.id, {
-            id: c.id,
-            name: preferIncoming ? c.name : existing.name,
-            note: preferIncoming ? c.note : existing.note,
-            color: preferIncoming ? c.color : existing.color,
-            count: preferIncoming ? c.count : existing.count,
-            logs: mergedLogs
-          });
-        };
-
-        state.counters.forEach(c => addCounter(c, false));
-        (cloudData.counters || []).forEach(c => addCounter(c, true));
-
-        state.counters = Array.from(mergedMap.values());
-        saveState({ skipCloudSync: true });
-        await gasPostAction('save', state);
-
-        gasRuntime.syncState = 'synced';
-        render();
-        if (singleCounterId) renderSingleMode();
-        updateCloudStatusUI();
-        showToast('🔀 已智慧合併並同步至雲端');
-      } catch (err) {
-        const msg = err.message || '合併失敗';
-        gasRuntime.syncState = (gasRuntime.authError && gasRuntime.connected) ? 'synced' : 'error';
-        updateCloudStatusUI();
-        showToast('❌ ' + msg);
-      }
-    }
-
-    function scheduleAutoGasSync(delayMs = 1500) {
-      if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured() || !gasRuntime.adminVerified) return;
-      clearTimeout(gasRuntime.autoSyncTimer);
-      gasRuntime.autoSyncTimer = setTimeout(async () => {
-        if (!gasCfg.autoSync || !gasRuntime.connected || !isGasConfigured() || !gasRuntime.adminVerified) return;
-        gasRuntime.syncState = 'syncing';
-        updateCloudStatusUI();
-        try {
-          await gasPostAction('save', state);
-          gasRuntime.syncState = 'synced';
-        } catch (err) {
-          console.warn('自動同步失敗:', err);
-          gasRuntime.syncState = (gasRuntime.authError && gasRuntime.connected) ? 'synced' : 'error';
-        }
-        updateCloudStatusUI();
-      }, delayMs);
+      });
     }
 
     /* ==================== Render & App Logic ==================== */
     function render() {
       applyTheme();
       updateCloudStatusUI();
-      const grid = document.getElementById('counterGrid');
-      grid.className = `counter-grid ${state.viewMode} ${isReorderMode ? 'reorder-active' : ''}`;
+      sortCountersByPin();
+
+      var grid = document.getElementById('counterGrid');
+      grid.className = 'counter-grid ' + state.viewMode + (isReorderMode ? ' reorder-active' : '');
 
       document.getElementById('btnToggleView').textContent = state.viewMode === 'large' ? '🖼 大圖模式' : '📋 小圖模式';
       document.getElementById('btnToggleReorder').classList.toggle('active', isReorderMode);
-      document.getElementById('btnToggleTTS').textContent = state.ttsEnabled ? '🔊 語音：開' : '🔇 語音：關';
-      document.getElementById('btnToggleTTS').classList.toggle('active', state.ttsEnabled);
-
       document.getElementById('navViewLabel').textContent = state.viewMode === 'large' ? '大圖' : '小圖';
       document.getElementById('navReorderBtn').classList.toggle('active', isReorderMode);
       document.getElementById('mobileViewBadge').textContent = state.viewMode === 'large' ? '大圖模式' : '小圖模式';
-      document.getElementById('mobileTTSBadge').textContent = state.ttsEnabled ? '開啟' : '關閉';
 
       if (state.counters.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <p style="font-size:1.15rem; margin-bottom:14px;">目前沒有任何計數器</p>
-            <button class="btn btn-primary" style="min-height:46px; font-size:1rem;" onclick="openAddCounterModal()">＋ 建立第一個計數器</button>
-          </div>`;
+        grid.innerHTML =
+          '<div class="empty-state" style="grid-column: 1 / -1;">' +
+            '<p style="font-size:1.15rem; margin-bottom:14px;">目前沒有任何計數器</p>' +
+            '<button class="btn btn-primary" style="min-height:46px; font-size:1rem;" onclick="openAddCounterModal()">＋ 建立第一個計數器</button>' +
+          '</div>';
         return;
       }
 
-      grid.innerHTML = state.counters.map((c, idx) => {
-        const lastLog = c.logs.length > 0 ? formatTimeShort(c.logs[0].timestamp) : 'none';
+      grid.innerHTML = state.counters.map(function(c, idx) {
+        var lastLog = c.logs.length > 0 ? formatTimeShort(c.logs[0].timestamp) : 'none';
+        var isPinned = (Number(c.pinnedAt) || 0) > 0;
+        var pinTitle = isPinned ? '取消置頂' : '置頂計數器';
+        var noteHtml = c.note ? ('<div class="card-note">' + escapeHtml(c.note) + '</div>') : '';
+        var totalAmt = getCounterTotalAmount(c);
+        var totalAmtText = formatAmountNumber(totalAmt);
 
-        return `
-          <div class="card" style="--accent:${c.color}" draggable="${isReorderMode}" data-index="${idx}">
-            <div class="card-body">
-              <div class="card-top">
-                <div class="card-title-wrap">
-                  <h3 class="card-title">${escapeHtml(c.name)}</h3>
-                  ${c.note ? `<div class="card-note">${escapeHtml(c.note)}</div>` : ''}
-                </div>
-                <div class="card-actions-mini">
-                  <span class="reorder-controls">
-                    <button class="icon-btn" onclick="moveCounter(${idx}, -1)" title="上移" ${idx === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
-                    <button class="icon-btn" onclick="moveCounter(${idx}, 1)" title="下移" ${idx === state.counters.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
-                  </span>
-                  <button class="icon-btn" onclick="openHistoryModal('${c.id}')" title="紀錄 / 月曆">📅</button>
-                  <button class="icon-btn" onclick="enterSingleMode('${c.id}')" title="單一全螢幕模式">⛶</button>
-                  <button class="icon-btn" onclick="openEditCounterModal('${c.id}')" title="編輯與刪除">✎</button>
-                </div>
-              </div>
-
-              <div class="count-display-box">
-                <button class="tap-btn minus" onclick="tapCounter('${c.id}', -1)" title="-1">－</button>
-                <div class="count-number">${c.count}</div>
-                <button class="tap-btn plus" onclick="tapCounter('${c.id}', 1)" title="+1">＋</button>
-              </div>
-
-              <div class="card-meta-row">
-                <span class="stat-pill">${c.logs.length} records</span>
-                <span class="card-updated-text">last updated ${lastLog}</span>
-              </div>
-            </div>
-          </div>
-        `;
+        return (
+          '<div class="card' + (isPinned ? ' is-pinned' : '') + '" style="--accent:' + escapeHtml(c.color || '#3b82f6') + '" draggable="' + isReorderMode + '" data-index="' + idx + '">' +
+            '<div class="card-body">' +
+              '<div class="card-top">' +
+                '<div class="card-title-group">' +
+                  '<div class="card-title-wrap" role="button" tabindex="0" onclick="openEditCounterModal(\'' + escapeHtml(c.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openEditCounterModal(\'' + escapeHtml(c.id) + '\');}" title="點擊編輯或刪除計數器">' +
+                    '<h3 class="card-title">' + escapeHtml(c.name) + '</h3>' +
+                    noteHtml +
+                  '</div>' +
+                  '<button class="icon-btn pin-btn' + (isPinned ? ' is-pinned' : '') + '" onclick="togglePinCounter(\'' + escapeHtml(c.id) + '\')" title="' + pinTitle + '" aria-label="' + pinTitle + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '">' + PIN_SVG + '</button>' +
+                '</div>' +
+                '<div class="card-actions-mini">' +
+                  '<span class="reorder-controls">' +
+                    '<button class="icon-btn" onclick="moveCounter(' + idx + ', -1)" title="上移"' + (idx === 0 ? ' disabled style="opacity:0.3"' : '') + '>▲</button>' +
+                    '<button class="icon-btn" onclick="moveCounter(' + idx + ', 1)" title="下移"' + (idx === state.counters.length - 1 ? ' disabled style="opacity:0.3"' : '') + '>▼</button>' +
+                  '</span>' +
+                  '<button class="icon-btn" onclick="enterSingleMode(\'' + escapeHtml(c.id) + '\')" title="單一全螢幕模式">⛶</button>' +
+                  '<button class="icon-btn history-btn" onclick="openHistoryModal(\'' + escapeHtml(c.id) + '\')" title="紀錄 / 月曆" aria-label="紀錄 / 月曆">' + PENCIL_SVG + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="count-display-box">' +
+                '<div class="count-controls-group">' +
+                  '<button class="tap-btn minus" onclick="tapCounter(\'' + escapeHtml(c.id) + '\', -1)" title="-1">－</button>' +
+                  '<div class="count-number">' + c.count + '</div>' +
+                  '<button class="tap-btn plus" onclick="tapCounter(\'' + escapeHtml(c.id) + '\', 1)" title="+1">＋</button>' +
+                '</div>' +
+                '<div class="count-total-box" title="總金額加總：' + totalAmtText + '">' +
+                  '<span class="count-total-icon">💰</span>' +
+                  '<span class="count-total-value">' + totalAmtText + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-meta-row">' +
+                '<span class="stat-pill">' + c.logs.length + ' records</span>' +
+                '<span class="card-updated-text">last updated ' + lastLog + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
 
       if (isReorderMode) bindDragEvents();
+      requestAnimationFrame(fitCountTotalValues);
+    }
+
+    function togglePinCounter(id) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        hapticFeedback();
+        var nextPin = (Number(c.pinnedAt) || 0) > 0 ? 0 : Date.now();
+        c.pinnedAt = nextPin;
+        saveState();
+        render();
+        showToast(nextPin > 0 ? '📌 已置頂「' + c.name + '」' : '已取消置頂');
+      });
     }
 
     function tapCounter(id, delta) {
-      const c = state.counters.find(x => x.id === id);
-      if (!c) return;
-      hapticFeedback();
-      c.count += delta;
-      c.logs.unshift({
-        id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        timestamp: Date.now(),
-        delta: delta,
-        note: ''
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        hapticFeedback();
+        c.count += delta;
+        c.logs.unshift({
+          id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: Date.now(),
+          delta: delta,
+          note: '',
+          amount: null
+        });
+        saveState();
+        render();
+        if (singleCounterId === id) renderSingleMode();
       });
-      saveState();
-      render();
-      if (singleCounterId === id) renderSingleMode();
-      speakText(c.count);
     }
 
     function resetCounter(id) {
-      const c = state.counters.find(x => x.id === id);
-      if (!c) return;
-      if (!confirm(`確定要重置「${c.name}」的計數嗎？\n\n按「確定」將計數歸零（歷史點擊時間紀錄仍會保留）。`)) return;
-      c.count = 0;
-      saveState();
-      render();
-      if (singleCounterId === id) renderSingleMode();
-      showToast('計數器已歸零');
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        if (!confirm('確定要重置「' + c.name + '」的計數嗎？\n\n按「確定」將計數歸零（歷史點擊時間紀錄仍會保留）。')) return;
+        c.count = 0;
+        saveState();
+        render();
+        if (singleCounterId === id) renderSingleMode();
+        showToast('計數器已歸零');
+      });
     }
 
     function deleteCounter(id) {
-      const c = state.counters.find(x => x.id === id);
+      var c = state.counters.find(function(x) { return x.id === id; });
       if (!c) return false;
-      if (!confirm(`確定要刪除「${c.name}」及其所有歷史紀錄嗎？此動作無法復原。`)) return false;
-      state.counters = state.counters.filter(x => x.id !== id);
+      if (!confirm('確定要刪除「' + c.name + '」及其所有歷史紀錄嗎？此動作無法復原。')) return false;
+      state.counters = state.counters.filter(function(x) { return x.id !== id; });
       saveState();
       render();
       showToast('已刪除計數器');
@@ -2397,33 +2932,48 @@
     }
 
     function moveCounter(index, dir) {
-      const target = index + dir;
-      if (target < 0 || target >= state.counters.length) return;
-      const temp = state.counters[index];
-      state.counters[index] = state.counters[target];
-      state.counters[target] = temp;
-      saveState();
-      render();
+      withAdminAuth(function() {
+        var target = index + dir;
+        if (target < 0 || target >= state.counters.length) return;
+        var aPinned = (Number(state.counters[index].pinnedAt) || 0) > 0;
+        var bPinned = (Number(state.counters[target].pinnedAt) || 0) > 0;
+        if (aPinned !== bPinned) {
+          showToast('置頂項目會固定排在最上方');
+          return;
+        }
+        var temp = state.counters[index];
+        state.counters[index] = state.counters[target];
+        state.counters[target] = temp;
+        if (aPinned && bPinned) {
+          var tmpPin = state.counters[index].pinnedAt;
+          state.counters[index].pinnedAt = state.counters[target].pinnedAt;
+          state.counters[target].pinnedAt = tmpPin;
+        }
+        saveState();
+        render();
+      });
     }
 
     function bindDragEvents() {
-      const cards = document.querySelectorAll('#counterGrid .card');
-      cards.forEach(card => {
-        card.addEventListener('dragstart', e => {
+      var cards = document.querySelectorAll('#counterGrid .card');
+      cards.forEach(function(card) {
+        card.addEventListener('dragstart', function(e) {
           dragSrcIndex = Number(card.dataset.index);
           card.classList.add('dragging');
           e.dataTransfer.effectAllowed = 'move';
         });
-        card.addEventListener('dragend', () => card.classList.remove('dragging'));
-        card.addEventListener('dragover', e => e.preventDefault());
-        card.addEventListener('drop', e => {
+        card.addEventListener('dragend', function() { card.classList.remove('dragging'); });
+        card.addEventListener('dragover', function(e) { e.preventDefault(); });
+        card.addEventListener('drop', function(e) {
           e.preventDefault();
-          const targetIndex = Number(card.dataset.index);
+          var targetIndex = Number(card.dataset.index);
           if (dragSrcIndex !== null && dragSrcIndex !== targetIndex) {
-            const [moved] = state.counters.splice(dragSrcIndex, 1);
-            state.counters.splice(targetIndex, 0, moved);
-            saveState();
-            render();
+            withAdminAuth(function() {
+              var moved = state.counters.splice(dragSrcIndex, 1)[0];
+              state.counters.splice(targetIndex, 0, moved);
+              saveState();
+              render();
+            });
           }
         });
       });
@@ -2431,7 +2981,7 @@
 
     function toggleViewFromMenu() {
       state.viewMode = state.viewMode === 'large' ? 'small' : 'large';
-      saveState();
+      saveState({ skipCloudSync: true });
       render();
       showToast(state.viewMode === 'large' ? '已切換為大圖模式' : '已切換為小圖模式');
     }
@@ -2443,26 +2993,16 @@
       else showToast('已完成排序');
     }
 
-    function toggleTTSFromMenu() {
-      state.ttsEnabled = !state.ttsEnabled;
-      saveState();
-      render();
-      if (state.ttsEnabled) speakText('語音播報已開啟');
-      showToast(state.ttsEnabled ? '語音播報已開啟' : '語音播報已關閉');
-    }
-
     function openDataFromMenu() {
       closeModal('mobileMenuModal');
       openModal('dataModal');
     }
 
     function renderColorPalette() {
-      const el = document.getElementById('colorPalette');
-      el.innerHTML = COLORS.map(color => `
-        <div class="color-swatch ${color === selectedColor ? 'selected' : ''}"
-             style="background:${color};"
-             onclick="selectColor('${color}')"></div>
-      `).join('');
+      var el = document.getElementById('colorPalette');
+      el.innerHTML = COLORS.map(function(color) {
+        return '<div class="color-swatch' + (color === selectedColor ? ' selected' : '') + '" style="background:' + color + ';" onclick="selectColor(\'' + color + '\')"></div>';
+      }).join('');
     }
 
     function selectColor(color) {
@@ -2471,217 +3011,411 @@
     }
 
     function openAddCounterModal() {
-      document.getElementById('counterModalTitle').textContent = '新增計數器';
-      document.getElementById('editCounterId').value = '';
-      document.getElementById('counterName').value = '';
-      document.getElementById('counterNote').value = '';
-      document.getElementById('counterInitialCount').value = '0';
-      document.getElementById('btnDeleteCounterInModal').style.display = 'none';
-      selectedColor = COLORS[state.counters.length % COLORS.length];
-      renderColorPalette();
-      openModal('counterModal');
+      withAdminAuth(function() {
+        document.getElementById('counterModalTitle').textContent = '新增計數器';
+        document.getElementById('editCounterId').value = '';
+        document.getElementById('counterName').value = '';
+        document.getElementById('counterNote').value = '';
+        document.getElementById('counterInitialCount').value = '0';
+        document.getElementById('btnDeleteCounterInModal').style.display = 'none';
+        selectedColor = COLORS[state.counters.length % COLORS.length];
+        renderColorPalette();
+        openModal('counterModal');
+      });
     }
 
     function openEditCounterModal(id) {
-      const c = state.counters.find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('counterModalTitle').textContent = '編輯計數器';
-      document.getElementById('editCounterId').value = c.id;
-      document.getElementById('counterName').value = c.name;
-      document.getElementById('counterNote').value = c.note || '';
-      document.getElementById('counterInitialCount').value = c.count;
-      document.getElementById('btnDeleteCounterInModal').style.display = 'inline-flex';
-      selectedColor = c.color || COLORS[0];
-      renderColorPalette();
-      openModal('counterModal');
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        document.getElementById('counterModalTitle').textContent = '編輯計數器';
+        document.getElementById('editCounterId').value = c.id;
+        document.getElementById('counterName').value = c.name;
+        document.getElementById('counterNote').value = c.note || '';
+        document.getElementById('counterInitialCount').value = c.count;
+        document.getElementById('btnDeleteCounterInModal').style.display = 'inline-flex';
+        selectedColor = c.color || COLORS[0];
+        renderColorPalette();
+        openModal('counterModal');
+      });
     }
 
-    document.getElementById('btnDeleteCounterInModal').addEventListener('click', () => {
-      const id = document.getElementById('editCounterId').value;
-      if (id && deleteCounter(id)) {
-        closeModal('counterModal');
-      }
-    });
-
-    document.getElementById('btnSaveCounter').addEventListener('click', () => {
-      const id = document.getElementById('editCounterId').value;
-      const name = document.getElementById('counterName').value.trim() || '未命名計數器';
-      const note = document.getElementById('counterNote').value.trim();
-      const countVal = parseInt(document.getElementById('counterInitialCount').value, 10) || 0;
-
-      if (id) {
-        const c = state.counters.find(x => x.id === id);
-        if (c) {
-          c.name = name;
-          c.note = note;
-          c.count = countVal;
-          c.color = selectedColor;
+    document.getElementById('btnDeleteCounterInModal').addEventListener('click', function() {
+      withAdminAuth(function() {
+        var id = document.getElementById('editCounterId').value;
+        if (id && deleteCounter(id)) {
+          closeModal('counterModal');
         }
-        showToast('已更新計數器');
-      } else {
-        state.counters.push({
-          id: 'c_' + Date.now(),
-          name,
-          note,
-          color: selectedColor,
-          count: countVal,
-          logs: []
-        });
-        showToast('已新增計數器');
-      }
-      saveState();
-      render();
-      closeModal('counterModal');
+      });
     });
+
+    document.getElementById('btnSaveCounter').addEventListener('click', function() {
+      withAdminAuth(function() {
+        var id = document.getElementById('editCounterId').value;
+        var name = document.getElementById('counterName').value.trim() || '未命名計數器';
+        var note = document.getElementById('counterNote').value.trim();
+        var countVal = parseInt(document.getElementById('counterInitialCount').value, 10) || 0;
+
+        if (id) {
+          var c = state.counters.find(function(x) { return x.id === id; });
+          if (c) {
+            c.name = name;
+            c.note = note;
+            c.count = countVal;
+            c.color = selectedColor;
+          }
+          showToast('已更新計數器');
+        } else {
+          state.counters.push({
+            id: 'c_' + Date.now(),
+            name: name,
+            note: note,
+            color: selectedColor,
+            count: countVal,
+            pinnedAt: 0,
+            logs: []
+          });
+          showToast('已新增計數器');
+        }
+        saveState();
+        render();
+        closeModal('counterModal');
+      });
+    });
+
+    /* ==================== History & Calendar Modal ==================== */
+    var logListEl = document.getElementById('logListContainer');
+    var btnHistoryBackToTop = document.getElementById('btnHistoryBackToTop');
+
+    function updateHistoryBackToTopVisibility() {
+      if (!btnHistoryBackToTop || !logListEl) return;
+      var show = historyTab === 'list' && logListEl.scrollTop > 120;
+      btnHistoryBackToTop.classList.toggle('visible', show);
+    }
+
+    if (logListEl) {
+      logListEl.addEventListener('scroll', updateHistoryBackToTopVisibility, { passive: true });
+    }
+    if (btnHistoryBackToTop) {
+      btnHistoryBackToTop.addEventListener('click', function() {
+        hapticFeedback();
+        if (logListEl) logListEl.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     function openHistoryModal(id) {
-      const c = state.counters.find(x => x.id === id);
+      var c = state.counters.find(function(x) { return x.id === id; });
       if (!c) return;
       currentHistoryCounterId = id;
       filterDateStr = null;
       historySearchQuery = '';
-      const searchInput = document.getElementById('historySearchInput');
-      const clearSearchBtn = document.getElementById('btnClearHistorySearch');
+      var searchInput = document.getElementById('historySearchInput');
+      var clearSearchBtn = document.getElementById('btnClearHistorySearch');
       if (searchInput) searchInput.value = '';
-      if (clearSearchBtn) clearSearchBtn.style.display = 'none';
+      if (clearSearchBtn) clearSearchBtn.classList.add('is-empty');
+      if (logListEl) logListEl.scrollTop = 0;
 
-      const now = new Date();
+      var now = new Date();
       calYear = now.getFullYear();
       calMonth = now.getMonth();
-      document.getElementById('historyModalTitle').textContent = `${c.name} — 紀錄`;
+      document.getElementById('historyModalTitle').textContent = c.name + ' — 紀錄';
       switchHistoryTab('list');
       openModal('historyModal');
+      requestAnimationFrame(updateHistoryBackToTopVisibility);
     }
 
     function switchHistoryTab(tab) {
       historyTab = tab;
       document.getElementById('tabList').classList.toggle('active', tab === 'list');
       document.getElementById('tabCalendar').classList.toggle('active', tab === 'calendar');
-      document.getElementById('historyListView').style.display = tab === 'list' ? 'block' : 'none';
-      document.getElementById('historyCalendarView').style.display = tab === 'calendar' ? 'block' : 'none';
-      if (tab === 'list') renderHistoryList();
-      else renderCalendar();
+      document.getElementById('historyListView').style.display = tab === 'list' ? 'flex' : 'none';
+      document.getElementById('historyCalendarView').style.display = tab === 'calendar' ? 'flex' : 'none';
+      if (tab === 'list') {
+        renderHistoryList();
+        requestAnimationFrame(updateHistoryBackToTopVisibility);
+      } else {
+        renderCalendar();
+        updateHistoryBackToTopVisibility();
+      }
     }
 
     function onHistorySearchInput(val) {
       historySearchQuery = val;
-      const clearBtn = document.getElementById('btnClearHistorySearch');
-      if (clearBtn) clearBtn.style.display = val ? 'inline-flex' : 'none';
+      var clearBtn = document.getElementById('btnClearHistorySearch');
+      if (clearBtn) clearBtn.classList.toggle('is-empty', !val);
       renderHistoryList();
     }
 
     function clearHistorySearch() {
       historySearchQuery = '';
-      const input = document.getElementById('historySearchInput');
-      const clearBtn = document.getElementById('btnClearHistorySearch');
+      var input = document.getElementById('historySearchInput');
+      var clearBtn = document.getElementById('btnClearHistorySearch');
       if (input) {
         input.value = '';
         input.focus();
       }
-      if (clearBtn) clearBtn.style.display = 'none';
+      if (clearBtn) clearBtn.classList.add('is-empty');
       renderHistoryList();
     }
 
+    function buildLogItemHtml(counterId, l) {
+      var notePart = l.note ? ('<div class="log-note-text">📝 ' + escapeHtml(l.note) + '</div>') : '';
+      var amtPart = hasValidAmount(l.amount)
+        ? ('<span class="log-amount-pill">💰 ' + formatAmountNumber(l.amount) + '</span>')
+        : '';
+      return (
+        '<div class="log-item">' +
+          '<div class="log-top">' +
+            '<div class="log-main">' +
+              '<div class="log-meta">' +
+                '<span class="log-badge ' + (l.delta >= 0 ? 'plus' : 'minus') + '">' + (l.delta >= 0 ? '+' + l.delta : l.delta) + '</span>' +
+                amtPart +
+                '<span class="log-time">' + formatDateTime(l.timestamp) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="log-actions">' +
+              '<button class="icon-btn" onclick="deleteLog(\'' + escapeHtml(counterId) + '\', \'' + escapeHtml(l.id) + '\')" title="刪除此筆紀錄">🗑</button>' +
+              '<button class="icon-btn" onclick="openEditLogModal(\'' + escapeHtml(counterId) + '\', \'' + escapeHtml(l.id) + '\', \'time\')" title="編輯時間、金額與備註">📝</button>' +
+            '</div>' +
+          '</div>' +
+          notePart +
+        '</div>'
+      );
+    }
+
     function renderHistoryList() {
-      const c = state.counters.find(x => x.id === currentHistoryCounterId);
+      var c = state.counters.find(function(x) { return x.id === currentHistoryCounterId; });
       if (!c) return;
 
-      let logs = c.logs;
-      const q = historySearchQuery.trim().toLowerCase();
+      var logs = c.logs;
+      var q = historySearchQuery.trim().toLowerCase();
       if (q) {
-        logs = logs.filter(l => {
-          const timeText = formatDateTime(l.timestamp).toLowerCase();
-          const deltaText = (l.delta >= 0 ? '+' + l.delta : String(l.delta)).toLowerCase();
-          const noteText = (l.note || '').toLowerCase();
-          return noteText.includes(q) || timeText.includes(q) || deltaText.includes(q);
+        logs = logs.filter(function(l) {
+          var timeText = formatDateTime(l.timestamp).toLowerCase();
+          var deltaText = (l.delta >= 0 ? '+' + l.delta : String(l.delta)).toLowerCase();
+          var noteText = (l.note || '').toLowerCase();
+          var amtRaw = hasValidAmount(l.amount) ? String(l.amount).toLowerCase() : '';
+          var amtFmt = hasValidAmount(l.amount) ? formatAmountNumber(l.amount).toLowerCase() : '';
+          return noteText.indexOf(q) !== -1 ||
+            timeText.indexOf(q) !== -1 ||
+            deltaText.indexOf(q) !== -1 ||
+            (amtRaw && (amtRaw.indexOf(q) !== -1 || amtFmt.indexOf(q) !== -1));
         });
       }
 
-      const container = document.getElementById('logListContainer');
+      var container = document.getElementById('logListContainer');
       if (logs.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:1rem;">${q ? '找不到符合關鍵字的紀錄' : '尚無點擊紀錄'}</div>`;
+        container.innerHTML = '<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:1rem;">' + (q ? '找不到符合關鍵字的紀錄' : '尚無點擊紀錄') + '</div>';
+        updateHistoryBackToTopVisibility();
         return;
       }
 
-      container.innerHTML = logs.map(l => `
-        <div class="log-item">
-          <div class="log-main">
-            <div class="log-meta">
-              <span class="log-badge ${l.delta >= 0 ? 'plus' : 'minus'}">${l.delta >= 0 ? '+' + l.delta : l.delta}</span>
-              <span class="log-time">${formatDateTime(l.timestamp)}</span>
-            </div>
-            ${l.note ? `<div class="log-note-text">📝 ${escapeHtml(l.note)}</div>` : ''}
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="icon-btn" onclick="openEditLogModal('${c.id}', '${l.id}', 'note')" title="編輯此筆備註">📝</button>
-            <button class="icon-btn" onclick="deleteLog('${c.id}', '${l.id}')" title="刪除此筆紀錄">🗑</button>
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = logs.map(function(l) {
+        return buildLogItemHtml(c.id, l);
+      }).join('');
+      requestAnimationFrame(updateHistoryBackToTopVisibility);
     }
 
-    function openEditLogModal(counterId, logId, focusField = 'note') {
-      const c = state.counters.find(x => x.id === counterId);
-      if (!c) return;
-      const log = c.logs.find(l => l.id === logId);
-      if (!log) return;
+    /* ==================== 編輯點擊紀錄：月曆選單 + 快選今天 + 總金額連動計算機 ==================== */
+    function initTimeSelects() {
+      var hSel = document.getElementById('editLogHour');
+      var mSel = document.getElementById('editLogMinute');
+      var sSel = document.getElementById('editLogSecond');
+      if (hSel.options.length > 0) return;
 
-      document.getElementById('editLogCounterId').value = counterId;
-      document.getElementById('editLogId').value = logId;
-      document.getElementById('editLogTime').value = toDateTimeLocalValue(log.timestamp);
-      document.getElementById('editLogNote').value = log.note || '';
+      var hOpts = '';
+      for (var h = 0; h < 24; h++) {
+        hOpts += '<option value="' + h + '">' + pad2(h) + ' 時</option>';
+      }
+      hSel.innerHTML = hOpts;
 
-      openModal('editLogModal');
-
-      setTimeout(() => {
-        const target = document.getElementById(focusField === 'note' ? 'editLogNote' : 'editLogTime');
-        if (target) target.focus();
-      }, 60);
+      var msOpts = '';
+      for (var n = 0; n < 60; n++) {
+        msOpts += '<option value="' + n + '">' + pad2(n) + '</option>';
+      }
+      mSel.innerHTML = msOpts;
+      sSel.innerHTML = msOpts;
     }
 
-    document.getElementById('btnSaveLogEdit').addEventListener('click', () => {
-      const counterId = document.getElementById('editLogCounterId').value;
-      const logId = document.getElementById('editLogId').value;
-      const timeStr = document.getElementById('editLogTime').value;
-      const noteStr = document.getElementById('editLogNote').value.trim();
+    function renderEditLogCalendar() {
+      document.getElementById('editLogCalMonthLabel').textContent = editCalYear + ' 年 ' + (editCalMonth + 1) + ' 月';
+      var firstDay = new Date(editCalYear, editCalMonth, 1).getDay();
+      var daysInMonth = new Date(editCalYear, editCalMonth + 1, 0).getDate();
+      var now = new Date();
+      var todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+      var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
 
-      const c = state.counters.find(x => x.id === counterId);
-      if (!c) return;
-      const log = c.logs.find(l => l.id === logId);
-      if (!log) return;
-
-      const parsedTs = parseDateTimeLocalValue(timeStr);
-      if (!Number.isFinite(parsedTs)) {
-        showToast('請輸入有效的日期與時間');
-        return;
+      var html = weekdays.map(function(w) { return '<div class="cal-weekday">' + w + '</div>'; }).join('');
+      for (var i = 0; i < firstDay; i++) {
+        html += '<div class="edit-cal-day empty"></div>';
       }
 
-      log.timestamp = parsedTs;
-      log.note = noteStr;
-      c.logs.sort((a, b) => b.timestamp - a.timestamp);
-
-      saveState();
-      render();
-      if (document.getElementById('historyModal').classList.contains('open')) {
-        if (historyTab === 'list') renderHistoryList();
-        else renderCalendar();
+      for (var day = 1; day <= daysInMonth; day++) {
+        var isToday = (editCalYear === todayY && editCalMonth === todayM && day === todayD);
+        var isSel = (editCalYear === editSelYear && editCalMonth === editSelMonth && day === editSelDay);
+        var cls = 'edit-cal-day' + (isToday ? ' today' : '') + (isSel ? ' selected' : '');
+        html += '<button type="button" class="' + cls + '" onclick="selectEditLogDate(' + day + ')">' + day + '</button>';
       }
-      closeModal('editLogModal');
-      showToast('已更新點擊紀錄');
+      document.getElementById('editLogCalGrid').innerHTML = html;
+      updateEditLogTimePreview();
+    }
+
+    function changeEditLogCalMonth(offset) {
+      editCalMonth += offset;
+      if (editCalMonth < 0) { editCalMonth = 11; editCalYear--; }
+      if (editCalMonth > 11) { editCalMonth = 0; editCalYear++; }
+      renderEditLogCalendar();
+    }
+
+    function selectEditLogDate(day) {
+      editSelYear = editCalYear;
+      editSelMonth = editCalMonth;
+      editSelDay = day;
+      renderEditLogCalendar();
+    }
+
+    function setEditLogDateToday() {
+      var now = new Date();
+      editCalYear = now.getFullYear();
+      editCalMonth = now.getMonth();
+      editSelYear = now.getFullYear();
+      editSelMonth = now.getMonth();
+      editSelDay = now.getDate();
+      renderEditLogCalendar();
+      showToast('已選取今天：' + formatDateKey(now.getTime()));
+    }
+
+    function updateEditLogTimePreview() {
+      var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
+      var mm = parseInt(document.getElementById('editLogMinute').value, 10) || 0;
+      var ss = parseInt(document.getElementById('editLogSecond').value, 10) || 0;
+      var preview = editSelYear + '-' + pad2(editSelMonth + 1) + '-' + pad2(editSelDay) +
+        ' ' + pad2(hh) + ':' + pad2(mm) + ':' + pad2(ss);
+      document.getElementById('editLogTimePreview').textContent = preview;
+    }
+
+    function openCalcForAmountInput() {
+      var amtEl = document.getElementById('editLogAmount');
+      if (amtEl) amtEl.blur();
+      var currentVal = sanitizeNumericInput(amtEl ? amtEl.value : '');
+      if (currentVal !== '' && currentVal !== '-' && currentVal !== '.' && currentVal !== '-.') {
+        calcExpression = currentVal.replace(/-/g, '−');
+        calcJustEvaluated = true;
+      } else {
+        calcExpression = '';
+        calcJustEvaluated = false;
+      }
+      calcLastCompleted = null;
+      calcHistoryOpen = false;
+      calcReturnTargetId = 'editLogAmount';
+      openModal('calcModal');
+      renderCalc();
+    }
+
+    var editLogAmountInput = document.getElementById('editLogAmount');
+    editLogAmountInput.addEventListener('input', function() {
+      var clean = sanitizeNumericInput(this.value);
+      if (this.value !== clean) this.value = clean;
+    });
+    editLogAmountInput.addEventListener('click', function() {
+      openCalcForAmountInput();
+    });
+
+    function openEditLogModal(counterId, logId, focusField) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === counterId; });
+        if (!c) return;
+        var log = c.logs.find(function(l) { return l.id === logId; });
+        if (!log) return;
+
+        initTimeSelects();
+        var d = new Date(log.timestamp);
+        editCalYear = d.getFullYear();
+        editCalMonth = d.getMonth();
+        editSelYear = d.getFullYear();
+        editSelMonth = d.getMonth();
+        editSelDay = d.getDate();
+
+        document.getElementById('editLogCounterId').value = counterId;
+        document.getElementById('editLogId').value = logId;
+        document.getElementById('editLogHour').value = String(d.getHours());
+        document.getElementById('editLogMinute').value = String(d.getMinutes());
+        document.getElementById('editLogSecond').value = String(d.getSeconds());
+        document.getElementById('editLogAmount').value = hasValidAmount(log.amount) ? String(log.amount) : '';
+        document.getElementById('editLogNote').value = log.note || '';
+
+        renderEditLogCalendar();
+        openModal('editLogModal');
+
+        setTimeout(function() {
+          var bodyEl = document.getElementById('editLogModalBody');
+          if (focusField === 'note') {
+            var noteEl = document.getElementById('editLogNote');
+            if (noteEl) noteEl.focus();
+          } else {
+            if (bodyEl) bodyEl.scrollTop = 0;
+            var todayBtn = document.getElementById('btnEditLogToday');
+            if (todayBtn) todayBtn.focus();
+          }
+        }, 60);
+      });
+    }
+
+    document.getElementById('btnSaveLogEdit').addEventListener('click', function() {
+      withAdminAuth(function() {
+        var counterId = document.getElementById('editLogCounterId').value;
+        var logId = document.getElementById('editLogId').value;
+        var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
+        var mm = parseInt(document.getElementById('editLogMinute').value, 10) || 0;
+        var ss = parseInt(document.getElementById('editLogSecond').value, 10) || 0;
+        var rawAmt = sanitizeNumericInput(document.getElementById('editLogAmount').value.trim());
+        var noteStr = document.getElementById('editLogNote').value.trim();
+
+        var c = state.counters.find(function(x) { return x.id === counterId; });
+        if (!c) return;
+        var log = c.logs.find(function(l) { return l.id === logId; });
+        if (!log) return;
+
+        var parsedTs = new Date(editSelYear, editSelMonth, editSelDay, hh, mm, ss, 0).getTime();
+        if (!Number.isFinite(parsedTs)) {
+          showToast('請選擇有效的日期與時間');
+          return;
+        }
+
+        var amtVal = (rawAmt !== '' && rawAmt !== '-' && rawAmt !== '.' && rawAmt !== '-.' && Number.isFinite(Number(rawAmt)))
+          ? Number(rawAmt)
+          : null;
+
+        log.timestamp = parsedTs;
+        log.amount = amtVal;
+        log.note = noteStr;
+        c.logs.sort(function(a, b) { return b.timestamp - a.timestamp; });
+
+        saveState();
+        render();
+        if (document.getElementById('historyModal').classList.contains('open')) {
+          if (historyTab === 'list') renderHistoryList();
+          else renderCalendar();
+        }
+        closeModal('editLogModal');
+        showToast('已更新點擊紀錄');
+      });
     });
 
     function deleteLog(counterId, logId) {
-      const c = state.counters.find(x => x.id === counterId);
-      if (!c) return;
-      const idx = c.logs.findIndex(l => l.id === logId);
-      if (idx === -1) return;
-      if (!confirm('刪除此筆時間紀錄（也會同步扣回計數值）？')) return;
-      const [removed] = c.logs.splice(idx, 1);
-      c.count -= removed.delta;
-      saveState();
-      render();
-      if (historyTab === 'list') renderHistoryList();
-      else renderCalendar();
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === counterId; });
+        if (!c) return;
+        var idx = c.logs.findIndex(function(l) { return l.id === logId; });
+        if (idx === -1) return;
+        if (!confirm('刪除此筆時間紀錄（也會同步扣回計數值）？')) return;
+        var removed = c.logs.splice(idx, 1)[0];
+        c.count -= removed.delta;
+        saveState();
+        render();
+        if (historyTab === 'list') renderHistoryList();
+        else renderCalendar();
+      });
     }
 
     function changeMonth(offset) {
@@ -2692,46 +3426,45 @@
     }
 
     function renderCalendar() {
-      const c = state.counters.find(x => x.id === currentHistoryCounterId);
+      var c = state.counters.find(function(x) { return x.id === currentHistoryCounterId; });
       if (!c) return;
 
-      document.getElementById('calMonthLabel').textContent = `${calYear} 年 ${calMonth + 1} 月`;
+      document.getElementById('calMonthLabel').textContent = calYear + ' 年 ' + (calMonth + 1) + ' 月';
 
-      const dailyMap = {};
-      c.logs.forEach(l => {
-        const key = formatDateKey(l.timestamp);
+      var dailyMap = {};
+      c.logs.forEach(function(l) {
+        var key = formatDateKey(l.timestamp);
         if (!dailyMap[key]) dailyMap[key] = { net: 0, count: 0 };
         dailyMap[key].net += l.delta;
         dailyMap[key].count += 1;
       });
 
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const todayKey = formatDateKey(Date.now());
-      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      var firstDay = new Date(calYear, calMonth, 1).getDay();
+      var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      var todayKey = formatDateKey(Date.now());
+      var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
 
-      let html = weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join('');
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
+      var html = weekdays.map(function(w) { return '<div class="cal-weekday">' + w + '</div>'; }).join('');
+      for (var i = 0; i < firstDay; i++) {
+        html += '<div class="cal-day empty"></div>';
       }
 
-      const pad = n => String(n).padStart(2, '0');
-      for (let day = 1; day <= daysInMonth; day++) {
-        const key = `${calYear}-${pad(calMonth + 1)}-${pad(day)}`;
-        const info = dailyMap[key];
-        const isToday = key === todayKey;
-        const isSelected = key === filterDateStr;
+      for (var day = 1; day <= daysInMonth; day++) {
+        var key = calYear + '-' + pad2(calMonth + 1) + '-' + pad2(day);
+        var info = dailyMap[key];
+        var isToday = key === todayKey;
+        var isSelected = key === filterDateStr;
 
-        html += `
-          <div class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalendarDay('${key}')">
-            <span class="cal-day-num">${day}</span>
-            ${info ? `<span class="cal-day-count" style="background:${c.color};">${info.net}</span>` : '<span></span>'}
-          </div>
-        `;
+        html +=
+          '<div class="cal-day' + (isToday ? ' today' : '') + (isSelected ? ' selected' : '') + '" onclick="selectCalendarDay(\'' + key + '\')">' +
+            '<span class="cal-day-num">' + day + '</span>' +
+            (info ? '<span class="cal-day-count" style="background:' + escapeHtml(c.color) + ';">' + info.net + '</span>' : '<span></span>') +
+          '</div>';
       }
 
       document.getElementById('calGrid').innerHTML = html;
       renderCalendarDayDetails(filterDateStr || todayKey);
+      requestAnimationFrame(fitMobileCalendar);
     }
 
     function selectCalendarDay(dateKey) {
@@ -2740,48 +3473,38 @@
     }
 
     function renderCalendarDayDetails(dateKey) {
-      const c = state.counters.find(x => x.id === currentHistoryCounterId);
+      var c = state.counters.find(function(x) { return x.id === currentHistoryCounterId; });
       if (!c) return;
-      const dayLogs = c.logs.filter(l => formatDateKey(l.timestamp) === dateKey);
-      const total = dayLogs.reduce((s, l) => s + l.delta, 0);
-      const container = document.getElementById('calDayDetails');
+      var dayLogs = c.logs.filter(function(l) { return formatDateKey(l.timestamp) === dateKey; });
+      var total = dayLogs.reduce(function(s, l) { return s + l.delta; }, 0);
+      var container = document.getElementById('calDayDetails');
 
-      container.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:0.98rem;">${dateKey} 明細（當日合計：${total}，共 ${dayLogs.length} 筆）</strong>
-        </div>
-        ${dayLogs.length === 0
-          ? `<div style="color:var(--text-muted); font-size:0.95rem;">這天沒有點擊紀錄</div>`
-          : `<div class="log-list">${dayLogs.map(l => `
-              <div class="log-item">
-                <div class="log-main">
-                  <div class="log-meta">
-                    <span class="log-badge ${l.delta >= 0 ? 'plus' : 'minus'}">${l.delta >= 0 ? '+' + l.delta : l.delta}</span>
-                    <span class="log-time">${formatDateTime(l.timestamp)}</span>
-                  </div>
-                  ${l.note ? `<div class="log-note-text">📝 ${escapeHtml(l.note)}</div>` : ''}
-                </div>
-                <div style="display:flex; gap:6px;">
-                  <button class="icon-btn" onclick="openEditLogModal('${c.id}', '${l.id}', 'note')" title="編輯備註">📝</button>
-                  <button class="icon-btn" onclick="deleteLog('${c.id}', '${l.id}')" title="刪除此筆紀錄">🗑</button>
-                </div>
-              </div>
-            `).join('')}</div>`
-        }
-      `;
+      var detailsHtml = dayLogs.length === 0
+        ? '<div style="color:var(--text-muted); font-size:0.95rem;">這天沒有點擊紀錄</div>'
+        : ('<div class="log-list">' + dayLogs.map(function(l) {
+            return buildLogItemHtml(c.id, l);
+          }).join('') + '</div>');
+
+      container.innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+          '<strong style="font-size:0.94rem;">' + dateKey + ' 明細（當日合計：' + total + '，共 ' + dayLogs.length + ' 筆）</strong>' +
+        '</div>' +
+        detailsHtml;
+      container.scrollTop = 0;
     }
 
+    /* ==================== Calculator ==================== */
     function evaluateExpression(expr) {
-      const clean = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
+      var clean = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
       if (!clean) return null;
 
-      const tokens = [];
-      let i = 0;
+      var tokens = [];
+      var i = 0;
       while (i < clean.length) {
-        const ch = clean[i];
+        var ch = clean[i];
         if ((ch >= '0' && ch <= '9') || ch === '.') {
-          let numStr = '';
-          let dotCount = 0;
+          var numStr = '';
+          var dotCount = 0;
           while (i < clean.length && ((clean[i] >= '0' && clean[i] <= '9') || clean[i] === '.')) {
             if (clean[i] === '.') dotCount++;
             if (dotCount > 1) throw new Error('小數點格式錯誤');
@@ -2789,7 +3512,7 @@
           }
           if (numStr === '.') throw new Error('數字格式錯誤');
           tokens.push({ type: 'num', value: parseFloat(numStr) });
-        } else if ('+-*/()'.includes(ch)) {
+        } else if ('+-*/()^%√'.indexOf(ch) !== -1) {
           tokens.push({ type: 'op', value: ch });
           i++;
         } else {
@@ -2797,40 +3520,40 @@
         }
       }
 
-      const finalTokens = [];
-      for (let j = 0; j < tokens.length; j++) {
-        const curr = tokens[j];
-        const prev = finalTokens[finalTokens.length - 1];
+      var finalTokens = [];
+      for (var j = 0; j < tokens.length; j++) {
+        var curr = tokens[j];
+        var prev = finalTokens[finalTokens.length - 1];
         if (prev) {
-          const prevIsVal = prev.type === 'num' || (prev.type === 'op' && prev.value === ')');
-          const currIsParenOpen = curr.type === 'op' && curr.value === '(';
-          const prevIsParenCloseAndCurrIsNum = (prev.type === 'op' && prev.value === ')') && curr.type === 'num';
-          if ((prevIsVal && currIsParenOpen) || prevIsParenCloseAndCurrIsNum) {
+          var prevIsValueEnd = prev.type === 'num' || (prev.type === 'op' && (prev.value === ')' || prev.value === '%'));
+          var prevIsPostfixEnd = prev.type === 'op' && (prev.value === ')' || prev.value === '%');
+          var currIsValueStart = (curr.type === 'op' && (curr.value === '(' || curr.value === '√'));
+          if ((prevIsValueEnd && currIsValueStart) || (prevIsPostfixEnd && curr.type === 'num')) {
             finalTokens.push({ type: 'op', value: '*' });
           }
         }
         finalTokens.push(curr);
       }
 
-      let pos = 0;
-      const peek = () => finalTokens[pos];
-      const consume = () => finalTokens[pos++];
+      var pos = 0;
+      function peek() { return finalTokens[pos]; }
+      function consume() { return finalTokens[pos++]; }
 
       function parseExpr() {
-        let left = parseTerm();
+        var left = parseTerm();
         while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
-          const op = consume().value;
-          const right = parseTerm();
+          var op = consume().value;
+          var right = parseTerm();
           left = op === '+' ? left + right : left - right;
         }
         return left;
       }
 
       function parseTerm() {
-        let left = parseFactor();
+        var left = parseUnary();
         while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
-          const op = consume().value;
-          const right = parseFactor();
+          var op = consume().value;
+          var right = parseUnary();
           if (op === '/') {
             if (right === 0) throw new Error('不可除以 0');
             left = left / right;
@@ -2841,18 +3564,46 @@
         return left;
       }
 
-      function parseFactor() {
-        const tok = peek();
-        if (!tok) throw new Error('算式不完整');
-        if (tok.type === 'op' && (tok.value === '+' || tok.value === '-')) {
+      function parseUnary() {
+        var tok = peek();
+        if (tok && tok.type === 'op' && (tok.value === '+' || tok.value === '-' || tok.value === '√')) {
           consume();
-          const val = parseFactor();
+          var val = parseUnary();
+          if (tok.value === '√') {
+            if (val < 0) throw new Error('負數不可開根號');
+            return Math.sqrt(val);
+          }
           return tok.value === '-' ? -val : val;
         }
+        return parsePower();
+      }
+
+      function parsePower() {
+        var left = parsePostfix();
+        if (peek() && peek().type === 'op' && peek().value === '^') {
+          consume();
+          var right = parseUnary();
+          left = Math.pow(left, right);
+        }
+        return left;
+      }
+
+      function parsePostfix() {
+        var val = parsePrimary();
+        while (peek() && peek().type === 'op' && peek().value === '%') {
+          consume();
+          val = val / 100;
+        }
+        return val;
+      }
+
+      function parsePrimary() {
+        var tok = peek();
+        if (!tok) throw new Error('算式不完整');
         if (tok.type === 'op' && tok.value === '(') {
           consume();
-          const val = parseExpr();
-          const closing = peek();
+          var val = parseExpr();
+          var closing = peek();
           if (!closing || closing.type !== 'op' || closing.value !== ')') throw new Error('缺少右括號 )');
           consume();
           return val;
@@ -2864,7 +3615,7 @@
         throw new Error('算式語法錯誤');
       }
 
-      const result = parseExpr();
+      var result = parseExpr();
       if (pos < finalTokens.length) {
         if (finalTokens[pos].value === ')') throw new Error('多餘的右括號 )');
         throw new Error('算式語法錯誤');
@@ -2874,19 +3625,29 @@
     }
 
     function openCalcModal() {
-      const sel = document.getElementById('calcTargetCounter');
-      if (state.counters.length === 0) {
-        sel.innerHTML = `<option value="">無計數器</option>`;
-      } else {
-        sel.innerHTML = state.counters.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${c.count})</option>`).join('');
-      }
+      calcReturnTargetId = null;
+      calcHistoryOpen = false;
       openModal('calcModal');
       renderCalc();
     }
 
+    function toggleCalcHistory() {
+      hapticFeedback();
+      calcHistoryOpen = !calcHistoryOpen;
+      renderCalc();
+    }
+
+    function clearCalcHistory() {
+      hapticFeedback();
+      if (calcHistory.length === 0) return showToast('目前沒有計算歷史紀錄');
+      calcHistory = [];
+      renderCalc();
+      showToast('已清除計算歷史紀錄');
+    }
+
     function renderCalc() {
-      const exprEl = document.getElementById('calcExpr');
-      const prevEl = document.getElementById('calcPreview');
+      var exprEl = document.getElementById('calcExpr');
+      var prevEl = document.getElementById('calcPreview');
       exprEl.textContent = calcExpression || '0';
       prevEl.classList.remove('error');
 
@@ -2894,23 +3655,27 @@
         prevEl.textContent = '';
       } else {
         try {
-          const val = evaluateExpression(calcExpression);
-          prevEl.textContent = val !== null ? `= ${val}` : '';
+          var val = evaluateExpression(calcExpression);
+          prevEl.textContent = val !== null ? ('= ' + val) : '';
         } catch (err) {
           prevEl.textContent = '';
         }
       }
 
-      const histEl = document.getElementById('calcHistoryList');
-      if (calcHistory.length === 0) {
-        histEl.innerHTML = `<div style="font-size:0.84rem; color:var(--text-muted); text-align:center;">尚無計算紀錄（括號內的數字會優先運算）</div>`;
-      } else {
-        histEl.innerHTML = calcHistory.map((item, idx) => `
-          <div class="calc-history-item" onclick="reuseCalcHistory(${idx})" title="點擊帶回此結果">
-            <span style="color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.expr)}</span>
-            <strong>= ${item.result}</strong>
-          </div>
-        `).join('');
+      var panel = document.getElementById('calcHistoryPanel');
+      var toggleBtn = document.getElementById('btnToggleCalcHistory');
+      if (panel) panel.style.display = calcHistoryOpen ? 'block' : 'none';
+      if (toggleBtn) toggleBtn.classList.toggle('active', calcHistoryOpen);
+
+      if (calcHistoryOpen) {
+        var histEl = document.getElementById('calcHistoryList');
+        if (calcHistory.length === 0) {
+          histEl.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:6px 0;">尚無計算紀錄</div>';
+        } else {
+          histEl.innerHTML = calcHistory.map(function(item, idx) {
+            return '<div class="calc-history-item" onclick="reuseCalcHistory(' + idx + ')" title="點擊帶回完整計算式"><span style="color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(item.expr) + '</span><strong>= ' + item.result + '</strong></div>';
+          }).join('');
+        }
       }
 
       requestAnimationFrame(fitCalcModal);
@@ -2918,12 +3683,13 @@
 
     function calcInput(ch) {
       hapticFeedback();
-      const isOperator = ['+', '−', '×', '÷'].includes(ch);
+      calcLastCompleted = null;
+      var isContinueOp = ['+', '−', '×', '÷', '^', '%'].indexOf(ch) !== -1;
       if (calcJustEvaluated) {
-        if (isOperator) {
+        if (isContinueOp) {
           calcJustEvaluated = false;
-        } else if (ch === '(') {
-          calcExpression = '(';
+        } else if (ch === '(' || ch === '√') {
+          calcExpression = ch;
           calcJustEvaluated = false;
           renderCalc();
           return;
@@ -2933,8 +3699,10 @@
         }
       }
 
-      const last = calcExpression.slice(-1);
-      if (['+', '×', '÷'].includes(ch) && ['+', '−', '×', '÷'].includes(last)) {
+      var last = calcExpression.slice(-1);
+      var binaryReplaceable = ['+', '×', '÷', '^'];
+      var binaryAll = ['+', '−', '×', '÷', '^'];
+      if (binaryReplaceable.indexOf(ch) !== -1 && binaryAll.indexOf(last) !== -1) {
         calcExpression = calcExpression.slice(0, -1) + ch;
       } else if (ch === '−' && last === '−') {
         return;
@@ -2948,12 +3716,14 @@
       hapticFeedback();
       calcExpression = '';
       calcJustEvaluated = false;
+      calcLastCompleted = null;
       renderCalc();
     }
 
     function calcBackspace() {
       hapticFeedback();
       calcJustEvaluated = false;
+      calcLastCompleted = null;
       calcExpression = calcExpression.slice(0, -1);
       renderCalc();
     }
@@ -2961,12 +3731,13 @@
     function calcEquals() {
       hapticFeedback();
       if (!calcExpression) return;
-      const prevEl = document.getElementById('calcPreview');
+      var prevEl = document.getElementById('calcPreview');
       try {
-        const res = evaluateExpression(calcExpression);
+        var res = evaluateExpression(calcExpression);
         if (res === null) return;
+        calcLastCompleted = { expr: calcExpression, result: res };
         calcHistory.unshift({ expr: calcExpression, result: res });
-        if (calcHistory.length > 10) calcHistory.pop();
+        if (calcHistory.length > 20) calcHistory.pop();
         calcExpression = String(res).replace(/-/g, '−');
         calcJustEvaluated = true;
         renderCalc();
@@ -2978,10 +3749,12 @@
     }
 
     function reuseCalcHistory(idx) {
-      const item = calcHistory[idx];
+      hapticFeedback();
+      var item = calcHistory[idx];
       if (!item) return;
-      calcExpression = String(item.result).replace(/-/g, '−');
+      calcExpression = String(item.expr);
       calcJustEvaluated = false;
+      calcLastCompleted = { expr: item.expr, result: item.result };
       renderCalc();
     }
 
@@ -2992,43 +3765,50 @@
 
     function calcCopyResult() {
       try {
-        const val = getCalcCurrentValue();
+        var val = getCalcCurrentValue();
         if (val === null) return showToast('目前沒有可複製的數值');
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(String(val));
-        showToast(`已複製結果：${val}`);
+        var copyText = '';
+        if (calcLastCompleted && calcLastCompleted.expr) {
+          copyText = calcLastCompleted.expr + ' = ' + calcLastCompleted.result;
+        } else if (/[+−×÷()^%√]/.test(calcExpression)) {
+          copyText = calcExpression + ' = ' + val;
+        } else {
+          copyText = String(val);
+        }
+        copyTextToClipboard(copyText);
+        showToast('已複製：' + copyText);
       } catch (err) {
         showToast(err.message || '請先完成有效算式');
       }
     }
 
-    function applyCalcToCounter() {
-      const targetId = document.getElementById('calcTargetCounter').value;
-      if (!targetId) return showToast('請先建立計數器');
+    function applyCalcToAmount() {
+      var targetEl = calcReturnTargetId ? document.getElementById(calcReturnTargetId) : null;
+      if (!targetEl && document.getElementById('editLogModal').classList.contains('open')) {
+        targetEl = document.getElementById('editLogAmount');
+      }
+      if (!targetEl) {
+        return showToast('請先於「編輯點擊紀錄」點擊總金額欄位');
+      }
       try {
-        const val = getCalcCurrentValue();
-        if (val === null) return showToast('請先輸入算式');
-        const rounded = Math.round(val);
-        const c = state.counters.find(x => x.id === targetId);
-        if (!c) return;
-        const delta = rounded - c.count;
-        c.count = rounded;
-        if (delta !== 0) {
-          c.logs.unshift({
-            id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            timestamp: Date.now(),
-            delta: delta,
-            note: `計算機套用：${calcExpression} = ${val}`
-          });
+        var val = getCalcCurrentValue();
+        if (val === null) {
+          targetEl.value = '';
+          calcReturnTargetId = null;
+          closeModal('calcModal');
+          showToast('已清除總金額');
+          return;
         }
-        saveState();
-        render();
-        openCalcModal();
-        showToast(`已將「${c.name}」設為 ${rounded}`);
+        targetEl.value = String(val);
+        calcReturnTargetId = null;
+        closeModal('calcModal');
+        showToast('已帶入總金額：' + val);
       } catch (err) {
         showToast(err.message || '算式尚未完成');
       }
     }
 
+    /* ==================== Single Fullscreen Mode ==================== */
     function enterSingleMode(id) {
       singleCounterId = id;
       renderSingleMode();
@@ -3041,10 +3821,10 @@
     }
 
     function renderSingleMode() {
-      const c = state.counters.find(x => x.id === singleCounterId);
+      var c = state.counters.find(function(x) { return x.id === singleCounterId; });
       if (!c) return exitSingleMode();
-      const overlay = document.getElementById('singleOverlay');
-      overlay.style.setProperty('--accent', c.color);
+      var overlay = document.getElementById('singleOverlay');
+      overlay.style.setProperty('--accent', c.color || '#3b82f6');
       document.getElementById('singleTitle').textContent = c.name;
       document.getElementById('singleNote').textContent = c.note || '';
       document.getElementById('singleCount').textContent = c.count;
@@ -3063,17 +3843,18 @@
     }
 
     function addNoteToLastTap() {
-      const c = state.counters.find(x => x.id === singleCounterId);
+      var c = state.counters.find(function(x) { return x.id === singleCounterId; });
       if (!c || c.logs.length === 0) return showToast('尚無點擊紀錄可加備註');
       openEditLogModal(c.id, c.logs[0].id, 'note');
     }
 
-    document.getElementById('singleTapArea').addEventListener('click', () => tapFromSingle(1));
+    document.getElementById('singleTapArea').addEventListener('click', function() { tapFromSingle(1); });
 
+    /* ==================== Export / Import ==================== */
     function downloadFile(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      var blob = new Blob([content], { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
       a.href = url;
       a.download = filename;
       a.click();
@@ -3081,22 +3862,23 @@
     }
 
     function csvEscape(val) {
-      const str = String(val ?? '').replace(/"/g, '""');
-      return `"${str}"`;
+      var str = String(val === undefined || val === null ? '' : val).replace(/"/g, '""');
+      return '"' + str + '"';
     }
 
     function buildCSV(counters) {
-      const header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次點擊備註'];
-      const rows = [header.map(csvEscape).join(',')];
-      counters.forEach(c => {
+      var header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次總金額', '單次點擊備註'];
+      var rows = [header.map(csvEscape).join(',')];
+      counters.forEach(function(c) {
         if (c.logs.length === 0) {
-          rows.push([c.name, c.note, c.count, '', '', ''].map(csvEscape).join(','));
+          rows.push([c.name, c.note, c.count, '', '', '', ''].map(csvEscape).join(','));
         } else {
-          c.logs.forEach(l => {
+          c.logs.forEach(function(l) {
             rows.push([
               c.name, c.note, c.count,
               formatDateTime(l.timestamp),
-              l.delta >= 0 ? '+' + l.delta : l.delta,
+              l.delta >= 0 ? ('+' + l.delta) : l.delta,
+              hasValidAmount(l.amount) ? l.amount : '',
               l.note || ''
             ].map(csvEscape).join(','));
           });
@@ -3105,38 +3887,34 @@
       return '\uFEFF' + rows.join('\r\n');
     }
 
-    function exportSingleCSV() {
-      const c = state.counters.find(x => x.id === currentHistoryCounterId);
-      if (!c) return;
-      downloadFile(`${c.name}_紀錄.csv`, buildCSV([c]), 'text/csv;charset=utf-8;');
-      showToast('已匯出 CSV 檔案');
-    }
-
     function exportAllCSV() {
-      downloadFile(`Tap_counter_全部紀錄_${formatDateKey(Date.now())}.csv`, buildCSV(state.counters), 'text/csv;charset=utf-8;');
+      downloadFile('Tap_counter_全部紀錄_' + formatDateKey(Date.now()) + '.csv', buildCSV(state.counters), 'text/csv;charset=utf-8;');
       showToast('已匯出全部 CSV');
     }
 
     function exportJSON() {
-      downloadFile(`tap_counter_backup_${formatDateKey(Date.now())}.json`, JSON.stringify(state, null, 2), 'application/json');
+      downloadFile('tap_counter_backup_' + formatDateKey(Date.now()) + '.json', JSON.stringify(state, null, 2), 'application/json');
       showToast('已下載 JSON 備份');
     }
 
-    document.getElementById('importJsonFile').addEventListener('change', e => {
-      const file = e.target.files[0];
+    document.getElementById('importJsonFile').addEventListener('change', function(e) {
+      var file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
         try {
-          const parsed = JSON.parse(ev.target.result);
+          var parsed = JSON.parse(ev.target.result);
           if (!Array.isArray(parsed.counters)) throw new Error('格式不正確');
-          if (confirm(`確定要匯入備份檔嗎？（包含 ${parsed.counters.length} 個計數器，將會覆蓋目前資料）`)) {
-            if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = state.darkMode;
-            state = parsed;
-            saveState();
-            render();
-            closeModal('dataModal');
-            showToast('資料還原成功');
+          if (confirm('確定要匯入備份檔嗎？（包含 ' + parsed.counters.length + ' 個計數器，將會覆蓋目前資料）')) {
+            withAdminAuth(function() {
+              if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = state.darkMode;
+              if (!parsed.viewMode) parsed.viewMode = 'small';
+              state = parsed;
+              saveState();
+              render();
+              closeModal('dataModal');
+              showToast('資料還原成功');
+            });
           }
         } catch (err) {
           alert('匯入失敗：檔案格式不是有效的 JSON 備份檔');
@@ -3146,76 +3924,76 @@
       reader.readAsText(file);
     });
 
+    /* ==================== Modals & Events ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'calcModal') calcReturnTargetId = null;
+    }
 
     function getTopOpenModal() {
-      const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+      var openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
       if (openModals.length === 0) return null;
-      return openModals.reduce((top, el) => {
-        const zTop = parseInt(getComputedStyle(top).zIndex, 10) || 0;
-        const zEl = parseInt(getComputedStyle(el).zIndex, 10) || 0;
+      return openModals.reduce(function(top, el) {
+        var zTop = parseInt(getComputedStyle(top).zIndex, 10) || 0;
+        var zEl = parseInt(getComputedStyle(el).zIndex, 10) || 0;
         return zEl >= zTop ? el : top;
       });
     }
 
-    document.querySelectorAll('.modal-backdrop').forEach(el => {
-      el.addEventListener('click', e => {
-        if (e.target === el) el.classList.remove('open');
+    document.querySelectorAll('.modal-backdrop').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        if (e.target === el) {
+          if (el.id === 'pinModal') closePinModal();
+          else closeModal(el.id);
+        }
       });
     });
 
     document.getElementById('btnAddCounter').addEventListener('click', openAddCounterModal);
-    document.getElementById('btnDataMenu').addEventListener('click', () => openModal('dataModal'));
+    document.getElementById('btnDataMenu').addEventListener('click', function() { openModal('dataModal'); });
     document.getElementById('btnOpenCalc').addEventListener('click', openCalcModal);
     document.getElementById('btnCloudSync').addEventListener('click', openGasModal);
 
-    /* 返回最上層浮動圖標 */
-    const btnBackToTop = document.getElementById('btnBackToTop');
+    var btnBackToTop = document.getElementById('btnBackToTop');
     function updateBackToTopVisibility() {
       if (!btnBackToTop) return;
       btnBackToTop.classList.toggle('visible', window.scrollY > 180);
     }
     window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
-    btnBackToTop.addEventListener('click', () => {
+    btnBackToTop.addEventListener('click', function() {
       hapticFeedback();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    document.getElementById('btnToggleTheme').addEventListener('click', () => {
+    document.getElementById('btnToggleTheme').addEventListener('click', function() {
       state.darkMode = !state.darkMode;
-      saveState();
+      saveState({ skipCloudSync: true });
       applyTheme();
       showToast(state.darkMode ? '已切換為深色模式' : '已切換為淺色模式');
     });
 
-    document.getElementById('btnToggleView').addEventListener('click', () => {
+    document.getElementById('btnToggleView').addEventListener('click', function() {
       state.viewMode = state.viewMode === 'large' ? 'small' : 'large';
-      saveState();
+      saveState({ skipCloudSync: true });
       render();
     });
 
-    document.getElementById('btnToggleReorder').addEventListener('click', () => {
+    document.getElementById('btnToggleReorder').addEventListener('click', function() {
       isReorderMode = !isReorderMode;
       render();
       if (isReorderMode) showToast('請使用 ▲ ▼ 按鈕或拖曳卡片調整順序');
     });
 
-    document.getElementById('btnToggleTTS').addEventListener('click', () => {
-      state.ttsEnabled = !state.ttsEnabled;
-      saveState();
-      render();
-      if (state.ttsEnabled) speakText('語音播報已開啟');
-    });
-
-    document.addEventListener('keydown', e => {
-      const topModal = getTopOpenModal();
-      const anyModalOpen = Boolean(topModal);
-      const calcOpen = document.getElementById('calcModal').classList.contains('open');
+    document.addEventListener('keydown', function(e) {
+      var topModal = getTopOpenModal();
+      var anyModalOpen = Boolean(topModal);
+      var calcOpen = document.getElementById('calcModal').classList.contains('open');
 
       if (e.key === 'Escape') {
         if (topModal) {
-          topModal.classList.remove('open');
+          if (topModal.id === 'pinModal') closePinModal();
+          else closeModal(topModal.id);
           return;
         }
         if (singleCounterId) {
@@ -3225,7 +4003,7 @@
       }
 
       if (calcOpen && document.activeElement.tagName !== 'SELECT') {
-        if ((e.key >= '0' && e.key <= '9') || e.key === '.' || e.key === '(' || e.key === ')') {
+        if ((e.key >= '0' && e.key <= '9') || e.key === '.' || e.key === '(' || e.key === ')' || e.key === '^' || e.key === '%') {
           e.preventDefault();
           calcInput(e.key);
         } else if (e.key === '+') {
@@ -3264,17 +4042,19 @@
       }
     });
 
-    window.addEventListener('resize', () => {
+    window.addEventListener('resize', function() {
       checkAndroidDesktopMode();
       fitCalcModal();
+      fitCountTotalValues();
+      fitMobileCalendar();
     });
 
     checkAndroidDesktopMode();
     updateBackToTopVisibility();
     render();
 
-    if (isGasConfigured()) {
-      connectGasCloud(true);
+    if (getGasApiUrl()) {
+      loadFromCloud(true);
     }
   </script>
 </body>
