@@ -526,6 +526,7 @@
       box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
+      align-items: center;
     }
 
     .nav-item {
@@ -550,6 +551,19 @@
     .nav-item.primary {
       background: var(--primary);
       color: #fff;
+      width: 84%;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      gap: 0;
+      justify-self: center;
+      align-self: center;
+      border-radius: 10px;
+    }
+
+    .nav-item.primary .nav-icon {
+      font-size: 1.48rem;
+      line-height: 1;
     }
 
     .nav-item.active {
@@ -628,7 +642,7 @@
       flex-shrink: 0;
     }
 
-    /* 編輯點擊紀錄視窗：黃框標題列高度縮小40%、文字上下置中；綠框上方留空縮小40% */
+    /* 編輯點擊紀錄視窗 */
     #editLogModal .modal-header {
       padding: calc(7px + env(safe-area-inset-top)) 16px 7px 16px;
       align-items: center;
@@ -646,7 +660,110 @@
       border-radius: 7px;
     }
     #editLogModal .modal-body {
-      padding: 9px 18px 14px 18px;
+      padding: 3px 18px 12px 18px;
+    }
+    #editLogModal .form-group {
+      margin-bottom: 8px;
+    }
+    #editLogModal .edit-time-section-label {
+      display: flex;
+      align-items: center;
+      min-height: 26px;
+      font-size: 0.9rem;
+      line-height: 1;
+      margin: 0 0 3px 0;
+      padding: 2px 0;
+    }
+
+    .edit-note-label-row {
+      display: flex;
+      align-items: center;
+      min-height: 22px;
+      margin-bottom: 4px;
+    }
+    .edit-note-label-row label {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      line-height: 1.15;
+    }
+
+    .edit-time-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 41px;
+    }
+    .edit-time-zone {
+      flex: 1.2 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .edit-time-zone select {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 41px;
+      padding: 0 6px;
+      border-radius: 10px;
+      text-align: center;
+      text-align-last: center;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 39px;
+      font-variant-numeric: tabular-nums;
+    }
+    .edit-time-sep {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1;
+      height: 41px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .edit-amount-zone {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 41px;
+    }
+    .edit-amount-input {
+      width: 100%;
+      height: 41px;
+      padding: 0 10px 0 36px;
+      border-radius: 10px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 39px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .edit-amount-label-vertical {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0 !important;
+      font-size: 1.32rem !important;
+      line-height: 1;
+      pointer-events: none;
+      transition: left 0.15s ease, transform 0.15s ease;
+    }
+    .edit-amount-label-vertical span {
+      display: block;
+      line-height: 1;
+    }
+    .edit-amount-input:placeholder-shown + .edit-amount-label-vertical {
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
 
     /* 詳細點擊紀錄視窗 */
@@ -816,14 +933,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 12px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .edit-time-preview-text {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--primary);
@@ -831,21 +948,21 @@
     .edit-cal-box {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 6px 8px;
       background: var(--surface-alt);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .edit-cal-grid {
       gap: 3px;
     }
     .edit-cal-day {
-      min-height: 34px;
+      min-height: 31px;
       border: 1px solid transparent;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       background: var(--surface);
@@ -858,65 +975,6 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-    }
-    .edit-time-pickers {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .edit-time-pickers select {
-      flex: 1;
-      padding: 9px 8px;
-      text-align: center;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .edit-time-sep {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text-muted);
-    }
-
-    .edit-note-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      width: 100%;
-    }
-    .edit-note-header-row > label {
-      margin-bottom: 0;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .edit-amount-group {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .edit-amount-label {
-      margin-bottom: 0 !important;
-      font-size: 0.92rem !important;
-      font-weight: 700;
-      white-space: nowrap;
-      color: var(--text);
-      flex-shrink: 0;
-    }
-    .edit-amount-input {
-      width: 126px;
-      max-width: 38vw;
-      min-width: 80px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      text-align: right;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
     }
 
     .sheet-menu {
@@ -944,6 +1002,7 @@
       font-weight: 700;
     }
 
+    /* Cloud & API & PIN Styles */
     .cloud-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -972,6 +1031,17 @@
     .cloud-status-pill.connected { background: var(--success-bg); color: var(--success); }
     .cloud-status-pill.disconnected { background: var(--btn-bg); color: var(--text-muted); }
     .cloud-status-pill.warning { background: var(--warning-bg); color: var(--warning); }
+
+    .api-url-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .api-url-row .form-control {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
 
     .cloud-actions-grid {
       display: grid;
@@ -1452,7 +1522,6 @@
         transform: none !important;
       }
 
-      /* 紀錄、編輯點擊紀錄、小計算機 統一提高到 100dvh（紅線位置） */
       #historyModal .modal,
       #editLogModal .modal,
       #calcModal .modal.calc-modal {
@@ -1464,7 +1533,7 @@
       }
 
       #editLogModal .modal-body {
-        padding: 9px 16px 14px 16px;
+        padding: 3px 16px 10px 16px;
       }
 
       #historyModal .cal-header {
@@ -1566,6 +1635,7 @@
       .single-hint-desktop { display: none; }
     }
 
+    /* Small View Layout Override */
     .counter-grid.small .card {
       border-top: none;
       border-left: 5px solid var(--accent, #3b82f6);
@@ -1660,7 +1730,7 @@
     <div class="toolbar">
       <button class="btn" id="btnToggleTheme" title="切換深色 / 淺色模式">🌙 深色</button>
       <div class="toolbar desktop-toolbar">
-        <button class="btn" id="btnCloudSync" title="Google 試算表雲端狀態">☁️ 同步中</button>
+        <button class="btn" id="btnCloudSync" title="Google 試算表雲端狀態">☁️ 連線設定</button>
         <button class="btn" id="btnOpenCalc" title="開啟小計算機 (支援括號優先運算)">🧮 計算機</button>
         <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">📋 小圖模式</button>
         <button class="btn" id="btnToggleReorder" title="調整計數器順序">↕️ 排序</button>
@@ -1682,9 +1752,8 @@
   </button>
 
   <nav class="mobile-bottom-nav" aria-label="手機操作選單">
-    <button class="nav-item primary" onclick="openAddCounterModal()">
+    <button class="nav-item primary" onclick="openAddCounterModal()" title="新增計數器" aria-label="新增計數器">
       <span class="nav-icon">＋</span>
-      <span>新增</span>
     </button>
     <button class="nav-item" onclick="openCalcModal()">
       <span class="nav-icon">🧮</span>
@@ -1714,8 +1783,8 @@
       <div class="modal-body">
         <div class="sheet-menu">
           <button class="sheet-item" onclick="openCloudFromMenu()">
-            <span>☁️ Google 雲端試算表狀態</span>
-            <span class="sheet-badge" id="mobileCloudBadge">連線中</span>
+            <span>☁️ Google 雲端試算表 API 設定</span>
+            <span class="sheet-badge" id="mobileCloudBadge">未設定</span>
           </button>
           <button class="sheet-item" onclick="toggleViewFromMenu(); closeModal('mobileMenuModal');">
             <span>🖼 切換顯示模式</span>
@@ -1730,7 +1799,7 @@
     </div>
   </div>
 
-  <!-- 雲端試算表同步狀態 Modal -->
+  <!-- 雲端試算表同步狀態 & API 設定 Modal -->
   <div class="modal-backdrop" id="gasModal">
     <div class="modal wide">
       <div class="modal-header">
@@ -1739,11 +1808,22 @@
       </div>
       <div class="modal-body">
         <div class="cloud-card">
+          <strong style="font-size:0.96rem;">🔗 GAS 後端 API 網址</strong>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">
+            填入 Google Apps Script 部署為網頁應用程式的 <code>/exec</code> 網址（儲存於此裝置，亦可於程式碼 <code>DEFAULT_GAS_API_URL</code> 預設）
+          </div>
+          <div class="api-url-row">
+            <input type="url" id="gasApiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <button type="button" class="btn btn-primary" onclick="saveGasApiUrlFromInput()" style="white-space:nowrap;">儲存並連線</button>
+          </div>
+        </div>
+
+        <div class="cloud-card">
           <div class="cloud-status-row">
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <strong id="gasBackendTitle">📊 Google 試算表資料庫</strong>
-                <span class="cloud-status-pill disconnected" id="gasStatusPill">載入中</span>
+                <span class="cloud-status-pill disconnected" id="gasStatusPill">未設定 API</span>
               </div>
               <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
                 無密碼即可瀏覽；點擊編輯或加減計數時會驗證管理密碼（每台裝置僅需輸入一次）
@@ -1752,16 +1832,6 @@
             <div style="display:flex; gap:8px;">
               <button class="btn btn-primary" id="btnVerifyPinInModal" onclick="promptManualPinVerify()">🔐 驗證密碼</button>
               <button class="btn btn-danger" id="btnClearDevicePin" onclick="clearDevicePin()" style="display:none;">登出密碼</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="cloud-card" id="gasApiUrlCard">
-          <div class="form-group" style="margin-bottom:8px;">
-            <label for="gasApiUrlInput">Google Apps Script API 網址 (Web App URL)</label>
-            <div style="display:flex; gap:8px;">
-              <input type="url" id="gasApiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
-              <button type="button" class="btn" onclick="saveGasApiUrlFromInput()" style="white-space:nowrap;">儲存網址</button>
             </div>
           </div>
         </div>
@@ -1897,7 +1967,7 @@
     </div>
   </div>
 
-  <!-- 編輯點擊紀錄 Modal（內嵌月曆 + 快選今天 + 總金額連動計算機） -->
+  <!-- 編輯點擊紀錄 Modal -->
   <div class="modal-backdrop" id="editLogModal" style="z-index: 110;">
     <div class="modal">
       <div class="modal-header">
@@ -1908,34 +1978,34 @@
         <input type="hidden" id="editLogCounterId" />
         <input type="hidden" id="editLogId" />
         <div class="form-group">
-          <label>紀錄時間</label>
+          <label class="edit-time-section-label">紀錄時間</label>
           <div class="edit-time-summary">
             <span id="editLogTimePreview" class="edit-time-preview-text">--</span>
-            <button type="button" class="btn" id="btnEditLogToday" style="min-height:32px; padding:4px 10px; font-size:0.84rem;" onclick="setEditLogDateToday()">📅 今天</button>
+            <button type="button" class="btn" id="btnEditLogToday" style="min-height:30px; padding:4px 10px; font-size:0.84rem;" onclick="setEditLogDateToday()">📅 今天</button>
           </div>
           <div class="edit-cal-box">
-            <div class="cal-header" style="margin-bottom:6px;">
-              <button type="button" class="btn" style="min-height:32px; padding:4px 10px;" onclick="changeEditLogCalMonth(-1)">◀</button>
-              <strong id="editLogCalMonthLabel" style="font-size:0.95rem;"></strong>
-              <button type="button" class="btn" style="min-height:32px; padding:4px 10px;" onclick="changeEditLogCalMonth(1)">▶</button>
+            <div class="cal-header" style="margin-bottom:5px;">
+              <button type="button" class="btn" style="min-height:30px; padding:3px 10px;" onclick="changeEditLogCalMonth(-1)">◀</button>
+              <strong id="editLogCalMonthLabel" style="font-size:0.93rem;"></strong>
+              <button type="button" class="btn" style="min-height:30px; padding:3px 10px;" onclick="changeEditLogCalMonth(1)">▶</button>
             </div>
             <div class="cal-grid edit-cal-grid" id="editLogCalGrid"></div>
           </div>
-          <div class="edit-time-pickers">
-            <select id="editLogHour" class="form-control" aria-label="時" onchange="updateEditLogTimePreview()"></select>
-            <span class="edit-time-sep">:</span>
-            <select id="editLogMinute" class="form-control" aria-label="分" onchange="updateEditLogTimePreview()"></select>
-            <span class="edit-time-sep">:</span>
-            <select id="editLogSecond" class="form-control" aria-label="秒" onchange="updateEditLogTimePreview()"></select>
+          <div class="edit-time-amount-row">
+            <div class="edit-time-zone">
+              <select id="editLogHour" class="form-control" aria-label="時" onchange="updateEditLogTimePreview()"></select>
+              <span class="edit-time-sep">:</span>
+              <select id="editLogMinute" class="form-control" aria-label="分" onchange="updateEditLogTimePreview()"></select>
+            </div>
+            <div class="edit-amount-zone" id="editAmountZone">
+              <input type="text" id="editLogAmount" class="form-control edit-amount-input" inputmode="decimal" placeholder=" " autocomplete="off" />
+              <label for="editLogAmount" class="edit-amount-label-vertical" aria-label="金額" title="金額"><span aria-hidden="true">💰</span></label>
+            </div>
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <div class="edit-note-header-row">
+          <div class="edit-note-label-row">
             <label for="editLogNote">備註事項</label>
-            <div class="edit-amount-group">
-              <label for="editLogAmount" class="edit-amount-label">總金額</label>
-              <input type="text" id="editLogAmount" class="form-control edit-amount-input" inputmode="decimal" placeholder="選填" autocomplete="off" />
-            </div>
           </div>
           <textarea id="editLogNote" class="form-control" rows="2" placeholder="輸入此筆點擊的備註內容..."></textarea>
         </div>
@@ -2018,7 +2088,7 @@
       <div class="modal-body">
         <div class="form-group">
           <label>雲端資料庫同步</label>
-          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端試算表狀態</button>
+          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端試算表設定</button>
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
         <div class="form-group">
@@ -2066,14 +2136,12 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ========= 👇 請在這裡填入你部署 tap_api.gs 後取得的網頁應用程式網址exec 👇 =========
-    var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
-    // ================================================================================
+    // ========= 預設 GAS API 網址設定（可填入部署後的 /exec 網址，或於頁面內輸入儲存） =========
+    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
 
-    var SERVER_INIT = { requirePin: true };
     var STORAGE_KEY = 'tap_counter_manager_web_v1';
     var ADMIN_PIN_KEY = 'tap_counter_admin_pin_v1';
-    var GAS_URL_KEY = 'tap_counter_api_url_v1';
+    var API_URL_KEY = 'tap_counter_gas_api_url_v1';
 
     var COLORS = [
       '#3b82f6', '#ef4444', '#10b981', '#f59e0b',
@@ -2102,7 +2170,7 @@
     var state = loadState();
     var cloudRuntime = {
       connected: false,
-      requirePin: !(SERVER_INIT && SERVER_INIT.requirePin === false),
+      requirePin: true,
       syncState: 'idle',
       fileName: '',
       sheetUrl: '',
@@ -2127,6 +2195,7 @@
     var editSelYear = new Date().getFullYear();
     var editSelMonth = new Date().getMonth();
     var editSelDay = new Date().getDate();
+    var editLogOrigSecond = 0;
 
     var calcExpression = '';
     var calcJustEvaluated = false;
@@ -2135,84 +2204,74 @@
     var calcHistoryOpen = false;
     var calcReturnTargetId = null;
 
-    function getGasApiUrl() {
-      var hardcoded = (GAS_API_URL || '').trim();
-      if (hardcoded) return hardcoded;
-      try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (e) { return ''; }
-    }
-
-    function isCloudConfigured() {
-      var url = getGasApiUrl();
-      return Boolean(url && url.indexOf('https://') === 0);
-    }
-
-    function saveGasApiUrlFromInput() {
-      var inputEl = document.getElementById('gasApiUrlInput');
-      var val = (inputEl ? inputEl.value : '').trim();
+    /* ==================== GAS HTTP API Client ==================== */
+    function initApiUrlFromQuery() {
       try {
-        if (val) localStorage.setItem(GAS_URL_KEY, val);
-        else localStorage.removeItem(GAS_URL_KEY);
+        var params = new URLSearchParams(window.location.search);
+        var qApi = (params.get('api') || '').trim();
+        if (qApi && qApi.indexOf('https://') === 0) {
+          localStorage.setItem(API_URL_KEY, qApi);
+        }
       } catch (e) {}
-      if (!val) {
-        updateCloudStatusUI();
-        return showToast('已清除本機 API 網址');
-      }
-      if (val.indexOf('https://') !== 0) {
-        return showToast('請輸入有效的 https://script.google.com/.../exec 網址');
-      }
-      loadFromCloud(false);
     }
 
-    function callGas(methodName, args) {
-      var apiUrl = getGasApiUrl();
-      if (!apiUrl || apiUrl.indexOf('https://') !== 0) {
-        return Promise.reject(new Error('尚未設定 Google Apps Script API 網址'));
-      }
+    function getApiUrl() {
+      try {
+        var saved = (localStorage.getItem(API_URL_KEY) || '').trim();
+        if (saved) return saved;
+      } catch (e) {}
+      return (DEFAULT_GAS_API_URL || '').trim();
+    }
 
-      if (methodName === 'getCloudState') {
-        var sep = apiUrl.indexOf('?') !== -1 ? '&' : '?';
-        return fetch(apiUrl + sep + 'action=list&_t=' + Date.now(), {
-          method: 'GET',
-          redirect: 'follow'
-        }).then(function(res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        });
-      }
+    function setApiUrl(url) {
+      var clean = String(url || '').trim();
+      try {
+        if (clean) localStorage.setItem(API_URL_KEY, clean);
+        else localStorage.removeItem(API_URL_KEY);
+      } catch (e) {}
+      cloudRuntime.connected = false;
+      cloudRuntime.syncState = 'idle';
+      cloudRuntime.fileName = '';
+      cloudRuntime.sheetUrl = '';
+      cloudRuntime.cloudModifiedTime = null;
+      updateCloudStatusUI();
+    }
 
-      if (methodName === 'verifyAdminPin') {
-        return fetch(apiUrl, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'verifyPin',
-            pin: (args && args[0]) || ''
-          })
-        }).then(function(res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        });
-      }
+    function parseGasJsonResponse(res) {
+      return res.text().then(function(txt) {
+        try {
+          return JSON.parse(txt);
+        } catch (e) {
+          throw new Error('GAS 回應非 JSON 格式，請確認已部署為網頁應用程式且權限設為「所有人」');
+        }
+      });
+    }
 
-      if (methodName === 'saveCloudState') {
-        var payload = (args && args[0]) || {};
-        return fetch(apiUrl, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'save',
-            pin: payload.pin || '',
-            data: payload.data
-          })
-        }).then(function(res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        });
+    function apiGet(actionName) {
+      var apiUrl = getApiUrl();
+      if (!apiUrl) {
+        return Promise.reject(new Error('尚未設定 GAS API 網址'));
       }
+      var sep = apiUrl.indexOf('?') !== -1 ? '&' : '?';
+      var url = apiUrl + sep + 'action=' + encodeURIComponent(actionName || 'list') + '&_t=' + Date.now();
+      return fetch(url, {
+        method: 'GET',
+        redirect: 'follow'
+      }).then(parseGasJsonResponse);
+    }
 
-      return Promise.reject(new Error('不支援的 API 方法：' + methodName));
+    function apiPost(payload) {
+      var apiUrl = getApiUrl();
+      if (!apiUrl) {
+        return Promise.reject(new Error('尚未設定 GAS API 網址'));
+      }
+      // 使用 text/plain 以避免跨網域 CORS preflight (OPTIONS) 被 GAS 拒絕
+      return fetch(apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload || {})
+      }).then(parseGasJsonResponse);
     }
 
     function getSavedPin() {
@@ -2487,8 +2546,12 @@
     }
 
     function withAdminAuth(actionFn) {
+      if (!getApiUrl()) {
+        actionFn();
+        return;
+      }
       var savedPin = getSavedPin();
-      if (isCloudConfigured() && cloudRuntime.requirePin && !savedPin) {
+      if (cloudRuntime.requirePin && !savedPin) {
         openPinModal('', actionFn);
         return;
       }
@@ -2496,6 +2559,10 @@
     }
 
     function promptManualPinVerify() {
+      if (!getApiUrl()) {
+        showToast('請先設定並儲存 GAS 後端 API 網址');
+        return;
+      }
       openPinModal('', function() {
         updateCloudStatusUI();
         showToast('✅ 管理密碼已驗證並記住於此裝置');
@@ -2523,7 +2590,7 @@
       submitBtn.disabled = true;
       submitBtn.textContent = '驗證中...';
 
-      callGas('verifyAdminPin', [inputPin])
+      apiPost({ action: 'verifyPin', pin: inputPin })
         .then(function(res) {
           submitBtn.disabled = false;
           submitBtn.textContent = '驗證並執行';
@@ -2546,15 +2613,8 @@
 
     /* ==================== Cloud Sync ==================== */
     function openGasModal() {
-      var urlInput = document.getElementById('gasApiUrlInput');
-      if (urlInput) {
-        urlInput.value = getGasApiUrl();
-        urlInput.readOnly = Boolean((GAS_API_URL || '').trim());
-      }
-      var urlCard = document.getElementById('gasApiUrlCard');
-      if (urlCard) {
-        urlCard.style.display = (GAS_API_URL || '').trim() ? 'none' : 'block';
-      }
+      var input = document.getElementById('gasApiUrlInput');
+      if (input) input.value = getApiUrl();
       updateCloudStatusUI();
       openModal('gasModal');
     }
@@ -2564,8 +2624,23 @@
       openGasModal();
     }
 
+    function saveGasApiUrlFromInput() {
+      var input = document.getElementById('gasApiUrlInput');
+      var val = (input ? input.value : '').trim();
+      if (val && val.indexOf('https://') !== 0) {
+        showToast('請輸入以 https:// 開頭的 GAS 網址');
+        return;
+      }
+      setApiUrl(val);
+      if (!val) {
+        showToast('已清除雲端 API 網址，改為本機離線模式');
+        return;
+      }
+      loadFromCloud(false);
+    }
+
     function updateCloudStatusUI() {
-      var configured = isCloudConfigured();
+      var apiUrl = getApiUrl();
       var connected = cloudRuntime.connected;
       var hasPin = !cloudRuntime.requirePin || Boolean(getSavedPin());
       var btnDesktop = document.getElementById('btnCloudSync');
@@ -2584,8 +2659,8 @@
 
       if (btnDesktop) {
         btnDesktop.classList.remove('btn-cloud-ok', 'btn-cloud-warn');
-        if (!configured) {
-          btnDesktop.textContent = '☁️ 未設網址';
+        if (!apiUrl) {
+          btnDesktop.textContent = '☁️ 未設定 API';
         } else if (cloudRuntime.syncState === 'syncing') {
           btnDesktop.textContent = '☁️ 同步中...';
         } else if (cloudRuntime.syncState === 'error') {
@@ -2600,7 +2675,7 @@
       }
 
       if (mobileBadge) {
-        if (!configured) mobileBadge.textContent = '未設網址';
+        if (!apiUrl) mobileBadge.textContent = '未設定';
         else if (cloudRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
         else if (cloudRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
         else if (connected) mobileBadge.textContent = hasPin ? '已驗證' : '唯讀';
@@ -2609,9 +2684,9 @@
 
       if (titleEl && pillEl) {
         titleEl.textContent = '📊 Google 試算表資料庫' + (cloudRuntime.fileName ? ' (' + cloudRuntime.fileName + ')' : '');
-        if (!configured) {
-          pillEl.className = 'cloud-status-pill warning';
-          pillEl.textContent = '未設定 API 網址';
+        if (!apiUrl) {
+          pillEl.className = 'cloud-status-pill disconnected';
+          pillEl.textContent = '未設定 API';
         } else if (cloudRuntime.syncState === 'error') {
           pillEl.className = 'cloud-status-pill warning';
           pillEl.textContent = '同步失敗';
@@ -2628,7 +2703,7 @@
       }
 
       if (verifyBtn && clearBtn) {
-        if (!configured || !cloudRuntime.requirePin) {
+        if (!apiUrl || !cloudRuntime.requirePin) {
           verifyBtn.style.display = 'none';
           clearBtn.style.display = 'none';
         } else if (hasPin) {
@@ -2655,7 +2730,7 @@
 
       ['btnGasUpload', 'btnGasDownload', 'btnGasMerge'].forEach(function(id) {
         var el = document.getElementById(id);
-        if (el) el.disabled = !configured || cloudRuntime.syncState === 'syncing';
+        if (el) el.disabled = !apiUrl || cloudRuntime.syncState === 'syncing';
       });
     }
 
@@ -2671,14 +2746,13 @@
     }
 
     function loadFromCloud(silent) {
-      if (!isCloudConfigured()) {
+      if (!getApiUrl()) {
         updateCloudStatusUI();
-        if (!silent) showToast('請先設定 GAS API 網址');
-        return Promise.resolve();
+        return Promise.resolve(null);
       }
       cloudRuntime.syncState = 'syncing';
       updateCloudStatusUI();
-      return callGas('getCloudState', [])
+      return apiGet('list')
         .then(function(res) {
           if (!res || !res.ok) {
             throw new Error((res && res.error) || '讀取雲端失敗');
@@ -2702,7 +2776,7 @@
     }
 
     function pushStateToCloud(showSuccessToast) {
-      if (!isCloudConfigured()) return Promise.resolve();
+      if (!getApiUrl()) return Promise.resolve();
       var pin = getSavedPin();
       if (cloudRuntime.requirePin && !pin) {
         openPinModal('', function() { pushStateToCloud(showSuccessToast); });
@@ -2710,7 +2784,7 @@
       }
       cloudRuntime.syncState = 'syncing';
       updateCloudStatusUI();
-      return callGas('saveCloudState', [{ pin: pin, data: state }])
+      return apiPost({ action: 'save', pin: pin, data: state })
         .then(function(res) {
           if (!res || !res.ok) {
             if (res && res.needPin) {
@@ -2741,7 +2815,7 @@
     }
 
     function scheduleAutoCloudSync(delayMs) {
-      if (!isCloudConfigured()) return;
+      if (!getApiUrl()) return;
       if (cloudRuntime.requirePin && !getSavedPin()) return;
       clearTimeout(cloudRuntime.autoSyncTimer);
       cloudRuntime.autoSyncTimer = setTimeout(function() {
@@ -2750,7 +2824,7 @@
     }
 
     function manualGasUpload() {
-      if (!isCloudConfigured()) return showToast('請先設定 GAS API 網址');
+      if (!getApiUrl()) return showToast('請先設定 GAS API 網址');
       withAdminAuth(function() {
         clearTimeout(cloudRuntime.autoSyncTimer);
         pushStateToCloud(true);
@@ -2758,15 +2832,16 @@
     }
 
     function manualGasDownload() {
+      if (!getApiUrl()) return showToast('請先設定 GAS API 網址');
       loadFromCloud(false);
     }
 
     function manualGasMerge() {
-      if (!isCloudConfigured()) return showToast('請先設定 GAS API 網址');
+      if (!getApiUrl()) return showToast('請先設定 GAS API 網址');
       withAdminAuth(function() {
         cloudRuntime.syncState = 'syncing';
         updateCloudStatusUI();
-        callGas('getCloudState', [])
+        apiGet('list')
           .then(function(res) {
             if (!res || !res.ok) throw new Error((res && res.error) || '讀取雲端失敗');
             var cloudData = res.data || { counters: [] };
@@ -3242,25 +3317,23 @@
       requestAnimationFrame(updateHistoryBackToTopVisibility);
     }
 
-    /* ==================== 編輯點擊紀錄：月曆選單 + 快選今天 + 總金額連動計算機 ==================== */
+    /* ==================== 編輯點擊紀錄：月曆選單 + 快選今天 + 時分與金額 ==================== */
     function initTimeSelects() {
       var hSel = document.getElementById('editLogHour');
       var mSel = document.getElementById('editLogMinute');
-      var sSel = document.getElementById('editLogSecond');
       if (hSel.options.length > 0) return;
 
       var hOpts = '';
       for (var h = 0; h < 24; h++) {
-        hOpts += '<option value="' + h + '">' + pad2(h) + ' 時</option>';
+        hOpts += '<option value="' + h + '">' + pad2(h) + '</option>';
       }
       hSel.innerHTML = hOpts;
 
-      var msOpts = '';
+      var mOpts = '';
       for (var n = 0; n < 60; n++) {
-        msOpts += '<option value="' + n + '">' + pad2(n) + '</option>';
+        mOpts += '<option value="' + n + '">' + pad2(n) + '</option>';
       }
-      mSel.innerHTML = msOpts;
-      sSel.innerHTML = msOpts;
+      mSel.innerHTML = mOpts;
     }
 
     function renderEditLogCalendar() {
@@ -3314,9 +3387,8 @@
     function updateEditLogTimePreview() {
       var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
       var mm = parseInt(document.getElementById('editLogMinute').value, 10) || 0;
-      var ss = parseInt(document.getElementById('editLogSecond').value, 10) || 0;
       var preview = editSelYear + '-' + pad2(editSelMonth + 1) + '-' + pad2(editSelDay) +
-        ' ' + pad2(hh) + ':' + pad2(mm) + ':' + pad2(ss);
+        ' ' + pad2(hh) + ':' + pad2(mm);
       document.getElementById('editLogTimePreview').textContent = preview;
     }
 
@@ -3361,12 +3433,12 @@
         editSelYear = d.getFullYear();
         editSelMonth = d.getMonth();
         editSelDay = d.getDate();
+        editLogOrigSecond = d.getSeconds();
 
         document.getElementById('editLogCounterId').value = counterId;
         document.getElementById('editLogId').value = logId;
         document.getElementById('editLogHour').value = String(d.getHours());
         document.getElementById('editLogMinute').value = String(d.getMinutes());
-        document.getElementById('editLogSecond').value = String(d.getSeconds());
         document.getElementById('editLogAmount').value = hasValidAmount(log.amount) ? String(log.amount) : '';
         document.getElementById('editLogNote').value = log.note || '';
 
@@ -3375,13 +3447,13 @@
 
         setTimeout(function() {
           var bodyEl = document.getElementById('editLogModalBody');
+          if (bodyEl) bodyEl.scrollTop = 0;
           if (focusField === 'note') {
             var noteEl = document.getElementById('editLogNote');
-            if (noteEl) noteEl.focus();
+            if (noteEl) noteEl.focus({ preventScroll: true });
           } else {
-            if (bodyEl) bodyEl.scrollTop = 0;
             var todayBtn = document.getElementById('btnEditLogToday');
-            if (todayBtn) todayBtn.focus();
+            if (todayBtn) todayBtn.focus({ preventScroll: true });
           }
         }, 60);
       });
@@ -3393,7 +3465,6 @@
         var logId = document.getElementById('editLogId').value;
         var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
         var mm = parseInt(document.getElementById('editLogMinute').value, 10) || 0;
-        var ss = parseInt(document.getElementById('editLogSecond').value, 10) || 0;
         var rawAmt = sanitizeNumericInput(document.getElementById('editLogAmount').value.trim());
         var noteStr = document.getElementById('editLogNote').value.trim();
 
@@ -3402,7 +3473,7 @@
         var log = c.logs.find(function(l) { return l.id === logId; });
         if (!log) return;
 
-        var parsedTs = new Date(editSelYear, editSelMonth, editSelDay, hh, mm, ss, 0).getTime();
+        var parsedTs = new Date(editSelYear, editSelMonth, editSelDay, hh, mm, editLogOrigSecond || 0, 0).getTime();
         if (!Number.isFinite(parsedTs)) {
           showToast('請選擇有效的日期與時間');
           return;
@@ -3814,7 +3885,7 @@
         targetEl = document.getElementById('editLogAmount');
       }
       if (!targetEl) {
-        return showToast('請先於「編輯點擊紀錄」點擊總金額欄位');
+        return showToast('請先於「編輯點擊紀錄」點擊金額欄位');
       }
       try {
         var val = getCalcCurrentValue();
@@ -3822,13 +3893,13 @@
           targetEl.value = '';
           calcReturnTargetId = null;
           closeModal('calcModal');
-          showToast('已清除總金額');
+          showToast('已清除金額');
           return;
         }
         targetEl.value = String(val);
         calcReturnTargetId = null;
         closeModal('calcModal');
-        showToast('已帶入總金額：' + val);
+        showToast('已帶入金額：' + val);
       } catch (err) {
         showToast(err.message || '算式尚未完成');
       }
@@ -3893,7 +3964,7 @@
     }
 
     function buildCSV(counters) {
-      var header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次總金額', '單次點擊備註'];
+      var header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次金額', '單次點擊備註'];
       var rows = [header.map(csvEscape).join(',')];
       counters.forEach(function(c) {
         if (c.logs.length === 0) {
@@ -4075,11 +4146,12 @@
       fitMobileCalendar();
     });
 
+    initApiUrlFromQuery();
     checkAndroidDesktopMode();
     updateBackToTopVisibility();
     render();
 
-    if (isCloudConfigured()) {
+    if (getApiUrl()) {
       loadFromCloud(true);
     }
   </script>
