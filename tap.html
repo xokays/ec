@@ -316,7 +316,6 @@
     .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
 
-    /* 置頂按鈕底圖顏色與全螢幕按鈕完全一致，選擇時僅圖釘變紅色 */
     .card .icon-btn {
       width: 38px;
       height: 36px;
@@ -629,7 +628,28 @@
       flex-shrink: 0;
     }
 
-    /* 詳細點擊紀錄視窗：電腦版隨螢幕大小自動縮放且整體可向下滑動 */
+    /* 編輯點擊紀錄視窗：黃框標題列高度縮小40%、文字上下置中；綠框上方留空縮小40% */
+    #editLogModal .modal-header {
+      padding: calc(7px + env(safe-area-inset-top)) 16px 7px 16px;
+      align-items: center;
+    }
+    #editLogModal .modal-header h2 {
+      font-size: 1rem;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+    }
+    #editLogModal .modal-header .icon-btn {
+      width: 26px;
+      height: 26px;
+      font-size: 0.88rem;
+      border-radius: 7px;
+    }
+    #editLogModal .modal-body {
+      padding: 9px 18px 14px 18px;
+    }
+
+    /* 詳細點擊紀錄視窗 */
     #historyModal .modal {
       max-width: min(600px, 92vw);
       height: min(86dvh, 720px);
@@ -695,7 +715,6 @@
       font-size: clamp(0.82rem, 1.35dvh, 0.9rem);
     }
 
-    /* 電腦版月曆滾動區：依螢幕大小縮放並可向下滑動 */
     .cal-scroll-area {
       flex: 1;
       min-height: 0;
@@ -792,7 +811,6 @@
       opacity: 1;
     }
 
-    /* 編輯時間內嵌月曆樣式 */
     .edit-time-summary {
       display: flex;
       align-items: center;
@@ -859,7 +877,6 @@
       color: var(--text-muted);
     }
 
-    /* 編輯點擊紀錄：備註事項與右側總金額欄位（靠右對齊不切邊） */
     .edit-note-header-row {
       display: flex;
       align-items: center;
@@ -927,7 +944,6 @@
       font-weight: 700;
     }
 
-    /* Cloud & PIN Styles */
     .cloud-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -1101,7 +1117,6 @@
       word-break: break-word;
     }
 
-    /* 列表模式的刪除與編輯圖示選單（外方框縮小 15%，圖示大小顏色不變） */
     .log-item .icon-btn {
       width: 46px;
       height: 46px;
@@ -1437,14 +1452,21 @@
         transform: none !important;
       }
 
-      #historyModal .modal {
+      /* 紀錄、編輯點擊紀錄、小計算機 統一提高到 100dvh（紅線位置） */
+      #historyModal .modal,
+      #editLogModal .modal,
+      #calcModal .modal.calc-modal {
         max-width: 100%;
+        width: 100%;
         height: 100dvh;
         max-height: 100dvh;
         border-radius: 14px 14px 0 0;
       }
 
-      /* 手機版月曆模式：依視窗動態放大填滿畫面並維持同頁呈現 */
+      #editLogModal .modal-body {
+        padding: 9px 16px 14px 16px;
+      }
+
       #historyModal .cal-header {
         margin-bottom: 8px;
         font-size: 1.06rem;
@@ -1497,23 +1519,44 @@
         gap: 8px;
       }
 
-      .modal.calc-modal .modal-header { padding: 9px 14px; }
-      .modal.calc-modal .modal-body {
-        overflow-y: auto;
+      #calcModal .modal.calc-modal .modal-header {
+        padding: calc(8px + env(safe-area-inset-top)) 14px 8px 14px;
+      }
+      #calcModal .modal.calc-modal .modal-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
         min-height: 0;
+        overflow-y: auto;
         padding: 10px 14px calc(14px + env(safe-area-inset-bottom)) 14px;
       }
-      .modal.calc-modal .calc-display {
-        min-height: 62px;
-        padding: 8px 12px;
-        margin-bottom: 8px;
+      #calcModal .modal.calc-modal .calc-display {
+        flex-shrink: 0;
+        min-height: 76px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
       }
-      .modal.calc-modal .calc-expr { font-size: 1.15rem; min-height: 1.35rem; }
-      .modal.calc-modal .calc-preview { font-size: 1.38rem; margin-top: 1px; }
-      .modal.calc-modal .calc-grid { gap: 5px; }
-      .modal.calc-modal .calc-btn { height: 44px; font-size: 1.2rem; }
-      .modal.calc-modal .calc-green-group .calc-btn { font-size: 1.08rem; }
-      .modal.calc-modal .calc-tools { margin-top: 8px; }
+      #calcModal .modal.calc-modal .calc-expr { font-size: 1.2rem; min-height: 1.45rem; }
+      #calcModal .modal.calc-modal .calc-preview { font-size: 1.48rem; margin-top: 2px; }
+      #calcModal .modal.calc-modal .calc-grid {
+        flex: 1;
+        min-height: 240px;
+        gap: 6px;
+      }
+      #calcModal .modal.calc-modal .calc-btn {
+        height: auto;
+        min-height: 46px;
+        font-size: 1.24rem;
+      }
+      #calcModal .modal.calc-modal .calc-green-group .calc-btn { font-size: 1.12rem; }
+      #calcModal .modal.calc-modal .calc-tools {
+        flex-shrink: 0;
+        margin-top: 10px;
+      }
+      #calcModal .modal.calc-modal .calc-history-panel {
+        flex-shrink: 0;
+      }
+
       .modal-body { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
       .modal-footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
       .modal-footer .btn { flex: 1; min-height: 48px; font-size: 1rem; }
@@ -1523,7 +1566,6 @@
       .single-hint-desktop { display: none; }
     }
 
-    /* Small View Layout Override（圖示放大30%，置頂按鈕與全螢幕按鈕尺寸與底色完全一致） */
     .counter-grid.small .card {
       border-top: none;
       border-left: 5px solid var(--accent, #3b82f6);
@@ -1697,22 +1739,11 @@
       </div>
       <div class="modal-body">
         <div class="cloud-card">
-          <label for="gasApiUrlInput" style="display:block; font-size:0.9rem; font-weight:700; margin-bottom:6px;">🔗 Google Apps Script API 網址</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="url" id="gasApiUrlInput" class="form-control" style="flex:1; min-width:200px; padding:9px 12px;" placeholder="https://script.google.com/macros/s/.../exec" />
-            <button type="button" class="btn btn-primary" onclick="saveGasApiUrlFromModal()">儲存並連線</button>
-          </div>
-          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
-            請將後端 <code>tap_one.gs</code> 部署為網頁應用程式（誰可以存取：<strong>所有人</strong>），並貼上 <code>/exec</code> 網址。
-          </div>
-        </div>
-
-        <div class="cloud-card">
           <div class="cloud-status-row">
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <strong id="gasBackendTitle">📊 Google 試算表資料庫</strong>
-                <span class="cloud-status-pill disconnected" id="gasStatusPill">尚未設定</span>
+                <span class="cloud-status-pill disconnected" id="gasStatusPill">載入中</span>
               </div>
               <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
                 無密碼即可瀏覽；點擊編輯或加減計數時會驗證管理密碼（每台裝置僅需輸入一次）
@@ -1721,6 +1752,16 @@
             <div style="display:flex; gap:8px;">
               <button class="btn btn-primary" id="btnVerifyPinInModal" onclick="promptManualPinVerify()">🔐 驗證密碼</button>
               <button class="btn btn-danger" id="btnClearDevicePin" onclick="clearDevicePin()" style="display:none;">登出密碼</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cloud-card" id="gasApiUrlCard">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="gasApiUrlInput">Google Apps Script API 網址 (Web App URL)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="url" id="gasApiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button type="button" class="btn" onclick="saveGasApiUrlFromInput()" style="white-space:nowrap;">儲存網址</button>
             </div>
           </div>
         </div>
@@ -1906,7 +1947,7 @@
     </div>
   </div>
 
-  <!-- 小計算機 Modal（z-index 高於 editLogModal，方便直接帶入總金額） -->
+  <!-- 小計算機 Modal -->
   <div class="modal-backdrop" id="calcModal" style="z-index: 130;">
     <div class="modal calc-modal" id="calcModalCard">
       <div class="modal-header">
@@ -2025,13 +2066,14 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ========= Google Apps Script API 網址設定 =========
-    // 可直接在此填入部署後的 /exec 網址，或留空 '' 後於網頁右上角「☁️」介面輸入並自動記住
-    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
+    // ========= 👇 請在這裡填入你部署 tap_api.gs 後取得的網頁應用程式網址exec 👇 =========
+    var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
+    // ================================================================================
 
+    var SERVER_INIT = { requirePin: true };
     var STORAGE_KEY = 'tap_counter_manager_web_v1';
     var ADMIN_PIN_KEY = 'tap_counter_admin_pin_v1';
-    var GAS_API_URL_KEY = 'tap_counter_gas_api_url_v1';
+    var GAS_URL_KEY = 'tap_counter_api_url_v1';
 
     var COLORS = [
       '#3b82f6', '#ef4444', '#10b981', '#f59e0b',
@@ -2060,7 +2102,7 @@
     var state = loadState();
     var cloudRuntime = {
       connected: false,
-      requirePin: true,
+      requirePin: !(SERVER_INIT && SERVER_INIT.requirePin === false),
       syncState: 'idle',
       fileName: '',
       sheetUrl: '',
@@ -2094,71 +2136,82 @@
     var calcReturnTargetId = null;
 
     function getGasApiUrl() {
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var fromQuery = (params.get('api') || '').trim();
-        if (fromQuery && fromQuery.indexOf('https://') === 0) {
-          localStorage.setItem(GAS_API_URL_KEY, fromQuery);
-          return fromQuery;
-        }
-      } catch (e) {}
-      try {
-        var saved = (localStorage.getItem(GAS_API_URL_KEY) || '').trim();
-        if (saved) return saved;
-      } catch (e2) {}
-      return String(DEFAULT_GAS_API_URL || '').trim();
+      var hardcoded = (GAS_API_URL || '').trim();
+      if (hardcoded) return hardcoded;
+      try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (e) { return ''; }
     }
 
-    function saveGasApiUrl(url) {
-      try {
-        if (url) localStorage.setItem(GAS_API_URL_KEY, url);
-        else localStorage.removeItem(GAS_API_URL_KEY);
-      } catch (e) {}
+    function isCloudConfigured() {
+      var url = getGasApiUrl();
+      return Boolean(url && url.indexOf('https://') === 0);
     }
 
-    function parseApiJsonResponse(res) {
-      if (!res.ok) {
-        throw new Error('HTTP ' + res.status);
+    function saveGasApiUrlFromInput() {
+      var inputEl = document.getElementById('gasApiUrlInput');
+      var val = (inputEl ? inputEl.value : '').trim();
+      try {
+        if (val) localStorage.setItem(GAS_URL_KEY, val);
+        else localStorage.removeItem(GAS_URL_KEY);
+      } catch (e) {}
+      if (!val) {
+        updateCloudStatusUI();
+        return showToast('已清除本機 API 網址');
       }
-      return res.text().then(function(text) {
-        try {
-          return JSON.parse(text);
-        } catch (err) {
-          throw new Error('API 回傳非 JSON 格式，請確認 GAS 部署存取權限已設為「所有人」');
-        }
-      });
+      if (val.indexOf('https://') !== 0) {
+        return showToast('請輸入有效的 https://script.google.com/.../exec 網址');
+      }
+      loadFromCloud(false);
     }
 
     function callGas(methodName, args) {
       var apiUrl = getGasApiUrl();
-      if (!apiUrl) {
+      if (!apiUrl || apiUrl.indexOf('https://') !== 0) {
         return Promise.reject(new Error('尚未設定 Google Apps Script API 網址'));
       }
+
       if (methodName === 'getCloudState') {
-        var sep = apiUrl.indexOf('?') === -1 ? '?' : '&';
+        var sep = apiUrl.indexOf('?') !== -1 ? '&' : '?';
         return fetch(apiUrl + sep + 'action=list&_t=' + Date.now(), {
           method: 'GET',
-          redirect: 'follow',
-          cache: 'no-store'
-        }).then(parseApiJsonResponse);
+          redirect: 'follow'
+        }).then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
       }
+
       if (methodName === 'verifyAdminPin') {
         return fetch(apiUrl, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verifyPin', pin: args[0] })
-        }).then(parseApiJsonResponse);
+          body: JSON.stringify({
+            action: 'verifyPin',
+            pin: (args && args[0]) || ''
+          })
+        }).then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
       }
+
       if (methodName === 'saveCloudState') {
-        var payload = (args && args[0]) ? args[0] : {};
+        var payload = (args && args[0]) || {};
         return fetch(apiUrl, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'saveState', pin: payload.pin, data: payload.data })
-        }).then(parseApiJsonResponse);
+          body: JSON.stringify({
+            action: 'save',
+            pin: payload.pin || '',
+            data: payload.data
+          })
+        }).then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
       }
+
       return Promise.reject(new Error('不支援的 API 方法：' + methodName));
     }
 
@@ -2434,12 +2487,8 @@
     }
 
     function withAdminAuth(actionFn) {
-      if (!getGasApiUrl()) {
-        actionFn();
-        return;
-      }
       var savedPin = getSavedPin();
-      if (cloudRuntime.requirePin && !savedPin) {
+      if (isCloudConfigured() && cloudRuntime.requirePin && !savedPin) {
         openPinModal('', actionFn);
         return;
       }
@@ -2447,9 +2496,6 @@
     }
 
     function promptManualPinVerify() {
-      if (!getGasApiUrl()) {
-        return showToast('請先設定並儲存 GAS API 網址');
-      }
       openPinModal('', function() {
         updateCloudStatusUI();
         showToast('✅ 管理密碼已驗證並記住於此裝置');
@@ -2500,33 +2546,17 @@
 
     /* ==================== Cloud Sync ==================== */
     function openGasModal() {
-      var inputEl = document.getElementById('gasApiUrlInput');
-      if (inputEl) inputEl.value = getGasApiUrl();
+      var urlInput = document.getElementById('gasApiUrlInput');
+      if (urlInput) {
+        urlInput.value = getGasApiUrl();
+        urlInput.readOnly = Boolean((GAS_API_URL || '').trim());
+      }
+      var urlCard = document.getElementById('gasApiUrlCard');
+      if (urlCard) {
+        urlCard.style.display = (GAS_API_URL || '').trim() ? 'none' : 'block';
+      }
       updateCloudStatusUI();
       openModal('gasModal');
-    }
-
-    function saveGasApiUrlFromModal() {
-      var inputEl = document.getElementById('gasApiUrlInput');
-      var url = (inputEl ? inputEl.value : '').trim();
-      if (!url) {
-        saveGasApiUrl('');
-        cloudRuntime.connected = false;
-        cloudRuntime.syncState = 'idle';
-        cloudRuntime.fileName = '';
-        cloudRuntime.sheetUrl = '';
-        cloudRuntime.cloudModifiedTime = null;
-        updateCloudStatusUI();
-        showToast('已清除 API 網址，目前僅使用本機儲存');
-        return;
-      }
-      if (url.indexOf('https://') !== 0) {
-        showToast('請輸入有效的 https:// 網址');
-        return;
-      }
-      saveGasApiUrl(url);
-      cloudRuntime.connected = false;
-      loadFromCloud(false);
     }
 
     function openCloudFromMenu() {
@@ -2535,7 +2565,7 @@
     }
 
     function updateCloudStatusUI() {
-      var hasApi = Boolean(getGasApiUrl());
+      var configured = isCloudConfigured();
       var connected = cloudRuntime.connected;
       var hasPin = !cloudRuntime.requirePin || Boolean(getSavedPin());
       var btnDesktop = document.getElementById('btnCloudSync');
@@ -2554,9 +2584,8 @@
 
       if (btnDesktop) {
         btnDesktop.classList.remove('btn-cloud-ok', 'btn-cloud-warn');
-        if (!hasApi) {
-          btnDesktop.textContent = '☁️ 未設定 API';
-          btnDesktop.classList.add('btn-cloud-warn');
+        if (!configured) {
+          btnDesktop.textContent = '☁️ 未設網址';
         } else if (cloudRuntime.syncState === 'syncing') {
           btnDesktop.textContent = '☁️ 同步中...';
         } else if (cloudRuntime.syncState === 'error') {
@@ -2571,7 +2600,7 @@
       }
 
       if (mobileBadge) {
-        if (!hasApi) mobileBadge.textContent = '未設定';
+        if (!configured) mobileBadge.textContent = '未設網址';
         else if (cloudRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
         else if (cloudRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
         else if (connected) mobileBadge.textContent = hasPin ? '已驗證' : '唯讀';
@@ -2580,9 +2609,9 @@
 
       if (titleEl && pillEl) {
         titleEl.textContent = '📊 Google 試算表資料庫' + (cloudRuntime.fileName ? ' (' + cloudRuntime.fileName + ')' : '');
-        if (!hasApi) {
-          pillEl.className = 'cloud-status-pill disconnected';
-          pillEl.textContent = '尚未設定 API';
+        if (!configured) {
+          pillEl.className = 'cloud-status-pill warning';
+          pillEl.textContent = '未設定 API 網址';
         } else if (cloudRuntime.syncState === 'error') {
           pillEl.className = 'cloud-status-pill warning';
           pillEl.textContent = '同步失敗';
@@ -2599,7 +2628,7 @@
       }
 
       if (verifyBtn && clearBtn) {
-        if (!hasApi || !cloudRuntime.requirePin) {
+        if (!configured || !cloudRuntime.requirePin) {
           verifyBtn.style.display = 'none';
           clearBtn.style.display = 'none';
         } else if (hasPin) {
@@ -2626,7 +2655,7 @@
 
       ['btnGasUpload', 'btnGasDownload', 'btnGasMerge'].forEach(function(id) {
         var el = document.getElementById(id);
-        if (el) el.disabled = !hasApi || cloudRuntime.syncState === 'syncing';
+        if (el) el.disabled = !configured || cloudRuntime.syncState === 'syncing';
       });
     }
 
@@ -2642,8 +2671,9 @@
     }
 
     function loadFromCloud(silent) {
-      if (!getGasApiUrl()) {
+      if (!isCloudConfigured()) {
         updateCloudStatusUI();
+        if (!silent) showToast('請先設定 GAS API 網址');
         return Promise.resolve();
       }
       cloudRuntime.syncState = 'syncing';
@@ -2672,10 +2702,7 @@
     }
 
     function pushStateToCloud(showSuccessToast) {
-      if (!getGasApiUrl()) {
-        if (showSuccessToast) showToast('請先設定 GAS API 網址');
-        return Promise.resolve();
-      }
+      if (!isCloudConfigured()) return Promise.resolve();
       var pin = getSavedPin();
       if (cloudRuntime.requirePin && !pin) {
         openPinModal('', function() { pushStateToCloud(showSuccessToast); });
@@ -2714,7 +2741,7 @@
     }
 
     function scheduleAutoCloudSync(delayMs) {
-      if (!getGasApiUrl()) return;
+      if (!isCloudConfigured()) return;
       if (cloudRuntime.requirePin && !getSavedPin()) return;
       clearTimeout(cloudRuntime.autoSyncTimer);
       cloudRuntime.autoSyncTimer = setTimeout(function() {
@@ -2723,7 +2750,7 @@
     }
 
     function manualGasUpload() {
-      if (!getGasApiUrl()) return showToast('請先設定 GAS API 網址');
+      if (!isCloudConfigured()) return showToast('請先設定 GAS API 網址');
       withAdminAuth(function() {
         clearTimeout(cloudRuntime.autoSyncTimer);
         pushStateToCloud(true);
@@ -2731,12 +2758,11 @@
     }
 
     function manualGasDownload() {
-      if (!getGasApiUrl()) return showToast('請先設定 GAS API 網址');
       loadFromCloud(false);
     }
 
     function manualGasMerge() {
-      if (!getGasApiUrl()) return showToast('請先設定 GAS API 網址');
+      if (!isCloudConfigured()) return showToast('請先設定 GAS API 網址');
       withAdminAuth(function() {
         cloudRuntime.syncState = 'syncing';
         updateCloudStatusUI();
@@ -4053,7 +4079,7 @@
     updateBackToTopVisibility();
     render();
 
-    if (getGasApiUrl()) {
+    if (isCloudConfigured()) {
       loadFromCloud(true);
     }
   </script>
