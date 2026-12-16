@@ -1289,8 +1289,8 @@
     .calc-green-group {
       grid-column: span 2;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .calc-btn {
@@ -1730,8 +1730,8 @@
     <div class="toolbar">
       <button class="btn" id="btnToggleTheme" title="切換深色 / 淺色模式">🌙 深色</button>
       <div class="toolbar desktop-toolbar">
-        <button class="btn" id="btnCloudSync" title="Google 試算表雲端狀態">☁️ 連線設定</button>
-        <button class="btn" id="btnOpenCalc" title="開啟小計算機 (支援括號優先運算)">🧮 計算機</button>
+        <button class="btn" id="btnCloudSync" title="Google 試算表雲端狀態">☁️ 同步中</button>
+        <button class="btn" id="btnOpenCalc" title="開啟計算機 (支援括號優先運算)">🧮 計算機</button>
         <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">📋 小圖模式</button>
         <button class="btn" id="btnToggleReorder" title="調整計數器順序">↕️ 排序</button>
         <button class="btn" id="btnDataMenu" title="匯出 CSV 或 JSON 備份">💾 匯出/備份</button>
@@ -1783,8 +1783,8 @@
       <div class="modal-body">
         <div class="sheet-menu">
           <button class="sheet-item" onclick="openCloudFromMenu()">
-            <span>☁️ Google 雲端試算表 API 設定</span>
-            <span class="sheet-badge" id="mobileCloudBadge">未設定</span>
+            <span>☁️ Google 雲端試算表狀態</span>
+            <span class="sheet-badge" id="mobileCloudBadge">連線中</span>
           </button>
           <button class="sheet-item" onclick="toggleViewFromMenu(); closeModal('mobileMenuModal');">
             <span>🖼 切換顯示模式</span>
@@ -1810,7 +1810,7 @@
         <div class="cloud-card">
           <strong style="font-size:0.96rem;">🔗 GAS 後端 API 網址</strong>
           <div style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">
-            填入 Google Apps Script 部署為網頁應用程式的 <code>/exec</code> 網址（儲存於此裝置，亦可於程式碼 <code>DEFAULT_GAS_API_URL</code> 預設）
+            已預設串接 Google Apps Script 部署網址，亦可於此裝置覆寫或重設
           </div>
           <div class="api-url-row">
             <input type="url" id="gasApiUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
@@ -1823,7 +1823,7 @@
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <strong id="gasBackendTitle">📊 Google 試算表資料庫</strong>
-                <span class="cloud-status-pill disconnected" id="gasStatusPill">未設定 API</span>
+                <span class="cloud-status-pill disconnected" id="gasStatusPill">載入中</span>
               </div>
               <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
                 無密碼即可瀏覽；點擊編輯或加減計數時會驗證管理密碼（每台裝置僅需輸入一次）
@@ -1967,7 +1967,7 @@
     </div>
   </div>
 
-  <!-- 編輯點擊紀錄 Modal -->
+  <!-- 編輯點擊紀錄 Modal（內嵌月曆 + 左側時分均分 + 右側放大金額區塊並將錢袋置中） -->
   <div class="modal-backdrop" id="editLogModal" style="z-index: 110;">
     <div class="modal">
       <div class="modal-header">
@@ -2017,11 +2017,11 @@
     </div>
   </div>
 
-  <!-- 小計算機 Modal -->
+  <!-- 計算機 Modal（z-index 高於 editLogModal，方便直接帶入金額） -->
   <div class="modal-backdrop" id="calcModal" style="z-index: 130;">
     <div class="modal calc-modal" id="calcModalCard">
       <div class="modal-header">
-        <h2>🧮 小計算機</h2>
+        <h2>🧮 計算機</h2>
         <button class="icon-btn" onclick="closeModal('calcModal')">✕</button>
       </div>
       <div class="modal-body">
@@ -2033,8 +2033,7 @@
         <div class="calc-grid">
           <button class="calc-btn clear" onclick="calcClear()">C</button>
           <div class="calc-green-group">
-            <button class="calc-btn paren" onclick="calcInput('(')">(</button>
-            <button class="calc-btn paren" onclick="calcInput(')')">)</button>
+            <button class="calc-btn paren" onclick="calcSmartParen()" title="括號 ( / )">()</button>
             <button class="calc-btn paren" onclick="calcInput('^')" title="次方">^</button>
             <button class="calc-btn paren" onclick="calcInput('%')" title="百分比">%</button>
           </div>
@@ -2055,9 +2054,9 @@
           <button class="calc-btn" onclick="calcInput('3')">3</button>
           <button class="calc-btn op" onclick="calcInput('+')">+</button>
 
-          <button class="calc-btn" onclick="calcBackspace()" title="退格">⌫</button>
           <button class="calc-btn" onclick="calcInput('0')">0</button>
           <button class="calc-btn" onclick="calcInput('.')">.</button>
+          <button class="calc-btn" onclick="calcBackspace()" title="退格">⌫</button>
           <button class="calc-btn eq" onclick="calcEquals()">=</button>
         </div>
 
@@ -2088,7 +2087,7 @@
       <div class="modal-body">
         <div class="form-group">
           <label>雲端資料庫同步</label>
-          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端試算表設定</button>
+          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端試算表狀態</button>
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
         <div class="form-group">
@@ -2136,7 +2135,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ========= 預設 GAS API 網址設定（可填入部署後的 /exec 網址，或於頁面內輸入儲存） =========
+    // ========= 預設 GAS API 網址設定 =========
     var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
 
     var STORAGE_KEY = 'tap_counter_manager_web_v1';
@@ -2226,7 +2225,7 @@
     function setApiUrl(url) {
       var clean = String(url || '').trim();
       try {
-        if (clean) localStorage.setItem(API_URL_KEY, clean);
+        if (clean && clean !== DEFAULT_GAS_API_URL) localStorage.setItem(API_URL_KEY, clean);
         else localStorage.removeItem(API_URL_KEY);
       } catch (e) {}
       cloudRuntime.connected = false;
@@ -2265,7 +2264,6 @@
       if (!apiUrl) {
         return Promise.reject(new Error('尚未設定 GAS API 網址'));
       }
-      // 使用 text/plain 以避免跨網域 CORS preflight (OPTIONS) 被 GAS 拒絕
       return fetch(apiUrl, {
         method: 'POST',
         redirect: 'follow',
@@ -2632,8 +2630,9 @@
         return;
       }
       setApiUrl(val);
-      if (!val) {
-        showToast('已清除雲端 API 網址，改為本機離線模式');
+      if (input) input.value = getApiUrl();
+      if (!getApiUrl()) {
+        showToast('已切換為本機離線模式');
         return;
       }
       loadFromCloud(false);
@@ -3776,6 +3775,29 @@
       }
 
       requestAnimationFrame(fitCalcModal);
+    }
+
+    function calcSmartParen() {
+      hapticFeedback();
+      calcLastCompleted = null;
+      if (calcJustEvaluated) {
+        calcExpression = '(';
+        calcJustEvaluated = false;
+        renderCalc();
+        return;
+      }
+      var openCount = 0;
+      for (var i = 0; i < calcExpression.length; i++) {
+        if (calcExpression[i] === '(') openCount++;
+        else if (calcExpression[i] === ')') openCount--;
+      }
+      var last = calcExpression.slice(-1);
+      if (openCount > 0 && /[0-9)%]/.test(last)) {
+        calcExpression += ')';
+      } else {
+        calcExpression += '(';
+      }
+      renderCalc();
     }
 
     function calcInput(ch) {
