@@ -100,7 +100,7 @@ function update(){
 function currentPrize(){return prizes.find(p=>p.id===currentPrizeId)||null}
 function loadNames(){
  const raw=$('namesInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- participants=[...new Set(raw)];history=[];roundWinners=[]; $('winner').textContent='好運即將揭曉';$('stageHint').textContent=participants.length?`已載入 ${participants.length} 位參與者`:'請先輸入參與名單';
+ participants=[...new Set(raw)];history=[];roundWinners=[]; $('winner').textContent='即將揭曉';$('stageHint').textContent=participants.length?`已載入 ${participants.length} 位參與者`:'請先輸入參與名單';
  update();
 }
 function addPrize(){
