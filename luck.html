@@ -31,18 +31,23 @@ button:hover,.file-label:hover{transform:translateY(-1px);filter:brightness(1.08
 .stat b{display:block;font-size:clamp(18px,4.8vw,22px);line-height:1.2;color:#ffe5a1;white-space:nowrap}
 .stat span{display:block;font-size:clamp(10px,2.7vw,11px);color:#dcb7a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .list{max-height:230px;overflow:auto;border:1px solid #e8c47744;border-radius:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-bottom:1px solid #ffffff12;font-size:13px}.item:last-child{border:0}.item-info{min-width:0;flex:1 1 auto;word-break:break-word}.muted{color:#d8b9a8;font-size:12px}.winner-list{max-height:270px;overflow:auto}.winner-item{padding:9px 0;border-bottom:1px solid #ffffff19;display:flex;justify-content:space-between;gap:8px;font-size:13px}.winner-item b{color:#ffe5a1}.empty{text-align:center;color:#cba99b;padding:20px;font-size:13px}
-.template-bar{display:flex;align-items:stretch;gap:8px;margin-bottom:10px;width:100%}
-.template-bar input{flex:1 1 0;min-width:0;background:#3e0c16;color:#fff2d8;border:1px solid #d8a95d88;border-radius:8px;padding:9px 10px;font:inherit;font-size:13px}
-.template-bar input::placeholder{color:#c99d91}
 .btn-nowrap{flex-shrink:0;white-space:nowrap}
-.tpl-item{display:flex;flex-direction:column;align-items:stretch;padding:9px 11px;border-bottom:1px solid #ffffff12}
+.tpl-item{display:flex;flex-direction:column;align-items:stretch;padding:9px 11px;border-bottom:1px solid #ffffff12;cursor:pointer;transition:background .15s}
+.tpl-item:hover{background:#ffffff0a}
 .tpl-item:last-child{border:0}
-.tpl-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;width:100%}
-.tpl-main{flex:1 1 0;min-width:0;cursor:pointer;user-select:none}
-.tpl-main:hover .tpl-title{filter:brightness(1.12)}
 .tpl-title{font-size:17px;font-weight:700;color:#ffe5a1;line-height:1.3;word-break:break-word}
 .tpl-meta{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tpl-sub-actions{display:flex;gap:8px;justify-content:flex-end;width:100%;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(245,210,123,.25)}
+.list-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px;width:100%}
+.list-actions button,.list-actions .file-label{width:100%;min-width:0;padding:8px 4px;font-size:13px;white-space:nowrap;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.inline-subbox{background:#2d0811cc;border:1px solid #e8c47755;border-radius:10px;padding:10px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+.template-bar{display:flex;align-items:stretch;gap:6px;width:100%}
+.template-bar input{flex:1 1 0;min-width:0;background:#3e0c16;color:#fff2d8;border:1px solid #d8a95d88;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
+.template-bar input::placeholder{color:#c99d91}
+.inline-subbox select{width:100%;background:#3e0c16;color:#fff2d8;border:1px solid #d8a95d88;border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;min-width:0}
+.tpl-menu-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.tpl-menu-actions button{width:100%;min-width:0;padding:8px 4px;white-space:nowrap}
+.repeat-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:8px 12px;border-radius:10px;background:#ffffff0c;border:1px solid #e8c47744;color:#f6d58e;font-size:13px;font-weight:700;cursor:pointer;user-select:none}
+.repeat-toggle input{width:16px;height:16px;accent-color:#f5d27b;cursor:pointer;margin:0}
 .notice{font-size:11px;color:#dcb9a6;line-height:1.6;margin-top:12px}.spinning .winner{animation:pulse .13s infinite alternate}@keyframes pulse{to{transform:scale(1.035);filter:brightness(1.4)}}
 footer{text-align:center;color:#d4a99a;font-size:11px;padding:0 15px 28px}
 @media(max-width:800px){main{grid-template-columns:1fr}.stage{min-height:195px;padding:11px 16px}.winner{margin:4px 0}header{padding:12px 14px 10px}.panel{padding:11px 16px 18px}.statrow{gap:6px}}
@@ -68,6 +73,10 @@ footer{text-align:center;color:#d4a99a;font-size:11px;padding:0 15px 28px}
   <button class="primary" id="drawBtn" onclick="draw()">開始抽獎</button>
   <button class="secondary" onclick="resetCurrent()">重抽本輪</button>
  </div>
+ <label class="repeat-toggle">
+  <input type="checkbox" id="allowRepeatChk" onchange="toggleRepeat()">
+  <span>允許同一人重複中獎</span>
+ </label>
  <div class="statrow">
   <div class="stat"><b id="peopleCount">0</b><span>可抽人數</span></div>
   <div class="stat"><b id="winnerCount">0</b><span>已中獎人數</span></div>
@@ -78,18 +87,29 @@ footer{text-align:center;color:#d4a99a;font-size:11px;padding:0 15px 28px}
 </section>
 <aside class="panel">
  <h2>✦ 範本管理</h2>
- <div class="template-bar">
-  <input id="templateName" placeholder="輸入範本名稱（例如：尾牙活動）">
-  <button class="secondary small btn-nowrap" onclick="saveTemplate()">儲存</button>
- </div>
  <div class="list" id="templateList"><div class="empty">尚未儲存任何範本</div></div>
 
  <h2 style="margin-top:24px">✦ 活動設定</h2>
- <div class="field"><label>參與名單（每行一位；也可匯入 Excel）</label><textarea id="namesInput" placeholder="張三&#10;李四&#10;王小明"></textarea></div>
- <div class="actions" style="justify-content:flex-start;margin:0 0 16px">
-  <button class="secondary small" onclick="loadNames()">載入名單</button>
-  <label class="file-label small">匯入 Excel / CSV<input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden onchange="importFile(event)"></label>
+ <div class="field"><label>參與名單（每行一位；可貼上 Excel 複製內容或匯入檔案）</label><textarea id="namesInput" placeholder="張三&#10;李四&#10;王小明&#10;或直接貼上 Excel 複製內容 / 文字檔內容"></textarea></div>
+ <div class="list-actions">
+  <button type="button" class="secondary small" id="btnToggleTplMenu" onclick="toggleTemplateMenuBox()">導入</button>
+  <button type="button" class="primary small" onclick="overwriteNames()">覆蓋</button>
+  <label class="file-label small">匯入<input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.txt,.tsv" hidden onchange="importFile(event)"></label>
+  <button type="button" class="secondary small" id="btnToggleSaveTpl" onclick="toggleSaveTemplateBox()">儲存</button>
  </div>
+
+ <div class="inline-subbox" id="templateMenuBox" style="display:none">
+  <div id="templateMenuContent"></div>
+ </div>
+
+ <div class="inline-subbox" id="saveTemplateBox" style="display:none">
+  <div class="template-bar">
+   <input id="templateName" placeholder="輸入範本名稱（例如：尾牙活動）">
+   <button type="button" class="primary small btn-nowrap" onclick="saveTemplate()">確認</button>
+   <button type="button" class="secondary small btn-nowrap" onclick="toggleSaveTemplateBox(false)">取消</button>
+  </div>
+ </div>
+
  <div class="statrow"><div class="stat"><b id="totalCount">0</b><span>名單總人數</span></div><div class="stat"><b id="remainingCount">0</b><span>尚未中獎</span></div></div>
  <div class="field"><label>新增獎項名稱</label><input id="prizeName" placeholder="例如：一等獎 / 特等獎"></div>
  <div class="grid2">
@@ -111,10 +131,74 @@ footer{text-align:center;color:#d4a99a;font-size:11px;padding:0 15px 28px}
 const STATE_KEY='luck_draw_state_v1';
 const TEMPLATES_KEY='luck_draw_templates_v1';
 
-let participants=[],prizes=[],history=[],soundOn=true,busy=false,currentPrizeId=null,roundWinners=[],templates=[],expandedTemplateId=null;
+let participants=[],prizes=[],history=[],soundOn=true,allowRepeat=false,busy=false,currentPrizeId=null,roundWinners=[],templates=[],selectedTemplateId=null;
 const $=id=>document.getElementById(id);
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function parseNameLines(text){return [...new Set(String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];}
+
+const HEADER_CELL_REGEX=/^(序號|編號|項次|id|no\.?|#|姓名|名字|name|參與者|名單|参与者|名单|部門|單位|組別|備註)$/i;
+
+function splitCSVLine(line){
+ const out=[];let cur='',inQuotes=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(inQuotes){
+   if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++}else{inQuotes=false}}else{cur+=ch}
+  }else{
+   if(ch==='"'){inQuotes=true}else if(ch===','){out.push(cur.trim());cur=''}else{cur+=ch}
+  }
+ }
+ out.push(cur.trim());
+ return out;
+}
+
+function parsePastedList(rawText){
+ const lines=String(rawText||'').replace(/^\uFEFF/,'').split(/\r?\n/);
+ const out=[];
+ for(const rawLine of lines){
+  const line=rawLine.trim();
+  if(!line)continue;
+  if(/^\|[\s\-:|]+\|$/.test(line))continue;
+
+  if(line.startsWith('|')&&line.endsWith('|')){
+   const cols=line.slice(1,-1).split('|').map(c=>c.trim()).filter(Boolean);
+   if(!cols.length||cols.every(c=>HEADER_CELL_REGEX.test(c)))continue;
+   if(cols.length>=2&&/^\d+$/.test(cols[0]))cols.shift();
+   const item=cols.join(' ').trim();
+   if(item)out.push(item);
+   continue;
+  }
+
+  if(line.includes('\t')){
+   const cols=line.split('\t').map(c=>c.trim()).filter(Boolean);
+   if(!cols.length||cols.every(c=>HEADER_CELL_REGEX.test(c)))continue;
+   if(cols.length>=2&&/^\d+$/.test(cols[0]))cols.shift();
+   const item=cols.join(' ').trim();
+   if(item)out.push(item);
+   continue;
+  }
+
+  if(line.includes(',')){
+   const cols=splitCSVLine(line).filter(Boolean);
+   if(!cols.length||cols.every(c=>HEADER_CELL_REGEX.test(c)))continue;
+   if(cols.length===2&&/^\d+$/.test(cols[0])){
+    out.push(cols[1]);
+   }else if(cols.length>=2){
+    cols.forEach(c=>{if(c&&!HEADER_CELL_REGEX.test(c))out.push(c)});
+   }
+   continue;
+  }
+
+  if(HEADER_CELL_REGEX.test(line))continue;
+  out.push(line);
+ }
+ return [...new Set(out)];
+}
+
+function getPool(){
+ if(allowRepeat)return [...participants];
+ const won=new Set(history.map(x=>x.name));
+ return participants.filter(n=>!won.has(n));
+}
 
 function saveState(){
  try{
@@ -123,6 +207,7 @@ function saveState(){
    prizes,
    history,
    soundOn,
+   allowRepeat,
    currentPrizeId,
    draftNames:$('namesInput').value
   }));
@@ -144,6 +229,7 @@ function loadSavedData(){
    prizes=Array.isArray(s.prizes)?s.prizes:[];
    history=Array.isArray(s.history)?s.history:[];
    soundOn=typeof s.soundOn==='boolean'?s.soundOn:true;
+   allowRepeat=Boolean(s.allowRepeat);
    currentPrizeId=s.currentPrizeId||null;
    if(!prizes.some(p=>p.id===currentPrizeId))currentPrizeId=prizes[0]?.id||null;
    $('namesInput').value=typeof s.draftNames==='string'?s.draftNames:participants.join('\n');
@@ -162,55 +248,106 @@ function loadSavedData(){
    templates=Array.isArray(parsed)?parsed:[];
   }
  }catch(e){}
-}
-
-function toggleTemplateMenu(id){
- expandedTemplateId=expandedTemplateId===id?null:id;
- renderTemplates();
+ if(templates.length&&!templates.some(t=>t.id===selectedTemplateId)){
+  selectedTemplateId=templates[0].id;
+ }
 }
 
 function renderTemplates(){
  $('templateList').innerHTML=templates.length?templates.map(t=>`
-  <div class="tpl-item">
-   <div class="tpl-row">
-    <div class="tpl-main" onclick="toggleTemplateMenu('${t.id}')" title="點擊展開改名或刪除">
-     <div class="tpl-title">${escapeHtml(t.name)}</div>
-     <div class="muted tpl-meta">${t.participants.length} 人 / ${t.prizes.length} 獎項</div>
-    </div>
-    <button class="secondary small btn-nowrap" onclick="importTemplate('${t.id}')">導入</button>
-   </div>
-   ${expandedTemplateId===t.id?`
-   <div class="tpl-sub-actions">
-    <button class="secondary xs btn-nowrap" onclick="renameTemplate('${t.id}')">改名</button>
-    <button class="danger xs btn-nowrap" onclick="deleteTemplate('${t.id}')">刪除</button>
-   </div>`:''}
+  <div class="tpl-item" onclick="openTemplateMenuFor('${t.id}')" title="點擊於下方開啟導入/改名/刪除選單">
+   <div class="tpl-title">${escapeHtml(t.name)}</div>
+   <div class="muted tpl-meta">${t.participants.length} 人 / ${t.prizes.length} 獎項</div>
   </div>
  `).join(''):'<div class="empty">尚未儲存任何範本</div>';
+ renderTemplateMenu();
+}
+
+function renderTemplateMenu(){
+ const container=$('templateMenuContent');
+ if(!container)return;
+ if(!templates.length){
+  container.innerHTML='<div class="muted" style="text-align:center;padding:4px 0">尚未儲存任何範本，請先點擊右側「儲存」建立範本</div>';
+  return;
+ }
+ if(!templates.some(t=>t.id===selectedTemplateId))selectedTemplateId=templates[0].id;
+ container.innerHTML=`
+  <select id="templateActionSelect" onchange="selectedTemplateId=this.value">
+   ${templates.map(t=>`<option value="${t.id}" ${t.id===selectedTemplateId?'selected':''}>${escapeHtml(t.name)}（${t.participants.length} 人 / ${t.prizes.length} 獎項）</option>`).join('')}
+  </select>
+  <div class="tpl-menu-actions" style="margin-top:8px">
+   <button type="button" class="primary small" onclick="importSelectedTemplate()">導入</button>
+   <button type="button" class="secondary small" onclick="renameSelectedTemplate()">改名</button>
+   <button type="button" class="danger small" onclick="deleteSelectedTemplate()">刪除</button>
+  </div>
+ `;
+}
+
+function toggleTemplateMenuBox(forceState){
+ const box=$('templateMenuBox');
+ const nextOpen=typeof forceState==='boolean'?forceState:(box.style.display==='none');
+ if(nextOpen){
+  toggleSaveTemplateBox(false);
+  renderTemplateMenu();
+ }
+ box.style.display=nextOpen?'flex':'none';
+}
+
+function openTemplateMenuFor(id){
+ selectedTemplateId=id;
+ toggleTemplateMenuBox(true);
+}
+
+function toggleSaveTemplateBox(forceState){
+ const box=$('saveTemplateBox');
+ const nextOpen=typeof forceState==='boolean'?forceState:(box.style.display==='none');
+ if(nextOpen)toggleTemplateMenuBox(false);
+ box.style.display=nextOpen?'flex':'none';
+ if(nextOpen){
+  $('templateName').focus();
+ }
 }
 
 function update(){
- const won=new Set(history.map(x=>x.name)),remaining=participants.filter(n=>!won.has(n));
- $('peopleCount').textContent=remaining.length;$('winnerCount').textContent=won.size;$('roundCount').textContent=currentPrize()?.remaining??0;
- $('totalCount').textContent=participants.length;$('remainingCount').textContent=remaining.length;
+ const won=new Set(history.map(x=>x.name)),pool=getPool(),notWonCount=participants.filter(n=>!won.has(n)).length;
+ $('peopleCount').textContent=pool.length;
+ $('winnerCount').textContent=allowRepeat?history.length:won.size;
+ $('roundCount').textContent=currentPrize()?.remaining??0;
+ $('totalCount').textContent=participants.length;
+ $('remainingCount').textContent=notWonCount;
  $('soundBtn').textContent='♪'+(soundOn?'On':'Off');
+ $('allowRepeatChk').checked=allowRepeat;
  $('prizeSelect').innerHTML=prizes.length?prizes.map(p=>`<option value="${p.id}" ${p.id===currentPrizeId?'selected':''}>${escapeHtml(p.name)}（剩餘 ${p.remaining} 名）</option>`).join(''):'<option value="">請先新增獎項</option>';
  $('prizeList').innerHTML=prizes.length?prizes.map(p=>`<div class="item"><span class="item-info"><b>${escapeHtml(p.name)}</b><span class="muted"> · ${p.qty} 名，剩餘 ${p.remaining}</span></span><button class="danger small btn-nowrap" onclick="removePrize('${p.id}')">刪除</button></div>`).join(''):'<div class="empty">尚未新增獎項</div>';
  $('history').innerHTML=history.length?[...history].reverse().map(h=>`<div class="winner-item"><span><b>${escapeHtml(h.name)}</b><br><span class="muted">${escapeHtml(h.prize)}</span></span><span class="muted">${escapeHtml(h.time)}</span></div>`).join(''):'<div class="empty">中獎紀錄將在這裡顯示</div>';
- const p=currentPrize();$('stagePrize').textContent=p?p.name:'等待選擇獎項';$('drawBtn').disabled=busy||!p||p.remaining<=0||remaining.length===0;
+ const p=currentPrize();$('stagePrize').textContent=p?p.name:'等待選擇獎項';$('drawBtn').disabled=busy||!p||p.remaining<=0||pool.length===0;
  $('status').textContent=busy?'抽獎進行中':(participants.length?'準備就緒':'等待匯入名單');
  renderTemplates();
  saveState();
 }
 
 function currentPrize(){return prizes.find(p=>p.id===currentPrizeId)||null}
-function loadNames(){
- participants=parseNameLines($('namesInput').value);
+
+function applyOverwriteFromInput(skipConfirm=false){
+ const parsed=parsePastedList($('namesInput').value);
+ if(!parsed.length){
+  alert('請先貼上或輸入名單內容！');
+  return;
+ }
+ if(!skipConfirm&&history.length>0&&!confirm(`確定要清除目前抽獎紀錄，並覆蓋匯入這 ${parsed.length} 筆名單嗎？`))return;
+ participants=parsed;
  history=[];roundWinners=[];
  prizes.forEach(p=>{p.remaining=p.qty});
+ $('namesInput').value=participants.join('\n');
  $('winner').textContent='即將揭曉';
- $('stageHint').textContent=participants.length?`已載入 ${participants.length} 位參與者`:'請先輸入參與名單';
+ $('stageHint').textContent=`已覆蓋載入 ${participants.length} 位參與者`;
  update();
 }
+
+function overwriteNames(){
+ applyOverwriteFromInput(false);
+}
+
 function addPrize(){
  const name=$('prizeName').value.trim(),qty=Math.floor(Number($('prizeQty').value));
  if(!name||!Number.isFinite(qty)||qty<1){alert('請填寫獎項名稱與大於 0 的名額。');return}
@@ -221,19 +358,20 @@ function removePrize(id){if(history.some(h=>h.prizeId===id)){alert('此獎項已
 function selectPrize(){currentPrizeId=$('prizeSelect').value||null;roundWinners=[];update();const p=currentPrize();$('stageHint').textContent=p?`本獎項還剩 ${p.remaining} 個名額`:'請先新增獎項'}
 function tone(freq,duration,delay=0){if(!soundOn)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration+.03);o.onended=()=>ctx.close()}catch(e){}}
 function toggleSound(){soundOn=!soundOn;update()}
+function toggleRepeat(){allowRepeat=$('allowRepeatChk').checked;update()}
 function draw(){
  const p=currentPrize();if(busy||!p)return;
- const won=new Set(history.map(x=>x.name)),pool=participants.filter(n=>!won.has(n));
+ const pool=getPool();
  if(!pool.length){alert('沒有可繼續抽取的參與者。');return}
  if(p.remaining<=0){alert('該獎項名額已抽完，請選擇其他獎項。');return}
  busy=true;roundWinners=[];$('stage').classList.add('spinning');$('stageHint').textContent='好運正在降臨……';update();
  let ticks=0;const total=28;
  const timer=setInterval(()=>{
-  const available=participants.filter(n=>!new Set(history.map(x=>x.name)).has(n));
+  const available=getPool();
   if(available.length)$('winner').textContent=available[Math.floor(Math.random()*available.length)];
   tone(520+Math.random()*240,.035);ticks++;
   if(ticks>=total){
-   clearInterval(timer);const still=participants.filter(n=>!new Set(history.map(x=>x.name)).has(n));
+   clearInterval(timer);const still=getPool();
    const winner=still[Math.floor(Math.random()*still.length)];
    if(winner){history.push({name:winner,prize:p.name,prizeId:p.id,time:new Date().toLocaleString()});p.remaining--;roundWinners.push(winner)}
    $('winner').textContent=winner||'名額已抽完';$('stageHint').textContent=winner?`恭喜 ${winner}！`: '沒有可抽取的參與者';
@@ -256,22 +394,31 @@ function exportResults(){
  download(new Blob([csv],{type:'text/csv;charset=utf-8;'}),'抽獎中獎紀錄.csv');
 }
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+
 async function importFile(e){
  const file=e.target.files[0];if(!file)return;
  try{
-  let rows=[];
-  if(file.name.toLowerCase().endsWith('.csv')){
-   const text=await file.text();rows=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(line=>line.split(/[,\t]/).map(x=>x.replace(/^"|"$/g,'').replace(/""/g,'"').trim()));
+  const lower=file.name.toLowerCase();
+  if(lower.endsWith('.csv')||lower.endsWith('.txt')||lower.endsWith('.tsv')){
+   const text=await file.text();
+   const parsed=parsePastedList(text);
+   if(!parsed.length){alert('檔案中未讀取到有效名單。');e.target.value='';return}
+   $('namesInput').value=parsed.join('\n');
+   applyOverwriteFromInput(true);
   }else{
-   if(!window.XLSX){alert('正在載入 Excel 讀取元件，請確認網路連線後重試。');return}
-   const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+   if(!window.XLSX){alert('正在載入 Excel 讀取元件，請確認網路連線後重試。');e.target.value='';return}
+   const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:'array'});
+   const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+   const text=rows.map(r=>r.map(c=>String(c??'').trim()).filter(Boolean).join('\t')).filter(Boolean).join('\n');
+   const parsed=parsePastedList(text);
+   if(!parsed.length){alert('Excel 檔案中未讀取到有效名單。');e.target.value='';return}
+   $('namesInput').value=parsed.join('\n');
+   applyOverwriteFromInput(true);
   }
-  let vals=rows.flat().map(v=>String(v).trim()).filter(Boolean);
-  if(vals.length&&/^(姓名|名字|name|參與者|名單|参与者|名单)$/i.test(vals[0]))vals.shift();
-  $('namesInput').value=vals.join('\n');loadNames();
  }catch(err){alert('讀取檔案失敗，請確認檔案格式正確。')}
  e.target.value='';
 }
+
 function clearAll(){
  if(!confirm('確定要清空名單、獎項及所有中獎紀錄嗎？（已儲存的範本會保留）'))return;
  participants=[];prizes=[];history=[];currentPrizeId=null;roundWinners=[];
@@ -281,17 +428,16 @@ function clearAll(){
 }
 
 function saveTemplate(){
- const activeParticipants=participants.length?participants:parseNameLines($('namesInput').value);
+ const activeParticipants=participants.length?participants:parsePastedList($('namesInput').value);
  if(!activeParticipants.length&&!prizes.length){
   alert('目前尚未設定名單或獎項，無法儲存為範本。');
   return;
  }
- let name=$('templateName').value.trim();
+ const name=$('templateName').value.trim();
  if(!name){
-  const prompted=prompt('請輸入範本名稱：',`抽獎範本 ${templates.length+1}`);
-  if(prompted===null)return;
-  name=prompted.trim();
-  if(!name){alert('範本名稱不能為空。');return}
+  alert('請輸入範本名稱！');
+  $('templateName').focus();
+  return;
  }
  const tpl={
   id:'tpl_'+Date.now()+Math.random().toString(16).slice(2,6),
@@ -301,16 +447,23 @@ function saveTemplate(){
   updatedAt:new Date().toLocaleString()
  };
  templates.unshift(tpl);
- expandedTemplateId=null;
+ selectedTemplateId=tpl.id;
  $('templateName').value='';
+ toggleSaveTemplateBox(false);
  saveTemplatesToStorage();
  renderTemplates();
  $('stageHint').textContent=`已儲存範本「${name}」`;
 }
 
-function importTemplate(id){
+function getSelectedTemplate(){
+ const sel=$('templateActionSelect');
+ const id=sel?sel.value:selectedTemplateId;
+ return templates.find(t=>t.id===id)||null;
+}
+
+function importSelectedTemplate(){
  if(busy){alert('抽獎進行中，無法導入範本。');return}
- const tpl=templates.find(t=>t.id===id);
+ const tpl=getSelectedTemplate();
  if(!tpl)return;
  if((participants.length||prizes.length||history.length)&&!confirm(`導入範本「${tpl.name}」將會覆蓋目前的名單、獎項設定並重置抽獎紀錄，確定要導入嗎？`))return;
  participants=[...tpl.participants];
@@ -322,16 +475,16 @@ function importTemplate(id){
  }));
  history=[];
  roundWinners=[];
- expandedTemplateId=null;
  currentPrizeId=prizes[0]?.id||null;
  $('namesInput').value=participants.join('\n');
  $('winner').textContent='即將揭曉';
  $('stageHint').textContent=`已導入範本「${tpl.name}」（${participants.length} 人 / ${prizes.length} 獎項）`;
+ toggleTemplateMenuBox(false);
  update();
 }
 
-function renameTemplate(id){
- const tpl=templates.find(t=>t.id===id);
+function renameSelectedTemplate(){
+ const tpl=getSelectedTemplate();
  if(!tpl)return;
  const next=prompt('請輸入新的範本名稱：',tpl.name);
  if(next===null)return;
@@ -343,16 +496,19 @@ function renameTemplate(id){
  renderTemplates();
 }
 
-function deleteTemplate(id){
- const tpl=templates.find(t=>t.id===id);
+function deleteSelectedTemplate(){
+ const tpl=getSelectedTemplate();
  if(!tpl)return;
  if(!confirm(`確定要刪除範本「${tpl.name}」嗎？`))return;
- templates=templates.filter(t=>t.id!==id);
- if(expandedTemplateId===id)expandedTemplateId=null;
+ templates=templates.filter(t=>t.id!==tpl.id);
+ selectedTemplateId=templates[0]?.id||null;
  saveTemplatesToStorage();
  renderTemplates();
 }
 
+$('templateName').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();saveTemplate()}
+});
 $('namesInput').addEventListener('input',saveState);
 
 loadSavedData();
