@@ -43,6 +43,7 @@
       --btn-border-bottom: #1b1d24;
 
       --card-bg: linear-gradient(165deg, rgba(64, 70, 84, 0.94) 0%, rgba(36, 40, 48, 0.97) 100%);
+      --card-back-meaning: #ffffff;
       --input-bg: rgba(24, 26, 32, 0.78);
       --pill-bg: linear-gradient(180deg, #3c414d 0%, #2d313a 100%);
 
@@ -89,6 +90,7 @@
       --btn-border-bottom: #cbd5e1;
 
       --card-bg: linear-gradient(165deg, #ffffff 0%, #f1f5f9 100%);
+      --card-back-meaning: #334155;
       --input-bg: rgba(255, 255, 255, 0.92);
       --pill-bg: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
 
@@ -129,7 +131,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* 字卡與拼字頁面：自適應滿版單頁顯示，不留多餘空白 */
     body.fit-screen-tab {
       display: flex;
       flex-direction: column;
@@ -572,15 +573,31 @@
       cursor: pointer;
     }
 
+    /* 2. 左右整條垂直側邊（含箭頭圓圈上下範圍）皆可點擊切換上下頁，並避開頂部標籤與星星鈕 */
     .card-nav-slot {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 56px;
+      bottom: 0;
+      width: 60px;
+      padding-bottom: 56px;
       z-index: 12;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .card-nav-slot.is-prev { left: 10px; }
-    .card-nav-slot.is-next { right: 10px; }
+    .card-nav-slot.is-prev {
+      left: 0;
+      justify-content: flex-start;
+      padding-left: 10px;
+    }
+
+    .card-nav-slot.is-next {
+      right: 0;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
 
     .card-arrow-btn {
       position: relative;
@@ -608,7 +625,7 @@
       height: 21px;
     }
 
-    .card-arrow-btn:hover {
+    .card-nav-slot:hover .card-arrow-btn {
       animation: jellyBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       background: var(--pink-purple-grad);
       color: #ffffff;
@@ -617,7 +634,7 @@
       box-shadow: 0 8px 20px rgba(168, 85, 247, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
     }
 
-    .card-arrow-btn:active {
+    .card-nav-slot:active .card-arrow-btn {
       animation: none;
       transform: translateY(2px) scale(0.92);
       border-bottom-width: 2px;
@@ -689,6 +706,7 @@
       z-index: 2;
     }
 
+    /* 1. 標籤底色與文字對應上方選項 */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -696,24 +714,47 @@
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(192, 132, 252, 0.34), rgba(147, 51, 234, 0.36));
       color: #f3e8ff;
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24), inset 0 1px 1.5px rgba(255, 255, 255, 0.35);
     }
 
-    [data-theme="light"] .badge {
-      background: linear-gradient(135deg, rgba(216, 180, 254, 0.45), rgba(168, 85, 247, 0.22));
-      color: #7e22ce;
-      border-color: rgba(168, 85, 247, 0.35);
+    .badge.badge-all {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.52);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge.badge-mid {
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: #18181b;
+      border-color: rgba(255, 255, 255, 0.65);
+      text-shadow: none;
+    }
+
+    .badge.badge-elem {
+      background: linear-gradient(135deg, #2dd4bf 0%, #10b981 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.52);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .badge.badge-star {
+      background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.52);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
     .badge-sub {
       background: var(--pill-bg);
       color: var(--text-sub);
       border: 1px solid var(--border);
+      text-shadow: none;
     }
 
     .star-btn {
@@ -802,6 +843,11 @@
       font-weight: 700;
       color: var(--primary);
       word-break: break-word;
+    }
+
+    /* 3. 卡片背面中文字體顏色：深色模式白色，淺色模式鐵灰色 */
+    .card-face-back .meaning-text {
+      color: var(--card-back-meaning);
     }
 
     .example-box {
@@ -1184,13 +1230,17 @@
         padding: 4px 8px;
         font-size: 0.74rem;
       }
-      /* 手機版：字卡自動填滿剩餘螢幕空間，單頁完整顯示 */
       body.is-card-tab .flashcard-scene {
         min-height: 230px;
         max-height: none;
       }
-      .card-nav-slot.is-prev { left: 8px; }
-      .card-nav-slot.is-next { right: 8px; }
+      .card-nav-slot {
+        top: 54px;
+        width: 52px;
+        padding-bottom: 54px;
+      }
+      .card-nav-slot.is-prev { padding-left: 8px; }
+      .card-nav-slot.is-next { padding-right: 8px; }
       .card-arrow-btn { width: 39px; height: 39px; }
       .card-arrow-btn svg { width: 19px; height: 19px; }
       .card-face, .card-face-back { padding: 22px 54px; }
@@ -1253,14 +1303,14 @@
 
     <div id="card-container">
       <div class="flashcard-scene" onclick="flipCard()">
-        <div class="card-nav-slot is-prev">
-          <button type="button" class="card-arrow-btn" onclick="prevCard(event)" title="上一個" aria-label="上一個單字">
+        <div class="card-nav-slot is-prev" onclick="prevCard(event)" title="上一個" aria-label="上一個單字">
+          <button type="button" class="card-arrow-btn" aria-label="上一個單字">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
         </div>
 
-        <div class="card-nav-slot is-next">
-          <button type="button" class="card-arrow-btn" onclick="nextCard(event)" title="下一個" aria-label="下一個單字">
+        <div class="card-nav-slot is-next" onclick="nextCard(event)" title="下一個" aria-label="下一個單字">
+          <button type="button" class="card-arrow-btn" aria-label="下一個單字">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
@@ -1268,7 +1318,7 @@
         <div class="flashcard" id="flashcard">
           <div class="card-face">
             <div class="card-top-actions">
-              <span class="badge" id="card-level">GEPT 初級</span>
+              <span class="badge badge-all" id="card-level">全部</span>
               <button class="star-btn" id="card-star-btn" onclick="toggleStar(event)" title="加入重點複習">★</button>
             </div>
             <div class="word-title" id="card-word">word</div>
@@ -1297,7 +1347,7 @@
   <section id="sec-quiz" class="section">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span class="badge" id="quiz-level-badge">四選一測驗</span>
+        <span class="badge badge-all" id="quiz-level-badge">全部</span>
         <span style="font-weight:700; color:var(--text-sub);">得分：<span id="quiz-score" style="color:var(--primary);">0</span> / <span id="quiz-total">0</span></span>
       </div>
       <div style="text-align:center; padding: 10px 0;">
@@ -1313,7 +1363,7 @@
   <section id="sec-spell" class="section">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span class="badge" id="spell-level-badge">看中文拼單字</span>
+        <span class="badge badge-all" id="spell-level-badge">全部</span>
         <button class="speak-btn" style="padding:6px 14px; font-size:0.84rem;" onclick="speakWord(currentSpellWord.word)">🔊 聽發音提示</button>
       </div>
       <div style="text-align:center; padding: 12px 0;">
@@ -1346,11 +1396,6 @@
         <span>或選擇文字/CSV檔案：</span>
         <input type="file" id="file-import" accept=".txt,.csv,.tsv" onchange="importFromFile(event)" style="font-size:0.85rem; max-width:100%;">
       </div>
-      <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;">
-      <p style="font-size:0.85rem; color:var(--text-sub);">
-        匯入完單字後，按下方按鈕即可<strong>生成並下載「已內建全部單字作為預設庫」的獨立 vocab.html</strong>，直接拿去部署就不用再重複匯入：
-      </p>
-      <button class="btn btn-success" onclick="exportStandaloneHTML()">📦 匯出含完整預設單字庫的 vocab.html</button>
     </div>
 
     <div class="panel">
@@ -1451,6 +1496,20 @@
     if (filterMode === "中級") return words.filter(w => w.level === "中級");
     if (filterMode === "初級") return words.filter(w => w.level === "初級");
     return words;
+  }
+
+  function getFilterBadgeInfo() {
+    if (filterMode === "中級") return { text: "中級", cls: "badge-mid" };
+    if (filterMode === "初級") return { text: "初級", cls: "badge-elem" };
+    if (filterMode === "star") return { text: "⭐重點", cls: "badge-star" };
+    return { text: "全部", cls: "badge-all" };
+  }
+
+  function syncLevelBadge(el) {
+    if (!el) return;
+    const info = getFilterBadgeInfo();
+    el.textContent = info.text;
+    el.className = "badge " + info.cls;
   }
 
   function buildCardDeck(resetIndex = true) {
@@ -1559,7 +1618,7 @@
     const item = activeDeck[currentIndex];
     document.getElementById("flashcard").classList.remove("is-flipped");
 
-    document.getElementById("card-level").textContent = `GEPT ${item.level || "中級"}`;
+    syncLevelBadge(document.getElementById("card-level"));
     document.getElementById("card-word").textContent = item.word;
     document.getElementById("card-word-mini").textContent = item.word;
     document.getElementById("card-pos").textContent = item.pos || "";
@@ -1632,6 +1691,7 @@
     const list = getActiveList();
     const optionsEl = document.getElementById("quiz-options");
     document.getElementById("quiz-next-btn").style.display = "none";
+    syncLevelBadge(document.getElementById("quiz-level-badge"));
 
     if (words.length < 4 || list.length === 0) {
       optionsEl.innerHTML = `<div class="empty-state">單字庫至少需要 4 個單字才能進行測驗！</div>`;
@@ -1639,7 +1699,6 @@
     }
 
     currentQuizWord = list[Math.floor(Math.random() * list.length)];
-    document.getElementById("quiz-level-badge").textContent = `GEPT ${currentQuizWord.level || "中級"}`;
     document.getElementById("quiz-word").textContent = currentQuizWord.word;
     document.getElementById("quiz-pos").textContent = currentQuizWord.pos || "";
 
@@ -1682,10 +1741,10 @@
 
   function loadSpell() {
     const list = getActiveList();
+    syncLevelBadge(document.getElementById("spell-level-badge"));
     if (list.length === 0) return;
     currentSpellWord = list[Math.floor(Math.random() * list.length)];
 
-    document.getElementById("spell-level-badge").textContent = `GEPT ${currentSpellWord.level || "中級"}`;
     document.getElementById("spell-meaning").textContent = currentSpellWord.meaning;
     document.getElementById("spell-pos").textContent = currentSpellWord.pos || "";
     document.getElementById("spell-hint").textContent = `共 ${currentSpellWord.word.length} 個字元`;
@@ -1872,48 +1931,6 @@
     reader.readAsText(file, "UTF-8");
   }
 
-  function exportStandaloneHTML() {
-    const clone = document.documentElement.cloneNode(true);
-    const dataScript = clone.querySelector("#default-words-data");
-    dataScript.textContent = "\n" + JSON.stringify(words).replace(/<\//g, "<\\/") + "\n";
-
-    clone.removeAttribute("data-theme");
-    const clonedBody = clone.querySelector("body");
-    if (clonedBody) clonedBody.className = "fit-screen-tab is-card-tab";
-    clone.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
-    clone.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
-    clone.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === 0));
-
-    const rb = clone.querySelector("#random-btn");
-    if (rb) rb.classList.add("active");
-    const fc = clone.querySelector("#flashcard");
-    if (fc) fc.classList.remove("is-flipped");
-    const wl = clone.querySelector("#word-list");
-    if (wl) wl.innerHTML = "";
-    const bi = clone.querySelector("#bulk-input");
-    if (bi) { bi.textContent = ""; bi.value = ""; }
-    const si = clone.querySelector("#search-input");
-    if (si) { si.value = ""; si.setAttribute("value", ""); }
-    const sc = clone.querySelector("#search-clear-btn");
-    if (sc) sc.classList.add("is-empty");
-    const qs = clone.querySelector("#quiz-score");
-    if (qs) qs.textContent = "0";
-    const qt = clone.querySelector("#quiz-total");
-    if (qt) qt.textContent = "0";
-
-    const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
-    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "vocab.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    alert(`🎉 已匯出包含 ${words.length} 個預設單字的 vocab.html！`);
-  }
-
   function addSingleWord() {
     const word = document.getElementById("add-word").value.trim();
     const pos = document.getElementById("add-pos").value.trim();
@@ -2000,6 +2017,8 @@
     }
 
     slice.forEach(w => {
+      const levelText = w.level || "中級";
+      const levelCls = levelText === "初級" ? "badge-elem" : "badge-mid";
       const div = document.createElement("div");
       div.className = "word-list-item";
       div.innerHTML = `
@@ -2007,7 +2026,7 @@
           <div>
             <strong>${w.starred ? "⭐ " : ""}${w.word}</strong>
             <span style="color:var(--text-muted); font-size:0.82rem; margin-left:4px;">${w.pos || ""}</span>
-            <span class="badge" style="font-size:0.72rem; padding:2px 7px; margin-left:4px;">${w.level || "中級"}</span>
+            <span class="badge ${levelCls}" style="font-size:0.72rem; padding:2px 8px; margin-left:4px;">${levelText}</span>
           </div>
           <div style="font-size:0.9rem; color:var(--text-sub); margin-top:2px;">${w.meaning}</div>
         </div>
