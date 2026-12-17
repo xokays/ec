@@ -9,10 +9,10 @@
 
     :root {
       --primary: #c084fc;
-      --primary-deep: #7c3aed;
-      --primary-grad: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+      --primary-deep: #9333ea;
+      --primary-grad: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
       --pink-purple-grad: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);
-      --secondary: #10b981;
+      --secondary: #14b8a6;
       --danger: #fb7185;
       --warning: #fbbf24;
 
@@ -43,17 +43,17 @@
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.12);
 
-      --ok-bg: rgba(16, 185, 129, 0.22);
-      --ok-border: rgba(52, 211, 153, 0.55);
-      --ok-text: #a7f3d0;
+      --ok-bg: rgba(20, 184, 166, 0.22);
+      --ok-border: rgba(45, 212, 191, 0.55);
+      --ok-text: #99f6e4;
       --err-bg: rgba(244, 63, 94, 0.22);
       --err-border: rgba(251, 113, 133, 0.55);
       --err-text: #fecdd3;
     }
 
     [data-theme="light"] {
-      --primary: #7c3aed;
-      --primary-deep: #6d28d9;
+      --primary: #9333ea;
+      --primary-deep: #7e22ce;
       --body-bg-color: #e9edf5;
       --body-bg-image:
         radial-gradient(at 12% 12%, rgba(244, 114, 182, 0.18) 0px, transparent 48%),
@@ -81,9 +81,9 @@
       --text-muted: #64748b;
       --border: rgba(148, 163, 184, 0.32);
 
-      --ok-bg: #d1fae5;
-      --ok-border: #10b981;
-      --ok-text: #065f46;
+      --ok-bg: #ccfbf1;
+      --ok-border: #14b8a6;
+      --ok-text: #0f766e;
       --err-bg: #fee2e2;
       --err-border: #ef4444;
       --err-text: #991b1b;
@@ -120,7 +120,6 @@
       100% { transform: scale(1.02, 1.02) translateY(-2px); }
     }
 
-    /* 1. 移除第1層底層：僅保留置中寬度容器，無額外底框與內距 */
     .container {
       width: 100%;
       max-width: 780px;
@@ -130,7 +129,6 @@
       gap: 10px;
     }
 
-    /* 2. 黃框頂部 Header：無符號、不換行不切邊 */
     header {
       position: relative;
       overflow: hidden;
@@ -221,7 +219,7 @@
       transform: translateY(2px) scale(0.97);
     }
 
-    /* 3. 紅框篩選列：單行4格、不同底色、高度縮小60%、文字2行顯示、不換行不切邊 */
+    /* 紅框篩選列 */
     .filter-bar {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -242,9 +240,9 @@
       overflow: hidden;
       min-width: 0;
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top-color: rgba(255, 255, 255, 0.28);
-      border-bottom: 2.5px solid rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top-color: rgba(255, 255, 255, 0.34);
+      border-bottom: 2.5px solid rgba(0, 0, 0, 0.45);
       padding: 4px 3px;
       border-radius: 11px;
       cursor: pointer;
@@ -259,7 +257,7 @@
       text-align: center;
       box-shadow:
         0 5px 10px -4px rgba(0, 0, 0, 0.35),
-        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -276,7 +274,7 @@
       right: 6px;
       height: 44%;
       border-radius: 9px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
 
@@ -303,98 +301,97 @@
       font-weight: 700;
       line-height: 1.1;
       white-space: nowrap;
-      opacity: 0.9;
+      opacity: 0.94;
       font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
     }
 
-    /* 紅框 4 個選項各自不同底色 (深色主題) */
+    /* 紅框 4 色：參考 FViewer 圖示亮色系 (天藍 / 琥珀橘 / Photo 亮青綠 / Audio 亮薰衣草紫) */
     #filter-all {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.25) 0%, rgba(2, 132, 199, 0.3) 100%);
-      color: #bae6fd;
-      border-color: rgba(56, 189, 248, 0.38);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.36) 0%, rgba(2, 132, 199, 0.42) 100%);
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.48);
       border-bottom-color: rgba(12, 74, 110, 0.85);
     }
     #filter-all.active {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.68);
       border-bottom-color: #075985;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 15px rgba(2, 132, 199, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(2, 132, 199, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     #filter-mid {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.28) 100%);
-      color: #fde68a;
-      border-color: rgba(251, 191, 36, 0.38);
-      border-bottom-color: rgba(120, 53, 15, 0.85);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.36) 0%, rgba(234, 88, 12, 0.4) 100%);
+      color: #fef3c7;
+      border-color: rgba(251, 191, 36, 0.48);
+      border-bottom-color: rgba(124, 45, 18, 0.85);
     }
     #filter-mid.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      border-bottom-color: #92400e;
+      border-color: rgba(255, 255, 255, 0.68);
+      border-bottom-color: #9a3412;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 15px rgba(217, 119, 6, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(234, 88, 12, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     #filter-elem {
-      background: linear-gradient(180deg, rgba(20, 184, 166, 0.24) 0%, rgba(13, 148, 136, 0.28) 100%);
-      color: #99f6e4;
-      border-color: rgba(45, 212, 191, 0.38);
-      border-bottom-color: rgba(19, 78, 74, 0.85);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.38) 0%, rgba(20, 184, 166, 0.42) 100%);
+      color: #ccfbf1;
+      border-color: rgba(94, 234, 212, 0.5);
+      border-bottom-color: rgba(17, 94, 89, 0.85);
     }
     #filter-elem.active {
-      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      border-bottom-color: #115e59;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 15px rgba(13, 148, 136, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.68);
+      border-bottom-color: #0f766e;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(20, 184, 166, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     #filter-star {
-      background: linear-gradient(180deg, rgba(192, 132, 252, 0.25) 0%, rgba(124, 58, 237, 0.3) 100%);
-      color: #e9d5ff;
-      border-color: rgba(192, 132, 252, 0.4);
-      border-bottom-color: rgba(76, 29, 149, 0.85);
+      background: linear-gradient(135deg, rgba(216, 180, 254, 0.38) 0%, rgba(168, 85, 247, 0.42) 100%);
+      color: #f3e8ff;
+      border-color: rgba(216, 180, 254, 0.52);
+      border-bottom-color: rgba(107, 33, 168, 0.85);
     }
     #filter-star.active {
-      background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #c084fc 0%, #a855f7 55%, #9333ea 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      border-bottom-color: #5b21b6;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 15px rgba(124, 58, 237, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.68);
+      border-bottom-color: #6b21a8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(168, 85, 247, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
-    /* 淺色主題下的紅框選項底色 */
     [data-theme="light"] #filter-all:not(.active) {
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
       color: #0369a1;
       border-color: #7dd3fc;
       border-bottom-color: #38bdf8;
     }
     [data-theme="light"] #filter-mid:not(.active) {
-      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-      color: #b45309;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #c2410c;
       border-color: #fcd34d;
       border-bottom-color: #f59e0b;
     }
     [data-theme="light"] #filter-elem:not(.active) {
-      background: linear-gradient(180deg, #ccfbf1 0%, #99f6e4 100%);
+      background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
       color: #0f766e;
       border-color: #5eead4;
       border-bottom-color: #14b8a6;
     }
     [data-theme="light"] #filter-star:not(.active) {
-      background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
-      color: #6d28d9;
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+      color: #7e22ce;
       border-color: #d8b4fe;
       border-bottom-color: #a855f7;
     }
 
-    /* 4. 綠框主導覽列：單行4格、不同底色、高度縮小60%、文字精簡、不換行不切邊 */
+    /* 綠框主導覽列 */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -415,9 +412,9 @@
       overflow: hidden;
       min-width: 0;
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top-color: rgba(255, 255, 255, 0.28);
-      border-bottom: 2.5px solid rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top-color: rgba(255, 255, 255, 0.34);
+      border-bottom: 2.5px solid rgba(0, 0, 0, 0.45);
       padding: 7px 4px;
       border-radius: 11px;
       font-family: inherit;
@@ -433,7 +430,7 @@
       line-height: 1.2;
       box-shadow:
         0 6px 12px -4px rgba(0, 0, 0, 0.36),
-        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -457,88 +454,86 @@
       text-overflow: ellipsis;
     }
 
-    /* 綠框 4 個選項各自不同底色 (深色主題) */
+    /* 綠框 4 色：參考 FViewer 圖示亮色系 (HTML 亮金黃 / Audio 亮薰衣草紫 / Photo 亮青綠 / Video 亮玫瑰粉紅) */
     .nav-btn:nth-child(1) {
-      background: linear-gradient(180deg, rgba(234, 179, 8, 0.24) 0%, rgba(202, 138, 4, 0.28) 100%);
+      background: linear-gradient(135deg, rgba(255, 228, 77, 0.36) 0%, rgba(230, 184, 0, 0.38) 100%);
       color: #fef08a;
-      border-color: rgba(250, 204, 21, 0.38);
-      border-bottom-color: rgba(113, 63, 18, 0.85);
+      border-color: rgba(255, 215, 0, 0.5);
+      border-bottom-color: rgba(161, 98, 7, 0.85);
     }
     .nav-btn:nth-child(1).active {
-      background: linear-gradient(135deg, #f59e0b 0%, #ca8a04 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      border-bottom-color: #854d0e;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.46), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%);
+      color: #18181b;
+      border-color: rgba(255, 255, 255, 0.72);
+      border-bottom-color: #a16207;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(255, 215, 0, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
     }
 
     .nav-btn:nth-child(2) {
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.25) 0%, rgba(126, 34, 206, 0.3) 100%);
-      color: #e9d5ff;
-      border-color: rgba(192, 132, 252, 0.4);
-      border-bottom-color: rgba(76, 29, 149, 0.85);
+      background: linear-gradient(135deg, rgba(216, 180, 254, 0.38) 0%, rgba(168, 85, 247, 0.42) 100%);
+      color: #f3e8ff;
+      border-color: rgba(216, 180, 254, 0.52);
+      border-bottom-color: rgba(107, 33, 168, 0.85);
     }
     .nav-btn:nth-child(2).active {
-      background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #c084fc 0%, #a855f7 55%, #9333ea 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      border-bottom-color: #5b21b6;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.68);
+      border-bottom-color: #6b21a8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(168, 85, 247, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     .nav-btn:nth-child(3) {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.28) 100%);
-      color: #a7f3d0;
-      border-color: rgba(52, 211, 153, 0.38);
-      border-bottom-color: rgba(6, 78, 59, 0.85);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.38) 0%, rgba(20, 184, 166, 0.42) 100%);
+      color: #ccfbf1;
+      border-color: rgba(94, 234, 212, 0.5);
+      border-bottom-color: rgba(17, 94, 89, 0.85);
     }
     .nav-btn:nth-child(3).active {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      border-bottom-color: #065f46;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.68);
+      border-bottom-color: #0f766e;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(20, 184, 166, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     .nav-btn:nth-child(4) {
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.24) 0%, rgba(225, 29, 72, 0.28) 100%);
-      color: #fecdd3;
-      border-color: rgba(251, 113, 133, 0.4);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.36) 0%, rgba(225, 29, 72, 0.4) 100%);
+      color: #ffe4e6;
+      border-color: rgba(253, 164, 175, 0.5);
       border-bottom-color: rgba(136, 19, 55, 0.85);
     }
     .nav-btn:nth-child(4).active {
       background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.68);
       border-bottom-color: #9f1239;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.46), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(225, 29, 72, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
-    /* 淺色主題下的綠框選項底色 */
     [data-theme="light"] .nav-btn:nth-child(1):not(.active) {
-      background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%);
-      color: #a16207;
+      background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+      color: #854d0e;
       border-color: #fde047;
       border-bottom-color: #eab308;
     }
     [data-theme="light"] .nav-btn:nth-child(2):not(.active) {
-      background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
-      color: #6d28d9;
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+      color: #7e22ce;
       border-color: #d8b4fe;
       border-bottom-color: #a855f7;
     }
     [data-theme="light"] .nav-btn:nth-child(3):not(.active) {
-      background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%);
-      color: #047857;
-      border-color: #6ee7b7;
-      border-bottom-color: #10b981;
+      background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+      color: #0f766e;
+      border-color: #5eead4;
+      border-bottom-color: #14b8a6;
     }
     [data-theme="light"] .nav-btn:nth-child(4):not(.active) {
-      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
       color: #be123c;
       border-color: #fda4af;
       border-bottom-color: #f43f5e;
@@ -552,25 +547,32 @@
 
     .section.active { display: flex; }
 
-    /* 進度列 */
+    /* 1. 進度與選卡/隨機列：單行顯示、不換行不切邊 */
     .progress-wrap {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 10px;
-      font-size: 0.85rem;
+      flex-wrap: nowrap;
+      gap: 8px;
+      font-size: 0.84rem;
       color: var(--text-sub);
       font-weight: 700;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 16px;
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    #card-counter {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
     }
 
     .progress-bar {
-      flex: 1 1 80px;
-      min-width: 60px;
+      flex: 1 1 24px;
+      min-width: 24px;
       height: 10px;
       background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -595,12 +597,13 @@
     .mini-ctrl-btn {
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
       background: var(--btn-bg);
       color: var(--text-main);
       border: 1px solid var(--btn-border);
       border-top-color: var(--btn-border-top);
       border-bottom: 2px solid var(--btn-border-bottom);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.78rem;
@@ -702,16 +705,16 @@
       letter-spacing: 0.03em;
       padding: 4px 11px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0.26), rgba(124, 58, 237, 0.28));
-      color: #e9d5ff;
-      border: 1px solid rgba(192, 132, 252, 0.38);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.34), rgba(147, 51, 234, 0.36));
+      color: #f3e8ff;
+      border: 1px solid rgba(216, 180, 254, 0.45);
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.2);
     }
 
     [data-theme="light"] .badge {
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0.2), rgba(124, 58, 237, 0.15));
-      color: #5b21b6;
-      border-color: rgba(124, 58, 237, 0.3);
+      background: linear-gradient(135deg, rgba(216, 180, 254, 0.45), rgba(168, 85, 247, 0.22));
+      color: #7e22ce;
+      border-color: rgba(168, 85, 247, 0.35);
     }
 
     .badge-sub {
@@ -741,11 +744,11 @@
     .star-btn:hover { transform: scale(1.15); }
 
     .star-btn.starred {
-      background: linear-gradient(135deg, #ffe44d 0%, #f59e0b 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.45);
-      border-bottom-color: rgba(180, 83, 9, 0.85);
-      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.42), inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%);
+      color: #18181b;
+      border-color: rgba(255, 255, 255, 0.55);
+      border-bottom-color: rgba(161, 98, 7, 0.85);
+      box-shadow: 0 6px 14px rgba(255, 215, 0, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
     }
 
     .word-title {
@@ -770,8 +773,8 @@
       overflow: hidden;
       background: var(--primary-grad);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-bottom: 3px solid rgba(76, 29, 149, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 3px solid rgba(107, 33, 168, 0.88);
       padding: 9px 20px;
       border-radius: 999px;
       font-family: inherit;
@@ -781,7 +784,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.38), inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 18px rgba(168, 85, 247, 0.38), inset 0 1.5px 2px rgba(255, 255, 255, 0.5);
       transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -874,11 +877,11 @@
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-      border-bottom-color: rgba(6, 78, 59, 0.88);
-      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.34);
+      border-bottom-color: #0f766e;
+      box-shadow: 0 10px 22px rgba(20, 184, 166, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.5);
     }
 
     .pc-shortcuts {
@@ -942,7 +945,7 @@
 
     .option-btn.correct {
       border-color: var(--ok-border);
-      border-bottom-color: rgba(6, 95, 70, 0.85);
+      border-bottom-color: rgba(15, 118, 110, 0.85);
       background: var(--ok-bg);
       color: var(--ok-text);
     }
@@ -1090,6 +1093,15 @@
         gap: 3px;
       }
       .nav-icon { font-size: 0.84rem; }
+      .progress-wrap {
+        gap: 6px;
+        padding: 7px 10px;
+        font-size: 0.76rem;
+      }
+      .mini-ctrl-btn {
+        padding: 4px 8px;
+        font-size: 0.74rem;
+      }
       .flashcard-scene { height: 280px; }
       .word-title { font-size: 1.85rem; }
       .meaning-text { font-size: 1.35rem; }
@@ -1102,6 +1114,8 @@
       .filter-count { font-size: 0.6rem; }
       .nav-btn { font-size: 0.72rem; gap: 2px; }
       .nav-icon { font-size: 0.78rem; }
+      .progress-wrap { gap: 4px; padding: 6px 8px; font-size: 0.72rem; }
+      .mini-ctrl-btn { padding: 4px 6px; font-size: 0.7rem; }
       .controls { grid-template-columns: 1fr; }
     }
   </style>
@@ -1144,8 +1158,8 @@
     <div class="progress-wrap">
       <span id="card-counter">1 / 1</span>
       <div class="progress-bar"><div id="card-progress" class="progress-fill" style="width: 0%;"></div></div>
-      <button class="mini-ctrl-btn" onclick="jumpToCard()">🎯 跳題</button>
-      <button class="mini-ctrl-btn" onclick="shuffleCards()">🔀 洗牌</button>
+      <button class="mini-ctrl-btn" onclick="jumpToCard()">🎯 選卡</button>
+      <button class="mini-ctrl-btn" onclick="shuffleCards()">🔀 隨機</button>
     </div>
 
     <div id="card-container">
@@ -1273,7 +1287,7 @@
   </section>
 </div>
 
-<!-- ▼▼▼ 請將您原本 vocab.html 裡的這一行完整保留並貼在這裡 ▼▼▼ -->
+<!-- ▼▼▼ 請保留您原本 vocab.html 裡的這整行預設單字資料 ▼▼▼ -->
 <script id="default-words-data" type="application/json">
 [{"id":1795764066006,"word":"jewel","pos":"noun","meaning":"寶石、首飾","level":"中級","example":"","starred":false}]
 </script>
