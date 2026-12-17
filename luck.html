@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幸運大抽獎</title>
+<style>
+:root{--red:#8f1020;--red2:#bd2635;--gold:#f5d27b;--gold2:#c99a3d;--ink:#fff8e9}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Microsoft YaHei","PingFang SC",sans-serif;background:radial-gradient(ellipse at 50% 0%,#a82a36 0,#64101d 48%,#260910 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(circle at 20% 30%,#ffe6a0 0 1px,transparent 2px),radial-gradient(circle at 80% 70%,#ffe6a0 0 1px,transparent 2px);background-size:70px 70px,110px 110px}
+header{text-align:center;padding:34px 16px 20px}.eyebrow{letter-spacing:.35em;color:#f7d98e;font-size:12px}.title{font-family:Georgia,"Microsoft JhengHei",serif;font-size:clamp(34px,6vw,62px);font-weight:900;letter-spacing:.12em;margin:8px 0;color:#ffe8a8;text-shadow:0 3px 0 #8c501d,0 8px 25px #170308}.subtitle{color:#f2c9a5;letter-spacing:.18em;font-size:13px}
+main{width:min(1180px,94vw);margin:0 auto 50px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:20px}
+.panel{background:linear-gradient(145deg,rgba(255,245,220,.12),rgba(255,255,255,.045));border:1px solid rgba(245,210,123,.48);border-radius:18px;box-shadow:0 18px 50px #18040a66,inset 0 1px #fff3;padding:22px;backdrop-filter:blur(8px)}
+.panel h2{font-size:17px;margin:0 0 16px;color:#ffe3a0;letter-spacing:.08em}.stage{min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;border:1px solid #e5bd6c88;border-radius:14px;background:radial-gradient(ellipse,#9f2630 0,#68131f 68%,#4a0d18 100%);padding:28px}
+.stage:before,.stage:after{content:"✦";position:absolute;color:#f4d17d;font-size:35px;opacity:.55}.stage:before{top:20px;left:25px}.stage:after{bottom:20px;right:25px}
+.prize-label{font-size:14px;color:#f6d58e;letter-spacing:.2em}.winner{font-size:clamp(38px,6vw,68px);font-weight:900;color:#fff1c7;text-shadow:0 3px 0 #9a5424,0 0 25px #ffcf66;min-height:1.35em;margin:18px 0;word-break:break-word}.hint{font-size:13px;color:#e8b8a7}
+button,.file-label{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;transition:.18s;font-size:14px}
+button:hover,.file-label:hover{transform:translateY(-1px);filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(#ffe7a1,#d8a84e);color:#64101b;box-shadow:0 4px 0 #89551d,0 8px 18px #17030866}.secondary{background:#ffffff14;color:#ffe7bd;border:1px solid #f1cf85aa}.danger{background:#7b1824;color:#ffe7db;border:1px solid #d67c75}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.small{font-size:12px;padding:8px 11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:#f3d4a0}.field input,.field select,.field textarea{width:100%;background:#3e0c16;color:#fff2d8;border:1px solid #d8a95d88;border-radius:8px;padding:10px;font:inherit;min-width:0}.field textarea{min-height:105px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#c99d91}
+.file-label{display:inline-block;background:#ffffff14;border:1px solid #e8c477;color:#ffe8bd;text-align:center}
+.pill{display:inline-block;border:1px solid #e7c47788;border-radius:99px;padding:4px 9px;color:#f4d58e;font-size:11px}
+.statrow{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.stat{flex:1;min-width:85px;background:#ffffff0c;border-radius:9px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:#ffe5a1}.stat span{font-size:11px;color:#dcb7a0}
+.list{max-height:230px;overflow:auto;border:1px solid #e8c47744;border-radius:9px}.item{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-bottom:1px solid #ffffff12;font-size:13px}.item:last-child{border:0}.muted{color:#d8b9a8;font-size:12px}.winner-list{max-height:270px;overflow:auto}.winner-item{padding:9px 0;border-bottom:1px solid #ffffff19;display:flex;justify-content:space-between;gap:8px;font-size:13px}.winner-item b{color:#ffe5a1}.empty{text-align:center;color:#cba99b;padding:20px;font-size:13px}
+.notice{font-size:11px;color:#dcb9a6;line-height:1.6;margin-top:12px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.spinning .winner{animation:pulse .13s infinite alternate}@keyframes pulse{to{transform:scale(1.035);filter:brightness(1.4)}}
+footer{text-align:center;color:#d4a99a;font-size:11px;padding:0 15px 28px}
+@media(max-width:800px){main{grid-template-columns:1fr}.stage{min-height:270px}header{padding-top:25px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">GRAND LUCKY DRAW · 幸運時刻</div><div class="title">幸運大抽獎</div><div class="subtitle">好運揭曉 · 驚喜不斷</div></header>
+<main>
+<section class="panel">
+ <div class="topline"><h2>✦ 抽獎現場</h2><span class="pill" id="status">準備就緒</span></div>
+ <div class="stage" id="stage">
+  <div class="prize-label" id="stagePrize">等待選擇獎項</div>
+  <div class="winner" id="winner">好運即將揭曉</div>
+  <div class="hint" id="stageHint">匯入名單並設定獎項後，點擊開始抽獎</div>
+ </div>
+ <div class="actions">
+  <button class="primary" id="drawBtn" onclick="draw()">開始抽獎</button>
+  <button class="secondary" onclick="toggleSound()" id="soundBtn">♪ 音效：開</button>
+  <button class="secondary" onclick="resetCurrent()">重抽本輪</button>
+ </div>
+ <div class="statrow">
+  <div class="stat"><b id="peopleCount">0</b><span>可抽人數</span></div>
+  <div class="stat"><b id="winnerCount">0</b><span>已中獎人數</span></div>
+  <div class="stat"><b id="roundCount">0</b><span>本獎項名額</span></div>
+ </div>
+ <div class="field"><label>目前抽取獎項</label><select id="prizeSelect" onchange="selectPrize()"><option value="">請先新增獎項</option></select></div>
+ <div class="notice">提示：每位參與者整個活動僅會中獎一次。抽獎結果會儲存在目前瀏覽器頁面中；重新整理頁面後紀錄會清空，請及時匯出。</div>
+</section>
+<aside class="panel">
+ <h2>✦ 活動設定</h2>
+ <div class="field"><label>參與名單（每行一位；也可匯入 Excel）</label><textarea id="namesInput" placeholder="張三&#10;李四&#10;王小明"></textarea></div>
+ <div class="actions" style="justify-content:flex-start;margin:0 0 16px">
+  <button class="secondary small" onclick="loadNames()">載入名單</button>
+  <label class="file-label small">匯入 Excel / CSV<input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden onchange="importFile(event)"></label>
+ </div>
+ <div class="statrow"><div class="stat"><b id="totalCount">0</b><span>名單總人數</span></div><div class="stat"><b id="remainingCount">0</b><span>尚未中獎</span></div></div>
+ <div class="field"><label>新增獎項名稱</label><input id="prizeName" placeholder="例如：一等獎 / 特等獎"></div>
+ <div class="grid2">
+  <div class="field"><label>中獎名額</label><input id="prizeQty" type="number" min="1" value="1"></div>
+  <div class="field" style="justify-content:end"><button class="primary" style="width:100%" onclick="addPrize()">新增獎項</button></div>
+ </div>
+ <div class="list" id="prizeList"><div class="empty">尚未新增獎項</div></div>
+ <div class="actions" style="justify-content:flex-start">
+  <button class="secondary small" onclick="exportResults()">匯出中獎紀錄 CSV</button>
+  <button class="danger small" onclick="clearAll()">清空並重新開始</button>
+ </div>
+ <h2 style="margin-top:24px">✦ 中獎紀錄</h2>
+ <div class="winner-list" id="history"><div class="empty">中獎紀錄將在這裡顯示</div></div>
+</aside>
+</main>
+<footer>願每一份期待，都有好消息。 · 幸運大抽獎</footer>
+<script>
+let participants=[],prizes=[],history=[],soundOn=true,busy=false,currentPrizeId=null,roundWinners=[];
+const $=id=>document.getElementById(id);
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function update(){
+ const won=new Set(history.map(x=>x.name)),remaining=participants.filter(n=>!won.has(n));
+ $('peopleCount').textContent=remaining.length;$('winnerCount').textContent=won.size;$('roundCount').textContent=currentPrize()?.remaining??0;
+ $('totalCount').textContent=participants.length;$('remainingCount').textContent=remaining.length;
+ $('prizeSelect').innerHTML=prizes.length?prizes.map(p=>`<option value="${p.id}" ${p.id===currentPrizeId?'selected':''}>${escapeHtml(p.name)}（剩餘 ${p.remaining} 名）</option>`).join(''):'<option value="">請先新增獎項</option>';
+ $('prizeList').innerHTML=prizes.length?prizes.map(p=>`<div class="item"><span><b>${escapeHtml(p.name)}</b><span class="muted"> · ${p.qty} 名，剩餘 ${p.remaining}</span></span><button class="danger small" onclick="removePrize('${p.id}')">刪除</button></div>`).join(''):'<div class="empty">尚未新增獎項</div>';
+ $('history').innerHTML=history.length?[...history].reverse().map((h,i)=>`<div class="winner-item"><span><b>${escapeHtml(h.name)}</b><br><span class="muted">${escapeHtml(h.prize)}</span></span><span class="muted">${escapeHtml(h.time)}</span></div>`).join(''):'<div class="empty">中獎紀錄將在這裡顯示</div>';
+ const p=currentPrize();$('stagePrize').textContent=p?p.name:'等待選擇獎項';$('drawBtn').disabled=busy||!p||p.remaining<=0||remaining.length===0;
+ $('status').textContent=busy?'抽獎進行中':(participants.length?'準備就緒':'等待匯入名單');
+}
+function currentPrize(){return prizes.find(p=>p.id===currentPrizeId)||null}
+function loadNames(){
+ const raw=$('namesInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ participants=[...new Set(raw)];history=[];roundWinners=[]; $('winner').textContent='好運即將揭曉';$('stageHint').textContent=participants.length?`已載入 ${participants.length} 位參與者`:'請先輸入參與名單';
+ update();
+}
+function addPrize(){
+ const name=$('prizeName').value.trim(),qty=Math.floor(Number($('prizeQty').value));
+ if(!name||!Number.isFinite(qty)||qty<1){alert('請填寫獎項名稱與大於 0 的名額。');return}
+ const p={id:String(Date.now())+Math.random().toString(16).slice(2),name,qty,remaining:qty};
+ prizes.push(p);currentPrizeId=p.id;$('prizeName').value='';update();
+}
+function removePrize(id){if(history.some(h=>h.prizeId===id)){alert('此獎項已有中獎紀錄，無法刪除。');return}prizes=prizes.filter(p=>p.id!==id);if(currentPrizeId===id)currentPrizeId=prizes[0]?.id||null;update()}
+function selectPrize(){currentPrizeId=$('prizeSelect').value||null;roundWinners=[];update();const p=currentPrize();$('stageHint').textContent=p?`本獎項還剩 ${p.remaining} 個名額`:'請先新增獎項'}
+function tone(freq,duration,delay=0){if(!soundOn)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration+.03);o.onended=()=>ctx.close()}catch(e){}}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent='♪ 音效：'+(soundOn?'開':'關')}
+function draw(){
+ const p=currentPrize();if(busy||!p)return;
+ const won=new Set(history.map(x=>x.name)),pool=participants.filter(n=>!won.has(n));
+ if(!pool.length){alert('沒有可繼續抽取的參與者。');return}
+ if(p.remaining<=0){alert('該獎項名額已抽完，請選擇其他獎項。');return}
+ busy=true;roundWinners=[];$('stage').classList.add('spinning');$('stageHint').textContent='好運正在降臨……';update();
+ let ticks=0;const total=28;
+ const timer=setInterval(()=>{
+  const available=participants.filter(n=>!new Set(history.map(x=>x.name)).has(n));
+  if(available.length)$('winner').textContent=available[Math.floor(Math.random()*available.length)];
+  tone(520+Math.random()*240,.035);ticks++;
+  if(ticks>=total){
+   clearInterval(timer);const still=participants.filter(n=>!new Set(history.map(x=>x.name)).has(n));
+   const winner=still[Math.floor(Math.random()*still.length)];
+   if(winner){history.push({name:winner,prize:p.name,prizeId:p.id,time:new Date().toLocaleString()});p.remaining--;roundWinners.push(winner)}
+   $('winner').textContent=winner||'名額已抽完';$('stageHint').textContent=winner?`恭喜 ${winner}！`: '沒有可抽取的參與者';
+   $('stage').classList.remove('spinning');busy=false;tone(660,.18);tone(880,.28,.17);tone(1100,.38,.34);update();
+  }
+ },85);
+}
+function resetCurrent(){
+ if(!history.length){$('winner').textContent='好運即將揭曉';$('stageHint').textContent='準備好迎接幸運時刻了嗎？';return}
+ if(!confirm('重抽本輪會撤銷目前獎項最近一次抽出的中獎者，確定要繼續嗎？'))return;
+ const p=currentPrize();if(!p)return;
+ const idx=history.findLastIndex?history.findLastIndex(h=>h.prizeId===p.id):(()=>{for(let i=history.length-1;i>=0;i--)if(history[i].prizeId===p.id)return i;return -1})();
+ if(idx<0){alert('目前獎項還沒有中獎紀錄。');return}
+ history.splice(idx,1);p.remaining++;$('winner').textContent='好運即將揭曉';$('stageHint').textContent='已撤銷最近一次中獎結果';update();
+}
+function exportResults(){
+ if(!history.length){alert('目前沒有中獎紀錄可匯出。');return}
+ const rows=[['獎項','中獎者','中獎時間'],...history.map(h=>[h.prize,h.name,h.time])];
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ download(new Blob([csv],{type:'text/csv;charset=utf-8;'}),'抽獎中獎紀錄.csv');
+}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+async function importFile(e){
+ const file=e.target.files[0];if(!file)return;
+ try{
+  let rows=[];
+  if(file.name.toLowerCase().endsWith('.csv')){
+   const text=await file.text();rows=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(line=>line.split(/[,\t]/).map(x=>x.replace(/^"|"$/g,'').replace(/""/g,'"').trim()));
+  }else{
+   if(!window.XLSX){alert('正在載入 Excel 讀取元件，請確認網路連線後重試。');return}
+   const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+  }
+  let vals=rows.flat().map(v=>String(v).trim()).filter(Boolean);
+  if(vals.length&&/^(姓名|名字|name|參與者|名單|参与者|名单)$/i.test(vals[0]))vals.shift();
+  $('namesInput').value=vals.join('\n');loadNames();
+ }catch(err){alert('讀取檔案失敗，請確認檔案格式正確。')}
+ e.target.value='';
+}
+function clearAll(){if(!confirm('確定要清空名單、獎項及所有中獎紀錄嗎？此操作無法復原。'))return;participants=[];prizes=[];history=[];currentPrizeId=null;roundWinners=[];$('namesInput').value='';$('winner').textContent='好運即將揭曉';$('stageHint').textContent='匯入名單並設定獎項後，點擊開始抽獎';update()}
+update();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</body></html>
