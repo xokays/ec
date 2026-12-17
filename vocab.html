@@ -129,9 +129,37 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* 4. 字卡與拼字頁面：最下方貼齊內容、不留多餘可下滑空白 */
+    /* 字卡與拼字頁面：自適應滿版單頁顯示，不留多餘空白 */
     body.fit-screen-tab {
-      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 14px;
+    }
+
+    body.fit-screen-tab .container {
+      flex: 1 1 auto;
+    }
+
+    body.is-card-tab #sec-card.active,
+    body.is-card-tab #card-container {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.is-card-tab .flashcard-scene {
+      flex: 1 1 0%;
+      height: auto;
+      min-height: 300px;
+      max-height: 460px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.is-card-tab .flashcard {
+      flex: 1 1 0%;
+      width: 100%;
+      height: 100%;
     }
 
     @keyframes jellyBounce {
@@ -241,7 +269,6 @@
       transform: translateY(2px) scale(0.97);
     }
 
-    /* 黃框區塊：未選中統一為立體鐵灰色，選中各自呈現青少年活力色系 */
     .filter-bar,
     .nav-tabs {
       display: grid;
@@ -372,7 +399,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 1. 篩選列 Active 色系 (中級與字卡已互換：中級為芒果亮黃) */
     #filter-all.active {
       background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
       color: #ffffff;
@@ -409,7 +435,6 @@
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(168, 85, 247, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
-    /* 1. 功能列 Active 色系 (字卡與中級已互換：字卡為活力珊瑚橘) */
     .nav-btn:nth-child(1).active {
       background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
       color: #ffffff;
@@ -454,7 +479,6 @@
 
     .section.active { display: flex; }
 
-    /* 進度與選卡/隨機列 */
     .progress-wrap {
       display: flex;
       align-items: center;
@@ -469,6 +493,7 @@
       border: 1px solid var(--panel-border);
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     #card-counter {
@@ -530,7 +555,6 @@
       transform: translateY(1px) scale(0.95);
     }
 
-    /* 3. 隨機選項啟用中狀態 */
     .mini-ctrl-btn.active {
       background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
       color: #ffffff;
@@ -540,7 +564,6 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.55);
     }
 
-    /* 2. 單字卡 + 放大 15% 的左右切換箭頭圓圈 */
     .flashcard-scene {
       position: relative;
       perspective: 1100px;
@@ -612,6 +635,7 @@
 
     .card-face {
       position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       -webkit-backface-visibility: hidden;
@@ -721,7 +745,7 @@
     }
 
     .word-title {
-      font-size: 2.2rem;
+      font-size: clamp(1.85rem, 6vw, 2.4rem);
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 6px;
@@ -730,10 +754,10 @@
     }
 
     .word-pos {
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--text-muted);
       font-style: italic;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
     }
 
@@ -768,13 +792,13 @@
 
     .hint-text {
       position: absolute;
-      bottom: 14px;
+      bottom: 16px;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .meaning-text {
-      font-size: 1.55rem;
+      font-size: clamp(1.35rem, 4.8vw, 1.7rem);
       font-weight: 700;
       color: var(--primary);
       word-break: break-word;
@@ -857,6 +881,7 @@
       text-align: center;
       font-size: 0.78rem;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .panel {
@@ -1121,7 +1146,7 @@
 
     @media (max-width: 640px) {
       body { padding: 10px 10px 36px; }
-      body.fit-screen-tab { padding: 8px 10px 8px; }
+      body.fit-screen-tab { padding: 8px 10px 10px; }
       .container { gap: 9px; }
       header {
         padding: 9px 12px;
@@ -1159,14 +1184,16 @@
         padding: 4px 8px;
         font-size: 0.74rem;
       }
-      .flashcard-scene { height: clamp(250px, 46dvh, 305px); }
+      /* 手機版：字卡自動填滿剩餘螢幕空間，單頁完整顯示 */
+      body.is-card-tab .flashcard-scene {
+        min-height: 230px;
+        max-height: none;
+      }
       .card-nav-slot.is-prev { left: 8px; }
       .card-nav-slot.is-next { right: 8px; }
       .card-arrow-btn { width: 39px; height: 39px; }
       .card-arrow-btn svg { width: 19px; height: 19px; }
       .card-face, .card-face-back { padding: 22px 54px; }
-      .word-title { font-size: 1.85rem; }
-      .meaning-text { font-size: 1.35rem; }
       .pc-shortcuts { display: none; }
       .add-word-grid { grid-template-columns: 1fr; }
     }
@@ -1182,7 +1209,7 @@
     }
   </style>
 </head>
-<body class="fit-screen-tab">
+<body class="fit-screen-tab is-card-tab">
 
 <div class="container">
   <header>
@@ -1426,7 +1453,6 @@
     return words;
   }
 
-  /* 3. 依篩選項目中的全部單字隨機展開（或不重複順序） */
   function buildCardDeck(resetIndex = true) {
     const baseList = getActiveList().slice();
     if (isRandomMode) {
@@ -1485,6 +1511,7 @@
     document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
     document.getElementById(`sec-${tab}`).classList.add("active");
     document.body.classList.toggle("fit-screen-tab", tab === "card" || tab === "spell");
+    document.body.classList.toggle("is-card-tab", tab === "card");
     refreshCurrentView();
   }
 
@@ -1852,7 +1879,7 @@
 
     clone.removeAttribute("data-theme");
     const clonedBody = clone.querySelector("body");
-    if (clonedBody) clonedBody.className = "fit-screen-tab";
+    if (clonedBody) clonedBody.className = "fit-screen-tab is-card-tab";
     clone.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
     clone.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
     clone.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === 0));
