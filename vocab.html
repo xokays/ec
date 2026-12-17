@@ -28,7 +28,6 @@
       --panel-border: rgba(255, 255, 255, 0.11);
       --panel-border-top: rgba(255, 255, 255, 0.18);
 
-      /* 立體鐵灰色按鈕基底 */
       --iron-bg: linear-gradient(180deg, #4d5362 0%, #393e4a 55%, #2d313b 100%);
       --iron-bg-hover: linear-gradient(180deg, #596071 0%, #424857 55%, #343945 100%);
       --iron-border: rgba(255, 255, 255, 0.15);
@@ -122,11 +121,17 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--body-bg-color);
       background-image: var(--body-bg-image);
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.55;
-      min-height: 100vh;
-      padding: 16px 14px 44px;
+      min-height: 100dvh;
+      padding: 14px 14px 36px;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 4. 字卡與拼字頁面：最下方貼齊內容、不留多餘可下滑空白 */
+    body.fit-screen-tab {
+      padding: 12px 14px 10px;
     }
 
     @keyframes jellyBounce {
@@ -236,7 +241,7 @@
       transform: translateY(2px) scale(0.97);
     }
 
-    /* 1. 黃框區塊：未選中統一為立體鐵灰色，選中各自呈現青少年活力色系 */
+    /* 黃框區塊：未選中統一為立體鐵灰色，選中各自呈現青少年活力色系 */
     .filter-bar,
     .nav-tabs {
       display: grid;
@@ -367,7 +372,7 @@
       text-overflow: ellipsis;
     }
 
-    /* 篩選列 Active 色系：電光藍 / 活力珊瑚橘 / 薄荷青綠 / 甜酷紫紅 */
+    /* 1. 篩選列 Active 色系 (中級與字卡已互換：中級為芒果亮黃) */
     #filter-all.active {
       background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
       color: #ffffff;
@@ -378,12 +383,12 @@
     }
 
     #filter-mid.active {
-      background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.62);
-      border-bottom-color: #9a3412;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(249, 115, 22, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: #18181b;
+      border-color: rgba(255, 255, 255, 0.72);
+      border-bottom-color: #a16207;
+      text-shadow: none;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(250, 204, 21, 0.44), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
     }
 
     #filter-elem.active {
@@ -404,13 +409,14 @@
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(168, 85, 247, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
-    /* 功能列 Active 色系：芒果亮黃(深字) / 霓虹紫 / 冰川藍 / 草莓粉紅 */
+    /* 1. 功能列 Active 色系 (字卡與中級已互換：字卡為活力珊瑚橘) */
     .nav-btn:nth-child(1).active {
-      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
-      color: #18181b;
-      border-color: rgba(255, 255, 255, 0.72);
-      border-bottom-color: #a16207;
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(250, 204, 21, 0.44), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #9a3412;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(249, 115, 22, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     .nav-btn:nth-child(2).active {
@@ -443,12 +449,12 @@
     .section {
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .section.active { display: flex; }
 
-    /* 進度與選卡/隨機列：單行顯示 */
+    /* 進度與選卡/隨機列 */
     .progress-wrap {
       display: flex;
       align-items: center;
@@ -524,7 +530,17 @@
       transform: translateY(1px) scale(0.95);
     }
 
-    /* 2. 單字卡 + 左右切換箭頭圖示 */
+    /* 3. 隨機選項啟用中狀態 */
+    .mini-ctrl-btn.active {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+      border-bottom-color: #1e40af;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    /* 2. 單字卡 + 放大 15% 的左右切換箭頭圓圈 */
     .flashcard-scene {
       position: relative;
       perspective: 1100px;
@@ -546,8 +562,8 @@
     .card-arrow-btn {
       position: relative;
       overflow: hidden;
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1px solid var(--iron-border);
       border-top-color: var(--iron-border-top);
@@ -562,6 +578,11 @@
         0 8px 18px rgba(0, 0, 0, 0.36),
         inset 0 1.5px 2px rgba(255, 255, 255, 0.24);
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-arrow-btn svg {
+      width: 21px;
+      height: 21px;
     }
 
     .card-arrow-btn:hover {
@@ -604,7 +625,7 @@
         0 18px 38px -10px rgba(0, 0, 0, 0.48),
         inset 0 2px 4px rgba(255, 255, 255, 0.16),
         inset 0 -6px 14px rgba(0, 0, 0, 0.22);
-      padding: 24px 56px;
+      padding: 24px 64px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -629,7 +650,7 @@
       transform: rotateY(180deg);
       justify-content: center;
       gap: 14px;
-      padding: 28px 56px;
+      padding: 28px 64px;
     }
 
     .card-top-actions {
@@ -931,7 +952,6 @@
       box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(168, 85, 247, 0.22);
     }
 
-    /* 3. 搜尋列右側附有一鍵清除鈕 ✕ (參考 FViewer .search-input-wrap) */
     .search-input-wrap {
       width: 100%;
       display: flex;
@@ -1101,6 +1121,7 @@
 
     @media (max-width: 640px) {
       body { padding: 10px 10px 36px; }
+      body.fit-screen-tab { padding: 8px 10px 8px; }
       .container { gap: 9px; }
       header {
         padding: 9px 12px;
@@ -1138,11 +1159,12 @@
         padding: 4px 8px;
         font-size: 0.74rem;
       }
-      .flashcard-scene { height: 295px; }
+      .flashcard-scene { height: clamp(250px, 46dvh, 305px); }
       .card-nav-slot.is-prev { left: 8px; }
       .card-nav-slot.is-next { right: 8px; }
-      .card-arrow-btn { width: 34px; height: 34px; }
-      .card-face, .card-face-back { padding: 24px 48px; }
+      .card-arrow-btn { width: 39px; height: 39px; }
+      .card-arrow-btn svg { width: 19px; height: 19px; }
+      .card-face, .card-face-back { padding: 22px 54px; }
       .word-title { font-size: 1.85rem; }
       .meaning-text { font-size: 1.35rem; }
       .pc-shortcuts { display: none; }
@@ -1160,7 +1182,7 @@
     }
   </style>
 </head>
-<body>
+<body class="fit-screen-tab">
 
 <div class="container">
   <header>
@@ -1199,20 +1221,20 @@
       <span id="card-counter">1 / 1</span>
       <div class="progress-bar"><div id="card-progress" class="progress-fill" style="width: 0%;"></div></div>
       <button class="mini-ctrl-btn" onclick="jumpToCard()">🎯 選卡</button>
-      <button class="mini-ctrl-btn" onclick="shuffleCards()">🔀 隨機</button>
+      <button class="mini-ctrl-btn active" id="random-btn" onclick="toggleRandomMode()">🔀 隨機</button>
     </div>
 
     <div id="card-container">
       <div class="flashcard-scene" onclick="flipCard()">
         <div class="card-nav-slot is-prev">
           <button type="button" class="card-arrow-btn" onclick="prevCard(event)" title="上一個" aria-label="上一個單字">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
         </div>
 
         <div class="card-nav-slot is-next">
           <button type="button" class="card-arrow-btn" onclick="nextCard(event)" title="下一個" aria-label="下一個單字">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
 
@@ -1239,7 +1261,7 @@
         </div>
       </div>
 
-      <div class="pc-shortcuts" style="margin-top: 10px;">
+      <div class="pc-shortcuts" style="margin-top: 8px;">
         電腦快捷鍵：空白鍵 翻面 ｜ ← / → 切換單字 ｜ S 發音 ｜ F 標記星號
       </div>
     </div>
@@ -1356,6 +1378,8 @@
 
   let words = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultWords));
   let filterMode = "all";
+  let isRandomMode = true;
+  let activeDeck = [];
   let currentIndex = parseInt(localStorage.getItem(INDEX_KEY) || "0", 10);
   let currentTab = "card";
 
@@ -1402,6 +1426,31 @@
     return words;
   }
 
+  /* 3. 依篩選項目中的全部單字隨機展開（或不重複順序） */
+  function buildCardDeck(resetIndex = true) {
+    const baseList = getActiveList().slice();
+    if (isRandomMode) {
+      for (let i = baseList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [baseList[i], baseList[j]] = [baseList[j], baseList[i]];
+      }
+    }
+    activeDeck = baseList;
+    if (resetIndex) currentIndex = 0;
+    syncRandomBtnUI();
+  }
+
+  function syncRandomBtnUI() {
+    const btn = document.getElementById("random-btn");
+    if (btn) btn.classList.toggle("active", isRandomMode);
+  }
+
+  function toggleRandomMode() {
+    isRandomMode = !isRandomMode;
+    buildCardDeck(true);
+    renderCard();
+  }
+
   function updateCounts() {
     document.getElementById("count-all").textContent = words.length;
     document.getElementById("count-mid").textContent = words.filter(w => w.level === "中級").length;
@@ -1423,7 +1472,7 @@
     document.getElementById("filter-mid").classList.toggle("active", mode === "中級");
     document.getElementById("filter-elem").classList.toggle("active", mode === "初級");
     document.getElementById("filter-star").classList.toggle("active", mode === "star");
-    currentIndex = 0;
+    buildCardDeck(true);
     refreshCurrentView();
   }
 
@@ -1435,6 +1484,7 @@
     });
     document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
     document.getElementById(`sec-${tab}`).classList.add("active");
+    document.body.classList.toggle("fit-screen-tab", tab === "card" || tab === "spell");
     refreshCurrentView();
   }
 
@@ -1456,29 +1506,30 @@
 
   function speakCurrent(e) {
     if (e) e.stopPropagation();
-    const list = getActiveList();
-    if (list[currentIndex]) speakWord(list[currentIndex].word);
+    if (activeDeck[currentIndex]) speakWord(activeDeck[currentIndex].word);
   }
 
   function speakExample(e) {
     if (e) e.stopPropagation();
-    const list = getActiveList();
-    if (list[currentIndex] && list[currentIndex].example) {
-      speakWord(list[currentIndex].example);
+    if (activeDeck[currentIndex] && activeDeck[currentIndex].example) {
+      speakWord(activeDeck[currentIndex].example);
     }
   }
 
   function renderCard() {
-    const list = getActiveList();
-    if (list.length === 0) {
-      setFilter("all");
-      return;
+    if (activeDeck.length === 0) {
+      if (filterMode !== "all") {
+        setFilter("all");
+        return;
+      }
+      buildCardDeck(true);
+      if (activeDeck.length === 0) return;
     }
-    if (currentIndex >= list.length) currentIndex = 0;
-    if (currentIndex < 0) currentIndex = list.length - 1;
+    if (currentIndex >= activeDeck.length) currentIndex = 0;
+    if (currentIndex < 0) currentIndex = activeDeck.length - 1;
     localStorage.setItem(INDEX_KEY, currentIndex);
 
-    const item = list[currentIndex];
+    const item = activeDeck[currentIndex];
     document.getElementById("flashcard").classList.remove("is-flipped");
 
     document.getElementById("card-level").textContent = `GEPT ${item.level || "中級"}`;
@@ -1500,32 +1551,32 @@
     }
 
     document.getElementById("card-star-btn").classList.toggle("starred", !!item.starred);
-    document.getElementById("card-counter").textContent = `${currentIndex + 1} / ${list.length}`;
-    document.getElementById("card-progress").style.width = `${((currentIndex + 1) / list.length) * 100}%`;
+    document.getElementById("card-counter").textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+    document.getElementById("card-progress").style.width = `${((currentIndex + 1) / activeDeck.length) * 100}%`;
   }
 
   function flipCard() { document.getElementById("flashcard").classList.toggle("is-flipped"); }
 
   function nextCard(e) {
     if (e) e.stopPropagation();
-    const list = getActiveList();
-    currentIndex = (currentIndex + 1) % list.length;
+    if (activeDeck.length === 0) return;
+    currentIndex = (currentIndex + 1) % activeDeck.length;
     renderCard();
   }
 
   function prevCard(e) {
     if (e) e.stopPropagation();
-    const list = getActiveList();
-    currentIndex = (currentIndex - 1 + list.length) % list.length;
+    if (activeDeck.length === 0) return;
+    currentIndex = (currentIndex - 1 + activeDeck.length) % activeDeck.length;
     renderCard();
   }
 
   function jumpToCard() {
-    const list = getActiveList();
-    const num = prompt(`請輸入要跳轉的題號 (1 ~ ${list.length})：`, currentIndex + 1);
+    if (activeDeck.length === 0) return;
+    const num = prompt(`請輸入要跳轉的題號 (1 ~ ${activeDeck.length})：`, currentIndex + 1);
     if (num === null) return;
     const idx = parseInt(num, 10) - 1;
-    if (!isNaN(idx) && idx >= 0 && idx < list.length) {
+    if (!isNaN(idx) && idx >= 0 && idx < activeDeck.length) {
       currentIndex = idx;
       renderCard();
     } else {
@@ -1535,25 +1586,18 @@
 
   function toggleStar(e) {
     if (e) e.stopPropagation();
-    const list = getActiveList();
-    const item = list[currentIndex];
+    const item = activeDeck[currentIndex];
     if (!item) return;
     item.starred = !item.starred;
     saveWords();
-    if (filterMode === "star" && !item.starred && getActiveList().length === 0) {
-      setFilter("all");
-      return;
+    if (filterMode === "star" && !item.starred) {
+      activeDeck.splice(currentIndex, 1);
+      if (activeDeck.length === 0) {
+        setFilter("all");
+        return;
+      }
+      if (currentIndex >= activeDeck.length) currentIndex = 0;
     }
-    renderCard();
-  }
-
-  function shuffleCards() {
-    for (let i = words.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [words[i], words[j]] = [words[j], words[i]];
-    }
-    currentIndex = 0;
-    saveWords();
     renderCard();
   }
 
@@ -1778,13 +1822,13 @@
     if (replaceAll) {
       if (!confirm(`確定要清除現有單字，並匯入這 ${parsed.length} 個單字嗎？`)) return;
       words = parsed;
-      currentIndex = 0;
     } else {
       words = [...parsed, ...words];
     }
 
     document.getElementById("bulk-input").value = "";
     listPage = 1;
+    buildCardDeck(true);
     saveWords();
     alert(`✅ 成功匯入 ${parsed.length} 個單字！`);
   }
@@ -1807,10 +1851,14 @@
     dataScript.textContent = "\n" + JSON.stringify(words).replace(/<\//g, "<\\/") + "\n";
 
     clone.removeAttribute("data-theme");
+    const clonedBody = clone.querySelector("body");
+    if (clonedBody) clonedBody.className = "fit-screen-tab";
     clone.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
     clone.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
     clone.querySelectorAll(".section").forEach((s, i) => s.classList.toggle("active", i === 0));
 
+    const rb = clone.querySelector("#random-btn");
+    if (rb) rb.classList.add("active");
     const fc = clone.querySelector("#flashcard");
     if (fc) fc.classList.remove("is-flipped");
     const wl = clone.querySelector("#word-list");
@@ -1857,6 +1905,7 @@
     document.getElementById("add-meaning").value = "";
     document.getElementById("add-example").value = "";
 
+    buildCardDeck(true);
     saveWords();
     alert(`已新增單字：${word}`);
   }
@@ -1947,6 +1996,7 @@
       return;
     }
     words = words.filter(w => w.id !== id);
+    buildCardDeck(true);
     saveWords();
   }
 
@@ -1954,6 +2004,7 @@
     if (confirm("確定要恢復成內建預設單字庫嗎？您額外修改的單字將會被重置。")) {
       words = JSON.parse(JSON.stringify(defaultWords));
       filterMode = "all";
+      isRandomMode = true;
       currentIndex = 0;
       listPage = 1;
       saveWords();
@@ -1982,6 +2033,7 @@
   initTheme();
   updateCounts();
   syncSearchClearBtn();
+  buildCardDeck(true);
   renderCard();
 </script>
 
