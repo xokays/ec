@@ -134,12 +134,12 @@ function draw(){
  },85);
 }
 function resetCurrent(){
- if(!history.length){$('winner').textContent='好運即將揭曉';$('stageHint').textContent='準備好迎接幸運時刻了嗎？';return}
+ if(!history.length){$('winner').textContent='即將揭曉';$('stageHint').textContent='準備好迎接幸運時刻了嗎？';return}
  if(!confirm('重抽本輪會撤銷目前獎項最近一次抽出的中獎者，確定要繼續嗎？'))return;
  const p=currentPrize();if(!p)return;
  const idx=history.findLastIndex?history.findLastIndex(h=>h.prizeId===p.id):(()=>{for(let i=history.length-1;i>=0;i--)if(history[i].prizeId===p.id)return i;return -1})();
  if(idx<0){alert('目前獎項還沒有中獎紀錄。');return}
- history.splice(idx,1);p.remaining++;$('winner').textContent='好運即將揭曉';$('stageHint').textContent='已撤銷最近一次中獎結果';update();
+ history.splice(idx,1);p.remaining++;$('winner').textContent='即將揭曉';$('stageHint').textContent='已撤銷最近一次中獎結果';update();
 }
 function exportResults(){
  if(!history.length){alert('目前沒有中獎紀錄可匯出。');return}
