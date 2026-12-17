@@ -43,7 +43,6 @@
       user-select: none;
     }
 
-    /* 背景光芒與祥雲氛圍裝飾 */
     .bg-rays {
       position: fixed;
       inset: 0;
@@ -694,7 +693,7 @@
     .dropzone {
       border: 2px dashed rgba(242, 201, 76, 0.45);
       border-radius: 14px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
       background: rgba(0, 0, 0, 0.25);
       cursor: pointer;
@@ -706,7 +705,8 @@
       background: rgba(242, 201, 76, 0.1);
     }
 
-    .mapping-box {
+    .mapping-box,
+    .manual-box {
       background: rgba(242, 201, 76, 0.08);
       border: 1px solid rgba(242, 201, 76, 0.35);
       border-radius: 12px;
@@ -715,6 +715,36 @@
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
+    }
+
+    .manual-box {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .manual-textarea {
+      width: 100%;
+      min-height: 105px;
+      resize: vertical;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(242, 201, 76, 0.4);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      outline: none;
+      user-select: text;
+    }
+
+    .manual-textarea:focus {
+      border-color: var(--gold-light);
+    }
+
+    .manual-textarea::placeholder {
+      color: rgba(230, 200, 168, 0.65);
     }
 
     .form-field {
@@ -891,7 +921,6 @@
         letter-spacing: 0.5px;
       }
 
-      /* 頂部 5 顆按鈕緊湊 3+2 均分格線排列 */
       .toolbar {
         width: 100%;
         display: grid;
@@ -929,7 +958,6 @@
         justify-content: flex-start;
       }
 
-      /* 獎項列改單行橫向滑動膠囊，節省高度 */
       .prize-tabs {
         width: 100%;
         flex-wrap: nowrap;
@@ -951,7 +979,6 @@
         border-radius: 10px;
       }
 
-      /* 舞台高度自動縮減，手機一打開即可單頁按到開始抽獎 */
       .stage-card {
         padding: 14px 12px 14px;
         border-radius: 18px;
@@ -1028,7 +1055,6 @@
         margin-top: 6px;
       }
 
-      /* 抽取人數 + 開始抽獎 併排節省高度 */
       .stage-controls {
         flex-wrap: nowrap;
         gap: 8px;
@@ -1058,7 +1084,6 @@
         display: none;
       }
 
-      /* 彈窗改為底部抽屜滿寬樣式 */
       .modal-backdrop {
         align-items: flex-end;
         padding: 0;
@@ -1091,7 +1116,7 @@
       }
 
       .action-bar .btn-group .btn {
-        flex: 1 1 auto;
+        flex: 1 1 calc(50% - 8px);
         font-size: 12.5px;
         padding: 8px 10px;
       }
@@ -1110,7 +1135,8 @@
         grid-column: span 2;
       }
 
-      .mapping-box {
+      .mapping-box,
+      .manual-box {
         padding: 12px;
         gap: 10px;
       }
@@ -1119,9 +1145,8 @@
         flex: 1 1 100%;
       }
 
-      /* 名單表格：手機版緊湊 4 欄免橫向滑動 */
       #modal-participants .table-wrap {
-        max-height: 46dvh;
+        max-height: 44dvh;
       }
 
       #modal-participants th,
@@ -1130,7 +1155,6 @@
         font-size: 12.5px;
       }
 
-      /* 獎項設定 & 中獎紀錄表格：手機版自動轉為易讀卡片清單 */
       .responsive-cards-table {
         max-height: 52dvh;
       }
@@ -1222,7 +1246,6 @@
         color: var(--text-muted);
       }
 
-      /* 序號 + 中獎者放左側醒目，作廢放右上角 */
       #winnersTableBody td:nth-child(1),
       #winnersTableBody td:nth-child(2),
       #winnersTableBody td:nth-child(3),
@@ -1330,20 +1353,34 @@
     </section>
   </main>
 
-  <!-- 彈窗 1：名單管理與 Excel 導入 -->
+  <!-- 彈窗 1：名單管理、手動輸入與 Excel 導入 -->
   <div class="modal-backdrop" id="modal-participants">
     <div class="modal">
       <div class="modal-header">
-        <h2>📋 抽獎名單管理與 Excel 導入</h2>
+        <h2>📋 抽獎名單管理與導入</h2>
         <button class="btn-close" onclick="closeModal('modal-participants')">✕</button>
       </div>
       <div class="modal-body">
         <div class="action-bar">
           <div class="btn-group">
             <button class="btn btn-gold" onclick="document.getElementById('excelFileInput').click()">📂 選擇 Excel / CSV</button>
+            <button class="btn" id="btnToggleManualInput" onclick="toggleManualInput()">✏️ 手動輸入</button>
             <button class="btn" onclick="downloadSampleExcel()">⬇ 下載範本 (.xlsx)</button>
             <button class="btn" onclick="loadDemoParticipants()">✨ 測試名單 (50人)</button>
             <button class="btn btn-danger" onclick="clearParticipants()">🗑 清空名單</button>
+          </div>
+        </div>
+
+        <!-- 手動輸入區塊 -->
+        <div class="manual-box" id="manualInputBox" style="display:none;">
+          <div style="font-weight:700; color:var(--gold-light); font-size:13.5px; line-height:1.45;">
+            ✏️ 手動輸入名單（每行一位；可用逗號或從 Excel 複製兩欄貼上帶入部門，例如：王小明, 研發部）
+          </div>
+          <textarea id="manualNamesInput" class="manual-textarea" placeholder="張三&#10;李四, 業務部&#10;王小明, 研發部"></textarea>
+          <div class="btn-group" style="justify-content:flex-end;">
+            <button type="button" class="btn" onclick="toggleManualInput(false)">收合</button>
+            <button type="button" class="btn" onclick="importManualNames(false)">➕ 追加至名單</button>
+            <button type="button" class="btn btn-gold" onclick="importManualNames(true)">🔄 覆蓋現有名單</button>
           </div>
         </div>
 
@@ -1831,7 +1868,7 @@
       const idleSub = document.getElementById('idleSubText');
       if (idleSub) {
         if (state.participants.length === 0) {
-          idleSub.textContent = '目前尚無抽獎名單，請點擊「名單導入」上傳檔案或載入測試名單';
+          idleSub.textContent = '目前尚無抽獎名單，請點擊「名單導入」手動輸入、上傳檔案或載入測試名單';
         } else {
           idleSub.textContent = `目前共 ${eligibleCount} 位符合資格者等待抽獎中`;
         }
@@ -1977,8 +2014,90 @@
     });
 
     /*****************************************************************
-     * 7. Excel / CSV 名單導入模組
+     * 7. 名單手動輸入 & Excel / CSV 導入模組
      *****************************************************************/
+    function toggleManualInput(forceState) {
+      const box = document.getElementById('manualInputBox');
+      const btn = document.getElementById('btnToggleManualInput');
+      const nextOpen = typeof forceState === 'boolean' ? forceState : (box.style.display === 'none');
+      box.style.display = nextOpen ? 'flex' : 'none';
+      if (btn) btn.classList.toggle('btn-gold', nextOpen);
+      if (nextOpen) {
+        setTimeout(() => document.getElementById('manualNamesInput')?.focus(), 50);
+      }
+    }
+
+    function importManualNames(isReplace) {
+      const raw = document.getElementById('manualNamesInput').value || '';
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return showToast('請先輸入至少一筆名單！');
+
+      if (isReplace && state.participants.length > 0) {
+        if (!confirm(`確定要【覆蓋】現有的 ${state.participants.length} 筆名單並清除目前中獎紀錄嗎？`)) {
+          return;
+        }
+      }
+
+      const existingKeys = new Set(
+        isReplace ? [] : state.participants.map(p => `${p.primary}||${p.secondary || ''}`)
+      );
+
+      const added = [];
+      let skippedDuplicates = 0;
+
+      lines.forEach((line, idx) => {
+        let primary = line;
+        let secondary = '';
+        let parts = null;
+
+        if (line.includes('\t')) {
+          parts = line.split('\t');
+        } else if (/[，,]/.test(line)) {
+          parts = line.split(/[，,]/);
+        } else if (/\s*\/\s*/.test(line)) {
+          parts = line.split(/\s*\/\s*/);
+        }
+
+        if (parts && parts.length >= 2) {
+          primary = parts[0].trim();
+          secondary = parts.slice(1).map(s => s.trim()).filter(Boolean).join(' • ');
+        }
+
+        if (!primary) return;
+        const dupKey = `${primary}||${secondary}`;
+        if (existingKeys.has(dupKey)) {
+          skippedDuplicates++;
+          return;
+        }
+        existingKeys.add(dupKey);
+        added.push({
+          uid: 'm_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+          primary,
+          secondary
+        });
+      });
+
+      if (added.length === 0 && skippedDuplicates === 0) {
+        return showToast('沒有可匯入的有效名單');
+      }
+
+      if (isReplace) {
+        state.participants = added;
+        state.winners = [];
+      } else {
+        state.participants.push(...added);
+      }
+
+      document.getElementById('manualNamesInput').value = '';
+      toggleManualInput(false);
+      saveState();
+      resetStageToIdle();
+      renderAll();
+      showToast(skippedDuplicates > 0
+        ? `成功載入 ${added.length} 位（已自動略過 ${skippedDuplicates} 筆重複）`
+        : `成功載入 ${added.length} 位參加者！`);
+    }
+
     const fileInput = document.getElementById('excelFileInput');
     const dropzone = document.getElementById('dropzone');
 
@@ -2015,7 +2134,7 @@
             const text = new TextDecoder('utf-8').decode(e.target.result);
             rows = parseSimpleCSV(text);
           } else {
-            return alert('目前為離線狀態且尚未載入 Excel 解析元件，請改用 .csv 格式檔案或連接網路後重新整理！');
+            return alert('目前為離線狀態且尚未載入 Excel 解析元件，請改用 .csv 格式檔案、手動輸入名單或連接網路後重新整理！');
           }
 
           if (!rows || rows.length === 0) {
@@ -2033,7 +2152,6 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // 支援引號內逗號與跳脫雙引號的離線 CSV 解析
     function splitCSVLine(line) {
       const out = [];
       let cur = '';
