@@ -28,6 +28,15 @@
       --panel-border: rgba(255, 255, 255, 0.11);
       --panel-border-top: rgba(255, 255, 255, 0.18);
 
+      /* 立體鐵灰色按鈕基底 */
+      --iron-bg: linear-gradient(180deg, #4d5362 0%, #393e4a 55%, #2d313b 100%);
+      --iron-bg-hover: linear-gradient(180deg, #596071 0%, #424857 55%, #343945 100%);
+      --iron-border: rgba(255, 255, 255, 0.15);
+      --iron-border-top: rgba(255, 255, 255, 0.28);
+      --iron-border-bottom: #181a20;
+      --iron-text: #e2e8f0;
+      --iron-sub: #cbd5e1;
+
       --btn-bg: linear-gradient(180deg, #474d5b 0%, #363b47 55%, #2f333e 100%);
       --btn-bg-hover: linear-gradient(180deg, #525969 0%, #3d4351 55%, #343945 100%);
       --btn-border: rgba(255, 255, 255, 0.15);
@@ -65,6 +74,14 @@
       --panel-bg: rgba(255, 255, 255, 0.88);
       --panel-border: rgba(148, 163, 184, 0.3);
       --panel-border-top: rgba(255, 255, 255, 0.95);
+
+      --iron-bg: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 58%, #cbd5e1 100%);
+      --iron-bg-hover: linear-gradient(180deg, #ffffff 0%, #f1f5f9 58%, #dbe3ee 100%);
+      --iron-border: rgba(148, 163, 184, 0.45);
+      --iron-border-top: rgba(255, 255, 255, 0.95);
+      --iron-border-bottom: #94a3b8;
+      --iron-text: #334155;
+      --iron-sub: #475569;
 
       --btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
       --btn-bg-hover: linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #e9eef6 100%);
@@ -219,8 +236,9 @@
       transform: translateY(2px) scale(0.97);
     }
 
-    /* 紅框篩選列 */
-    .filter-bar {
+    /* 1. 黃框區塊：未選中統一為立體鐵灰色，選中各自呈現青少年活力色系 */
+    .filter-bar,
+    .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
@@ -235,19 +253,30 @@
         inset 0 -3px 10px rgba(0, 0, 0, 0.16);
     }
 
-    .filter-btn {
+    .filter-btn,
+    .nav-btn {
       position: relative;
       overflow: hidden;
       min-width: 0;
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-top-color: rgba(255, 255, 255, 0.34);
-      border-bottom: 2.5px solid rgba(0, 0, 0, 0.45);
-      padding: 4px 3px;
+      background: var(--iron-bg);
+      color: var(--iron-text);
+      border: 1px solid var(--iron-border);
+      border-top-color: var(--iron-border-top);
+      border-bottom: 3px solid var(--iron-border-bottom);
       border-radius: 11px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
+      box-shadow:
+        0 6px 12px -4px rgba(0, 0, 0, 0.4),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .filter-btn {
+      padding: 4px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -255,10 +284,18 @@
       gap: 1px;
       line-height: 1.15;
       text-align: center;
-      box-shadow:
-        0 5px 10px -4px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
-      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-btn {
+      padding: 7px 4px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
     .filter-btn::before,
@@ -266,7 +303,8 @@
     .btn::before,
     .option-btn::before,
     .speak-btn::before,
-    .mini-ctrl-btn::before {
+    .mini-ctrl-btn::before,
+    .card-arrow-btn::before {
       content: '';
       position: absolute;
       top: 1.5px;
@@ -274,15 +312,22 @@
       right: 6px;
       height: 44%;
       border-radius: 9px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
 
-    .filter-btn:hover {
+    .filter-btn:hover,
+    .nav-btn:hover {
       animation: jellyBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    .filter-btn:active {
+    .filter-btn:not(.active):hover,
+    .nav-btn:not(.active):hover {
+      background: var(--iron-bg-hover);
+    }
+
+    .filter-btn:active,
+    .nav-btn:active {
       animation: none;
       transform: translateY(1.5px) scale(0.96);
     }
@@ -301,146 +346,14 @@
       font-weight: 700;
       line-height: 1.1;
       white-space: nowrap;
-      opacity: 0.94;
+      color: var(--iron-sub);
+      opacity: 0.92;
       font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
     }
 
-    /* 紅框 4 色：參考 FViewer 圖示亮色系 (天藍 / 琥珀橘 / Photo 亮青綠 / Audio 亮薰衣草紫) */
-    #filter-all {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.36) 0%, rgba(2, 132, 199, 0.42) 100%);
-      color: #e0f2fe;
-      border-color: rgba(56, 189, 248, 0.48);
-      border-bottom-color: rgba(12, 74, 110, 0.85);
-    }
-    #filter-all.active {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #075985;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(2, 132, 199, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    #filter-mid {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.36) 0%, rgba(234, 88, 12, 0.4) 100%);
-      color: #fef3c7;
-      border-color: rgba(251, 191, 36, 0.48);
-      border-bottom-color: rgba(124, 45, 18, 0.85);
-    }
-    #filter-mid.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #9a3412;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(234, 88, 12, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    #filter-elem {
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.38) 0%, rgba(20, 184, 166, 0.42) 100%);
-      color: #ccfbf1;
-      border-color: rgba(94, 234, 212, 0.5);
-      border-bottom-color: rgba(17, 94, 89, 0.85);
-    }
-    #filter-elem.active {
-      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #0f766e;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(20, 184, 166, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    #filter-star {
-      background: linear-gradient(135deg, rgba(216, 180, 254, 0.38) 0%, rgba(168, 85, 247, 0.42) 100%);
-      color: #f3e8ff;
-      border-color: rgba(216, 180, 254, 0.52);
-      border-bottom-color: rgba(107, 33, 168, 0.85);
-    }
-    #filter-star.active {
-      background: linear-gradient(135deg, #c084fc 0%, #a855f7 55%, #9333ea 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #6b21a8;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 15px rgba(168, 85, 247, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    [data-theme="light"] #filter-all:not(.active) {
-      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-      color: #0369a1;
-      border-color: #7dd3fc;
-      border-bottom-color: #38bdf8;
-    }
-    [data-theme="light"] #filter-mid:not(.active) {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      color: #c2410c;
-      border-color: #fcd34d;
-      border-bottom-color: #f59e0b;
-    }
-    [data-theme="light"] #filter-elem:not(.active) {
-      background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
-      color: #0f766e;
-      border-color: #5eead4;
-      border-bottom-color: #14b8a6;
-    }
-    [data-theme="light"] #filter-star:not(.active) {
-      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-      color: #7e22ce;
-      border-color: #d8b4fe;
-      border-bottom-color: #a855f7;
-    }
-
-    /* 綠框主導覽列 */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      background: var(--panel-bg);
-      padding: 6px;
-      border-radius: 16px;
-      border: 1px solid var(--panel-border);
-      border-top-color: var(--panel-border-top);
-      box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.22),
-        inset 0 1px 2px rgba(255, 255, 255, 0.08),
-        inset 0 -3px 10px rgba(0, 0, 0, 0.16);
-    }
-
-    .nav-btn {
-      position: relative;
-      overflow: hidden;
-      min-width: 0;
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-top-color: rgba(255, 255, 255, 0.34);
-      border-bottom: 2.5px solid rgba(0, 0, 0, 0.45);
-      padding: 7px 4px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      line-height: 1.2;
-      box-shadow:
-        0 6px 12px -4px rgba(0, 0, 0, 0.36),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
-      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .nav-btn:hover {
-      animation: jellyBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    .nav-btn:active {
-      animation: none;
-      transform: translateY(1.5px) scale(0.96);
+    .filter-btn.active .filter-count {
+      color: inherit;
+      opacity: 0.95;
     }
 
     .nav-icon {
@@ -454,89 +367,77 @@
       text-overflow: ellipsis;
     }
 
-    /* 綠框 4 色：參考 FViewer 圖示亮色系 (HTML 亮金黃 / Audio 亮薰衣草紫 / Photo 亮青綠 / Video 亮玫瑰粉紅) */
-    .nav-btn:nth-child(1) {
-      background: linear-gradient(135deg, rgba(255, 228, 77, 0.36) 0%, rgba(230, 184, 0, 0.38) 100%);
-      color: #fef08a;
-      border-color: rgba(255, 215, 0, 0.5);
-      border-bottom-color: rgba(161, 98, 7, 0.85);
+    /* 篩選列 Active 色系：電光藍 / 活力珊瑚橘 / 薄荷青綠 / 甜酷紫紅 */
+    #filter-all.active {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #1e40af;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(37, 99, 235, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
+
+    #filter-mid.active {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #9a3412;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(249, 115, 22, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    #filter-elem.active {
+      background: linear-gradient(135deg, #2dd4bf 0%, #10b981 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #065f46;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(16, 185, 129, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    #filter-star.active {
+      background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #6b21a8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(168, 85, 247, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    /* 功能列 Active 色系：芒果亮黃(深字) / 霓虹紫 / 冰川藍 / 草莓粉紅 */
     .nav-btn:nth-child(1).active {
-      background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%);
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: #18181b;
       border-color: rgba(255, 255, 255, 0.72);
       border-bottom-color: #a16207;
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(255, 215, 0, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(250, 204, 21, 0.44), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
     }
 
-    .nav-btn:nth-child(2) {
-      background: linear-gradient(135deg, rgba(216, 180, 254, 0.38) 0%, rgba(168, 85, 247, 0.42) 100%);
-      color: #f3e8ff;
-      border-color: rgba(216, 180, 254, 0.52);
-      border-bottom-color: rgba(107, 33, 168, 0.85);
-    }
     .nav-btn:nth-child(2).active {
-      background: linear-gradient(135deg, #c084fc 0%, #a855f7 55%, #9333ea 100%);
+      background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #6b21a8;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(168, 85, 247, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    .nav-btn:nth-child(3) {
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.38) 0%, rgba(20, 184, 166, 0.42) 100%);
-      color: #ccfbf1;
-      border-color: rgba(94, 234, 212, 0.5);
-      border-bottom-color: rgba(17, 94, 89, 0.85);
-    }
-    .nav-btn:nth-child(3).active {
-      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #0f766e;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(20, 184, 166, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    .nav-btn:nth-child(4) {
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.36) 0%, rgba(225, 29, 72, 0.4) 100%);
-      color: #ffe4e6;
-      border-color: rgba(253, 164, 175, 0.5);
-      border-bottom-color: rgba(136, 19, 55, 0.85);
-    }
-    .nav-btn:nth-child(4).active {
-      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.68);
-      border-bottom-color: #9f1239;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #5b21b6;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(225, 29, 72, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(124, 58, 237, 0.46), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
-    [data-theme="light"] .nav-btn:nth-child(1):not(.active) {
-      background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
-      color: #854d0e;
-      border-color: #fde047;
-      border-bottom-color: #eab308;
+    .nav-btn:nth-child(3).active {
+      background: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #0369a1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(14, 165, 233, 0.46), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
-    [data-theme="light"] .nav-btn:nth-child(2):not(.active) {
-      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-      color: #7e22ce;
-      border-color: #d8b4fe;
-      border-bottom-color: #a855f7;
-    }
-    [data-theme="light"] .nav-btn:nth-child(3):not(.active) {
-      background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
-      color: #0f766e;
-      border-color: #5eead4;
-      border-bottom-color: #14b8a6;
-    }
-    [data-theme="light"] .nav-btn:nth-child(4):not(.active) {
-      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
-      color: #be123c;
-      border-color: #fda4af;
-      border-bottom-color: #f43f5e;
+
+    .nav-btn:nth-child(4).active {
+      background: linear-gradient(135deg, #fb7185 0%, #ec4899 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #9d174d;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(236, 72, 153, 0.46), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     .section {
@@ -547,7 +448,7 @@
 
     .section.active { display: flex; }
 
-    /* 1. 進度與選卡/隨機列：單行顯示、不換行不切邊 */
+    /* 進度與選卡/隨機列：單行顯示 */
     .progress-wrap {
       display: flex;
       align-items: center;
@@ -623,12 +524,59 @@
       transform: translateY(1px) scale(0.95);
     }
 
-    /* 單字卡 */
+    /* 2. 單字卡 + 左右切換箭頭圖示 */
     .flashcard-scene {
+      position: relative;
       perspective: 1100px;
       width: 100%;
-      height: 310px;
+      height: 315px;
       cursor: pointer;
+    }
+
+    .card-nav-slot {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 12;
+    }
+
+    .card-nav-slot.is-prev { left: 10px; }
+    .card-nav-slot.is-next { right: 10px; }
+
+    .card-arrow-btn {
+      position: relative;
+      overflow: hidden;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--iron-border);
+      border-top-color: var(--iron-border-top);
+      border-bottom: 3px solid var(--iron-border-bottom);
+      background: var(--iron-bg);
+      color: var(--iron-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.36),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.24);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-arrow-btn:hover {
+      animation: jellyBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      background: var(--pink-purple-grad);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      border-bottom-color: #6b21a8;
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .card-arrow-btn:active {
+      animation: none;
+      transform: translateY(2px) scale(0.92);
+      border-bottom-width: 2px;
     }
 
     .flashcard {
@@ -656,7 +604,7 @@
         0 18px 38px -10px rgba(0, 0, 0, 0.48),
         inset 0 2px 4px rgba(255, 255, 255, 0.16),
         inset 0 -6px 14px rgba(0, 0, 0, 0.22);
-      padding: 24px;
+      padding: 24px 56px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -681,7 +629,7 @@
       transform: rotateY(180deg);
       justify-content: center;
       gap: 14px;
-      padding: 28px 24px;
+      padding: 28px 56px;
     }
 
     .card-top-actions {
@@ -744,11 +692,11 @@
     .star-btn:hover { transform: scale(1.15); }
 
     .star-btn.starred {
-      background: linear-gradient(135deg, #ffe44d 0%, #FFD700 55%, #e6b800 100%);
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: #18181b;
       border-color: rgba(255, 255, 255, 0.55);
       border-bottom-color: rgba(161, 98, 7, 0.85);
-      box-shadow: 0 6px 14px rgba(255, 215, 0, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+      box-shadow: 0 6px 14px rgba(250, 204, 21, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
     }
 
     .word-title {
@@ -877,11 +825,11 @@
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
+      background: linear-gradient(135deg, #2dd4bf 0%, #10b981 100%);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.34);
-      border-bottom-color: #0f766e;
-      box-shadow: 0 10px 22px rgba(20, 184, 166, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+      border-bottom-color: #065f46;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.5);
     }
 
     .pc-shortcuts {
@@ -981,6 +929,94 @@
     input:focus, textarea:focus, select:focus {
       border-color: rgba(192, 132, 252, 0.78);
       box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(168, 85, 247, 0.22);
+    }
+
+    /* 3. 搜尋列右側附有一鍵清除鈕 ✕ (參考 FViewer .search-input-wrap) */
+    .search-input-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    [data-theme="light"] .search-input-wrap {
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-input-wrap:focus-within {
+      border-color: rgba(192, 132, 252, 0.78);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(168, 85, 247, 0.22);
+    }
+
+    .search-icon {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      padding: 3px 0;
+      box-shadow: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear-btn {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(100, 116, 139, 0.35);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .search-clear-btn.is-empty {
+      opacity: 0.42;
+    }
+
+    .search-clear-btn.is-empty:hover {
+      opacity: 0.9;
+    }
+
+    .search-clear-btn:hover {
+      background: rgba(244, 63, 94, 0.78);
+      border-color: rgba(251, 113, 133, 0.8);
+      color: #ffffff;
+      opacity: 1;
     }
 
     .add-word-grid {
@@ -1102,7 +1138,11 @@
         padding: 4px 8px;
         font-size: 0.74rem;
       }
-      .flashcard-scene { height: 280px; }
+      .flashcard-scene { height: 295px; }
+      .card-nav-slot.is-prev { left: 8px; }
+      .card-nav-slot.is-next { right: 8px; }
+      .card-arrow-btn { width: 34px; height: 34px; }
+      .card-face, .card-face-back { padding: 24px 48px; }
       .word-title { font-size: 1.85rem; }
       .meaning-text { font-size: 1.35rem; }
       .pc-shortcuts { display: none; }
@@ -1164,6 +1204,18 @@
 
     <div id="card-container">
       <div class="flashcard-scene" onclick="flipCard()">
+        <div class="card-nav-slot is-prev">
+          <button type="button" class="card-arrow-btn" onclick="prevCard(event)" title="上一個" aria-label="上一個單字">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="card-nav-slot is-next">
+          <button type="button" class="card-arrow-btn" onclick="nextCard(event)" title="下一個" aria-label="下一個單字">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
         <div class="flashcard" id="flashcard">
           <div class="card-face">
             <div class="card-top-actions">
@@ -1187,11 +1239,7 @@
         </div>
       </div>
 
-      <div class="controls" style="margin-top: 12px;">
-        <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一個</button>
-        <button class="btn btn-primary" onclick="nextCard()">下一個 ➡️</button>
-      </div>
-      <div class="pc-shortcuts" style="margin-top: 8px;">
+      <div class="pc-shortcuts" style="margin-top: 10px;">
         電腦快捷鍵：空白鍵 翻面 ｜ ← / → 切換單字 ｜ S 發音 ｜ F 標記星號
       </div>
     </div>
@@ -1276,7 +1324,13 @@
         <h3 style="font-size:1.02rem;">📚 單字列表 (<span id="total-word-count">0</span>)</h3>
         <button class="del-btn" onclick="resetDefault()">恢復預設單字庫</button>
       </div>
-      <input type="text" id="search-input" placeholder="🔍 搜尋英文單字或中文解釋..." oninput="onSearchInput()" value="">
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <input type="search" id="search-input" class="search-input" placeholder="搜尋英文單字或中文解釋..." oninput="onSearchInput()" autocomplete="off" value="" aria-label="搜尋英文單字或中文解釋">
+        <button type="button" id="search-clear-btn" class="search-clear-btn is-empty" onclick="clearSearchInput()" title="一鍵清除搜尋" aria-label="一鍵清除搜尋">✕</button>
+      </div>
       <div id="word-list"></div>
       <div class="pagination" id="pagination-bar">
         <button class="mini-ctrl-btn" onclick="changePage(-1)">上一頁</button>
@@ -1452,13 +1506,15 @@
 
   function flipCard() { document.getElementById("flashcard").classList.toggle("is-flipped"); }
 
-  function nextCard() {
+  function nextCard(e) {
+    if (e) e.stopPropagation();
     const list = getActiveList();
     currentIndex = (currentIndex + 1) % list.length;
     renderCard();
   }
 
-  function prevCard() {
+  function prevCard(e) {
+    if (e) e.stopPropagation();
     const list = getActiveList();
     currentIndex = (currentIndex - 1 + list.length) % list.length;
     renderCard();
@@ -1762,7 +1818,9 @@
     const bi = clone.querySelector("#bulk-input");
     if (bi) { bi.textContent = ""; bi.value = ""; }
     const si = clone.querySelector("#search-input");
-    if (si) si.setAttribute("value", "");
+    if (si) { si.value = ""; si.setAttribute("value", ""); }
+    const sc = clone.querySelector("#search-clear-btn");
+    if (sc) sc.classList.add("is-empty");
     const qs = clone.querySelector("#quiz-score");
     if (qs) qs.textContent = "0";
     const qt = clone.querySelector("#quiz-total");
@@ -1803,11 +1861,32 @@
     alert(`已新增單字：${word}`);
   }
 
+  function syncSearchClearBtn() {
+    const input = document.getElementById("search-input");
+    const clearBtn = document.getElementById("search-clear-btn");
+    if (clearBtn && input) {
+      clearBtn.classList.toggle("is-empty", input.value.length === 0);
+    }
+  }
+
   function onSearchInput() {
     searchQuery = document.getElementById("search-input").value.trim().toLowerCase();
+    syncSearchClearBtn();
     listPage = 1;
     renderWordList();
   }
+
+  function clearSearchInput() {
+    const input = document.getElementById("search-input");
+    if (!input) return;
+    input.value = "";
+    onSearchInput();
+    input.focus();
+  }
+
+  document.getElementById("search-input").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") clearSearchInput();
+  });
 
   function changePage(delta) {
     const filtered = getFilteredListForManage();
@@ -1902,6 +1981,7 @@
 
   initTheme();
   updateCounts();
+  syncSearchClearBtn();
   renderCard();
 </script>
 
