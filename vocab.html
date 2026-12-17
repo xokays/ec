@@ -180,6 +180,7 @@
       gap: 10px;
     }
 
+    /* 黃框標題列高度縮小 15% */
     header {
       position: relative;
       overflow: hidden;
@@ -188,17 +189,17 @@
       align-items: center;
       flex-wrap: nowrap;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 18px;
+      padding: 7px 14px;
+      border-radius: 16px;
       background: var(--header-bg);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-top-color: var(--btn-border-top);
-      border-bottom: 4px solid var(--container-border-bottom);
+      border-bottom: 3px solid var(--container-border-bottom);
       box-shadow:
-        0 12px 26px -6px rgba(0, 0, 0, 0.42),
+        0 10px 22px -6px rgba(0, 0, 0, 0.42),
         0 4px 10px rgba(0, 0, 0, 0.22),
         inset 0 2px 3px rgba(255, 255, 255, 0.22),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.22);
+        inset 0 -3px 7px rgba(0, 0, 0, 0.22);
     }
 
     header::before {
@@ -208,7 +209,7 @@
       left: 12px;
       right: 12px;
       height: 46%;
-      border-radius: 14px;
+      border-radius: 12px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
@@ -216,8 +217,9 @@
     h1 {
       position: relative;
       z-index: 1;
-      font-size: clamp(1rem, 4.4vw, 1.28rem);
+      font-size: clamp(1rem, 4.3vw, 1.24rem);
       font-weight: 700;
+      line-height: 1.25;
       letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
@@ -244,19 +246,20 @@
       color: var(--text-main);
       border: 1px solid var(--btn-border);
       border-top-color: var(--btn-border-top);
-      border-bottom: 3px solid var(--btn-border-bottom);
-      padding: 6px 12px;
+      border-bottom: 2.5px solid var(--btn-border-bottom);
+      padding: 4px 11px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      line-height: 1.25;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       white-space: nowrap;
       box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.28),
+        0 5px 12px rgba(0, 0, 0, 0.28),
         inset 0 1px 2px rgba(255, 255, 255, 0.22);
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -573,7 +576,6 @@
       cursor: pointer;
     }
 
-    /* 2. 左右整條垂直側邊（含箭頭圓圈上下範圍）皆可點擊切換上下頁，並避開頂部標籤與星星鈕 */
     .card-nav-slot {
       position: absolute;
       top: 56px;
@@ -706,7 +708,6 @@
       z-index: 2;
     }
 
-    /* 1. 標籤底色與文字對應上方選項 */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -845,7 +846,6 @@
       word-break: break-word;
     }
 
-    /* 3. 卡片背面中文字體顏色：深色模式白色，淺色模式鐵灰色 */
     .card-face-back .meaning-text {
       color: var(--card-back-meaning);
     }
@@ -1195,13 +1195,13 @@
       body.fit-screen-tab { padding: 8px 10px 10px; }
       .container { gap: 9px; }
       header {
-        padding: 9px 12px;
-        border-radius: 16px;
+        padding: 6px 12px;
+        border-radius: 15px;
         gap: 8px;
       }
       .theme-btn {
-        padding: 5px 10px;
-        font-size: 0.78rem;
+        padding: 4px 10px;
+        font-size: 0.76rem;
       }
       .filter-bar, .nav-tabs {
         gap: 5px;
