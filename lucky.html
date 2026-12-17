@@ -103,7 +103,7 @@ function addPrize(){
 function removePrize(id){if(history.some(h=>h.prizeId===id)){alert('此獎項已有中獎紀錄，無法刪除。');return}prizes=prizes.filter(p=>p.id!==id);if(currentPrizeId===id)currentPrizeId=prizes[0]?.id||null;update()}
 function selectPrize(){currentPrizeId=$('prizeSelect').value||null;roundWinners=[];update();const p=currentPrize();$('stageHint').textContent=p?`本獎項還剩 ${p.remaining} 個名額`:'請先新增獎項'}
 function tone(freq,duration,delay=0){if(!soundOn)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration+.03);o.onended=()=>ctx.close()}catch(e){}}
-function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent='♪ 音效：'+(soundOn?'開':'關')}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent='♪：'+(soundOn?'On':'Off')}
 function draw(){
  const p=currentPrize();if(busy||!p)return;
  const won=new Set(history.map(x=>x.name)),pool=participants.filter(n=>!won.has(n));
