@@ -1,0 +1,4228 @@
+<!--前端html檔
+將**`GAS_API_URL`** 改成你部署後端gs產生的exec網址。 
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" id="metaThemeColor" content="#ffffff" />
+  <title>Tap counter</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-footer: #f9fafb;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-bg-hover: #fecaca;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --btn-bg: #f1f5f9;
+      --btn-hover: #e2e8f0;
+      --btn-active-bg: #dbeafe;
+      --btn-active-text: #1d4ed8;
+      --badge-plus-bg: #dcfce7;
+      --badge-plus-text: #166534;
+      --badge-minus-bg: #fee2e2;
+      --badge-minus-text: #991b1b;
+      --cal-selected-bg: #eff6ff;
+      --calc-display-bg: #f8fafc;
+      --calc-op-bg: #eff6ff;
+      --calc-op-text: #1d4ed8;
+      --calc-paren-bg: #f3e8ff;
+      --calc-paren-text: #6d28d9;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --surface-footer: #162032;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --danger-bg-hover: rgba(239, 68, 68, 0.3);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --btn-bg: #334155;
+      --btn-hover: #475569;
+      --btn-active-bg: rgba(59, 130, 246, 0.25);
+      --btn-active-text: #93c5fd;
+      --badge-plus-bg: rgba(34, 197, 94, 0.2);
+      --badge-plus-text: #86efac;
+      --badge-minus-bg: rgba(239, 68, 68, 0.2);
+      --badge-minus-text: #fca5a5;
+      --cal-selected-bg: rgba(59, 130, 246, 0.22);
+      --calc-display-bg: #0f172a;
+      --calc-op-bg: rgba(59, 130, 246, 0.2);
+      --calc-op-text: #93c5fd;
+      --calc-paren-bg: rgba(139, 92, 246, 0.22);
+      --calc-paren-text: #c4b5fd;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: clip;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+      color: inherit;
+      user-select: none;
+    }
+
+    .desktop-site-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #fcd34d;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(7px + env(safe-area-inset-top)) 16px 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--btn-bg);
+      color: var(--text);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .app-header .btn {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      gap: 4px;
+    }
+
+    .app-header .btn.header-icon-btn {
+      width: 34px;
+      min-width: 34px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      border-radius: 9px;
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-header .btn.mobile-header-btn {
+      display: none;
+    }
+
+    .btn:hover { background: var(--btn-hover); }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn.active { background: var(--btn-active-bg); color: var(--btn-active-text); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger-bg-hover); }
+    .btn-cloud-ok { background: var(--success-bg); color: var(--success); }
+    .btn-cloud-warn { background: var(--warning-bg); color: var(--warning); }
+
+    .container {
+      max-width: 1100px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      box-shadow: var(--shadow);
+    }
+
+    .counter-grid.large {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+      gap: 12px;
+    }
+
+    .counter-grid.small {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 5px solid var(--accent, #3b82f6);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    }
+
+    .card.dragging {
+      opacity: 0.5;
+      transform: scale(0.98);
+    }
+
+    .card-body {
+      padding: 9px 14px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .card-title-wrap {
+      min-width: 0;
+      flex: 0 1 auto;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .card-title-wrap:hover {
+      background: var(--surface-alt);
+    }
+
+    .card-title-wrap:active {
+      opacity: 0.72;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+
+    .card-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .card-actions-mini {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { background: var(--btn-hover); color: var(--text); }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .card .icon-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .card .icon-btn.pin-btn svg,
+    .card .icon-btn.history-btn svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+
+    .card .icon-btn.pin-btn.is-pinned,
+    .card .icon-btn.pin-btn.is-pinned:hover {
+      color: #ef4444;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-updated-text {
+      white-space: nowrap;
+    }
+
+    .count-display-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 5px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .count-controls-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+
+    .count-number {
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent, #3b82f6);
+      text-align: center;
+      flex: 0 0 auto;
+      user-select: none;
+      min-width: 26px;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .tap-btn {
+      height: 36px;
+      border-radius: 9px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, filter 0.15s;
+      user-select: none;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .tap-btn:active { transform: scale(0.92); }
+
+    .tap-btn.plus {
+      width: 44px;
+      background: var(--accent, #3b82f6);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .tap-btn.minus {
+      width: 34px;
+      background: var(--btn-bg);
+      color: var(--text);
+    }
+
+    .count-total-box {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .count-total-icon {
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .count-total-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--warning);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .count-display-box .history-btn {
+      width: 58px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      height: 56px;
+      padding: 0 22px;
+      border-radius: 28px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.38);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fab:hover { background: var(--primary-hover); }
+    .fab:active { transform: scale(0.95); }
+
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 90px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .back-to-top:active {
+      transform: scale(0.92);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+    }
+
+    .modal.wide { max-width: 760px; }
+
+    .modal.calc-modal {
+      max-width: 340px;
+      max-height: none;
+      overflow: visible;
+    }
+    .modal.calc-modal .modal-header { padding: 11px 14px; }
+    .modal.calc-modal .modal-header h2 { font-size: 1.04rem; }
+    .modal.calc-modal .icon-btn { width: 34px; height: 34px; font-size: 1rem; }
+    .modal.calc-modal .modal-body { padding: 12px 14px; overflow: visible; }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.15rem; }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--surface-footer);
+      flex-shrink: 0;
+    }
+
+    /* 編輯點擊紀錄視窗 */
+    #editLogModal .modal-header {
+      padding: calc(7px + env(safe-area-inset-top)) 16px 7px 16px;
+      align-items: center;
+    }
+    #editLogModal .modal-header h2 {
+      font-size: 1rem;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+    }
+    #editLogModal .modal-header .icon-btn {
+      width: 26px;
+      height: 26px;
+      font-size: 0.88rem;
+      border-radius: 7px;
+    }
+    #editLogModal .modal-body {
+      padding: 3px 18px 12px 18px;
+    }
+    #editLogModal .form-group {
+      margin-bottom: 8px;
+    }
+    #editLogModal .edit-time-section-label {
+      display: flex;
+      align-items: center;
+      min-height: 26px;
+      font-size: 0.9rem;
+      line-height: 1;
+      margin: 0 0 3px 0;
+      padding: 2px 0;
+    }
+
+    .edit-note-label-row {
+      display: flex;
+      align-items: center;
+      min-height: 22px;
+      margin-bottom: 4px;
+    }
+    .edit-note-label-row label {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      line-height: 1.15;
+    }
+
+    .edit-time-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 41px;
+    }
+    .edit-time-zone {
+      flex: 1.25 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .edit-time-zone select {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 41px;
+      padding: 0 6px;
+      border-radius: 10px;
+      text-align: center;
+      text-align-last: center;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 39px;
+      font-variant-numeric: tabular-nums;
+    }
+    .edit-amount-zone {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 41px;
+    }
+    .edit-amount-input {
+      width: 100%;
+      height: 41px;
+      padding: 0 10px 0 36px;
+      border-radius: 10px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 39px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .edit-amount-label-vertical {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0 !important;
+      font-size: 1.32rem !important;
+      line-height: 1;
+      pointer-events: none;
+      transition: left 0.15s ease, transform 0.15s ease;
+    }
+    .edit-amount-label-vertical span {
+      display: block;
+      line-height: 1;
+    }
+    .edit-amount-input:placeholder-shown + .edit-amount-label-vertical {
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* 詳細點擊紀錄視窗 */
+    #historyModal .modal {
+      max-width: min(600px, 92vw);
+      height: min(86dvh, 720px);
+      max-height: 88dvh;
+    }
+    #historyModal .modal-header { padding: calc(8px + env(safe-area-inset-top)) 14px 8px 14px; }
+    #historyModal .modal-header h2 { font-size: 1.02rem; line-height: 1.25; }
+    #historyModal .modal-header .icon-btn { width: 26px; height: 26px; font-size: 0.9rem; border-radius: 7px; }
+    #historyModal .modal-body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+      padding: 8px 14px 0 14px;
+    }
+    #historyModal .tabs {
+      flex-shrink: 0;
+      margin-bottom: 8px;
+      gap: 4px;
+    }
+    #historyModal .tab-btn { padding: 6px 10px; font-size: 0.92rem; line-height: 1.25; }
+
+    #historyListView {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #logListContainer {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .history-back-to-top {
+      position: absolute;
+      right: 8px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 15;
+    }
+
+    #historyCalendarView {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #historyModal .cal-header {
+      flex-shrink: 0;
+      margin-bottom: 8px;
+      font-size: clamp(0.92rem, 1.5dvh, 1.02rem);
+    }
+    #historyModal .cal-header .btn {
+      min-height: clamp(30px, 4.4dvh, 36px);
+      padding: 4px 11px;
+      font-size: clamp(0.82rem, 1.35dvh, 0.9rem);
+    }
+
+    .cal-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 18px;
+    }
+    #historyModal .cal-grid {
+      gap: clamp(3px, 0.5dvh, 5px);
+    }
+    #historyModal .cal-weekday {
+      padding: clamp(3px, 0.6dvh, 6px) 0;
+      font-size: clamp(0.78rem, 1.3dvh, 0.86rem);
+    }
+    #historyModal .cal-day {
+      min-height: clamp(40px, 6.2dvh, 56px);
+      padding: 3px 3px;
+      border-radius: 9px;
+    }
+    #historyModal .cal-day-num {
+      font-size: clamp(0.82rem, 1.35dvh, 0.94rem);
+      line-height: 1.2;
+    }
+    #historyModal .cal-day-count {
+      font-size: clamp(0.68rem, 1.1dvh, 0.78rem);
+      padding: 1px 6px;
+      line-height: 1.25;
+    }
+    #calDayDetails {
+      margin-top: 14px;
+    }
+
+    .history-search-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      height: 34px;
+      padding: 0 8px 0 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .history-search-bar:focus-within {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+    .history-search-icon {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .history-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.2;
+      padding: 0;
+    }
+    .history-search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+    .history-search-clear {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .history-search-clear.is-empty {
+      opacity: 0.45;
+      color: var(--text-muted);
+    }
+    .history-search-clear:hover {
+      background: var(--btn-hover);
+      color: var(--text);
+      opacity: 1;
+    }
+
+    /* 編輯時間內嵌月曆樣式 */
+    .edit-time-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .edit-time-preview-text {
+      font-size: 0.98rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .edit-cal-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+    .edit-cal-grid {
+      gap: 3px;
+    }
+    .edit-cal-day {
+      min-height: 31px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .edit-cal-day:hover { background: var(--btn-hover); }
+    .edit-cal-day.empty { background: transparent; cursor: default; pointer-events: none; }
+    .edit-cal-day.today { border-color: var(--primary); color: var(--primary); }
+    .edit-cal-day.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sheet-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sheet-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-align: left;
+    }
+    .sheet-item:active { background: var(--btn-hover); }
+    .sheet-badge {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Cloud & PIN Styles */
+    .cloud-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cloud-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cloud-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .cloud-status-pill.connected { background: var(--success-bg); color: var(--success); }
+    .cloud-status-pill.disconnected { background: var(--btn-bg); color: var(--text-muted); }
+    .cloud-status-pill.warning { background: var(--warning-bg); color: var(--warning); }
+
+    .cloud-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cloud-actions-grid .btn {
+      flex-direction: column;
+      padding: 10px 8px;
+      min-height: 64px;
+      font-size: 0.86rem;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .pin-error-text {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .form-control:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .color-palette { display: flex; flex-wrap: wrap; gap: 12px; }
+    .color-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .color-swatch.selected { border-color: var(--text); transform: scale(1.12); }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      text-align: center;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .log-list { display: flex; flex-direction: column; gap: 10px; }
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+    }
+    .log-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .log-pills-row {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 0.5fr 0.6fr minmax(0, 1.9fr);
+      gap: 6px;
+      align-items: center;
+    }
+    .log-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .log-badge,
+    .log-month-pill,
+    .log-amount-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 4px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+    button.log-badge,
+    button.log-month-pill {
+      cursor: pointer;
+      transition: transform 0.1s, filter 0.15s, box-shadow 0.15s;
+    }
+    button.log-badge:hover,
+    button.log-month-pill:hover { filter: brightness(0.95); }
+    button.log-badge:active,
+    button.log-month-pill:active { transform: scale(0.95); }
+    .log-badge.plus { background: var(--badge-plus-bg); color: var(--badge-plus-text); }
+    .log-badge.minus { background: var(--badge-minus-bg); color: var(--badge-minus-text); }
+    .log-month-pill {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+    }
+    button.log-month-pill.active {
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .log-amount-pill {
+      background: var(--warning-bg);
+      color: var(--warning);
+      padding: 0 8px;
+    }
+    .log-amount-icon {
+      flex-shrink: 0;
+      font-size: 0.94rem;
+      line-height: 1;
+    }
+    .log-amount-num {
+      font-size: 1.04rem;
+      line-height: 1;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .log-time {
+      display: none;
+      width: 100%;
+      text-align: right;
+      padding-right: 4px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .log-item.show-time .log-time {
+      display: block;
+    }
+    .log-note-text {
+      width: 100%;
+      margin-top: 2px;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .log-item .icon-btn {
+      width: 44px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      font-size: 1.05rem;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-weekday {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+    .cal-day {
+      min-height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .cal-day.empty { border-color: transparent; background: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--primary); }
+    .cal-day.selected { background: var(--cal-selected-bg); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .cal-day-num { font-size: 0.9rem; font-weight: 700; }
+    .cal-day-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: #fff;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .calc-display {
+      background: var(--calc-display-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: right;
+      margin-bottom: 10px;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: break-all;
+    }
+
+    .calc-expr {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+    }
+
+    .calc-preview {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .calc-preview.error {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .calc-green-group {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .calc-btn {
+      height: 44px;
+      border-radius: 11px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--btn-bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, background 0.12s;
+      user-select: none;
+    }
+    .calc-green-group .calc-btn {
+      font-size: 1.05rem;
+      padding: 0;
+    }
+    .calc-btn:hover { background: var(--btn-hover); }
+    .calc-btn:active { transform: scale(0.93); }
+    .calc-btn.op { background: var(--calc-op-bg); color: var(--calc-op-text); }
+    .calc-btn.paren { background: var(--calc-paren-bg); color: var(--calc-paren-text); }
+    .calc-btn.clear { background: var(--danger-bg); color: var(--danger); }
+    .calc-btn.eq { background: var(--primary); color: #fff; }
+    .calc-btn.eq:hover { background: var(--primary-hover); }
+
+    .calc-tools {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+    .calc-tools .btn {
+      flex: 1;
+      min-height: 38px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .calc-history-panel {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calc-history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .calc-history-clear-btn {
+      min-height: 26px !important;
+      padding: 2px 9px !important;
+      font-size: 0.78rem !important;
+      border-radius: 7px !important;
+    }
+
+    .calc-history {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .calc-history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+    .calc-history-item:hover { background: var(--btn-hover); }
+
+    .single-overlay {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      z-index: 90;
+      background: var(--accent, #3b82f6);
+      color: #fff;
+      display: none;
+      flex-direction: column;
+    }
+    .single-overlay.open { display: flex; }
+
+    .single-header {
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.14);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .single-header-btn {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .single-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .single-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+    .single-note { opacity: 0.92; font-size: 1rem; max-width: 500px; margin-bottom: 16px; }
+    .single-count {
+      font-size: 5.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0;
+    }
+    .single-hint { font-size: 0.95rem; opacity: 0.88; margin-top: 12px; }
+
+    .single-bottom {
+      padding: 14px 16px calc(16px + env(safe-area-inset-bottom)) 16px;
+      background: rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .single-action-btn {
+      height: 60px;
+      flex: 1;
+      max-width: 130px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .single-action-btn.primary {
+      background: #fff;
+      color: #111827;
+      flex: 1.6;
+      max-width: 220px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 200;
+      border: 1px solid rgba(255,255,255,0.12);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .reorder-controls { display: none; gap: 4px; }
+    .reorder-active .reorder-controls { display: inline-flex; }
+    .reorder-active .card { cursor: grab; }
+
+    @media (max-width: 820px), (hover: none) and (pointer: coarse) {
+      .desktop-toolbar, .fab { display: none !important; }
+      .app-header .btn.mobile-header-btn { display: inline-flex; }
+      .back-to-top:not(.history-back-to-top) {
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+      }
+      body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+      .app-header { padding: calc(9px + env(safe-area-inset-top)) 14px 9px 14px; }
+      .app-title { font-size: 0.95rem; gap: 6px; }
+      .container { margin: 10px auto; padding: 0 12px; }
+      .card-body { padding: 8px 12px 8px 12px; gap: 6px; }
+      .card-title { font-size: 1.12rem; }
+      .card-note { font-size: 0.86rem; }
+      .card-actions-mini { gap: 4px; }
+      .card .icon-btn { width: 35px; height: 35px; border-radius: 9px; font-size: 1.2rem; }
+      .card .icon-btn.pin-btn svg,
+      .card .icon-btn.history-btn svg { width: 20px; height: 20px; }
+      .card-actions-mini .tap-btn { height: 35px; border-radius: 9px; font-size: 1.08rem; }
+      .card-actions-mini .tap-btn.minus { width: 32px; }
+      .card-actions-mini .tap-btn.plus { width: 42px; }
+      .card-actions-mini .count-number { font-size: 1.28rem; min-width: 24px; }
+      .stat-pill { font-size: 0.74rem; padding: 1px 8px; }
+      .card-meta-row { font-size: 0.75rem; gap: 6px; line-height: 1.15; }
+      .count-display-box { padding: 5px 7px; border-radius: 11px; gap: 6px; }
+      .count-total-box { height: 40px; padding: 0 10px; }
+      .count-display-box .history-btn { width: 52px; height: 40px; border-radius: 9px; }
+
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal, .modal.wide, .modal.calc-modal {
+        max-width: 100%;
+        width: 100%;
+        border-radius: 22px 22px 0 0;
+        max-height: 90dvh;
+        overflow: hidden;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        transform: none !important;
+      }
+
+      /* 紀錄、編輯點擊紀錄、小計算機 統一提高到 100dvh */
+      #historyModal .modal,
+      #editLogModal .modal,
+      #calcModal .modal.calc-modal {
+        max-width: 100%;
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 14px 14px 0 0;
+      }
+
+      #editLogModal .modal-body {
+        padding: 3px 16px 10px 16px;
+      }
+
+      /* 手機版月曆模式：依視窗動態放大填滿畫面並維持同頁呈現 */
+      #historyModal .cal-header {
+        margin-bottom: 8px;
+        font-size: 1.06rem;
+      }
+      #historyModal .cal-header .btn {
+        min-height: 36px;
+        padding: 5px 12px;
+        font-size: 0.92rem;
+      }
+      #historyModal .cal-scroll-area {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: 0;
+      }
+      #historyModal .cal-grid {
+        flex-shrink: 0;
+        gap: 5px;
+      }
+      #historyModal .cal-weekday {
+        padding: 6px 0;
+        font-size: 0.9rem;
+      }
+      #historyModal .cal-day {
+        min-height: clamp(40px, 7.6dvh, 62px);
+        padding: 4px 2px;
+        border-radius: 10px;
+      }
+      #historyModal .cal-day-num {
+        font-size: 0.96rem;
+        line-height: 1.2;
+      }
+      #historyModal .cal-day-count {
+        font-size: 0.8rem;
+        padding: 1px 7px;
+        line-height: 1.25;
+      }
+      #calDayDetails {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 10px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+      #calDayDetails .log-item {
+        padding: 11px 12px;
+        gap: 6px;
+      }
+
+      #calcModal .modal.calc-modal .modal-header {
+        padding: calc(8px + env(safe-area-inset-top)) 14px 8px 14px;
+      }
+      #calcModal .modal.calc-modal .modal-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 10px 14px calc(14px + env(safe-area-inset-bottom)) 14px;
+      }
+      #calcModal .modal.calc-modal .calc-display {
+        flex-shrink: 0;
+        min-height: 76px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+      }
+      #calcModal .modal.calc-modal .calc-expr { font-size: 1.2rem; min-height: 1.45rem; }
+      #calcModal .modal.calc-modal .calc-preview { font-size: 1.48rem; margin-top: 2px; }
+      #calcModal .modal.calc-modal .calc-grid {
+        flex: 1;
+        min-height: 240px;
+        gap: 6px;
+      }
+      #calcModal .modal.calc-modal .calc-btn {
+        height: auto;
+        min-height: 46px;
+        font-size: 1.24rem;
+      }
+      #calcModal .modal.calc-modal .calc-green-group .calc-btn { font-size: 1.12rem; }
+      #calcModal .modal.calc-modal .calc-tools {
+        flex-shrink: 0;
+        margin-top: 10px;
+      }
+      #calcModal .modal.calc-modal .calc-history-panel {
+        flex-shrink: 0;
+      }
+
+      .modal-body { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+      .modal-footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .modal-footer .btn { flex: 1; min-height: 48px; font-size: 1rem; }
+
+      .cloud-actions-grid { grid-template-columns: 1fr; }
+      .cloud-actions-grid .btn { flex-direction: row; min-height: 48px; }
+      .single-hint-desktop { display: none; }
+    }
+
+    /* Small View Layout Override */
+    .counter-grid.small .card {
+      border-top: none;
+      border-left: 5px solid var(--accent, #3b82f6);
+    }
+
+    .counter-grid.small .card-body {
+      padding: 7px 12px 8px 12px;
+      gap: 5px;
+    }
+
+    .counter-grid.small .card-top {
+      gap: 4px 8px;
+    }
+
+    .counter-grid.small .card-title {
+      font-size: 1.12rem;
+      line-height: 1.25;
+    }
+
+    .counter-grid.small .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.12rem;
+      line-height: 1;
+    }
+
+    .counter-grid.small .icon-btn.pin-btn svg,
+    .counter-grid.small .icon-btn.history-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .counter-grid.small .card-meta-row {
+      display: none;
+    }
+
+    .counter-grid.small .count-display-box {
+      padding: 4px 6px;
+      gap: 6px;
+      border-radius: 11px;
+    }
+
+    .counter-grid.small .card-actions-mini .count-controls-group {
+      gap: 4px;
+    }
+
+    .counter-grid.small .card-actions-mini .count-number {
+      font-size: 1.26rem;
+      min-width: 24px;
+    }
+
+    .counter-grid.small .card-actions-mini .tap-btn {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+    }
+
+    .counter-grid.small .card-actions-mini .tap-btn.minus { width: 32px; }
+    .counter-grid.small .card-actions-mini .tap-btn.plus { width: 42px; }
+
+    .counter-grid.small .count-total-box {
+      height: 38px;
+      border-radius: 9px;
+      padding: 0 10px;
+      gap: 5px;
+    }
+
+    .counter-grid.small .count-total-icon {
+      font-size: 0.96rem;
+    }
+
+    .counter-grid.small .count-total-value {
+      font-size: 1.25rem;
+    }
+
+    .counter-grid.small .count-display-box .history-btn {
+      width: 50px;
+      height: 38px;
+      border-radius: 9px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desktop-site-banner" id="desktopSiteBanner">
+    <span>💡 偵測到手機可能開啟了「電腦版網站」，建議在瀏覽器右上角 ⋮ 取消勾選，閱讀字體會更清晰！</span>
+    <button class="btn" style="background:#f59e0b; color:#fff; min-height:34px; padding:4px 10px;" onclick="this.parentElement.style.display='none'">關閉</button>
+  </div>
+
+  <header class="app-header">
+    <div class="app-title">
+      <span>🔢</span>
+      <span>Tap counter</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary header-icon-btn mobile-header-btn" id="btnHeaderAdd" onclick="openAddCounterModal()" title="新增計數器" aria-label="新增計數器">＋</button>
+      <button class="btn header-icon-btn mobile-header-btn" id="btnHeaderCalc" onclick="openCalcModal()" title="開啟計算機" aria-label="開啟計算機">🧮</button>
+      <button class="btn header-icon-btn" id="btnToggleTheme" title="切換深色 / 淺色模式" aria-label="切換深色 / 淺色模式">🌙</button>
+      <button class="btn header-icon-btn mobile-header-btn" id="btnHeaderMore" onclick="openModal('mobileMenuModal')" title="更多功能與設定" aria-label="更多功能與設定">⚙️</button>
+      <div class="toolbar desktop-toolbar">
+        <button class="btn" id="btnCloudSync" title="Google 試算表雲端狀態">☁️ 設定雲端</button>
+        <button class="btn" id="btnOpenCalc" title="開啟計算機 (支援括號優先運算)">🧮 計算機</button>
+        <button class="btn" id="btnToggleView" title="切換大圖 / 小圖顯示">📋 小圖模式</button>
+        <button class="btn" id="btnToggleReorder" title="調整計數器順序">↕️ 排序</button>
+        <button class="btn" id="btnDataMenu" title="匯出 CSV 或 JSON 備份">💾 匯出/備份</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="counterGrid" class="counter-grid small"></div>
+  </main>
+
+  <button class="fab" id="btnAddCounter">＋ 新增計數器</button>
+
+  <button class="back-to-top" id="btnBackToTop" title="返回最上層" aria-label="返回最上層">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- 手機版更多功能底部選單 -->
+  <div class="modal-backdrop" id="mobileMenuModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ 更多功能與設定</h2>
+        <button class="icon-btn" onclick="closeModal('mobileMenuModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sheet-menu">
+          <button class="sheet-item" onclick="toggleReorderFromMobile(); closeModal('mobileMenuModal');">
+            <span id="mobileReorderLabel">↕️ 調整計數器順序</span>
+            <span class="sheet-badge" id="mobileReorderBadge">關閉</span>
+          </button>
+          <button class="sheet-item" onclick="openCloudFromMenu()">
+            <span>☁️ Google 雲端試算表狀態</span>
+            <span class="sheet-badge" id="mobileCloudBadge">未設定</span>
+          </button>
+          <button class="sheet-item" onclick="toggleViewFromMenu(); closeModal('mobileMenuModal');">
+            <span>🖼 切換顯示模式</span>
+            <span class="sheet-badge" id="mobileViewBadge">小圖模式</span>
+          </button>
+          <button class="sheet-item" onclick="openDataFromMenu()">
+            <span>💾 匯出 CSV / JSON 備份還原</span>
+            <span class="sheet-badge">開啟 ▸</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 雲端試算表同步狀態 Modal -->
+  <div class="modal-backdrop" id="gasModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2>☁️ Google 雲端試算表設定與狀態</h2>
+        <button class="icon-btn" onclick="closeModal('gasModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cloud-card">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="gasApiUrlInput" style="font-size:0.94rem;">🔗 Google Apps Script API 網址 (/exec)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="url" id="gasApiUrlInput" class="form-control" style="flex:1; min-width:200px;" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button type="button" class="btn btn-primary" onclick="saveGasApiUrl()">儲存並連線</button>
+            </div>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.45;">
+            請於 Google Apps Script 部署為「網頁應用程式」（執行身分：我、存取權限：所有人），將產生的 `/exec` 網址貼於上方即可同步。
+          </div>
+        </div>
+
+        <div class="cloud-card">
+          <div class="cloud-status-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="gasBackendTitle">📊 Google 試算表資料庫</strong>
+                <span class="cloud-status-pill disconnected" id="gasStatusPill">未設定</span>
+              </div>
+              <div id="gasBackendDesc" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+                無密碼即可瀏覽；點擊編輯或加減計數時會驗證管理密碼（每台裝置僅需輸入一次）
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="btnVerifyPinInModal" onclick="promptManualPinVerify()">🔐 驗證密碼</button>
+              <button class="btn btn-danger" id="btnClearDevicePin" onclick="clearDevicePin()" style="display:none;">登出密碼</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cloud-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:0.98rem;">📦 資料庫同步與檢視</strong>
+            <a id="gasOpenSheetLink" href="#" target="_blank" rel="noopener" class="btn" style="display:none; min-height:34px; padding:4px 10px; font-size:0.84rem; text-decoration:none;">📊 開啟 Google 試算表</a>
+          </div>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:8px; line-height:1.6;">
+            本機最後更新：<span id="localUpdatedLabel">--</span><br />
+            雲端試算表：<span id="cloudMetaLabel">尚未同步</span>
+          </div>
+
+          <div class="cloud-actions-grid">
+            <button class="btn btn-primary" id="btnGasUpload" onclick="manualGasUpload()">
+              <span>☁️⬆️ 上傳覆蓋雲端</span>
+              <span style="font-size:0.78rem; opacity:0.88;">需管理密碼</span>
+            </button>
+            <button class="btn" id="btnGasDownload" onclick="manualGasDownload()">
+              <span>☁️⬇️ 從雲端重載</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">免密碼同步最新</span>
+            </button>
+            <button class="btn" id="btnGasMerge" onclick="manualGasMerge()">
+              <span>🔀 智慧合併資料</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">需管理密碼</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('gasModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理密碼驗證 Modal -->
+  <div class="modal-backdrop" id="pinModal" style="z-index: 150;">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <h2>🔐 雲端同步密碼驗證</h2>
+        <button class="icon-btn" onclick="closePinModal()">✕</button>
+      </div>
+      <form id="pinForm">
+        <div class="modal-body">
+          <p style="margin:0 0 12px 0; font-size:0.92rem; color:var(--text-muted);">
+            請輸入管理密碼以修改或加減計數並同步至雲端。此裝置驗證一次後將自動記住，後續操作不需重複輸入。
+          </p>
+          <input type="password" id="pinInput" class="form-control" placeholder="請輸入管理密碼" autocomplete="current-password" />
+          <div class="pin-error-text" id="pinErrorMsg"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closePinModal()">取消</button>
+          <button type="submit" class="btn btn-primary" id="pinSubmitBtn">驗證並執行</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新增 / 編輯計數器 Modal -->
+  <div class="modal-backdrop" id="counterModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="counterModalTitle">新增計數器</h2>
+        <button class="icon-btn" onclick="closeModal('counterModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editCounterId" />
+        <div class="form-group">
+          <label for="counterName">專案 / 計數器名稱</label>
+          <input type="text" id="counterName" class="form-control" placeholder="例如：每日喝水、運動次數、客流量..." />
+        </div>
+        <div class="form-group">
+          <label for="counterNote">紀錄事項 / 備註</label>
+          <textarea id="counterNote" class="form-control" rows="2" placeholder="寫下此計數器的說明或注意事項..."></textarea>
+        </div>
+        <div class="form-group" id="initialCountGroup">
+          <label for="counterInitialCount">目前計數值</label>
+          <input type="number" id="counterInitialCount" class="form-control" value="0" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label>選擇色彩樣式</label>
+          <div class="color-palette" id="colorPalette"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="btnDeleteCounterInModal" style="display:none; margin-right:auto;">🗑 刪除</button>
+        <button class="btn" onclick="closeModal('counterModal')">取消</button>
+        <button class="btn btn-primary" id="btnSaveCounter">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 歷史紀錄 & 月曆模式 Modal -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 id="historyModalTitle">歷史紀錄</h2>
+        <button class="icon-btn" onclick="closeModal('historyModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabList" onclick="switchHistoryTab('list')">📋 列表模式</button>
+          <button class="tab-btn" id="tabCalendar" onclick="switchHistoryTab('calendar')">📅 月曆模式</button>
+        </div>
+
+        <div id="historyListView">
+          <div class="history-search-bar">
+            <span class="history-search-icon">🔍</span>
+            <input type="text" id="historySearchInput" class="history-search-input" placeholder="搜尋紀錄（備註、日期、+1/-1、金額）..." oninput="onHistorySearchInput(this.value)" />
+            <button type="button" id="btnClearHistorySearch" class="history-search-clear is-empty" onclick="clearHistorySearch()" title="清除搜尋" aria-label="清除搜尋">✕</button>
+          </div>
+          <div class="log-list" id="logListContainer"></div>
+          <button type="button" class="back-to-top history-back-to-top" id="btnHistoryBackToTop" title="返回最上層" aria-label="返回最上層">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 15l-6-6-6 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="historyCalendarView" style="display:none;">
+          <div class="cal-header">
+            <button class="btn" onclick="changeMonth(-1)">◀ 上月</button>
+            <strong id="calMonthLabel"></strong>
+            <button class="btn" onclick="changeMonth(1)">下月 ▶</button>
+          </div>
+          <div class="cal-scroll-area">
+            <div class="cal-grid" id="calGrid"></div>
+            <div id="calDayDetails"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 編輯點擊紀錄 Modal（內嵌月曆 + 左側月(1-12月) 右側時(0-23時) + 金額區塊） -->
+  <div class="modal-backdrop" id="editLogModal" style="z-index: 110;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>編輯點擊紀錄</h2>
+        <button class="icon-btn" onclick="closeModal('editLogModal')">✕</button>
+      </div>
+      <div class="modal-body" id="editLogModalBody">
+        <input type="hidden" id="editLogCounterId" />
+        <input type="hidden" id="editLogId" />
+        <div class="form-group">
+          <label class="edit-time-section-label">紀錄時間</label>
+          <div class="edit-time-summary">
+            <span id="editLogTimePreview" class="edit-time-preview-text">--</span>
+            <button type="button" class="btn" id="btnEditLogToday" style="min-height:30px; padding:4px 10px; font-size:0.84rem;" onclick="setEditLogDateToday()">📅 今天</button>
+          </div>
+          <div class="edit-cal-box">
+            <div class="cal-header" style="margin-bottom:5px;">
+              <button type="button" class="btn" style="min-height:30px; padding:3px 10px;" onclick="changeEditLogCalMonth(-1)">◀</button>
+              <strong id="editLogCalMonthLabel" style="font-size:0.93rem;"></strong>
+              <button type="button" class="btn" style="min-height:30px; padding:3px 10px;" onclick="changeEditLogCalMonth(1)">▶</button>
+            </div>
+            <div class="cal-grid edit-cal-grid" id="editLogCalGrid"></div>
+          </div>
+          <div class="edit-time-amount-row">
+            <div class="edit-time-zone">
+              <select id="editLogMonth" class="form-control" aria-label="月" onchange="onEditLogMonthChange()"></select>
+              <select id="editLogHour" class="form-control" aria-label="時" onchange="updateEditLogTimePreview()"></select>
+            </div>
+            <div class="edit-amount-zone" id="editAmountZone">
+              <input type="text" id="editLogAmount" class="form-control edit-amount-input" inputmode="decimal" placeholder=" " autocomplete="off" />
+              <label for="editLogAmount" class="edit-amount-label-vertical" aria-label="金額" title="金額"><span aria-hidden="true">💰</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <div class="edit-note-label-row">
+            <label for="editLogNote">備註事項</label>
+          </div>
+          <textarea id="editLogNote" class="form-control" rows="2" placeholder="輸入此筆點擊的備註內容..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('editLogModal')">取消</button>
+        <button class="btn btn-primary" id="btnSaveLogEdit">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 計算機 Modal -->
+  <div class="modal-backdrop" id="calcModal" style="z-index: 130;">
+    <div class="modal calc-modal" id="calcModalCard">
+      <div class="modal-header">
+        <h2>🧮 計算機</h2>
+        <button class="icon-btn" onclick="closeModal('calcModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="calc-display">
+          <div class="calc-expr" id="calcExpr">0</div>
+          <div class="calc-preview" id="calcPreview"></div>
+        </div>
+
+        <div class="calc-grid">
+          <button class="calc-btn clear" onclick="calcClear()">C</button>
+          <div class="calc-green-group">
+            <button class="calc-btn paren" onclick="calcSmartParen()" title="括號 ( / )">()</button>
+            <button class="calc-btn paren" onclick="calcInput('^')" title="次方">^</button>
+            <button class="calc-btn paren" onclick="calcInput('%')" title="百分比">%</button>
+          </div>
+          <button class="calc-btn op" onclick="calcInput('÷')">÷</button>
+
+          <button class="calc-btn" onclick="calcInput('7')">7</button>
+          <button class="calc-btn" onclick="calcInput('8')">8</button>
+          <button class="calc-btn" onclick="calcInput('9')">9</button>
+          <button class="calc-btn op" onclick="calcInput('×')">×</button>
+
+          <button class="calc-btn" onclick="calcInput('4')">4</button>
+          <button class="calc-btn" onclick="calcInput('5')">5</button>
+          <button class="calc-btn" onclick="calcInput('6')">6</button>
+          <button class="calc-btn op" onclick="calcInput('−')">−</button>
+
+          <button class="calc-btn" onclick="calcInput('1')">1</button>
+          <button class="calc-btn" onclick="calcInput('2')">2</button>
+          <button class="calc-btn" onclick="calcInput('3')">3</button>
+          <button class="calc-btn op" onclick="calcInput('+')">+</button>
+
+          <button class="calc-btn" onclick="calcInput('0')">0</button>
+          <button class="calc-btn" onclick="calcInput('.')">.</button>
+          <button class="calc-btn" onclick="calcBackspace()" title="退格">⌫</button>
+          <button class="calc-btn eq" onclick="calcEquals()">=</button>
+        </div>
+
+        <div class="calc-tools">
+          <button class="btn" onclick="calcCopyResult()">📋 複製</button>
+          <button class="btn" id="btnToggleCalcHistory" onclick="toggleCalcHistory()">📜 歷史</button>
+          <button class="btn btn-primary" onclick="applyCalcToAmount()">套用</button>
+        </div>
+
+        <div class="calc-history-panel" id="calcHistoryPanel" style="display:none;">
+          <div class="calc-history-header">
+            <span>計算歷史紀錄</span>
+            <button type="button" class="btn btn-danger calc-history-clear-btn" onclick="clearCalcHistory()">🗑 清除</button>
+          </div>
+          <div class="calc-history" id="calcHistoryList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 備份 / 匯出 Modal -->
+  <div class="modal-backdrop" id="dataModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>資料庫匯出 / 匯入與 CSV</h2>
+        <button class="icon-btn" onclick="closeModal('dataModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>雲端資料庫同步</label>
+          <button class="btn btn-primary" style="width:100%; min-height:48px;" onclick="closeModal('dataModal'); openGasModal();">☁️ 開啟 Google 雲端試算表設定與狀態</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <div class="form-group">
+          <label>匯出報表 (Excel 可開啟)</label>
+          <button class="btn" style="width:100%; min-height:48px;" onclick="exportAllCSV()">📊 匯出所有紀錄為 CSV 檔案</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <div class="form-group">
+          <label>完整資料備份 (JSON)</label>
+          <button class="btn" style="width:100%; min-height:48px;" onclick="exportJSON()">⬇️ 下載 JSON 備份檔</button>
+        </div>
+        <div class="form-group">
+          <label for="importJsonFile">還原資料 (選擇先前匯出的 JSON 檔)</label>
+          <input type="file" id="importJsonFile" accept=".json" class="form-control" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('dataModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 單一全螢幕模式 -->
+  <div class="single-overlay" id="singleOverlay">
+    <div class="single-header">
+      <button class="single-header-btn" onclick="exitSingleMode()">← 返回</button>
+      <div style="display:flex; gap:8px;">
+        <button class="single-header-btn" onclick="openHistoryFromSingle()">📅 紀錄/月曆</button>
+        <button class="single-header-btn" onclick="addNoteToLastTap()">📝 幫剛剛加備註</button>
+      </div>
+    </div>
+    <div class="single-main" id="singleTapArea">
+      <div class="single-title" id="singleTitle"></div>
+      <div class="single-note" id="singleNote"></div>
+      <div class="single-count" id="singleCount">0</div>
+      <div class="single-hint">點擊畫面任意處 +1 <span class="single-hint-desktop">｜鍵盤快捷鍵：空白鍵 / ↑ / + 為 +1，↓ / - 為 -1</span></div>
+    </div>
+    <div class="single-bottom">
+      <button class="single-action-btn" onclick="tapFromSingle(-1)">－ 1</button>
+      <button class="single-action-btn primary" onclick="tapFromSingle(1)">＋ 1</button>
+      <button class="single-action-btn" onclick="resetFromSingle()">歸零</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 可直接填入您的 Google Apps Script 部署網址（/exec），或於網頁內「Google 雲端試算表設定」輸入並儲存
+    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzuz7xoRe82dJ8FdPpZoqwEOpWshTd5aJtjpkQX_jVPn6Vsd8Qa1GFPd-YdCBaRVmeD/exec';
+
+    var STORAGE_KEY = 'tap_counter_manager_web_v1';
+    var ADMIN_PIN_KEY = 'tap_counter_admin_pin_v1';
+    var GAS_URL_STORAGE_KEY = 'tap_counter_gas_api_url_v1';
+
+    var COLORS = [
+      '#3b82f6', '#ef4444', '#10b981', '#f59e0b',
+      '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16',
+      '#f97316', '#64748b'
+    ];
+
+    var PIN_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>' +
+        '<polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>' +
+      '</svg>';
+
+    var PENCIL_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<g transform="rotate(45 12 12)">' +
+          '<rect x="9" y="2" width="6" height="3.2" rx="1.2" fill="#ef4444"/>' +
+          '<rect x="9" y="5" width="6" height="1.8" fill="#cbd5e1"/>' +
+          '<rect x="9" y="6.8" width="6" height="10.2" fill="#facc15"/>' +
+          '<rect x="12" y="6.8" width="3" height="10.2" fill="#eab308"/>' +
+          '<polygon points="9,17 15,17 12,21.5" fill="#fde68a"/>' +
+          '<polygon points="10.9,19.8 13.1,19.8 12,21.8" fill="#1e293b"/>' +
+        '</g>' +
+      '</svg>';
+
+    var state = loadState();
+    var cloudRuntime = {
+      connected: false,
+      requirePin: true,
+      syncState: 'idle',
+      fileName: '',
+      sheetUrl: '',
+      cloudModifiedTime: null,
+      autoSyncTimer: null
+    };
+
+    var pendingAuthCallback = null;
+    var isReorderMode = false;
+    var selectedColor = COLORS[0];
+    var currentHistoryCounterId = null;
+    var historyTab = 'list';
+    var historySearchQuery = '';
+    var calYear = new Date().getFullYear();
+    var calMonth = new Date().getMonth();
+    var filterDateStr = null;
+    var singleCounterId = null;
+    var dragSrcIndex = null;
+
+    var editCalYear = new Date().getFullYear();
+    var editCalMonth = new Date().getMonth();
+    var editSelYear = new Date().getFullYear();
+    var editSelMonth = new Date().getMonth();
+    var editSelDay = new Date().getDate();
+    var editLogOrigMinute = 0;
+    var editLogOrigSecond = 0;
+
+    var calcExpression = '';
+    var calcJustEvaluated = false;
+    var calcLastCompleted = null;
+    var calcHistory = [];
+    var calcHistoryOpen = false;
+    var calcReturnTargetId = null;
+
+    /* ==================== GAS HTTP API 串接 ==================== */
+    function getGasApiUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = (params.get('api') || '').trim();
+        if (fromQuery) {
+          localStorage.setItem(GAS_URL_STORAGE_KEY, fromQuery);
+          return fromQuery;
+        }
+        var saved = (localStorage.getItem(GAS_URL_STORAGE_KEY) || '').trim();
+        if (saved) return saved;
+      } catch (e) {}
+      return (DEFAULT_GAS_API_URL || '').trim();
+    }
+
+    function setGasApiUrl(url) {
+      var clean = String(url || '').trim();
+      try {
+        if (clean) localStorage.setItem(GAS_URL_STORAGE_KEY, clean);
+        else localStorage.removeItem(GAS_URL_STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function callGasApi(action, payload) {
+      var apiUrl = getGasApiUrl();
+      if (!apiUrl) {
+        return Promise.reject(new Error('尚未設定 Google Apps Script API 網址'));
+      }
+
+      if (action === 'getCloudState') {
+        var sep = apiUrl.indexOf('?') === -1 ? '?' : '&';
+        var getUrl = apiUrl + sep + 'action=list&_t=' + Date.now();
+        return fetch(getUrl, {
+          method: 'GET',
+          redirect: 'follow'
+        }).then(function(resp) {
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          return resp.json();
+        });
+      }
+
+      var bodyObj = null;
+      if (action === 'verifyAdminPin') {
+        bodyObj = { action: 'verifyPin', pin: payload && payload.pin ? payload.pin : '' };
+      } else if (action === 'saveCloudState') {
+        bodyObj = {
+          action: 'saveState',
+          pin: payload && payload.pin ? payload.pin : '',
+          data: payload ? payload.data : null
+        };
+      } else {
+        return Promise.reject(new Error('不支援的 API 動作：' + action));
+      }
+
+      // 使用 text/plain 避免觸發瀏覽器 OPTIONS 預檢請求（GAS Web App 不支援 OPTIONS）
+      return fetch(apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(bodyObj)
+      }).then(function(resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      });
+    }
+
+    function saveGasApiUrl() {
+      var input = document.getElementById('gasApiUrlInput');
+      var url = (input ? input.value : '').trim();
+      if (!url) {
+        setGasApiUrl('');
+        cloudRuntime.connected = false;
+        cloudRuntime.syncState = 'idle';
+        cloudRuntime.fileName = '';
+        cloudRuntime.sheetUrl = '';
+        cloudRuntime.cloudModifiedTime = null;
+        updateCloudStatusUI();
+        showToast('已清除雲端 API 網址，改為本機模式');
+        return;
+      }
+      if (!/^https:\/\/script\.google\.com\/macros\//i.test(url)) {
+        showToast('請輸入有效的 Google Apps Script 網址（https://script.google.com/macros/...）');
+        return;
+      }
+      setGasApiUrl(url);
+      loadFromCloud(false);
+    }
+
+    function getSavedPin() {
+      try { return localStorage.getItem(ADMIN_PIN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function savePinToDevice(pin) {
+      try {
+        if (pin) localStorage.setItem(ADMIN_PIN_KEY, pin);
+        else localStorage.removeItem(ADMIN_PIN_KEY);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.counters)) {
+            if (!parsed.viewMode) parsed.viewMode = 'small';
+            if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = prefersDark;
+            if (typeof parsed.updatedAt !== 'number') parsed.updatedAt = 0;
+            return parsed;
+          }
+        }
+      } catch (e) { console.error(e); }
+      return {
+        viewMode: 'small',
+        darkMode: prefersDark,
+        updatedAt: 0,
+        counters: []
+      };
+    }
+
+    function sortCountersByPin() {
+      state.counters.sort(function(a, b) {
+        var ap = Number(a.pinnedAt) || 0;
+        var bp = Number(b.pinnedAt) || 0;
+        if ((ap > 0) !== (bp > 0)) return bp > 0 ? 1 : -1;
+        if (ap > 0 && bp > 0 && bp !== ap) return bp - ap;
+        return 0;
+      });
+    }
+
+    function saveState(options) {
+      options = options || {};
+      if (!options.preserveUpdatedAt) {
+        state.updatedAt = Date.now();
+      }
+      sortCountersByPin();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (!options.skipCloudSync) {
+        scheduleAutoCloudSync();
+      }
+      updateCloudStatusUI();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+      var metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', state.darkMode ? '#1e293b' : '#ffffff');
+
+      var btn = document.getElementById('btnToggleTheme');
+      if (btn) {
+        btn.textContent = state.darkMode ? '☀️' : '🌙';
+        btn.classList.toggle('active', state.darkMode);
+      }
+    }
+
+    function checkAndroidDesktopMode() {
+      var isTouch = navigator.maxTouchPoints > 0;
+      var smallPhysicalScreen = Math.min(window.screen.width, window.screen.height) < 600;
+      var banner = document.getElementById('desktopSiteBanner');
+      if (banner) {
+        banner.style.display = (isTouch && smallPhysicalScreen && window.innerWidth >= 850) ? 'flex' : 'none';
+      }
+    }
+
+    function isMobileViewport() {
+      return window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
+    }
+
+    function fitCalcModal() {
+      var backdrop = document.getElementById('calcModal');
+      var card = document.getElementById('calcModalCard');
+      if (!backdrop || !card || !backdrop.classList.contains('open')) return;
+
+      if (isMobileViewport()) {
+        card.style.transform = '';
+        card.style.transformOrigin = '';
+        return;
+      }
+
+      card.style.transformOrigin = 'center center';
+      card.style.transform = 'scale(1)';
+
+      var rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      var availW = Math.max(240, window.innerWidth - 32);
+      var availH = Math.max(260, window.innerHeight - 32);
+      var scale = Math.min(1, availW / rect.width, availH / rect.height);
+
+      card.style.transform = scale < 0.999 ? ('scale(' + scale.toFixed(4) + ')') : 'scale(1)';
+    }
+
+    function fitMobileCalendar() {
+      var grid = document.getElementById('calGrid');
+      var calView = document.getElementById('historyCalendarView');
+      if (!grid || !calView) return;
+      var days = grid.querySelectorAll('.cal-day');
+      if (!isMobileViewport() || !document.getElementById('historyModal').classList.contains('open') || historyTab !== 'calendar') {
+        days.forEach(function(d) {
+          d.style.minHeight = '';
+          d.style.height = '';
+        });
+        return;
+      }
+      var scrollArea = calView.querySelector('.cal-scroll-area');
+      if (!scrollArea) return;
+      var availH = scrollArea.clientHeight;
+      if (!availH) return;
+      var weekdayEl = grid.querySelector('.cal-weekday');
+      var weekdayH = weekdayEl ? weekdayEl.offsetHeight : 26;
+      var rowCount = Math.max(4, Math.ceil(days.length / 7));
+      var gap = 5;
+      var detailsReserve = 138;
+      var targetGridH = Math.max(180, availH - detailsReserve);
+      var dayH = Math.floor((targetGridH - weekdayH - gap * rowCount) / rowCount);
+      dayH = Math.max(36, Math.min(64, dayH));
+      days.forEach(function(d) {
+        d.style.minHeight = dayH + 'px';
+        d.style.height = dayH + 'px';
+      });
+    }
+
+    function fitCountTotalValues() {
+      var boxes = document.querySelectorAll('.count-total-box');
+      boxes.forEach(function(box) {
+        var valEl = box.querySelector('.count-total-value');
+        var iconEl = box.querySelector('.count-total-icon');
+        if (!valEl) return;
+        valEl.style.fontSize = '';
+        if (iconEl) iconEl.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(valEl).fontSize) || 20;
+        var minSize = 8.5;
+        while ((box.scrollWidth > box.clientWidth + 1 || valEl.scrollWidth > valEl.clientWidth + 1) && size > minSize) {
+          size = Math.max(minSize, size - 0.5);
+          valEl.style.fontSize = size + 'px';
+          if (iconEl && size < 14) {
+            iconEl.style.fontSize = Math.max(9.5, size) + 'px';
+          }
+        }
+      });
+    }
+
+    function fitLogAmountValues() {
+      var pills = document.querySelectorAll('.log-amount-pill');
+      pills.forEach(function(pill) {
+        var numEl = pill.querySelector('.log-amount-num');
+        var iconEl = pill.querySelector('.log-amount-icon');
+        if (!numEl) return;
+        numEl.style.fontSize = '';
+        if (iconEl) iconEl.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(numEl).fontSize) || 16.6;
+        var minSize = 7;
+        while ((pill.scrollWidth > pill.clientWidth + 1 || numEl.scrollWidth > numEl.clientWidth + 1) && size > minSize) {
+          size = Math.max(minSize, size - 0.5);
+          numEl.style.fontSize = size + 'px';
+          if (iconEl && size < 14) {
+            iconEl.style.fontSize = Math.max(8.5, size) + 'px';
+          }
+        }
+      });
+    }
+
+    function hapticFeedback() {
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function pad2(n) {
+      return (n < 10 ? '0' : '') + n;
+    }
+
+    function formatDateTime(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    }
+
+    function formatDateTimeNoSec(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function formatTimeShort(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function formatDateKey(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    function sanitizeNumericInput(val) {
+      var s = String(val || '').replace(/[^\d.\-]/g, '');
+      var neg = s.charAt(0) === '-' ? '-' : '';
+      s = s.replace(/-/g, '');
+      var parts = s.split('.');
+      if (parts.length > 2) {
+        s = parts[0] + '.' + parts.slice(1).join('');
+      }
+      return neg + s;
+    }
+
+    function hasValidAmount(val) {
+      return val !== null && val !== undefined && val !== '' && Number.isFinite(Number(val));
+    }
+
+    function formatAmountNumber(val) {
+      if (!hasValidAmount(val)) return '';
+      return Number(val).toLocaleString('en-US', { maximumFractionDigits: 6 });
+    }
+
+    function getCounterTotalAmount(c) {
+      if (!c || !Array.isArray(c.logs)) return 0;
+      var sum = 0;
+      c.logs.forEach(function(l) {
+        if (hasValidAmount(l.amount)) {
+          sum += Number(l.amount);
+        }
+      });
+      return Math.round(sum * 1e6) / 1e6;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {
+          legacyCopyText(text);
+        });
+      } else {
+        legacyCopyText(text);
+      }
+    }
+
+    function legacyCopyText(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function() { el.classList.remove('show'); }, 2500);
+    }
+
+    /* ==================== PIN 驗證 ==================== */
+    function openPinModal(reasonMsg, callbackFn) {
+      pendingAuthCallback = callbackFn || null;
+      document.getElementById('pinErrorMsg').textContent = reasonMsg || '';
+      document.getElementById('pinInput').value = '';
+      var submitBtn = document.getElementById('pinSubmitBtn');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '驗證並執行';
+      openModal('pinModal');
+      setTimeout(function() { document.getElementById('pinInput').focus(); }, 60);
+    }
+
+    function closePinModal() {
+      pendingAuthCallback = null;
+      closeModal('pinModal');
+    }
+
+    function withAdminAuth(actionFn) {
+      if (!getGasApiUrl()) {
+        actionFn();
+        return;
+      }
+      var savedPin = getSavedPin();
+      if (cloudRuntime.requirePin && !savedPin) {
+        openPinModal('', actionFn);
+        return;
+      }
+      actionFn();
+    }
+
+    function promptManualPinVerify() {
+      if (!getGasApiUrl()) {
+        showToast('請先設定並連線 Google Apps Script API 網址');
+        return;
+      }
+      openPinModal('', function() {
+        updateCloudStatusUI();
+        showToast('✅ 管理密碼已驗證並記住於此裝置');
+      });
+    }
+
+    function clearDevicePin() {
+      savePinToDevice('');
+      updateCloudStatusUI();
+      showToast('已清除本機記憶的管理密碼，恢復為唯讀瀏覽');
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var inputPin = (document.getElementById('pinInput').value || '').trim();
+      var errEl = document.getElementById('pinErrorMsg');
+      var submitBtn = document.getElementById('pinSubmitBtn');
+
+      if (!inputPin) {
+        errEl.textContent = '請輸入管理密碼';
+        return;
+      }
+
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '驗證中...';
+
+      callGasApi('verifyAdminPin', { pin: inputPin })
+        .then(function(res) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並執行';
+          if (!res || !res.ok) {
+            errEl.textContent = (res && (res.errorMessage || res.error)) || '管理密碼錯誤，請再試一次。';
+            return;
+          }
+          savePinToDevice(inputPin);
+          var cb = pendingAuthCallback;
+          closePinModal();
+          updateCloudStatusUI();
+          if (typeof cb === 'function') cb();
+        })
+        .catch(function(err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並執行';
+          errEl.textContent = '驗證失敗：' + (err && err.message ? err.message : String(err));
+        });
+    });
+
+    /* ==================== Cloud Sync ==================== */
+    function openGasModal() {
+      var inputEl = document.getElementById('gasApiUrlInput');
+      if (inputEl) inputEl.value = getGasApiUrl();
+      updateCloudStatusUI();
+      openModal('gasModal');
+    }
+
+    function openCloudFromMenu() {
+      closeModal('mobileMenuModal');
+      openGasModal();
+    }
+
+    function updateCloudStatusUI() {
+      var apiUrl = getGasApiUrl();
+      var hasApi = Boolean(apiUrl);
+      var connected = cloudRuntime.connected;
+      var hasPin = !cloudRuntime.requirePin || Boolean(getSavedPin());
+      var btnDesktop = document.getElementById('btnCloudSync');
+      var mobileBadge = document.getElementById('mobileCloudBadge');
+      var titleEl = document.getElementById('gasBackendTitle');
+      var pillEl = document.getElementById('gasStatusPill');
+      var sheetLink = document.getElementById('gasOpenSheetLink');
+      var localLabel = document.getElementById('localUpdatedLabel');
+      var cloudLabel = document.getElementById('cloudMetaLabel');
+      var verifyBtn = document.getElementById('btnVerifyPinInModal');
+      var clearBtn = document.getElementById('btnClearDevicePin');
+
+      if (localLabel) {
+        localLabel.textContent = state.updatedAt ? formatDateTime(state.updatedAt) : '尚未本機修改';
+      }
+
+      if (btnDesktop) {
+        btnDesktop.classList.remove('btn-cloud-ok', 'btn-cloud-warn');
+        if (!hasApi) {
+          btnDesktop.textContent = '☁️ 設定雲端';
+        } else if (cloudRuntime.syncState === 'syncing') {
+          btnDesktop.textContent = '☁️ 同步中...';
+        } else if (cloudRuntime.syncState === 'error') {
+          btnDesktop.textContent = '☁️ 同步失敗';
+          btnDesktop.classList.add('btn-cloud-warn');
+        } else if (connected) {
+          btnDesktop.textContent = hasPin ? '☁️ 已同步' : '☁️ 唯讀瀏覽';
+          btnDesktop.classList.add('btn-cloud-ok');
+        } else {
+          btnDesktop.textContent = '☁️ 連線中';
+        }
+      }
+
+      if (mobileBadge) {
+        if (!hasApi) mobileBadge.textContent = '未設定';
+        else if (cloudRuntime.syncState === 'syncing') mobileBadge.textContent = '同步中...';
+        else if (cloudRuntime.syncState === 'error') mobileBadge.textContent = '失敗';
+        else if (connected) mobileBadge.textContent = hasPin ? '已驗證' : '唯讀';
+        else mobileBadge.textContent = '連線中';
+      }
+
+      if (titleEl && pillEl) {
+        titleEl.textContent = '📊 Google 試算表資料庫' + (cloudRuntime.fileName ? ' (' + cloudRuntime.fileName + ')' : '');
+        if (!hasApi) {
+          pillEl.className = 'cloud-status-pill disconnected';
+          pillEl.textContent = '尚未設定網址';
+        } else if (cloudRuntime.syncState === 'error') {
+          pillEl.className = 'cloud-status-pill warning';
+          pillEl.textContent = '同步失敗';
+        } else if (cloudRuntime.syncState === 'syncing') {
+          pillEl.className = 'cloud-status-pill connected';
+          pillEl.textContent = '同步中...';
+        } else if (connected) {
+          pillEl.className = 'cloud-status-pill connected';
+          pillEl.textContent = hasPin ? '管理員已驗證' : '無密碼唯讀瀏覽';
+        } else {
+          pillEl.className = 'cloud-status-pill disconnected';
+          pillEl.textContent = '尚未載入';
+        }
+      }
+
+      if (verifyBtn && clearBtn) {
+        if (!hasApi || !cloudRuntime.requirePin) {
+          verifyBtn.style.display = 'none';
+          clearBtn.style.display = 'none';
+        } else if (hasPin) {
+          verifyBtn.style.display = 'none';
+          clearBtn.style.display = 'inline-flex';
+        } else {
+          verifyBtn.style.display = 'inline-flex';
+          clearBtn.style.display = 'none';
+        }
+      }
+
+      if (sheetLink) {
+        if (connected && cloudRuntime.sheetUrl && cloudRuntime.sheetUrl.indexOf('https://') === 0) {
+          sheetLink.href = cloudRuntime.sheetUrl;
+          sheetLink.style.display = 'inline-flex';
+        } else {
+          sheetLink.style.display = 'none';
+        }
+      }
+
+      if (cloudLabel) {
+        cloudLabel.textContent = cloudRuntime.cloudModifiedTime ? formatDateTime(cloudRuntime.cloudModifiedTime) : '尚未同步';
+      }
+
+      ['btnGasUpload', 'btnGasDownload', 'btnGasMerge'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.disabled = !hasApi || cloudRuntime.syncState === 'syncing';
+      });
+    }
+
+    function applyCloudState(cloudData) {
+      if (!cloudData || !Array.isArray(cloudData.counters)) return;
+      if (typeof cloudData.darkMode !== 'boolean') cloudData.darkMode = state.darkMode;
+      if (!cloudData.viewMode) cloudData.viewMode = 'small';
+      if (!cloudData.updatedAt) cloudData.updatedAt = Date.now();
+      state = cloudData;
+      saveState({ preserveUpdatedAt: true, skipCloudSync: true });
+      render();
+      if (singleCounterId) renderSingleMode();
+    }
+
+    function loadFromCloud(silent) {
+      if (!getGasApiUrl()) {
+        updateCloudStatusUI();
+        if (!silent) showToast('請先輸入 Google Apps Script API 網址');
+        return Promise.resolve();
+      }
+      cloudRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+      return callGasApi('getCloudState')
+        .then(function(res) {
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || '讀取雲端失敗');
+          }
+          cloudRuntime.connected = true;
+          cloudRuntime.requirePin = typeof res.requirePin === 'boolean' ? res.requirePin : cloudRuntime.requirePin;
+          cloudRuntime.fileName = res.fileName || '';
+          cloudRuntime.sheetUrl = res.sheetUrl || '';
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || null;
+          cloudRuntime.syncState = 'synced';
+          applyCloudState(res.data);
+          updateCloudStatusUI();
+          if (!silent) showToast('☁️ 已從雲端試算表同步最新資料');
+          return res;
+        })
+        .catch(function(err) {
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          if (!silent) showToast('讀取失敗：' + (err && err.message ? err.message : String(err)));
+        });
+    }
+
+    function pushStateToCloud(showSuccessToast) {
+      if (!getGasApiUrl()) {
+        if (showSuccessToast) showToast('請先設定 Google Apps Script API 網址');
+        return Promise.resolve();
+      }
+      var pin = getSavedPin();
+      if (cloudRuntime.requirePin && !pin) {
+        openPinModal('', function() { pushStateToCloud(showSuccessToast); });
+        return Promise.resolve();
+      }
+      cloudRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+      return callGasApi('saveCloudState', { pin: pin, data: state })
+        .then(function(res) {
+          if (!res || !res.ok) {
+            if (res && res.needPin) {
+              savePinToDevice('');
+              cloudRuntime.syncState = 'idle';
+              updateCloudStatusUI();
+              loadFromCloud(true);
+              openPinModal(res.error || '管理密碼錯誤，請重新輸入。', function() {
+                pushStateToCloud(showSuccessToast);
+              });
+              return;
+            }
+            throw new Error((res && res.error) || '寫入雲端失敗');
+          }
+          cloudRuntime.connected = true;
+          cloudRuntime.fileName = res.fileName || cloudRuntime.fileName;
+          cloudRuntime.sheetUrl = res.sheetUrl || cloudRuntime.sheetUrl;
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || Date.now();
+          cloudRuntime.syncState = 'synced';
+          updateCloudStatusUI();
+          if (showSuccessToast) showToast('☁️ 已同步至 Google 試算表');
+        })
+        .catch(function(err) {
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          showToast('同步失敗：' + (err && err.message ? err.message : String(err)));
+        });
+    }
+
+    function scheduleAutoCloudSync(delayMs) {
+      if (!getGasApiUrl()) return;
+      if (cloudRuntime.requirePin && !getSavedPin()) return;
+      clearTimeout(cloudRuntime.autoSyncTimer);
+      cloudRuntime.autoSyncTimer = setTimeout(function() {
+        pushStateToCloud(false);
+      }, typeof delayMs === 'number' ? delayMs : 800);
+    }
+
+    function manualGasUpload() {
+      if (!getGasApiUrl()) return showToast('請先設定 Google Apps Script API 網址');
+      withAdminAuth(function() {
+        clearTimeout(cloudRuntime.autoSyncTimer);
+        pushStateToCloud(true);
+      });
+    }
+
+    function manualGasDownload() {
+      loadFromCloud(false);
+    }
+
+    function manualGasMerge() {
+      if (!getGasApiUrl()) return showToast('請先設定 Google Apps Script API 網址');
+      withAdminAuth(function() {
+        cloudRuntime.syncState = 'syncing';
+        updateCloudStatusUI();
+        callGasApi('getCloudState')
+          .then(function(res) {
+            if (!res || !res.ok) throw new Error((res && res.error) || '讀取雲端失敗');
+            var cloudData = res.data || { counters: [] };
+            var cloudNewer = (cloudData.updatedAt || 0) > (state.updatedAt || 0);
+            var mergedMap = new Map();
+
+            function addCounter(c, isCloud) {
+              var existing = mergedMap.get(c.id);
+              if (!existing) {
+                mergedMap.set(c.id, {
+                  id: c.id,
+                  name: c.name,
+                  note: c.note || '',
+                  color: c.color || '#3b82f6',
+                  count: Number(c.count) || 0,
+                  pinnedAt: Number(c.pinnedAt) || 0,
+                  logs: Array.isArray(c.logs) ? c.logs.map(function(l) { return Object.assign({}, l); }) : []
+                });
+                return;
+              }
+              var logMap = new Map();
+              existing.logs.forEach(function(l) { logMap.set(l.id, l); });
+              (c.logs || []).forEach(function(l) {
+                var prevLog = logMap.get(l.id);
+                if (!prevLog || (isCloud && cloudNewer)) {
+                  logMap.set(l.id, Object.assign({}, l));
+                }
+              });
+              var mergedLogs = Array.from(logMap.values()).sort(function(a, b) { return b.timestamp - a.timestamp; });
+              var preferIncoming = isCloud && cloudNewer;
+              mergedMap.set(c.id, {
+                id: c.id,
+                name: preferIncoming ? c.name : existing.name,
+                note: preferIncoming ? c.note : existing.note,
+                color: preferIncoming ? c.color : existing.color,
+                count: preferIncoming ? c.count : existing.count,
+                pinnedAt: preferIncoming ? (Number(c.pinnedAt) || 0) : (Number(existing.pinnedAt) || 0),
+                logs: mergedLogs
+              });
+            }
+
+            state.counters.forEach(function(c) { addCounter(c, false); });
+            (cloudData.counters || []).forEach(function(c) { addCounter(c, true); });
+
+            state.counters = Array.from(mergedMap.values());
+            saveState({ skipCloudSync: true });
+            render();
+            if (singleCounterId) renderSingleMode();
+            return pushStateToCloud(true);
+          })
+          .catch(function(err) {
+            cloudRuntime.syncState = 'error';
+            updateCloudStatusUI();
+            showToast('合併失敗：' + (err && err.message ? err.message : String(err)));
+          });
+      });
+    }
+
+    /* ==================== Render & App Logic ==================== */
+    function render() {
+      applyTheme();
+      updateCloudStatusUI();
+      sortCountersByPin();
+
+      var grid = document.getElementById('counterGrid');
+      grid.className = 'counter-grid ' + state.viewMode + (isReorderMode ? ' reorder-active' : '');
+
+      document.getElementById('btnToggleView').textContent = state.viewMode === 'large' ? '🖼 大圖模式' : '📋 小圖模式';
+      document.getElementById('btnToggleReorder').classList.toggle('active', isReorderMode);
+      document.getElementById('mobileViewBadge').textContent = state.viewMode === 'large' ? '大圖模式' : '小圖模式';
+
+      var reorderLabelEl = document.getElementById('mobileReorderLabel');
+      var reorderBadgeEl = document.getElementById('mobileReorderBadge');
+      var btnHeaderMoreEl = document.getElementById('btnHeaderMore');
+      if (reorderLabelEl) reorderLabelEl.textContent = isReorderMode ? '↕️ 結束調整順序' : '↕️ 調整計數器順序';
+      if (reorderBadgeEl) reorderBadgeEl.textContent = isReorderMode ? '排序中' : '關閉';
+      if (btnHeaderMoreEl) btnHeaderMoreEl.classList.toggle('active', isReorderMode);
+
+      if (state.counters.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state" style="grid-column: 1 / -1;">' +
+            '<p style="font-size:1.15rem; margin-bottom:14px;">目前沒有任何計數器</p>' +
+            '<button class="btn btn-primary" style="min-height:46px; font-size:1rem;" onclick="openAddCounterModal()">＋ 建立第一個計數器</button>' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = state.counters.map(function(c, idx) {
+        var lastLog = c.logs.length > 0 ? formatTimeShort(c.logs[0].timestamp) : 'none';
+        var isPinned = (Number(c.pinnedAt) || 0) > 0;
+        var pinTitle = isPinned ? '取消置頂' : '置頂計數器';
+        var noteHtml = c.note ? ('<div class="card-note">' + escapeHtml(c.note) + '</div>') : '';
+        var totalAmt = getCounterTotalAmount(c);
+        var totalAmtText = formatAmountNumber(totalAmt);
+
+        return (
+          '<div class="card' + (isPinned ? ' is-pinned' : '') + '" style="--accent:' + escapeHtml(c.color || '#3b82f6') + '" draggable="' + isReorderMode + '" data-index="' + idx + '">' +
+            '<div class="card-body">' +
+              '<div class="card-top">' +
+                '<div class="card-title-group">' +
+                  '<div class="card-title-wrap" role="button" tabindex="0" onclick="openEditCounterModal(\'' + escapeHtml(c.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openEditCounterModal(\'' + escapeHtml(c.id) + '\');}" title="點擊編輯或刪除計數器">' +
+                    '<h3 class="card-title">' + escapeHtml(c.name) + '</h3>' +
+                    noteHtml +
+                  '</div>' +
+                  '<button class="icon-btn pin-btn' + (isPinned ? ' is-pinned' : '') + '" onclick="togglePinCounter(\'' + escapeHtml(c.id) + '\')" title="' + pinTitle + '" aria-label="' + pinTitle + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '">' + PIN_SVG + '</button>' +
+                '</div>' +
+                '<div class="card-actions-mini">' +
+                  '<span class="reorder-controls">' +
+                    '<button class="icon-btn" onclick="moveCounter(' + idx + ', -1)" title="上移"' + (idx === 0 ? ' disabled style="opacity:0.3"' : '') + '>▲</button>' +
+                    '<button class="icon-btn" onclick="moveCounter(' + idx + ', 1)" title="下移"' + (idx === state.counters.length - 1 ? ' disabled style="opacity:0.3"' : '') + '>▼</button>' +
+                  '</span>' +
+                  '<button class="icon-btn" onclick="enterSingleMode(\'' + escapeHtml(c.id) + '\')" title="單一全螢幕模式">⛶</button>' +
+                  '<div class="count-controls-group">' +
+                    '<button class="tap-btn minus" onclick="tapCounter(\'' + escapeHtml(c.id) + '\', -1)" title="-1">－</button>' +
+                    '<div class="count-number">' + c.count + '</div>' +
+                    '<button class="tap-btn plus" onclick="tapCounter(\'' + escapeHtml(c.id) + '\', 1)" title="+1">＋</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="count-display-box">' +
+                '<div class="count-total-box" title="總金額加總：' + totalAmtText + '">' +
+                  '<span class="count-total-icon">💰</span>' +
+                  '<span class="count-total-value">' + totalAmtText + '</span>' +
+                '</div>' +
+                '<button class="icon-btn history-btn" onclick="openHistoryModal(\'' + escapeHtml(c.id) + '\')" title="紀錄 / 月曆" aria-label="紀錄 / 月曆">' + PENCIL_SVG + '</button>' +
+              '</div>' +
+              '<div class="card-meta-row">' +
+                '<span class="stat-pill">' + c.logs.length + ' records</span>' +
+                '<span class="card-updated-text">last updated ' + lastLog + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      if (isReorderMode) bindDragEvents();
+      requestAnimationFrame(fitCountTotalValues);
+    }
+
+    function togglePinCounter(id) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        hapticFeedback();
+        var nextPin = (Number(c.pinnedAt) || 0) > 0 ? 0 : Date.now();
+        c.pinnedAt = nextPin;
+        saveState();
+        render();
+        showToast(nextPin > 0 ? '📌 已置頂「' + c.name + '」' : '已取消置頂');
+      });
+    }
+
+    function tapCounter(id, delta) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        hapticFeedback();
+        c.count += delta;
+        c.logs.unshift({
+          id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: Date.now(),
+          delta: delta,
+          note: '',
+          amount: null
+        });
+        saveState();
+        render();
+        if (singleCounterId === id) renderSingleMode();
+      });
+    }
+
+    function resetCounter(id) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        if (!confirm('確定要重置「' + c.name + '」的計數嗎？\n\n按「確定」將計數歸零（歷史點擊時間紀錄仍會保留）。')) return;
+        c.count = 0;
+        saveState();
+        render();
+        if (singleCounterId === id) renderSingleMode();
+        showToast('計數器已歸零');
+      });
+    }
+
+    function deleteCounter(id) {
+      var c = state.counters.find(function(x) { return x.id === id; });
+      if (!c) return false;
+      if (!confirm('確定要刪除「' + c.name + '」及其所有歷史紀錄嗎？此動作無法復原。')) return false;
+      state.counters = state.counters.filter(function(x) { return x.id !== id; });
+      saveState();
+      render();
+      showToast('已刪除計數器');
+      return true;
+    }
+
+    function moveCounter(index, dir) {
+      withAdminAuth(function() {
+        var target = index + dir;
+        if (target < 0 || target >= state.counters.length) return;
+        var aPinned = (Number(state.counters[index].pinnedAt) || 0) > 0;
+        var bPinned = (Number(state.counters[target].pinnedAt) || 0) > 0;
+        if (aPinned !== bPinned) {
+          showToast('置頂項目會固定排在最上方');
+          return;
+        }
+        var temp = state.counters[index];
+        state.counters[index] = state.counters[target];
+        state.counters[target] = temp;
+        if (aPinned && bPinned) {
+          var tmpPin = state.counters[index].pinnedAt;
+          state.counters[index].pinnedAt = state.counters[target].pinnedAt;
+          state.counters[target].pinnedAt = tmpPin;
+        }
+        saveState();
+        render();
+      });
+    }
+
+    function bindDragEvents() {
+      var cards = document.querySelectorAll('#counterGrid .card');
+      cards.forEach(function(card) {
+        card.addEventListener('dragstart', function(e) {
+          dragSrcIndex = Number(card.dataset.index);
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        card.addEventListener('dragend', function() { card.classList.remove('dragging'); });
+        card.addEventListener('dragover', function(e) { e.preventDefault(); });
+        card.addEventListener('drop', function(e) {
+          e.preventDefault();
+          var targetIndex = Number(card.dataset.index);
+          if (dragSrcIndex !== null && dragSrcIndex !== targetIndex) {
+            withAdminAuth(function() {
+              var moved = state.counters.splice(dragSrcIndex, 1)[0];
+              state.counters.splice(targetIndex, 0, moved);
+              saveState();
+              render();
+            });
+          }
+        });
+      });
+    }
+
+    function toggleViewFromMenu() {
+      state.viewMode = state.viewMode === 'large' ? 'small' : 'large';
+      saveState({ skipCloudSync: true });
+      render();
+      showToast(state.viewMode === 'large' ? '已切換為大圖模式' : '已切換為小圖模式');
+    }
+
+    function toggleReorderFromMobile() {
+      isReorderMode = !isReorderMode;
+      render();
+      if (isReorderMode) showToast('請點卡片右上角 ▲ ▼ 調整順序（可於 ⚙️ 結束）');
+      else showToast('已完成排序');
+    }
+
+    function openDataFromMenu() {
+      closeModal('mobileMenuModal');
+      openModal('dataModal');
+    }
+
+    function renderColorPalette() {
+      var el = document.getElementById('colorPalette');
+      el.innerHTML = COLORS.map(function(color) {
+        return '<div class="color-swatch' + (color === selectedColor ? ' selected' : '') + '" style="background:' + color + ';" onclick="selectColor(\'' + color + '\')"></div>';
+      }).join('');
+    }
+
+    function selectColor(color) {
+      selectedColor = color;
+      renderColorPalette();
+    }
+
+    function openAddCounterModal() {
+      withAdminAuth(function() {
+        document.getElementById('counterModalTitle').textContent = '新增計數器';
+        document.getElementById('editCounterId').value = '';
+        document.getElementById('counterName').value = '';
+        document.getElementById('counterNote').value = '';
+        document.getElementById('counterInitialCount').value = '0';
+        document.getElementById('btnDeleteCounterInModal').style.display = 'none';
+        selectedColor = COLORS[state.counters.length % COLORS.length];
+        renderColorPalette();
+        openModal('counterModal');
+      });
+    }
+
+    function openEditCounterModal(id) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === id; });
+        if (!c) return;
+        document.getElementById('counterModalTitle').textContent = '編輯計數器';
+        document.getElementById('editCounterId').value = c.id;
+        document.getElementById('counterName').value = c.name;
+        document.getElementById('counterNote').value = c.note || '';
+        document.getElementById('counterInitialCount').value = c.count;
+        document.getElementById('btnDeleteCounterInModal').style.display = 'inline-flex';
+        selectedColor = c.color || COLORS[0];
+        renderColorPalette();
+        openModal('counterModal');
+      });
+    }
+
+    document.getElementById('btnDeleteCounterInModal').addEventListener('click', function() {
+      withAdminAuth(function() {
+        var id = document.getElementById('editCounterId').value;
+        if (id && deleteCounter(id)) {
+          closeModal('counterModal');
+        }
+      });
+    });
+
+    document.getElementById('btnSaveCounter').addEventListener('click', function() {
+      withAdminAuth(function() {
+        var id = document.getElementById('editCounterId').value;
+        var name = document.getElementById('counterName').value.trim() || '未命名計數器';
+        var note = document.getElementById('counterNote').value.trim();
+        var countVal = parseInt(document.getElementById('counterInitialCount').value, 10) || 0;
+
+        if (id) {
+          var c = state.counters.find(function(x) { return x.id === id; });
+          if (c) {
+            c.name = name;
+            c.note = note;
+            c.count = countVal;
+            c.color = selectedColor;
+          }
+          showToast('已更新計數器');
+        } else {
+          state.counters.push({
+            id: 'c_' + Date.now(),
+            name: name,
+            note: note,
+            color: selectedColor,
+            count: countVal,
+            pinnedAt: 0,
+            logs: []
+          });
+          showToast('已新增計數器');
+        }
+        saveState();
+        render();
+        closeModal('counterModal');
+      });
+    });
+
+    /* ==================== History & Calendar Modal ==================== */
+    var logListEl = document.getElementById('logListContainer');
+    var btnHistoryBackToTop = document.getElementById('btnHistoryBackToTop');
+
+    function updateHistoryBackToTopVisibility() {
+      if (!btnHistoryBackToTop || !logListEl) return;
+      var show = historyTab === 'list' && logListEl.scrollTop > 120;
+      btnHistoryBackToTop.classList.toggle('visible', show);
+    }
+
+    if (logListEl) {
+      logListEl.addEventListener('scroll', updateHistoryBackToTopVisibility, { passive: true });
+    }
+    if (btnHistoryBackToTop) {
+      btnHistoryBackToTop.addEventListener('click', function() {
+        hapticFeedback();
+        if (logListEl) logListEl.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function openHistoryModal(id) {
+      var c = state.counters.find(function(x) { return x.id === id; });
+      if (!c) return;
+      currentHistoryCounterId = id;
+      filterDateStr = null;
+      historySearchQuery = '';
+      var searchInput = document.getElementById('historySearchInput');
+      var clearSearchBtn = document.getElementById('btnClearHistorySearch');
+      if (searchInput) searchInput.value = '';
+      if (clearSearchBtn) clearSearchBtn.classList.add('is-empty');
+      if (logListEl) logListEl.scrollTop = 0;
+
+      var now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      document.getElementById('historyModalTitle').textContent = c.name + ' — 紀錄';
+      switchHistoryTab('list');
+      openModal('historyModal');
+      requestAnimationFrame(updateHistoryBackToTopVisibility);
+    }
+
+    function switchHistoryTab(tab) {
+      historyTab = tab;
+      document.getElementById('tabList').classList.toggle('active', tab === 'list');
+      document.getElementById('tabCalendar').classList.toggle('active', tab === 'calendar');
+      document.getElementById('historyListView').style.display = tab === 'list' ? 'flex' : 'none';
+      document.getElementById('historyCalendarView').style.display = tab === 'calendar' ? 'flex' : 'none';
+      if (tab === 'list') {
+        renderHistoryList();
+        requestAnimationFrame(updateHistoryBackToTopVisibility);
+      } else {
+        renderCalendar();
+        updateHistoryBackToTopVisibility();
+      }
+    }
+
+    function onHistorySearchInput(val) {
+      historySearchQuery = val;
+      var clearBtn = document.getElementById('btnClearHistorySearch');
+      if (clearBtn) clearBtn.classList.toggle('is-empty', !val);
+      renderHistoryList();
+    }
+
+    function clearHistorySearch() {
+      historySearchQuery = '';
+      var input = document.getElementById('historySearchInput');
+      var clearBtn = document.getElementById('btnClearHistorySearch');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      if (clearBtn) clearBtn.classList.add('is-empty');
+      renderHistoryList();
+    }
+
+    function toggleLogTime(btn) {
+      hapticFeedback();
+      var item = btn ? btn.closest('.log-item') : null;
+      if (!item) return;
+      var shown = item.classList.toggle('show-time');
+      btn.classList.toggle('active', shown);
+      btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
+    }
+
+    function buildLogItemHtml(counterId, l) {
+      var notePart = l.note ? ('<div class="log-note-text">📝 ' + escapeHtml(l.note) + '</div>') : '';
+      var monthText = (new Date(l.timestamp).getMonth() + 1) + '月';
+      var monthPart = '<button type="button" class="log-month-pill" onclick="toggleLogTime(this)" title="點擊顯示/隱藏時間" aria-expanded="false">' + monthText + '</button>';
+      var amtPart = hasValidAmount(l.amount)
+        ? ('<span class="log-amount-pill"><span class="log-amount-icon">💰</span><span class="log-amount-num">' + formatAmountNumber(l.amount) + '</span></span>')
+        : '';
+      return (
+        '<div class="log-item">' +
+          '<div class="log-top">' +
+            '<div class="log-pills-row">' +
+              '<button type="button" class="log-badge ' + (l.delta >= 0 ? 'plus' : 'minus') + '" onclick="deleteLog(\'' + escapeHtml(counterId) + '\', \'' + escapeHtml(l.id) + '\')" title="點擊刪除此筆紀錄" aria-label="點擊刪除此筆紀錄">' + (l.delta >= 0 ? '+' + l.delta : l.delta) + '</button>' +
+              monthPart +
+              amtPart +
+            '</div>' +
+            '<div class="log-actions">' +
+              '<button class="icon-btn" onclick="openEditLogModal(\'' + escapeHtml(counterId) + '\', \'' + escapeHtml(l.id) + '\', \'time\')" title="編輯時間、金額與備註">📝</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="log-time">' + formatDateTimeNoSec(l.timestamp) + '</div>' +
+          notePart +
+        '</div>'
+      );
+    }
+
+    function renderHistoryList() {
+      var c = state.counters.find(function(x) { return x.id === currentHistoryCounterId; });
+      if (!c) return;
+
+      var logs = c.logs;
+      var q = historySearchQuery.trim().toLowerCase();
+      if (q) {
+        logs = logs.filter(function(l) {
+          var timeText = formatDateTimeNoSec(l.timestamp).toLowerCase();
+          var monthText = ((new Date(l.timestamp).getMonth() + 1) + '月').toLowerCase();
+          var deltaText = (l.delta >= 0 ? '+' + l.delta : String(l.delta)).toLowerCase();
+          var noteText = (l.note || '').toLowerCase();
+          var amtRaw = hasValidAmount(l.amount) ? String(l.amount).toLowerCase() : '';
+          var amtFmt = hasValidAmount(l.amount) ? formatAmountNumber(l.amount).toLowerCase() : '';
+          return noteText.indexOf(q) !== -1 ||
+            timeText.indexOf(q) !== -1 ||
+            monthText.indexOf(q) !== -1 ||
+            deltaText.indexOf(q) !== -1 ||
+            (amtRaw && (amtRaw.indexOf(q) !== -1 || amtFmt.indexOf(q) !== -1));
+        });
+      }
+
+      var container = document.getElementById('logListContainer');
+      if (logs.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:1rem;">' + (q ? '找不到符合關鍵字的紀錄' : '尚無點擊紀錄') + '</div>';
+        updateHistoryBackToTopVisibility();
+        return;
+      }
+
+      container.innerHTML = logs.map(function(l) {
+        return buildLogItemHtml(c.id, l);
+      }).join('');
+      requestAnimationFrame(function() {
+        fitLogAmountValues();
+        updateHistoryBackToTopVisibility();
+      });
+    }
+
+    /* ==================== 編輯點擊紀錄：月曆選單 + 快選今天 + 月/時與金額 ==================== */
+    function initTimeSelects() {
+      var mSel = document.getElementById('editLogMonth');
+      var hSel = document.getElementById('editLogHour');
+      if (mSel.options.length > 0 && hSel.options.length > 0) return;
+
+      var mOpts = '';
+      for (var m = 0; m < 12; m++) {
+        mOpts += '<option value="' + m + '">' + (m + 1) + '月</option>';
+      }
+      mSel.innerHTML = mOpts;
+
+      var hOpts = '';
+      for (var h = 0; h < 24; h++) {
+        hOpts += '<option value="' + h + '">' + h + '時</option>';
+      }
+      hSel.innerHTML = hOpts;
+    }
+
+    function onEditLogMonthChange() {
+      var newMonth = parseInt(document.getElementById('editLogMonth').value, 10);
+      if (!Number.isFinite(newMonth) || newMonth < 0 || newMonth > 11) return;
+      editSelMonth = newMonth;
+      editCalYear = editSelYear;
+      editCalMonth = newMonth;
+      var maxDay = new Date(editSelYear, newMonth + 1, 0).getDate();
+      if (editSelDay > maxDay) editSelDay = maxDay;
+      renderEditLogCalendar();
+    }
+
+    function renderEditLogCalendar() {
+      document.getElementById('editLogCalMonthLabel').textContent = editCalYear + ' 年 ' + (editCalMonth + 1) + ' 月';
+      var firstDay = new Date(editCalYear, editCalMonth, 1).getDay();
+      var daysInMonth = new Date(editCalYear, editCalMonth + 1, 0).getDate();
+      var now = new Date();
+      var todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+      var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+      var html = weekdays.map(function(w) { return '<div class="cal-weekday">' + w + '</div>'; }).join('');
+      for (var i = 0; i < firstDay; i++) {
+        html += '<div class="edit-cal-day empty"></div>';
+      }
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var isToday = (editCalYear === todayY && editCalMonth === todayM && day === todayD);
+        var isSel = (editCalYear === editSelYear && editCalMonth === editSelMonth && day === editSelDay);
+        var cls = 'edit-cal-day' + (isToday ? ' today' : '') + (isSel ? ' selected' : '');
+        html += '<button type="button" class="' + cls + '" onclick="selectEditLogDate(' + day + ')">' + day + '</button>';
+      }
+      document.getElementById('editLogCalGrid').innerHTML = html;
+      updateEditLogTimePreview();
+    }
+
+    function changeEditLogCalMonth(offset) {
+      editCalMonth += offset;
+      if (editCalMonth < 0) { editCalMonth = 11; editCalYear--; }
+      if (editCalMonth > 11) { editCalMonth = 0; editCalYear++; }
+      renderEditLogCalendar();
+    }
+
+    function selectEditLogDate(day) {
+      editSelYear = editCalYear;
+      editSelMonth = editCalMonth;
+      editSelDay = day;
+      var mSel = document.getElementById('editLogMonth');
+      if (mSel) mSel.value = String(editSelMonth);
+      renderEditLogCalendar();
+    }
+
+    function setEditLogDateToday() {
+      var now = new Date();
+      editCalYear = now.getFullYear();
+      editCalMonth = now.getMonth();
+      editSelYear = now.getFullYear();
+      editSelMonth = now.getMonth();
+      editSelDay = now.getDate();
+      var mSel = document.getElementById('editLogMonth');
+      if (mSel) mSel.value = String(editSelMonth);
+      renderEditLogCalendar();
+      showToast('已選取今天：' + formatDateKey(now.getTime()));
+    }
+
+    function updateEditLogTimePreview() {
+      var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
+      var mm = editLogOrigMinute || 0;
+      var preview = editSelYear + '-' + pad2(editSelMonth + 1) + '-' + pad2(editSelDay) +
+        ' ' + pad2(hh) + ':' + pad2(mm);
+      document.getElementById('editLogTimePreview').textContent = preview;
+    }
+
+    function openCalcForAmountInput() {
+      var amtEl = document.getElementById('editLogAmount');
+      if (amtEl) amtEl.blur();
+      var currentVal = sanitizeNumericInput(amtEl ? amtEl.value : '');
+      if (currentVal !== '' && currentVal !== '-' && currentVal !== '.' && currentVal !== '-.') {
+        calcExpression = currentVal.replace(/-/g, '−');
+        calcJustEvaluated = true;
+      } else {
+        calcExpression = '';
+        calcJustEvaluated = false;
+      }
+      calcLastCompleted = null;
+      calcHistoryOpen = false;
+      calcReturnTargetId = 'editLogAmount';
+      openModal('calcModal');
+      renderCalc();
+    }
+
+    var editLogAmountInput = document.getElementById('editLogAmount');
+    editLogAmountInput.addEventListener('input', function() {
+      var clean = sanitizeNumericInput(this.value);
+      if (this.value !== clean) this.value = clean;
+    });
+    editLogAmountInput.addEventListener('click', function() {
+      openCalcForAmountInput();
+    });
+
+    function openEditLogModal(counterId, logId, focusField) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === counterId; });
+        if (!c) return;
+        var log = c.logs.find(function(l) { return l.id === logId; });
+        if (!log) return;
+
+        initTimeSelects();
+        var d = new Date(log.timestamp);
+        editCalYear = d.getFullYear();
+        editCalMonth = d.getMonth();
+        editSelYear = d.getFullYear();
+        editSelMonth = d.getMonth();
+        editSelDay = d.getDate();
+        editLogOrigMinute = d.getMinutes();
+        editLogOrigSecond = d.getSeconds();
+
+        document.getElementById('editLogCounterId').value = counterId;
+        document.getElementById('editLogId').value = logId;
+        document.getElementById('editLogMonth').value = String(d.getMonth());
+        document.getElementById('editLogHour').value = String(d.getHours());
+        document.getElementById('editLogAmount').value = hasValidAmount(log.amount) ? String(log.amount) : '';
+        document.getElementById('editLogNote').value = log.note || '';
+
+        renderEditLogCalendar();
+        openModal('editLogModal');
+
+        setTimeout(function() {
+          var bodyEl = document.getElementById('editLogModalBody');
+          if (bodyEl) bodyEl.scrollTop = 0;
+          if (focusField === 'note') {
+            var noteEl = document.getElementById('editLogNote');
+            if (noteEl) noteEl.focus({ preventScroll: true });
+          } else {
+            var todayBtn = document.getElementById('btnEditLogToday');
+            if (todayBtn) todayBtn.focus({ preventScroll: true });
+          }
+        }, 60);
+      });
+    }
+
+    document.getElementById('btnSaveLogEdit').addEventListener('click', function() {
+      withAdminAuth(function() {
+        var counterId = document.getElementById('editLogCounterId').value;
+        var logId = document.getElementById('editLogId').value;
+        var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
+        var mm = editLogOrigMinute || 0;
+        var rawAmt = sanitizeNumericInput(document.getElementById('editLogAmount').value.trim());
+        var noteStr = document.getElementById('editLogNote').value.trim();
+
+        var c = state.counters.find(function(x) { return x.id === counterId; });
+        if (!c) return;
+        var log = c.logs.find(function(l) { return l.id === logId; });
+        if (!log) return;
+
+        var parsedTs = new Date(editSelYear, editSelMonth, editSelDay, hh, mm, editLogOrigSecond || 0, 0).getTime();
+        if (!Number.isFinite(parsedTs)) {
+          showToast('請選擇有效的日期與時間');
+          return;
+        }
+
+        var amtVal = (rawAmt !== '' && rawAmt !== '-' && rawAmt !== '.' && rawAmt !== '-.' && Number.isFinite(Number(rawAmt)))
+          ? Number(rawAmt)
+          : null;
+
+        log.timestamp = parsedTs;
+        log.amount = amtVal;
+        log.note = noteStr;
+        c.logs.sort(function(a, b) { return b.timestamp - a.timestamp; });
+
+        saveState();
+        render();
+        if (document.getElementById('historyModal').classList.contains('open')) {
+          if (historyTab === 'list') renderHistoryList();
+          else renderCalendar();
+        }
+        closeModal('editLogModal');
+        showToast('已更新點擊紀錄');
+      });
+    });
+
+    function deleteLog(counterId, logId) {
+      withAdminAuth(function() {
+        var c = state.counters.find(function(x) { return x.id === counterId; });
+        if (!c) return;
+        var idx = c.logs.findIndex(function(l) { return l.id === logId; });
+        if (idx === -1) return;
+        if (!confirm('刪除此筆時間紀錄（也會同步扣回計數值）？')) return;
+        var removed = c.logs.splice(idx, 1)[0];
+        c.count -= removed.delta;
+        saveState();
+        render();
+        if (historyTab === 'list') renderHistoryList();
+        else renderCalendar();
+      });
+    }
+
+    function changeMonth(offset) {
+      calMonth += offset;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      var c = state.counters.find(function(x) { return x.id === currentHistoryCounterId; });
+      if (!c) return;
+
+      document.getElementById('calMonthLabel').textContent = calYear + ' 年 ' + (calMonth + 1) + ' 月';
+
+      var dailyMap = {};
+      c.logs.forEach(function(l) {
+        var key = formatDateKey(l.timestamp);
+        if (!dailyMap[key]) dailyMap[key] = { net: 0, count: 0 };
+        dailyMap[key].net += l.delta;
+        dailyMap[key].count += 1;
+      });
+
+      var firstDay = new Date(calYear, calMonth, 1).getDay();
+      var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      var todayKey = formatDateKey(Date.now());
+      var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+      var html = weekdays.map(function(w) { return '<div class="cal-weekday">' + w + '</div>'; }).join('');
+      for (var i = 0; i < firstDay; i++) {
+        html += '<div class="cal-day empty"></div>';
+      }
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var key = calYear + '-' + pad2(calMonth + 1) + '-' + pad2(day);
+        var info = dailyMap[key];
+        var isToday = key === todayKey;
+        var isSelected = key === filterDateStr;
+
+        html +=
+          '<div class="cal-day' + (isToday ? ' today' : '') + (isSelected ? ' selected' : '') + '" onclick="selectCalendarDay(\'' + key + '\')">' +
+            '<span class="cal-day-num">' + day + '</span>' +
+            (info ? '<span class="cal-day-count" style="background:' + escapeHtml(c.color) + ';">' + info.net + '</span>' : '<span></span>') +
+          '</div>';
+      }
+
+      document.getElementById('calGrid').innerHTML = html;
+      renderCalendarDayDetails(filterDateStr || todayKey);
+      requestAnimationFrame(fitMobileCalendar);
+    }
+
+    function selectCalendarDay(dateKey) {
+      filterDateStr = dateKey;
+      renderCalendar();
+    }
+
+    function renderCalendarDayDetails(dateKey) {
+      var c = state.counters.find(function(x) { return x.id === currentHistoryCounterId; });
+      if (!c) return;
+      var dayLogs = c.logs.filter(function(l) { return formatDateKey(l.timestamp) === dateKey; });
+      var total = dayLogs.reduce(function(s, l) { return s + l.delta; }, 0);
+      var container = document.getElementById('calDayDetails');
+
+      var detailsHtml = dayLogs.length === 0
+        ? '<div style="color:var(--text-muted); font-size:0.95rem;">這天沒有點擊紀錄</div>'
+        : ('<div class="log-list">' + dayLogs.map(function(l) {
+            return buildLogItemHtml(c.id, l);
+          }).join('') + '</div>');
+
+      container.innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+          '<strong style="font-size:0.94rem;">' + dateKey + ' 明細（當日合計：' + total + '，共 ' + dayLogs.length + ' 筆）</strong>' +
+        '</div>' +
+        detailsHtml;
+      container.scrollTop = 0;
+      requestAnimationFrame(fitLogAmountValues);
+    }
+
+    /* ==================== Calculator ==================== */
+    function evaluateExpression(expr) {
+      var clean = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
+      if (!clean) return null;
+
+      var tokens = [];
+      var i = 0;
+      while (i < clean.length) {
+        var ch = clean[i];
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+          var numStr = '';
+          var dotCount = 0;
+          while (i < clean.length && ((clean[i] >= '0' && clean[i] <= '9') || clean[i] === '.')) {
+            if (clean[i] === '.') dotCount++;
+            if (dotCount > 1) throw new Error('小數點格式錯誤');
+            numStr += clean[i++];
+          }
+          if (numStr === '.') throw new Error('數字格式錯誤');
+          tokens.push({ type: 'num', value: parseFloat(numStr) });
+        } else if ('+-*/()^%√'.indexOf(ch) !== -1) {
+          tokens.push({ type: 'op', value: ch });
+          i++;
+        } else {
+          throw new Error('包含不支援的字元');
+        }
+      }
+
+      var finalTokens = [];
+      for (var j = 0; j < tokens.length; j++) {
+        var curr = tokens[j];
+        var prev = finalTokens[finalTokens.length - 1];
+        if (prev) {
+          var prevIsValueEnd = prev.type === 'num' || (prev.type === 'op' && (prev.value === ')' || prev.value === '%'));
+          var prevIsPostfixEnd = prev.type === 'op' && (prev.value === ')' || prev.value === '%');
+          var currIsValueStart = (curr.type === 'op' && (curr.value === '(' || curr.value === '√'));
+          if ((prevIsValueEnd && currIsValueStart) || (prevIsPostfixEnd && curr.type === 'num')) {
+            finalTokens.push({ type: 'op', value: '*' });
+          }
+        }
+        finalTokens.push(curr);
+      }
+
+      var pos = 0;
+      function peek() { return finalTokens[pos]; }
+      function consume() { return finalTokens[pos++]; }
+
+      function parseExpr() {
+        var left = parseTerm();
+        while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+          var op = consume().value;
+          var right = parseTerm();
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      }
+
+      function parseTerm() {
+        var left = parseUnary();
+        while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+          var op = consume().value;
+          var right = parseUnary();
+          if (op === '/') {
+            if (right === 0) throw new Error('不可除以 0');
+            left = left / right;
+          } else {
+            left = left * right;
+          }
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        var tok = peek();
+        if (tok && tok.type === 'op' && (tok.value === '+' || tok.value === '-' || tok.value === '√')) {
+          consume();
+          var val = parseUnary();
+          if (tok.value === '√') {
+            if (val < 0) throw new Error('負數不可開根號');
+            return Math.sqrt(val);
+          }
+          return tok.value === '-' ? -val : val;
+        }
+        return parsePower();
+      }
+
+      function parsePower() {
+        var left = parsePostfix();
+        if (peek() && peek().type === 'op' && peek().value === '^') {
+          consume();
+          var right = parseUnary();
+          left = Math.pow(left, right);
+        }
+        return left;
+      }
+
+      function parsePostfix() {
+        var val = parsePrimary();
+        while (peek() && peek().type === 'op' && peek().value === '%') {
+          consume();
+          val = val / 100;
+        }
+        return val;
+      }
+
+      function parsePrimary() {
+        var tok = peek();
+        if (!tok) throw new Error('算式不完整');
+        if (tok.type === 'op' && tok.value === '(') {
+          consume();
+          var val = parseExpr();
+          var closing = peek();
+          if (!closing || closing.type !== 'op' || closing.value !== ')') throw new Error('缺少右括號 )');
+          consume();
+          return val;
+        }
+        if (tok.type === 'num') {
+          consume();
+          return tok.value;
+        }
+        throw new Error('算式語法錯誤');
+      }
+
+      var result = parseExpr();
+      if (pos < finalTokens.length) {
+        if (finalTokens[pos].value === ')') throw new Error('多餘的右括號 )');
+        throw new Error('算式語法錯誤');
+      }
+      if (!Number.isFinite(result)) throw new Error('數值超出範圍');
+      return Math.round(result * 1e12) / 1e12;
+    }
+
+    function openCalcModal() {
+      calcReturnTargetId = null;
+      calcHistoryOpen = false;
+      openModal('calcModal');
+      renderCalc();
+    }
+
+    function toggleCalcHistory() {
+      hapticFeedback();
+      calcHistoryOpen = !calcHistoryOpen;
+      renderCalc();
+    }
+
+    function clearCalcHistory() {
+      hapticFeedback();
+      if (calcHistory.length === 0) return showToast('目前沒有計算歷史紀錄');
+      calcHistory = [];
+      renderCalc();
+      showToast('已清除計算歷史紀錄');
+    }
+
+    function renderCalc() {
+      var exprEl = document.getElementById('calcExpr');
+      var prevEl = document.getElementById('calcPreview');
+      exprEl.textContent = calcExpression || '0';
+      prevEl.classList.remove('error');
+
+      if (!calcExpression) {
+        prevEl.textContent = '';
+      } else {
+        try {
+          var val = evaluateExpression(calcExpression);
+          prevEl.textContent = val !== null ? ('= ' + val) : '';
+        } catch (err) {
+          prevEl.textContent = '';
+        }
+      }
+
+      var panel = document.getElementById('calcHistoryPanel');
+      var toggleBtn = document.getElementById('btnToggleCalcHistory');
+      if (panel) panel.style.display = calcHistoryOpen ? 'block' : 'none';
+      if (toggleBtn) toggleBtn.classList.toggle('active', calcHistoryOpen);
+
+      if (calcHistoryOpen) {
+        var histEl = document.getElementById('calcHistoryList');
+        if (calcHistory.length === 0) {
+          histEl.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:6px 0;">尚無計算紀錄</div>';
+        } else {
+          histEl.innerHTML = calcHistory.map(function(item, idx) {
+            return '<div class="calc-history-item" onclick="reuseCalcHistory(' + idx + ')" title="點擊帶回完整計算式"><span style="color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(item.expr) + '</span><strong>= ' + item.result + '</strong></div>';
+          }).join('');
+        }
+      }
+
+      requestAnimationFrame(fitCalcModal);
+    }
+
+    function calcSmartParen() {
+      hapticFeedback();
+      calcLastCompleted = null;
+      if (calcJustEvaluated) {
+        calcExpression = '(';
+        calcJustEvaluated = false;
+        renderCalc();
+        return;
+      }
+      var openCount = 0;
+      for (var i = 0; i < calcExpression.length; i++) {
+        if (calcExpression[i] === '(') openCount++;
+        else if (calcExpression[i] === ')') openCount--;
+      }
+      var last = calcExpression.slice(-1);
+      if (openCount > 0 && /[0-9)%]/.test(last)) {
+        calcExpression += ')';
+      } else {
+        calcExpression += '(';
+      }
+      renderCalc();
+    }
+
+    function calcInput(ch) {
+      hapticFeedback();
+      calcLastCompleted = null;
+      var isContinueOp = ['+', '−', '×', '÷', '^', '%'].indexOf(ch) !== -1;
+      if (calcJustEvaluated) {
+        if (isContinueOp) {
+          calcJustEvaluated = false;
+        } else if (ch === '(' || ch === '√') {
+          calcExpression = ch;
+          calcJustEvaluated = false;
+          renderCalc();
+          return;
+        } else {
+          calcExpression = '';
+          calcJustEvaluated = false;
+        }
+      }
+
+      var last = calcExpression.slice(-1);
+      var binaryReplaceable = ['+', '×', '÷', '^'];
+      var binaryAll = ['+', '−', '×', '÷', '^'];
+      if (binaryReplaceable.indexOf(ch) !== -1 && binaryAll.indexOf(last) !== -1) {
+        calcExpression = calcExpression.slice(0, -1) + ch;
+      } else if (ch === '−' && last === '−') {
+        return;
+      } else {
+        calcExpression += ch;
+      }
+      renderCalc();
+    }
+
+    function calcClear() {
+      hapticFeedback();
+      calcExpression = '';
+      calcJustEvaluated = false;
+      calcLastCompleted = null;
+      renderCalc();
+    }
+
+    function calcBackspace() {
+      hapticFeedback();
+      calcJustEvaluated = false;
+      calcLastCompleted = null;
+      calcExpression = calcExpression.slice(0, -1);
+      renderCalc();
+    }
+
+    function calcEquals() {
+      hapticFeedback();
+      if (!calcExpression) return;
+      var prevEl = document.getElementById('calcPreview');
+      try {
+        var res = evaluateExpression(calcExpression);
+        if (res === null) return;
+        calcLastCompleted = { expr: calcExpression, result: res };
+        calcHistory.unshift({ expr: calcExpression, result: res });
+        if (calcHistory.length > 20) calcHistory.pop();
+        calcExpression = String(res).replace(/-/g, '−');
+        calcJustEvaluated = true;
+        renderCalc();
+      } catch (err) {
+        prevEl.classList.add('error');
+        prevEl.textContent = err.message || '算式錯誤';
+        requestAnimationFrame(fitCalcModal);
+      }
+    }
+
+    function reuseCalcHistory(idx) {
+      hapticFeedback();
+      var item = calcHistory[idx];
+      if (!item) return;
+      calcExpression = String(item.expr);
+      calcJustEvaluated = false;
+      calcLastCompleted = { expr: item.expr, result: item.result };
+      renderCalc();
+    }
+
+    function getCalcCurrentValue() {
+      if (!calcExpression) return null;
+      return evaluateExpression(calcExpression);
+    }
+
+    function calcCopyResult() {
+      try {
+        var val = getCalcCurrentValue();
+        if (val === null) return showToast('目前沒有可複製的數值');
+        var copyText = '';
+        if (calcLastCompleted && calcLastCompleted.expr) {
+          copyText = calcLastCompleted.expr + ' = ' + calcLastCompleted.result;
+        } else if (/[+−×÷()^%√]/.test(calcExpression)) {
+          copyText = calcExpression + ' = ' + val;
+        } else {
+          copyText = String(val);
+        }
+        copyTextToClipboard(copyText);
+        showToast('已複製：' + copyText);
+      } catch (err) {
+        showToast(err.message || '請先完成有效算式');
+      }
+    }
+
+    function applyCalcToAmount() {
+      var targetEl = calcReturnTargetId ? document.getElementById(calcReturnTargetId) : null;
+      if (!targetEl && document.getElementById('editLogModal').classList.contains('open')) {
+        targetEl = document.getElementById('editLogAmount');
+      }
+      if (!targetEl) {
+        return showToast('請先於「編輯點擊紀錄」點擊金額欄位');
+      }
+      try {
+        var val = getCalcCurrentValue();
+        if (val === null) {
+          targetEl.value = '';
+          calcReturnTargetId = null;
+          closeModal('calcModal');
+          showToast('已清除金額');
+          return;
+        }
+        targetEl.value = String(val);
+        calcReturnTargetId = null;
+        closeModal('calcModal');
+        showToast('已帶入金額：' + val);
+      } catch (err) {
+        showToast(err.message || '算式尚未完成');
+      }
+    }
+
+    /* ==================== Single Fullscreen Mode ==================== */
+    function enterSingleMode(id) {
+      singleCounterId = id;
+      renderSingleMode();
+      document.getElementById('singleOverlay').classList.add('open');
+    }
+
+    function exitSingleMode() {
+      singleCounterId = null;
+      document.getElementById('singleOverlay').classList.remove('open');
+    }
+
+    function renderSingleMode() {
+      var c = state.counters.find(function(x) { return x.id === singleCounterId; });
+      if (!c) return exitSingleMode();
+      var overlay = document.getElementById('singleOverlay');
+      overlay.style.setProperty('--accent', c.color || '#3b82f6');
+      document.getElementById('singleTitle').textContent = c.name;
+      document.getElementById('singleNote').textContent = c.note || '';
+      document.getElementById('singleCount').textContent = c.count;
+    }
+
+    function tapFromSingle(delta) {
+      if (singleCounterId) tapCounter(singleCounterId, delta);
+    }
+
+    function resetFromSingle() {
+      if (singleCounterId) resetCounter(singleCounterId);
+    }
+
+    function openHistoryFromSingle() {
+      if (singleCounterId) openHistoryModal(singleCounterId);
+    }
+
+    function addNoteToLastTap() {
+      var c = state.counters.find(function(x) { return x.id === singleCounterId; });
+      if (!c || c.logs.length === 0) return showToast('尚無點擊紀錄可加備註');
+      openEditLogModal(c.id, c.logs[0].id, 'note');
+    }
+
+    document.getElementById('singleTapArea').addEventListener('click', function() { tapFromSingle(1); });
+
+    /* ==================== Export / Import ==================== */
+    function downloadFile(filename, content, mimeType) {
+      var blob = new Blob([content], { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function csvEscape(val) {
+      var str = String(val === undefined || val === null ? '' : val).replace(/"/g, '""');
+      return '"' + str + '"';
+    }
+
+    function buildCSV(counters) {
+      var header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次金額', '單次點擊備註'];
+      var rows = [header.map(csvEscape).join(',')];
+      counters.forEach(function(c) {
+        if (c.logs.length === 0) {
+          rows.push([c.name, c.note, c.count, '', '', '', ''].map(csvEscape).join(','));
+        } else {
+          c.logs.forEach(function(l) {
+            rows.push([
+              c.name, c.note, c.count,
+              formatDateTime(l.timestamp),
+              l.delta >= 0 ? ('+' + l.delta) : l.delta,
+              hasValidAmount(l.amount) ? l.amount : '',
+              l.note || ''
+            ].map(csvEscape).join(','));
+          });
+        }
+      });
+      return '\uFEFF' + rows.join('\r\n');
+    }
+
+    function exportAllCSV() {
+      downloadFile('Tap_counter_全部紀錄_' + formatDateKey(Date.now()) + '.csv', buildCSV(state.counters), 'text/csv;charset=utf-8;');
+      showToast('已匯出全部 CSV');
+    }
+
+    function exportJSON() {
+      downloadFile('tap_counter_backup_' + formatDateKey(Date.now()) + '.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('已下載 JSON 備份');
+    }
+
+    document.getElementById('importJsonFile').addEventListener('change', function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          var parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.counters)) throw new Error('格式不正確');
+          if (confirm('確定要匯入備份檔嗎？（包含 ' + parsed.counters.length + ' 個計數器，將會覆蓋目前資料）')) {
+            withAdminAuth(function() {
+              if (typeof parsed.darkMode !== 'boolean') parsed.darkMode = state.darkMode;
+              if (!parsed.viewMode) parsed.viewMode = 'small';
+              state = parsed;
+              saveState();
+              render();
+              closeModal('dataModal');
+              showToast('資料還原成功');
+            });
+          }
+        } catch (err) {
+          alert('匯入失敗：檔案格式不是有效的 JSON 備份檔');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    /* ==================== Modals & Events ==================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'calcModal') calcReturnTargetId = null;
+    }
+
+    function getTopOpenModal() {
+      var openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+      if (openModals.length === 0) return null;
+      return openModals.reduce(function(top, el) {
+        var zTop = parseInt(getComputedStyle(top).zIndex, 10) || 0;
+        var zEl = parseInt(getComputedStyle(el).zIndex, 10) || 0;
+        return zEl >= zTop ? el : top;
+      });
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        if (e.target === el) {
+          if (el.id === 'pinModal') closePinModal();
+          else closeModal(el.id);
+        }
+      });
+    });
+
+    document.getElementById('btnAddCounter').addEventListener('click', openAddCounterModal);
+    document.getElementById('btnDataMenu').addEventListener('click', function() { openModal('dataModal'); });
+    document.getElementById('btnOpenCalc').addEventListener('click', openCalcModal);
+    document.getElementById('btnCloudSync').addEventListener('click', openGasModal);
+
+    var btnBackToTop = document.getElementById('btnBackToTop');
+    function updateBackToTopVisibility() {
+      if (!btnBackToTop) return;
+      btnBackToTop.classList.toggle('visible', window.scrollY > 180);
+    }
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    btnBackToTop.addEventListener('click', function() {
+      hapticFeedback();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnToggleTheme').addEventListener('click', function() {
+      state.darkMode = !state.darkMode;
+      saveState({ skipCloudSync: true });
+      applyTheme();
+      showToast(state.darkMode ? '已切換為深色模式' : '已切換為淺色模式');
+    });
+
+    document.getElementById('btnToggleView').addEventListener('click', function() {
+      state.viewMode = state.viewMode === 'large' ? 'small' : 'large';
+      saveState({ skipCloudSync: true });
+      render();
+    });
+
+    document.getElementById('btnToggleReorder').addEventListener('click', function() {
+      isReorderMode = !isReorderMode;
+      render();
+      if (isReorderMode) showToast('請使用 ▲ ▼ 按鈕或拖曳卡片調整順序');
+    });
+
+    document.addEventListener('keydown', function(e) {
+      var topModal = getTopOpenModal();
+      var anyModalOpen = Boolean(topModal);
+      var calcOpen = document.getElementById('calcModal').classList.contains('open');
+
+      if (e.key === 'Escape') {
+        if (topModal) {
+          if (topModal.id === 'pinModal') closePinModal();
+          else closeModal(topModal.id);
+          return;
+        }
+        if (singleCounterId) {
+          exitSingleMode();
+          return;
+        }
+      }
+
+      if (calcOpen && document.activeElement.tagName !== 'SELECT') {
+        if ((e.key >= '0' && e.key <= '9') || e.key === '.' || e.key === '(' || e.key === ')' || e.key === '^' || e.key === '%') {
+          e.preventDefault();
+          calcInput(e.key);
+        } else if (e.key === '+') {
+          e.preventDefault();
+          calcInput('+');
+        } else if (e.key === '-') {
+          e.preventDefault();
+          calcInput('−');
+        } else if (e.key === '*') {
+          e.preventDefault();
+          calcInput('×');
+        } else if (e.key === '/') {
+          e.preventDefault();
+          calcInput('÷');
+        } else if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          calcEquals();
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          calcBackspace();
+        } else if (e.key.toLowerCase() === 'c') {
+          e.preventDefault();
+          calcClear();
+        }
+        return;
+      }
+
+      if (singleCounterId && !anyModalOpen) {
+        if (e.key === ' ' || e.key === 'ArrowUp' || e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          tapFromSingle(1);
+        } else if (e.key === 'ArrowDown' || e.key === '-') {
+          e.preventDefault();
+          tapFromSingle(-1);
+        }
+      }
+    });
+
+    window.addEventListener('resize', function() {
+      checkAndroidDesktopMode();
+      fitCalcModal();
+      fitCountTotalValues();
+      fitLogAmountValues();
+      fitMobileCalendar();
+    });
+
+    checkAndroidDesktopMode();
+    updateBackToTopVisibility();
+    render();
+
+    if (getGasApiUrl()) {
+      loadFromCloud(true);
+    }
+  </script>
+</body>
+</html>
