@@ -59,7 +59,7 @@
       --radius: 16px;
     }
 
-    /* ========= 風格二：深紫灰 ========= */
+    /* ========= 風格二：紫灰（深色模式） ========= */
     [data-theme="mauve"] {
       --bg: #15121b;
       --surface: #241f2d;
@@ -549,8 +549,7 @@
       line-height: 1;
     }
 
-    .card .icon-btn.pin-btn svg,
-    .card .icon-btn.history-btn svg {
+    .card .icon-btn.pin-btn svg {
       width: 21px;
       height: 21px;
       display: block;
@@ -600,6 +599,14 @@
       padding: 5px 8px;
       border-radius: 11px;
       border: 1px solid var(--border);
+    }
+
+    .count-display-box .pin-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface);
+      flex-shrink: 0;
     }
 
     .count-controls-group {
@@ -665,6 +672,14 @@
       justify-content: center;
       gap: 5px;
       overflow: hidden;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s;
+    }
+    .count-total-box:hover {
+      background: var(--btn-hover);
+    }
+    .count-total-box:active {
+      transform: scale(0.985);
     }
 
     .count-total-icon {
@@ -682,14 +697,6 @@
       white-space: nowrap;
       overflow: hidden;
       min-width: 0;
-    }
-
-    .count-display-box .history-btn {
-      width: 58px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--surface);
-      flex-shrink: 0;
     }
 
     .fab {
@@ -871,25 +878,19 @@
       width: 100%;
       min-height: 41px;
     }
-    .edit-time-zone {
+    .edit-title-zone {
       flex: 1.25 1 0;
       min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .edit-time-zone select {
-      flex: 1 1 0;
-      min-width: 0;
       height: 41px;
-      padding: 0 6px;
+    }
+    .edit-title-input {
+      width: 100%;
+      height: 41px;
+      padding: 0 12px;
       border-radius: 10px;
-      text-align: center;
-      text-align-last: center;
       font-weight: 700;
       font-size: 15px;
       line-height: 39px;
-      font-variant-numeric: tabular-nums;
     }
     .edit-amount-zone {
       position: relative;
@@ -1067,14 +1068,14 @@
       opacity: 1;
     }
 
-    /* 編輯時間內嵌月曆與 3x3 年度清單樣式 */
+    /* 編輯時間內嵌月曆與 4x3 年/月/時清單樣式 */
     .edit-time-summary {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       padding: 6px 10px;
       border-radius: 12px;
       background: var(--surface-alt);
@@ -1082,7 +1083,7 @@
       margin-bottom: 6px;
     }
     .edit-time-preview-text {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--primary);
@@ -1091,41 +1092,40 @@
     .edit-time-summary-actions {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
       flex-shrink: 0;
       margin-left: auto;
     }
-    .edit-year-picker-wrap {
-      display: inline-flex;
-      align-items: center;
-    }
-    .edit-year-btn {
+    .edit-picker-btn {
       min-height: 30px !important;
       height: 30px;
-      padding: 0 10px !important;
+      padding: 0 7px !important;
       border-radius: 8px !important;
-      font-size: 0.84rem !important;
+      font-size: 0.82rem !important;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      gap: 5px;
+      gap: 4px;
       border: 1px solid var(--border);
+      white-space: nowrap;
     }
-    .edit-year-btn.active {
+    .edit-picker-btn.active {
       background: var(--btn-active-bg);
       color: var(--btn-active-text);
       border-color: var(--primary);
     }
-    .edit-year-caret {
-      font-size: 0.72rem;
+    .edit-picker-caret {
+      font-size: 0.7rem;
       opacity: 0.75;
       line-height: 1;
     }
-    .edit-year-popover {
+    .edit-time-popover {
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
       z-index: 30;
-      width: min(272px, 100%);
+      width: min(296px, 100%);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -1133,41 +1133,46 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       display: none;
     }
-    .edit-year-popover.open {
+    .edit-time-popover.open {
       display: block;
     }
-    .edit-year-pop-header {
+    .edit-time-pop-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 8px;
     }
-    .edit-year-nav-btn {
+    .edit-picker-nav-btn {
       min-height: 30px !important;
       height: 30px;
       padding: 0 10px !important;
       border-radius: 8px !important;
       font-size: 0.82rem !important;
     }
-    .edit-year-range-label {
+    .edit-picker-nav-btn.is-hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .edit-picker-range-label {
       font-size: 0.92rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--text);
+      text-align: center;
     }
-    .edit-year-grid {
+    .edit-picker-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-    .edit-year-item {
+    .edit-picker-item {
       height: 38px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       display: inline-flex;
@@ -1175,13 +1180,13 @@
       justify-content: center;
       transition: background 0.14s, transform 0.1s;
     }
-    .edit-year-item:hover { background: var(--btn-hover); }
-    .edit-year-item:active { transform: scale(0.95); }
-    .edit-year-item.today {
+    .edit-picker-item:hover { background: var(--btn-hover); }
+    .edit-picker-item:active { transform: scale(0.95); }
+    .edit-picker-item.today {
       border-color: var(--primary);
       color: var(--primary);
     }
-    .edit-year-item.selected {
+    .edit-picker-item.selected {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
@@ -1388,18 +1393,13 @@
       flex: 1 1 auto;
       min-width: 0;
       display: grid;
-      grid-template-columns: 0.5fr 0.6fr minmax(0, 1.9fr);
+      grid-template-columns: 42px 50px minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 6px;
       align-items: center;
-    }
-    .log-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
     }
     .log-badge,
     .log-month-pill,
+    .log-title-pill,
     .log-amount-pill {
       display: inline-flex;
       align-items: center;
@@ -1418,14 +1418,17 @@
       font-variant-numeric: tabular-nums;
     }
     button.log-badge,
-    button.log-month-pill {
+    button.log-month-pill,
+    button.log-amount-pill {
       cursor: pointer;
       transition: transform 0.1s, filter 0.15s, box-shadow 0.15s;
     }
     button.log-badge:hover,
-    button.log-month-pill:hover { filter: brightness(0.95); }
+    button.log-month-pill:hover,
+    button.log-amount-pill:hover { filter: brightness(0.95); }
     button.log-badge:active,
-    button.log-month-pill:active { transform: scale(0.95); }
+    button.log-month-pill:active,
+    button.log-amount-pill:active { transform: scale(0.95); }
     .log-badge.plus { background: var(--badge-plus-bg); color: var(--badge-plus-text); }
     .log-badge.minus { background: var(--badge-minus-bg); color: var(--badge-minus-text); }
     .log-month-pill {
@@ -1435,10 +1438,26 @@
     button.log-month-pill.active {
       box-shadow: inset 0 0 0 2px var(--primary);
     }
+    .log-title-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0 8px;
+      font-size: 0.92rem;
+    }
+    .log-title-pill-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .log-amount-pill {
       background: var(--warning-bg);
       color: var(--warning);
       padding: 0 8px;
+    }
+    .log-amount-pill.is-empty {
+      opacity: 0.72;
     }
     .log-amount-icon {
       flex-shrink: 0;
@@ -1473,15 +1492,6 @@
       border-radius: 8px;
       color: var(--text);
       word-break: break-word;
-    }
-
-    .log-item .icon-btn {
-      width: 44px;
-      height: 42px;
-      border-radius: 10px;
-      font-size: 1.4rem;
-      line-height: 1;
-      padding: 0;
     }
 
     .cal-header {
@@ -1759,8 +1769,7 @@
       .card-note { font-size: 0.86rem; }
       .card-actions-mini { gap: 4px; }
       .card .icon-btn { width: 35px; height: 35px; border-radius: 9px; font-size: 1.2rem; }
-      .card .icon-btn.pin-btn svg,
-      .card .icon-btn.history-btn svg { width: 20px; height: 20px; }
+      .card .icon-btn.pin-btn svg { width: 20px; height: 20px; }
       .card-actions-mini .tap-btn { height: 35px; border-radius: 9px; font-size: 1.08rem; }
       .card-actions-mini .tap-btn.minus { width: 32px; }
       .card-actions-mini .tap-btn.plus { width: 42px; }
@@ -1768,8 +1777,8 @@
       .stat-pill { font-size: 0.74rem; padding: 1px 8px; }
       .card-meta-row { font-size: 0.75rem; gap: 6px; line-height: 1.15; }
       .count-display-box { padding: 5px 7px; border-radius: 11px; gap: 6px; }
+      .count-display-box .pin-btn { width: 40px; height: 40px; border-radius: 9px; }
       .count-total-box { height: 40px; padding: 0 10px; }
-      .count-display-box .history-btn { width: 52px; height: 40px; border-radius: 9px; }
 
       .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal, .modal.wide, .modal.calc-modal {
@@ -1784,6 +1793,7 @@
         transform: none !important;
       }
 
+      /* 紀錄、編輯點擊紀錄、計算機 統一提高到 100dvh */
       #historyModal .modal,
       #editLogModal .modal,
       #calcModal .modal.calc-modal {
@@ -1873,8 +1883,7 @@
       line-height: 1;
     }
 
-    .counter-grid.small .icon-btn.pin-btn svg,
-    .counter-grid.small .icon-btn.history-btn svg {
+    .counter-grid.small .icon-btn.pin-btn svg {
       width: 18px;
       height: 18px;
     }
@@ -1887,6 +1896,12 @@
       padding: 4px 6px;
       gap: 6px;
       border-radius: 11px;
+    }
+
+    .counter-grid.small .count-display-box .pin-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
     }
 
     .counter-grid.small .card-actions-mini .count-controls-group {
@@ -1920,12 +1935,6 @@
 
     .counter-grid.small .count-total-value {
       font-size: 1.25rem;
-    }
-
-    .counter-grid.small .count-display-box .history-btn {
-      width: 50px;
-      height: 38px;
-      border-radius: 9px;
     }
   </style>
 </head>
@@ -2189,7 +2198,7 @@
         <div id="historyListView">
           <div class="history-search-bar">
             <span class="history-search-icon">🔍</span>
-            <input type="text" id="historySearchInput" class="history-search-input" placeholder="搜尋紀錄（備註、日期、+1/-1、金額）..." oninput="onHistorySearchInput(this.value)" />
+            <input type="text" id="historySearchInput" class="history-search-input" placeholder="搜尋紀錄（標題、備註、日期、+1/-1、金額）..." oninput="onHistorySearchInput(this.value)" />
             <button type="button" id="btnClearHistorySearch" class="history-search-clear is-empty" onclick="clearHistorySearch()" title="清除搜尋" aria-label="清除搜尋">✕</button>
           </div>
           <div class="log-list" id="logListContainer"></div>
@@ -2203,7 +2212,7 @@
     </div>
   </div>
 
-  <!-- 編輯點擊紀錄 Modal（內嵌月曆 + 3x3年度清單 + 左側月(1-12月) 右側時(0-23時) + 金額區塊） -->
+  <!-- 編輯點擊紀錄 Modal（內嵌月曆 + 4x3 年/月/時清單 + 左側標題 右側金額區塊） -->
   <div class="modal-backdrop" id="editLogModal" style="z-index: 110;">
     <div class="modal">
       <div class="modal-header">
@@ -2217,22 +2226,28 @@
           <label class="edit-time-section-label">紀錄時間</label>
           <div class="edit-time-summary">
             <span id="editLogTimePreview" class="edit-time-preview-text">--</span>
-            <div class="edit-time-summary-actions">
-              <div class="edit-year-picker-wrap" id="editYearPickerWrap">
-                <button type="button" class="btn edit-year-btn" id="btnEditLogYear" onclick="toggleEditLogYearPopover(event)" aria-haspopup="true" aria-expanded="false">
-                  <span id="editLogYearText">2026年</span>
-                  <span class="edit-year-caret" aria-hidden="true">▾</span>
-                </button>
-              </div>
-              <button type="button" class="btn" id="btnEditLogToday" style="min-height:30px; padding:4px 10px; font-size:0.84rem;" onclick="setEditLogDateToday()">📅 今天</button>
+            <div class="edit-time-summary-actions" id="editTimePickerWrap">
+              <button type="button" class="btn edit-picker-btn" id="btnEditLogYear" onclick="toggleEditLogPicker('year', event)" aria-haspopup="true" aria-expanded="false">
+                <span id="editLogYearText">2026年</span>
+                <span class="edit-picker-caret" aria-hidden="true">▾</span>
+              </button>
+              <button type="button" class="btn edit-picker-btn" id="btnEditLogMonth" onclick="toggleEditLogPicker('month', event)" aria-haspopup="true" aria-expanded="false">
+                <span id="editLogMonthText">11月</span>
+                <span class="edit-picker-caret" aria-hidden="true">▾</span>
+              </button>
+              <button type="button" class="btn edit-picker-btn" id="btnEditLogHour" onclick="toggleEditLogPicker('hour', event)" aria-haspopup="true" aria-expanded="false">
+                <span id="editLogHourText">14時</span>
+                <span class="edit-picker-caret" aria-hidden="true">▾</span>
+              </button>
+              <button type="button" class="btn" id="btnEditLogToday" style="min-height:30px; padding:4px 8px; font-size:0.82rem;" onclick="setEditLogDateToday()">📅 今天</button>
             </div>
-            <div class="edit-year-popover" id="editLogYearPopover" role="dialog" aria-label="選擇年度">
-              <div class="edit-year-pop-header">
-                <button type="button" class="btn edit-year-nav-btn" id="btnEditYearPrev" onclick="changeEditLogYearPage(-1, event)" aria-label="上一頁年度">◀</button>
-                <strong id="editLogYearRangeLabel" class="edit-year-range-label">2018 - 2026</strong>
-                <button type="button" class="btn edit-year-nav-btn" id="btnEditYearNext" onclick="changeEditLogYearPage(1, event)" aria-label="下一頁年度">▶</button>
+            <div class="edit-time-popover" id="editLogTimePopover" role="dialog" aria-label="選擇時間">
+              <div class="edit-time-pop-header">
+                <button type="button" class="btn edit-picker-nav-btn" id="btnEditPickerPrev" onclick="changeEditLogPickerPage(-1, event)" aria-label="上一頁">◀</button>
+                <strong id="editLogPickerRangeLabel" class="edit-picker-range-label">--</strong>
+                <button type="button" class="btn edit-picker-nav-btn" id="btnEditPickerNext" onclick="changeEditLogPickerPage(1, event)" aria-label="下一頁">▶</button>
               </div>
-              <div class="edit-year-grid" id="editLogYearGrid"></div>
+              <div class="edit-picker-grid" id="editLogPickerGrid"></div>
             </div>
           </div>
           <div class="edit-cal-box">
@@ -2244,9 +2259,8 @@
             <div class="cal-grid edit-cal-grid" id="editLogCalGrid"></div>
           </div>
           <div class="edit-time-amount-row">
-            <div class="edit-time-zone">
-              <select id="editLogMonth" class="form-control" aria-label="月" onchange="onEditLogMonthChange()"></select>
-              <select id="editLogHour" class="form-control" aria-label="時" onchange="updateEditLogTimePreview()"></select>
+            <div class="edit-title-zone">
+              <input type="text" id="editLogTitle" class="form-control edit-title-input" placeholder="標題 (選填)" autocomplete="off" />
             </div>
             <div class="edit-amount-zone" id="editAmountZone">
               <input type="text" id="editLogAmount" class="form-control edit-amount-input" inputmode="decimal" placeholder=" " autocomplete="off" />
@@ -2407,7 +2421,7 @@
 
     var THEME_NAMES = {
       dark: '鐵灰',
-      mauve: '深紫灰',
+      mauve: '紫灰',
       pink_purple: '粉紫',
       mocha: '摩卡'
     };
@@ -2422,18 +2436,6 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
         '<path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>' +
         '<polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>' +
-      '</svg>';
-
-    var PENCIL_SVG =
-      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-        '<g transform="rotate(45 12 12)">' +
-          '<rect x="9" y="2" width="6" height="3.2" rx="1.2" fill="#ef4444"/>' +
-          '<rect x="9" y="5" width="6" height="1.8" fill="#cbd5e1"/>' +
-          '<rect x="9" y="6.8" width="6" height="10.2" fill="#facc15"/>' +
-          '<rect x="12" y="6.8" width="3" height="10.2" fill="#eab308"/>' +
-          '<polygon points="9,17 15,17 12,21.5" fill="#fde68a"/>' +
-          '<polygon points="10.9,19.8 13.1,19.8 12,21.8" fill="#1e293b"/>' +
-        '</g>' +
       '</svg>';
 
     var state = loadState();
@@ -2460,9 +2462,12 @@
     var editSelYear = new Date().getFullYear();
     var editSelMonth = new Date().getMonth();
     var editSelDay = new Date().getDate();
+    var editSelHour = new Date().getHours();
     var editLogOrigMinute = 0;
     var editLogOrigSecond = 0;
+    var editPickerMode = '';
     var editYearPageIndex = 0;
+    var editHourPageIndex = 0;
 
     var calcExpression = '';
     var calcJustEvaluated = false;
@@ -3258,7 +3263,6 @@
                     '<h3 class="card-title">' + escapeHtml(c.name) + '</h3>' +
                     noteHtml +
                   '</div>' +
-                  '<button class="icon-btn pin-btn' + (isPinned ? ' is-pinned' : '') + '" onclick="togglePinCounter(\'' + escapeHtml(c.id) + '\')" title="' + pinTitle + '" aria-label="' + pinTitle + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '">' + PIN_SVG + '</button>' +
                 '</div>' +
                 '<div class="card-actions-mini">' +
                   '<span class="reorder-controls">' +
@@ -3274,11 +3278,11 @@
                 '</div>' +
               '</div>' +
               '<div class="count-display-box">' +
-                '<div class="count-total-box" title="總金額加總：' + totalAmtText + '">' +
+                '<button class="icon-btn pin-btn' + (isPinned ? ' is-pinned' : '') + '" onclick="togglePinCounter(\'' + escapeHtml(c.id) + '\')" title="' + pinTitle + '" aria-label="' + pinTitle + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '">' + PIN_SVG + '</button>' +
+                '<button type="button" class="count-total-box" onclick="openHistoryModal(\'' + escapeHtml(c.id) + '\')" title="點擊查看與編輯紀錄（總金額：' + totalAmtText + '）" aria-label="點擊查看與編輯紀錄">' +
                   '<span class="count-total-icon">💰</span>' +
                   '<span class="count-total-value">' + totalAmtText + '</span>' +
-                '</div>' +
-                '<button class="icon-btn history-btn" onclick="openHistoryModal(\'' + escapeHtml(c.id) + '\')" title="紀錄" aria-label="紀錄">' + PENCIL_SVG + '</button>' +
+                '</button>' +
               '</div>' +
               '<div class="card-meta-row">' +
                 '<span class="stat-pill">' + c.logs.length + ' records</span>' +
@@ -3316,6 +3320,7 @@
           id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           timestamp: Date.now(),
           delta: delta,
+          title: '',
           note: '',
           amount: null
         });
@@ -3569,23 +3574,27 @@
       btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
     }
 
-    function buildLogItemHtml(counterId, l) {
+    function buildLogItemHtml(c, l) {
       var notePart = l.note ? ('<div class="log-note-text">📝 ' + escapeHtml(l.note) + '</div>') : '';
       var monthText = (new Date(l.timestamp).getMonth() + 1) + '月';
       var monthPart = '<button type="button" class="log-month-pill" onclick="toggleLogTime(this)" title="點擊顯示/隱藏時間" aria-expanded="false">' + monthText + '</button>';
-      var amtPart = hasValidAmount(l.amount)
-        ? ('<span class="log-amount-pill"><span class="log-amount-icon">💰</span><span class="log-amount-num">' + formatAmountNumber(l.amount) + '</span></span>')
-        : '';
+      var displayTitle = (l.title && String(l.title).trim()) ? String(l.title).trim() : (c.name || '');
+      var titlePart = '<span class="log-title-pill" title="' + escapeHtml(displayTitle) + '"><span class="log-title-pill-text">' + escapeHtml(displayTitle) + '</span></span>';
+      var hasAmt = hasValidAmount(l.amount);
+      var amtPart =
+        '<button type="button" class="log-amount-pill' + (hasAmt ? '' : ' is-empty') + '" onclick="openEditLogModal(\'' + escapeHtml(c.id) + '\', \'' + escapeHtml(l.id) + '\', \'time\')" title="點擊編輯標題、時間、金額與備註" aria-label="點擊編輯紀錄">' +
+          '<span class="log-amount-icon">💰</span>' +
+          (hasAmt ? ('<span class="log-amount-num">' + formatAmountNumber(l.amount) + '</span>') : '') +
+        '</button>';
+
       return (
         '<div class="log-item">' +
           '<div class="log-top">' +
             '<div class="log-pills-row">' +
-              '<button type="button" class="log-badge ' + (l.delta >= 0 ? 'plus' : 'minus') + '" onclick="deleteLog(\'' + escapeHtml(counterId) + '\', \'' + escapeHtml(l.id) + '\')" title="點擊刪除此筆紀錄" aria-label="點擊刪除此筆紀錄">' + (l.delta >= 0 ? '+' + l.delta : l.delta) + '</button>' +
+              '<button type="button" class="log-badge ' + (l.delta >= 0 ? 'plus' : 'minus') + '" onclick="deleteLog(\'' + escapeHtml(c.id) + '\', \'' + escapeHtml(l.id) + '\')" title="點擊刪除此筆紀錄" aria-label="點擊刪除此筆紀錄">' + (l.delta >= 0 ? '+' + l.delta : l.delta) + '</button>' +
               monthPart +
+              titlePart +
               amtPart +
-            '</div>' +
-            '<div class="log-actions">' +
-              '<button class="icon-btn" onclick="openEditLogModal(\'' + escapeHtml(counterId) + '\', \'' + escapeHtml(l.id) + '\', \'time\')" title="編輯時間、金額與備註">📝</button>' +
             '</div>' +
           '</div>' +
           '<div class="log-time">' + formatDateTimeNoSec(l.timestamp) + '</div>' +
@@ -3605,10 +3614,12 @@
           var timeText = formatDateTimeNoSec(l.timestamp).toLowerCase();
           var monthText = ((new Date(l.timestamp).getMonth() + 1) + '月').toLowerCase();
           var deltaText = (l.delta >= 0 ? '+' + l.delta : String(l.delta)).toLowerCase();
+          var titleText = ((l.title && String(l.title).trim()) ? String(l.title).trim() : (c.name || '')).toLowerCase();
           var noteText = (l.note || '').toLowerCase();
           var amtRaw = hasValidAmount(l.amount) ? String(l.amount).toLowerCase() : '';
           var amtFmt = hasValidAmount(l.amount) ? formatAmountNumber(l.amount).toLowerCase() : '';
-          return noteText.indexOf(q) !== -1 ||
+          return titleText.indexOf(q) !== -1 ||
+            noteText.indexOf(q) !== -1 ||
             timeText.indexOf(q) !== -1 ||
             monthText.indexOf(q) !== -1 ||
             deltaText.indexOf(q) !== -1 ||
@@ -3642,7 +3653,7 @@
       }
 
       container.innerHTML = logs.map(function(l) {
-        return buildLogItemHtml(c.id, l);
+        return buildLogItemHtml(c, l);
       }).join('');
       requestAnimationFrame(function() {
         fitLogAmountValues();
@@ -3650,31 +3661,13 @@
       });
     }
 
-    /* ==================== 編輯點擊紀錄：月曆選單 + 3x3年度面板 + 快選今天 + 月/時與金額 ==================== */
-    function initTimeSelects() {
-      var mSel = document.getElementById('editLogMonth');
-      var hSel = document.getElementById('editLogHour');
-      if (mSel.options.length > 0 && hSel.options.length > 0) return;
-
-      var mOpts = '';
-      for (var m = 0; m < 12; m++) {
-        mOpts += '<option value="' + m + '">' + (m + 1) + '月</option>';
-      }
-      mSel.innerHTML = mOpts;
-
-      var hOpts = '';
-      for (var h = 0; h < 24; h++) {
-        hOpts += '<option value="' + h + '">' + h + '時</option>';
-      }
-      hSel.innerHTML = hOpts;
-    }
-
+    /* ==================== 編輯點擊紀錄：月曆選單 + 4x3 年/月/時清單 + 標題與金額 ==================== */
     function getEditYearBounds() {
       var nowYear = new Date().getFullYear();
       var minYear = Math.min(2000, editSelYear);
       var rawMax = Math.max(2035, nowYear + 9, editSelYear);
-      var pageCount = Math.max(1, Math.ceil((rawMax - minYear + 1) / 9));
-      var maxYear = minYear + pageCount * 9 - 1;
+      var pageCount = Math.max(1, Math.ceil((rawMax - minYear + 1) / 12));
+      var maxYear = minYear + pageCount * 12 - 1;
       return {
         minYear: minYear,
         maxYear: maxYear,
@@ -3683,73 +3676,136 @@
       };
     }
 
-    function syncEditLogYearDisplay(targetYear) {
-      var yNum = parseInt(targetYear, 10);
-      if (!Number.isFinite(yNum)) yNum = new Date().getFullYear();
-      var textEl = document.getElementById('editLogYearText');
-      if (textEl) textEl.textContent = yNum + '年';
+    function syncEditLogTimeButtons() {
+      var yEl = document.getElementById('editLogYearText');
+      var mEl = document.getElementById('editLogMonthText');
+      var hEl = document.getElementById('editLogHourText');
+      if (yEl) yEl.textContent = editSelYear + '年';
+      if (mEl) mEl.textContent = (editSelMonth + 1) + '月';
+      if (hEl) hEl.textContent = editSelHour + '時';
     }
 
-    function renderEditLogYearGrid() {
-      var bounds = getEditYearBounds();
-      if (editYearPageIndex < 0) editYearPageIndex = 0;
-      if (editYearPageIndex >= bounds.pageCount) editYearPageIndex = bounds.pageCount - 1;
+    function renderEditLogPickerGrid() {
+      var gridEl = document.getElementById('editLogPickerGrid');
+      var rangeEl = document.getElementById('editLogPickerRangeLabel');
+      var prevBtn = document.getElementById('btnEditPickerPrev');
+      var nextBtn = document.getElementById('btnEditPickerNext');
+      if (!gridEl || !rangeEl || !prevBtn || !nextBtn) return;
 
-      var startYear = bounds.minYear + editYearPageIndex * 9;
-      var endYear = startYear + 8;
-
-      var rangeEl = document.getElementById('editLogYearRangeLabel');
-      if (rangeEl) rangeEl.textContent = startYear + ' - ' + endYear;
-
-      var prevBtn = document.getElementById('btnEditYearPrev');
-      var nextBtn = document.getElementById('btnEditYearNext');
-      if (prevBtn) prevBtn.disabled = (editYearPageIndex <= 0);
-      if (nextBtn) nextBtn.disabled = (editYearPageIndex >= bounds.pageCount - 1);
-
+      var now = new Date();
       var html = '';
-      for (var y = startYear; y <= endYear; y++) {
-        var cls = 'edit-year-item' +
-          (y === bounds.nowYear ? ' today' : '') +
-          (y === editSelYear ? ' selected' : '');
-        html += '<button type="button" class="' + cls + '" onclick="selectEditLogYear(' + y + ', event)">' + y + '</button>';
-      }
-      var gridEl = document.getElementById('editLogYearGrid');
-      if (gridEl) gridEl.innerHTML = html;
-    }
 
-    function toggleEditLogYearPopover(e) {
-      if (e) e.stopPropagation();
-      var pop = document.getElementById('editLogYearPopover');
-      var btn = document.getElementById('btnEditLogYear');
-      if (!pop || !btn) return;
-
-      var willOpen = !pop.classList.contains('open');
-      if (willOpen) {
+      if (editPickerMode === 'year') {
         var bounds = getEditYearBounds();
-        editYearPageIndex = Math.floor((editSelYear - bounds.minYear) / 9);
-        renderEditLogYearGrid();
-        pop.classList.add('open');
-        btn.classList.add('active');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        closeEditLogYearPopover();
+        if (editYearPageIndex < 0) editYearPageIndex = 0;
+        if (editYearPageIndex >= bounds.pageCount) editYearPageIndex = bounds.pageCount - 1;
+
+        var startYear = bounds.minYear + editYearPageIndex * 12;
+        var endYear = startYear + 11;
+
+        rangeEl.textContent = startYear + ' - ' + endYear;
+        prevBtn.classList.remove('is-hidden');
+        nextBtn.classList.remove('is-hidden');
+        prevBtn.disabled = (editYearPageIndex <= 0);
+        nextBtn.disabled = (editYearPageIndex >= bounds.pageCount - 1);
+
+        for (var y = startYear; y <= endYear; y++) {
+          var yCls = 'edit-picker-item' +
+            (y === bounds.nowYear ? ' today' : '') +
+            (y === editSelYear ? ' selected' : '');
+          html += '<button type="button" class="' + yCls + '" onclick="selectEditLogYear(' + y + ', event)">' + y + '</button>';
+        }
+      } else if (editPickerMode === 'month') {
+        rangeEl.textContent = editSelYear + ' 年（選擇月份）';
+        prevBtn.classList.add('is-hidden');
+        nextBtn.classList.add('is-hidden');
+
+        var curMonth = now.getMonth();
+        var isCurYear = (editSelYear === now.getFullYear());
+        for (var m = 0; m < 12; m++) {
+          var mCls = 'edit-picker-item' +
+            (isCurYear && m === curMonth ? ' today' : '') +
+            (m === editSelMonth ? ' selected' : '');
+          html += '<button type="button" class="' + mCls + '" onclick="selectEditLogMonth(' + m + ', event)">' + (m + 1) + '月</button>';
+        }
+      } else if (editPickerMode === 'hour') {
+        if (editHourPageIndex < 0) editHourPageIndex = 0;
+        if (editHourPageIndex > 1) editHourPageIndex = 1;
+
+        var startHour = editHourPageIndex * 12;
+        var endHour = startHour + 11;
+
+        rangeEl.textContent = startHour + '時 - ' + endHour + '時';
+        prevBtn.classList.remove('is-hidden');
+        nextBtn.classList.remove('is-hidden');
+        prevBtn.disabled = (editHourPageIndex <= 0);
+        nextBtn.disabled = (editHourPageIndex >= 1);
+
+        var curHour = now.getHours();
+        for (var h = startHour; h <= endHour; h++) {
+          var hCls = 'edit-picker-item' +
+            (h === curHour ? ' today' : '') +
+            (h === editSelHour ? ' selected' : '');
+          html += '<button type="button" class="' + hCls + '" onclick="selectEditLogHour(' + h + ', event)">' + h + '時</button>';
+        }
       }
+
+      gridEl.innerHTML = html;
     }
 
-    function closeEditLogYearPopover() {
-      var pop = document.getElementById('editLogYearPopover');
-      var btn = document.getElementById('btnEditLogYear');
-      if (pop) pop.classList.remove('open');
-      if (btn) {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-expanded', 'false');
-      }
+    function syncEditPickerBtnStates() {
+      var map = {
+        year: 'btnEditLogYear',
+        month: 'btnEditLogMonth',
+        hour: 'btnEditLogHour'
+      };
+      Object.keys(map).forEach(function(k) {
+        var btn = document.getElementById(map[k]);
+        if (!btn) return;
+        var active = (editPickerMode === k);
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
     }
 
-    function changeEditLogYearPage(delta, e) {
+    function toggleEditLogPicker(mode, e) {
       if (e) e.stopPropagation();
-      editYearPageIndex += delta;
-      renderEditLogYearGrid();
+      var pop = document.getElementById('editLogTimePopover');
+      if (!pop) return;
+
+      if (editPickerMode === mode && pop.classList.contains('open')) {
+        closeEditLogPickerPopover();
+        return;
+      }
+
+      editPickerMode = mode;
+      if (mode === 'year') {
+        var bounds = getEditYearBounds();
+        editYearPageIndex = Math.floor((editSelYear - bounds.minYear) / 12);
+      } else if (mode === 'hour') {
+        editHourPageIndex = editSelHour < 12 ? 0 : 1;
+      }
+
+      renderEditLogPickerGrid();
+      pop.classList.add('open');
+      syncEditPickerBtnStates();
+    }
+
+    function closeEditLogPickerPopover() {
+      editPickerMode = '';
+      var pop = document.getElementById('editLogTimePopover');
+      if (pop) pop.classList.remove('open');
+      syncEditPickerBtnStates();
+    }
+
+    function changeEditLogPickerPage(delta, e) {
+      if (e) e.stopPropagation();
+      if (editPickerMode === 'year') {
+        editYearPageIndex += delta;
+      } else if (editPickerMode === 'hour') {
+        editHourPageIndex += delta;
+      }
+      renderEditLogPickerGrid();
     }
 
     function selectEditLogYear(year, e) {
@@ -3761,20 +3817,33 @@
       editCalMonth = editSelMonth;
       var maxDay = new Date(newYear, editSelMonth + 1, 0).getDate();
       if (editSelDay > maxDay) editSelDay = maxDay;
-      syncEditLogYearDisplay(newYear);
-      closeEditLogYearPopover();
+      syncEditLogTimeButtons();
+      closeEditLogPickerPopover();
       renderEditLogCalendar();
     }
 
-    function onEditLogMonthChange() {
-      var newMonth = parseInt(document.getElementById('editLogMonth').value, 10);
+    function selectEditLogMonth(monthIdx, e) {
+      if (e) e.stopPropagation();
+      var newMonth = parseInt(monthIdx, 10);
       if (!Number.isFinite(newMonth) || newMonth < 0 || newMonth > 11) return;
       editSelMonth = newMonth;
       editCalYear = editSelYear;
       editCalMonth = newMonth;
       var maxDay = new Date(editSelYear, newMonth + 1, 0).getDate();
       if (editSelDay > maxDay) editSelDay = maxDay;
+      syncEditLogTimeButtons();
+      closeEditLogPickerPopover();
       renderEditLogCalendar();
+    }
+
+    function selectEditLogHour(hourVal, e) {
+      if (e) e.stopPropagation();
+      var newHour = parseInt(hourVal, 10);
+      if (!Number.isFinite(newHour) || newHour < 0 || newHour > 23) return;
+      editSelHour = newHour;
+      syncEditLogTimeButtons();
+      closeEditLogPickerPopover();
+      updateEditLogTimePreview();
     }
 
     function renderEditLogCalendar() {
@@ -3811,9 +3880,7 @@
       editSelYear = editCalYear;
       editSelMonth = editCalMonth;
       editSelDay = day;
-      syncEditLogYearDisplay(editSelYear);
-      var mSel = document.getElementById('editLogMonth');
-      if (mSel) mSel.value = String(editSelMonth);
+      syncEditLogTimeButtons();
       renderEditLogCalendar();
     }
 
@@ -3824,16 +3891,14 @@
       editSelYear = now.getFullYear();
       editSelMonth = now.getMonth();
       editSelDay = now.getDate();
-      syncEditLogYearDisplay(editSelYear);
-      closeEditLogYearPopover();
-      var mSel = document.getElementById('editLogMonth');
-      if (mSel) mSel.value = String(editSelMonth);
+      syncEditLogTimeButtons();
+      closeEditLogPickerPopover();
       renderEditLogCalendar();
       showToast('已選取今天：' + formatDateKey(now.getTime()));
     }
 
     function updateEditLogTimePreview() {
-      var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
+      var hh = Number.isFinite(editSelHour) ? editSelHour : 0;
       var mm = editLogOrigMinute || 0;
       var preview = editSelYear + '-' + pad2(editSelMonth + 1) + '-' + pad2(editSelDay) +
         ' ' + pad2(hh) + ':' + pad2(mm);
@@ -3874,22 +3939,21 @@
         var log = c.logs.find(function(l) { return l.id === logId; });
         if (!log) return;
 
-        initTimeSelects();
-        closeEditLogYearPopover();
+        closeEditLogPickerPopover();
         var d = new Date(log.timestamp);
         editCalYear = d.getFullYear();
         editCalMonth = d.getMonth();
         editSelYear = d.getFullYear();
         editSelMonth = d.getMonth();
         editSelDay = d.getDate();
+        editSelHour = d.getHours();
         editLogOrigMinute = d.getMinutes();
         editLogOrigSecond = d.getSeconds();
 
         document.getElementById('editLogCounterId').value = counterId;
         document.getElementById('editLogId').value = logId;
-        syncEditLogYearDisplay(d.getFullYear());
-        document.getElementById('editLogMonth').value = String(d.getMonth());
-        document.getElementById('editLogHour').value = String(d.getHours());
+        syncEditLogTimeButtons();
+        document.getElementById('editLogTitle').value = log.title || '';
         document.getElementById('editLogAmount').value = hasValidAmount(log.amount) ? String(log.amount) : '';
         document.getElementById('editLogNote').value = log.note || '';
 
@@ -3902,6 +3966,9 @@
           if (focusField === 'note') {
             var noteEl = document.getElementById('editLogNote');
             if (noteEl) noteEl.focus({ preventScroll: true });
+          } else if (focusField === 'title') {
+            var titleEl = document.getElementById('editLogTitle');
+            if (titleEl) titleEl.focus({ preventScroll: true });
           } else {
             var todayBtn = document.getElementById('btnEditLogToday');
             if (todayBtn) todayBtn.focus({ preventScroll: true });
@@ -3914,8 +3981,9 @@
       withAdminAuth(function() {
         var counterId = document.getElementById('editLogCounterId').value;
         var logId = document.getElementById('editLogId').value;
-        var hh = parseInt(document.getElementById('editLogHour').value, 10) || 0;
+        var hh = Number.isFinite(editSelHour) ? editSelHour : 0;
         var mm = editLogOrigMinute || 0;
+        var titleStr = document.getElementById('editLogTitle').value.trim();
         var rawAmt = sanitizeNumericInput(document.getElementById('editLogAmount').value.trim());
         var noteStr = document.getElementById('editLogNote').value.trim();
 
@@ -3935,6 +4003,7 @@
           : null;
 
         log.timestamp = parsedTs;
+        log.title = titleStr;
         log.amount = amtVal;
         log.note = noteStr;
         c.logs.sort(function(a, b) { return b.timestamp - a.timestamp; });
@@ -4361,17 +4430,18 @@
     }
 
     function buildCSV(counters) {
-      var header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次金額', '單次點擊備註'];
+      var header = ['計數器名稱', '計數器備註', '目前總數', '點擊時間', '變動值', '單次標題', '單次金額', '單次點擊備註'];
       var rows = [header.map(csvEscape).join(',')];
       counters.forEach(function(c) {
         if (c.logs.length === 0) {
-          rows.push([c.name, c.note, c.count, '', '', '', ''].map(csvEscape).join(','));
+          rows.push([c.name, c.note, c.count, '', '', '', '', ''].map(csvEscape).join(','));
         } else {
           c.logs.forEach(function(l) {
             rows.push([
               c.name, c.note, c.count,
               formatDateTime(l.timestamp),
               l.delta >= 0 ? ('+' + l.delta) : l.delta,
+              l.title || '',
               hasValidAmount(l.amount) ? l.amount : '',
               l.note || ''
             ].map(csvEscape).join(','));
@@ -4424,7 +4494,7 @@
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
       if (id === 'calcModal') calcReturnTargetId = null;
-      if (id === 'editLogModal') closeEditLogYearPopover();
+      if (id === 'editLogModal') closeEditLogPickerPopover();
     }
 
     function getTopOpenModal() {
@@ -4451,13 +4521,13 @@
       if (wrap && !wrap.contains(e.target)) {
         closeThemePopover();
       }
-      var yearPop = document.getElementById('editLogYearPopover');
-      var yearWrap = document.getElementById('editYearPickerWrap');
-      if (yearPop && yearPop.classList.contains('open')) {
-        var insideWrap = yearWrap && yearWrap.contains(e.target);
-        var insidePop = yearPop.contains(e.target);
+      var timePop = document.getElementById('editLogTimePopover');
+      var timeWrap = document.getElementById('editTimePickerWrap');
+      if (timePop && timePop.classList.contains('open')) {
+        var insideWrap = timeWrap && timeWrap.contains(e.target);
+        var insidePop = timePop.contains(e.target);
         if (!insideWrap && !insidePop) {
-          closeEditLogYearPopover();
+          closeEditLogPickerPopover();
         }
       }
     });
@@ -4497,9 +4567,9 @@
 
       if (e.key === 'Escape') {
         closeThemePopover();
-        var yearPop = document.getElementById('editLogYearPopover');
-        if (yearPop && yearPop.classList.contains('open')) {
-          closeEditLogYearPopover();
+        var timePop = document.getElementById('editLogTimePopover');
+        if (timePop && timePop.classList.contains('open')) {
+          closeEditLogPickerPopover();
           return;
         }
         if (topModal) {
