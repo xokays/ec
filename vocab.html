@@ -3421,11 +3421,145 @@
     }
   });
 
-  const POS_REGEX = /\s+((?:(?:art|adv|adj|prep|conj|pron|verb|noun|aux|interj|number|determiner|inf)\.?(?:\(aux\.\))?)(?:\/(?:(?:art|adv|adj|prep|conj|pron|verb|noun|aux|interj|number|determiner|inf)\.?(?:\(aux\.\))?))*)\s+/i;
-  const KNOWN_LEVEL_REGEX = /^(初級|中高級|中級|高級)$/;
+  // 行內合併欄位用：單字母詞性需有句點或括號（如 n. / v. / (a)），避免誤切 "go to a party"
+  const POS_INLINE_TOKEN = "(?:(?:art|adv|adj|prep|conj|pron|verb|noun|aux|interj|number|num|determiner|det|inf|phrase|phr|abbr|vt|vi)\\.?(?:\\(aux\\.\\))?|(?:n|v|a|ad)\\.)";
+  const POS_INLINE_REGEX = new RegExp("\\s+(?:\\(|\\[)?(" + POS_INLINE_TOKEN + "(?:\\s*\\/\\s*" + POS_INLINE_TOKEN + ")*)(?:\\)|\\])?(?:\\s+|(?=[\\u4e00-\\u9fff\\u3400-\\u4dbf]))", "i");
+  const POS_PREFIX_REGEX = new RegExp("^(?:\\(|\\[)?(" + POS_INLINE_TOKEN + "(?:\\s*\\/\\s*" + POS_INLINE_TOKEN + ")*)(?:\\)|\\])?(?:\\s+|(?=[\\u4e00-\\u9fff\\u3400-\\u4dbf]))(.+)$", "i");
+
+  // 獨立詞性欄位用：整格都是詞性縮寫
+  const POS_CELL_TOKEN = "(?:(?:art|adv|adj|prep|conj|pron|verb|noun|aux|interj|number|num|determiner|det|inf|phrase|phr|abbr|vt|vi|ad|n|v|a)\\.?(?:\\(aux\\.\\))?)";
+  const POS_ONLY_REGEX = new RegExp("^(?:\\(|\\[)?(" + POS_CELL_TOKEN + "(?:\\s*\\/\\s*" + POS_CELL_TOKEN + ")*)(?:\\)|\\])?$", "i");
+
+  const ZH_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf]/;
+  const HEADER_CELL_REGEX = /^(#|no\.?|編號|序號|單字|英文|英文單字|字彙|word|vocab|vocabulary|詞性|pos|part of speech|中文|解釋|中文解釋|字義|翻譯|meaning|definition|級數|等級|難度|level|例句|example|備註|note|音標|kk|ipa|phonetic)$/i;
+
+  function containsChinese(s) {
+    return ZH_REGEX.test(String(s || ""));
+  }
+
+  function stripOuterQuotes(s) {
+    let t = String(s || "").replace(/\u3000/g, " ").trim();
+    if (t.length >= 2 && t.startsWith('"') && t.endsWith('"')) {
+      t = t.slice(1, -1).replace(/""/g, '"').trim();
+    }
+    return t;
+  }
+
+  function extractLevel(s) {
+    const clean = stripOuterQuotes(s);
+    if (!clean) return "";
+    const m = clean.match(/^(初級|中高級|中級|高級|高階)(?:\s*[-_]?\s*(?:L\d+|\([^)]*\)))?$/i);
+    return m ? m[1] : "";
+  }
+
+  function isPosCell(s) {
+    const clean = stripOuterQuotes(s);
+    if (!clean || containsChinese(clean)) return false;
+    return POS_ONLY_REGEX.test(clean);
+  }
+
+  function isPhoneticCell(s) {
+    const t = stripOuterQuotes(s);
+    if (!t || containsChinese(t)) return false;
+    return /^\/[^/]+\/$/.test(t) || /^\[[^\]]+\]$/.test(t);
+  }
+
+  function isHeaderRow(cols) {
+    if (!cols || cols.length === 0) return true;
+    // 若任一欄是標準詞性值，代表是真實單字（如 level | noun | 等級），不是表頭
+    if (cols.some(c => /^(noun|verb|adj\.?|adv\.?|prep\.?|conj\.?|pron\.?|n\.|v\.|vt\.|vi\.)$/i.test(stripOuterQuotes(c)))) {
+      return false;
+    }
+    const headerHits = cols.filter(c => HEADER_CELL_REGEX.test(stripOuterQuotes(c))).length;
+    return headerHits >= 2 || (cols.length === 1 && /GEPT全民英檢/i.test(cols[0]));
+  }
+
+  function parseCsvLine(line) {
+    const res = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === "," && !inQuotes) {
+        res.push(stripOuterQuotes(cur));
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    res.push(stripOuterQuotes(cur));
+    return res;
+  }
+
+  function parseCombinedField(raw) {
+    const text = stripOuterQuotes(raw);
+    if (!text) return null;
+
+    let word = "";
+    let pos = "";
+    let meaning = "";
+    let level = "";
+
+    const match = text.match(POS_INLINE_REGEX);
+    if (match) {
+      word = text.slice(0, match.index).trim();
+      pos = match[1].trim();
+      meaning = text.slice(match.index + match[0].length).trim();
+    } else {
+      const zhMatch = text.match(ZH_REGEX);
+      if (zhMatch && zhMatch.index > 0) {
+        word = text.slice(0, zhMatch.index).trim();
+        meaning = text.slice(zhMatch.index).trim();
+      }
+    }
+
+    if (!word || !meaning) return null;
+
+    const trailLv = meaning.match(/\s*(初級|中高級|中級|高級|高階)(?:\s*L\d+)?\s*$/i);
+    if (trailLv) {
+      level = trailLv[1];
+      meaning = meaning.slice(0, trailLv.index).trim();
+    }
+    if (!meaning) return null;
+
+    return { word, pos, meaning, level, example: "" };
+  }
+
+  function splitPosAndMeaning(raw) {
+    const text = stripOuterQuotes(raw);
+    const m = text.match(POS_PREFIX_REGEX);
+    if (m) {
+      return { pos: m[1].trim(), meaning: m[2].trim() };
+    }
+    return { pos: "", meaning: text };
+  }
+
+  function assignRemainingCols(remaining, item) {
+    remaining.forEach(raw => {
+      const c = stripOuterQuotes(raw);
+      if (!c || isPhoneticCell(c)) return;
+      const lv = extractLevel(c);
+      if (lv) {
+        if (!item.level) item.level = lv;
+        return;
+      }
+      if (!item.level && c.length <= 8 && /(級|GEPT|TOEIC|TOEFL|IELTS|多益|托福|雅思)/i.test(c) && !/[，。！？、；]/.test(c)) {
+        item.level = c;
+        return;
+      }
+      item.example = item.example ? (item.example + " " + c) : c;
+    });
+  }
 
   function parseImportedPayload(rawText) {
-    const trimmed = String(rawText || "").trim();
+    const trimmed = String(rawText || "").replace(/^\uFEFF/, "").trim();
     if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
       try {
         const obj = JSON.parse(trimmed);
@@ -3450,102 +3584,115 @@
   }
 
   function parseTableText(rawText) {
-    const lines = rawText.split(/\r?\n/);
+    const lines = String(rawText || "").replace(/^\uFEFF/, "").split(/\r?\n/);
     const parsed = [];
     const baseId = Date.now();
 
     lines.forEach((rawLine, idx) => {
-      let line = rawLine.trim();
-      if (!line) return;
-      if (/^\|[\s\-|]+\|$/.test(line) || line.includes("GEPT全民英檢")) return;
+      let line = rawLine.replace(/\u3000/g, " ").trimEnd();
+      if (!line.trim()) return;
+      if (/^\|[\s\-|]+\|$/.test(line.trim()) || /GEPT全民英檢/i.test(line)) return;
 
-      let colB = "";
-      let colC = "";
-
-      if (line.startsWith("|") && line.endsWith("|")) {
-        const cols = line.slice(1, -1).split("|").map(c => c.trim());
-        if (cols.length >= 4) {
-          colB = cols[2];
-          colC = cols[3];
-        } else if (cols.length >= 2) {
-          colB = cols[0];
-          colC = cols[1];
-        }
+      let cols = null;
+      if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
+        cols = line.trim().slice(1, -1).split("|").map(stripOuterQuotes);
       } else if (line.includes("\t")) {
-        const cols = line.split("\t").map(c => c.trim());
-        if (cols.length >= 3 && /^\d+$/.test(cols[0])) {
-          colB = cols[1];
-          colC = cols[2];
-        } else if (cols.length >= 2) {
-          colB = /^\d+$/.test(cols[0]) ? cols[1] : cols[0];
-          colC = cols[cols.length - 1];
-        } else {
-          colB = cols[0];
-        }
+        cols = line.split("\t").map(stripOuterQuotes);
       } else if (line.includes(",")) {
-        const parts = line.split(",").map(s => s.trim());
-        if (parts[0]) {
-          if (/^\d+$/.test(parts[0]) && parts.length >= 3 && KNOWN_LEVEL_REGEX.test(parts[parts.length - 1])) {
-            colB = parts.slice(1, -1).join(", ");
-            colC = parts[parts.length - 1];
-          } else {
-            const isLevelCol = KNOWN_LEVEL_REGEX.test(parts[3] || "");
-            const level = isLevelCol ? parts[3] : "中級";
-            const example = !isLevelCol ? parts.slice(3).join(", ") : (parts[4] || "");
-            parsed.push({
-              id: baseId + idx,
-              word: parts[0],
-              pos: parts.length >= 3 ? parts[1] : "",
-              meaning: parts.length >= 3 ? parts[2] : (parts[1] || ""),
-              level,
-              example,
-              starred: false
-            });
-            return;
+        cols = parseCsvLine(line);
+      } else {
+        cols = [stripOuterQuotes(line)];
+      }
+
+      // 去掉前後空白欄（避免 Excel 多選到空白列/欄）
+      while (cols.length > 0 && !cols[0]) cols.shift();
+      while (cols.length > 0 && !cols[cols.length - 1]) cols.pop();
+      if (cols.length === 0) return;
+
+      // 跳過表頭列
+      if (isHeaderRow(cols)) return;
+
+      // 若第一欄是純編號（如 1、2、3），略過
+      if (cols.length >= 2 && /^\d+\.?$/.test(cols[0])) {
+        cols.shift();
+      }
+      if (cols.length === 0) return;
+
+      let item = null;
+
+      if (cols.length === 1) {
+        item = parseCombinedField(cols[0]);
+      } else {
+        // 情況 A：第一欄本身就是「單字 + 詞性 + 中文」合併欄位
+        const combined0 = parseCombinedField(cols[0]);
+        if (combined0 && (cols.length === 2 ? (extractLevel(cols[1]) || !containsChinese(cols[1])) : true)) {
+          item = combined0;
+          assignRemainingCols(cols.slice(1), item);
+        } else {
+          // 情況 B：標準分欄格式（單字 | [音標] | 詞性 | 中文 | 級數 | 例句）
+          let word = cols[0];
+          let rest = cols.slice(1);
+
+          // 略過音標欄（例如 /ˈæpəl/ 或 [ˈæpəl]）
+          if (rest.length >= 2 && isPhoneticCell(rest[0])) {
+            rest.shift();
+          }
+
+          let pos = "";
+          let meaning = "";
+          let level = "";
+          let example = "";
+
+          if (rest.length >= 2 && isPosCell(rest[0])) {
+            // 單字 | 詞性 | 中文 | ...
+            pos = rest[0].replace(/^[(\[]|[)\]]$/g, "").trim();
+            meaning = rest[1];
+            rest = rest.slice(2);
+          } else if (rest.length >= 2 && containsChinese(rest[0])) {
+            // 單字 | 中文 | (詞性/級數/例句)
+            const pm = splitPosAndMeaning(rest[0]);
+            pos = pm.pos;
+            meaning = pm.meaning;
+            rest = rest.slice(1);
+            if (rest.length > 0 && isPosCell(rest[0]) && !pos) {
+              pos = rest[0].replace(/^[(\[]|[)\]]$/g, "").trim();
+              rest.shift();
+            }
+          } else if (rest.length >= 2 && containsChinese(rest[1]) && !containsChinese(rest[0])) {
+            // 單字 | 自訂詞性 | 中文 | ...
+            pos = rest[0];
+            meaning = rest[1];
+            rest = rest.slice(2);
+          } else if (rest.length >= 1) {
+            // 單字 | 中文（或 單字 | 詞性+中文）
+            const pm = splitPosAndMeaning(rest[0]);
+            pos = pm.pos;
+            meaning = pm.meaning;
+            rest = rest.slice(1);
+          }
+
+          if (word && meaning) {
+            item = { word, pos, meaning, level, example };
+            assignRemainingCols(rest, item);
           }
         }
-      } else {
-        colB = line;
       }
 
-      if (!colB) return;
+      if (!item || !item.word || !item.meaning) return;
 
-      let word = "";
-      let pos = "";
-      let meaning = "";
-      let level = colC ? colC : "中級";
-
-      const match = colB.match(POS_REGEX);
-      if (match) {
-        const splitIdx = match.index;
-        word = colB.slice(0, splitIdx).trim();
-        pos = match[1].trim();
-        meaning = colB.slice(splitIdx + match[0].length).trim();
-      } else {
-        const zhMatch = colB.match(/[\u4e00-\u9fff]/);
-        if (zhMatch) {
-          word = colB.slice(0, zhMatch.index).trim();
-          meaning = colB.slice(zhMatch.index).trim();
-        }
-      }
-
-      if (!word || !meaning) return;
-
-      if (!colC) {
-        if (/初級(L\d+)?\s*$/.test(meaning)) level = "初級";
-        else if (/中高級(L\d+)?\s*$/.test(meaning)) level = "中高級";
-        else if (/中級(L\d+)?\s*$/.test(meaning)) level = "中級";
-        else if (/高級(L\d+)?\s*$/.test(meaning)) level = "高級";
-      }
-      meaning = meaning.replace(/(初級|中高級|中級|高級)(L\d+)?\s*$/g, "").trim();
-
-      parsed.push({ id: baseId + idx, word, pos, meaning, level, example: "", starred: false });
+      parsed.push({
+        id: baseId + idx,
+        word: item.word,
+        pos: item.pos || "",
+        meaning: item.meaning,
+        level: item.level || "中級",
+        example: item.example || "",
+        starred: false
+      });
     });
 
     return parsed;
   }
-
-  function importBulk(replaceAll) {
     const text = document.getElementById("bulk-input").value.trim();
     if (!text) {
       alert("請先貼上單字資料！");
