@@ -584,7 +584,7 @@
       box-shadow: 0 0 0 2px var(--meta-bg), 0 0 0 3.8px var(--primary);
     }
 
-    /* ========= 整合單列 4 格主導覽列（字卡 / 全部 / 重點 / 字庫）+ 展開子選單 ========= */
+    /* ========= 整合單列 4 格純圖示主導覽列 + 浮動子選單 ========= */
     .main-nav-wrap {
       position: relative;
       z-index: 30;
@@ -610,12 +610,11 @@
       overflow: hidden;
       min-width: 0;
       width: 100%;
-      padding: 6px 4px 5px;
+      height: 54px;
+      padding: 3px 4px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
       background: var(--iron-bg);
       color: var(--iron-text);
       border: 1px solid var(--iron-border);
@@ -625,7 +624,7 @@
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1;
       box-shadow:
         0 6px 12px -4px rgba(0, 0, 0, 0.3),
         inset 0 1.5px 2px rgba(255, 255, 255, 0.2),
@@ -669,46 +668,37 @@
     }
 
     .nav-tile-icon {
-      font-size: 1.4rem;
-      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+      font-size: 2.3rem;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .nav-tile-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      opacity: 0.94;
-      letter-spacing: 0.02em;
-    }
-
     .nav-tile-badge {
       position: absolute;
       top: 3px;
-      right: 4px;
+      right: 5px;
+      z-index: 2;
       min-width: 18px;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border-radius: 999px;
       font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
-      font-size: 0.56rem;
+      font-size: 0.6rem;
       font-weight: 700;
       line-height: 1.15;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.62);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       pointer-events: none;
     }
 
     .nav-tile.active .nav-tile-badge {
-      background: rgba(0, 0, 0, 0.28);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.4);
       color: inherit;
     }
 
@@ -751,15 +741,6 @@
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(37, 99, 235, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
-    .nav-level-tile.lv-mid.active {
-      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
-      color: #18181b;
-      border-color: rgba(255, 255, 255, 0.72);
-      border-bottom-color: #a16207;
-      text-shadow: none;
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(250, 204, 21, 0.44), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
-    }
-
     .nav-level-tile.lv-elem.active {
       background: linear-gradient(135deg, #2dd4bf 0%, #10b981 100%);
       color: #ffffff;
@@ -769,6 +750,24 @@
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(16, 185, 129, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
+    .nav-level-tile.lv-mid.active {
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: #18181b;
+      border-color: rgba(255, 255, 255, 0.72);
+      border-bottom-color: #a16207;
+      text-shadow: none;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(250, 204, 21, 0.44), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+    }
+
+    .nav-level-tile.lv-midhigh.active {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #9a3412;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(249, 115, 22, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+    }
+
     .nav-level-tile.lv-adv.active {
       background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
       color: #ffffff;
@@ -776,6 +775,15 @@
       border-bottom-color: #312e81;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(79, 70, 229, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-level-tile.lv-custom.active {
+      background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #5b21b6;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(124, 58, 237, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
     }
 
     .nav-star-tile.active {
@@ -820,7 +828,7 @@
     }
 
     #levelSubmenu {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
     }
 
     .submenu-item {
@@ -928,6 +936,13 @@
       border-bottom-color: #a16207;
     }
 
+    .submenu-item.lv-midhigh.active {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.62);
+      border-bottom-color: #9a3412;
+    }
+
     .submenu-item.lv-adv.active {
       background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
       color: #ffffff;
@@ -936,10 +951,10 @@
     }
 
     .submenu-item.lv-custom.active {
-      background: var(--primary-grad);
+      background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.62);
-      border-bottom-color: var(--primary-deep);
+      border-bottom-color: #5b21b6;
     }
 
     .section {
@@ -1191,6 +1206,13 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
+    .badge.badge-elem {
+      background: linear-gradient(135deg, #2dd4bf 0%, #10b981 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.52);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
     .badge.badge-mid {
       background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: #18181b;
@@ -1198,8 +1220,8 @@
       text-shadow: none;
     }
 
-    .badge.badge-elem {
-      background: linear-gradient(135deg, #2dd4bf 0%, #10b981 100%);
+    .badge.badge-midhigh {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.52);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
@@ -1210,6 +1232,13 @@
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.52);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .badge.badge-custom {
+      background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.52);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
     .badge.badge-star {
@@ -1327,6 +1356,7 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       text-align: left;
+      word-break: break-word;
     }
 
     .controls {
@@ -1823,16 +1853,16 @@
         border-radius: 14px;
       }
       .nav-tile {
-        padding: 6px 2px 4px;
+        height: 48px;
+        padding: 2px 3px;
         border-radius: 10px;
       }
-      .nav-tile-icon { font-size: 1.32rem; }
-      .nav-tile-label { font-size: 0.62rem; }
+      .nav-tile-icon { font-size: 2.05rem; }
       .nav-tile-badge {
         top: 2px;
         right: 3px;
-        font-size: 0.52rem;
-        padding: 1px 3.5px;
+        font-size: 0.54rem;
+        padding: 1px 4px;
       }
       .submenu-popover {
         padding: 6px;
@@ -1882,17 +1912,14 @@
     }
 
     @media (max-width: 340px) {
-      .nav-tile-icon { font-size: 1.2rem; }
-      .nav-tile-label { font-size: 0.58rem; }
+      .nav-tile { height: 44px; }
+      .nav-tile-icon { font-size: 1.85rem; }
       .progress-wrap { gap: 4px; padding: 6px 8px; font-size: 0.72rem; }
       .mini-ctrl-btn { padding: 4px 6px; font-size: 0.7rem; }
       .controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
- <!-- ### 第 2 段 / 共 3 段（`<body>` 頁面結構與 Modals） -->
-
 
 <body class="fit-screen-tab is-card-tab">
 
@@ -1901,7 +1928,7 @@
     <h1>GEPT 單字隨身練</h1>
 
     <div class="header-actions">
-      <!-- 4色卡單一圓點按鈕 + 展開膠囊（已與雲端按鈕互換位置） -->
+      <!-- 4色卡單一圓點按鈕 + 展開膠囊 -->
       <div class="theme-picker-wrap">
         <button type="button" class="theme-picker-btn" id="btnThemePicker" onclick="toggleThemePopover(event)" title="色卡" aria-label="色卡" aria-expanded="false">
           <span class="current-swatch-dot" id="currentSwatchDot"></span>
@@ -1919,33 +1946,29 @@
     </div>
   </header>
 
-  <!-- 整合單列 4 格主導覽列：字卡（紅）/ 全部（綠）/ 重點（黃）/ 字庫（藍） -->
+  <!-- 整合單列 4 格純圖示主導覽列：字卡 / 全部 / 重點 / 字庫 -->
   <div class="main-nav-wrap" id="mainNavWrap">
     <div class="main-nav-bar">
-      <!-- 紅框：字卡（點擊顯示 字卡 / 測驗 / 拼字 選單） -->
-      <button type="button" class="nav-tile nav-card-tile mode-card active" id="nav-card-btn" onclick="onCardMenuBtnClick(event)" aria-expanded="false">
+      <!-- 第 1 格：字卡（點擊顯示 字卡 / 測驗 / 拼字 選單） -->
+      <button type="button" class="nav-tile nav-card-tile mode-card active" id="nav-card-btn" onclick="onCardMenuBtnClick(event)" title="字卡" aria-label="字卡" aria-expanded="false">
         <span class="nav-tile-icon" id="nav-card-icon">🅰️</span>
-        <span class="nav-tile-label" id="nav-card-label">字卡</span>
       </button>
 
-      <!-- 綠框：全部（點擊顯示 全部 / 初級 / 中級 / 高級 / 自動分類 選單） -->
-      <button type="button" class="nav-tile nav-level-tile lv-all active" id="nav-level-btn" onclick="onLevelMenuBtnClick(event)" aria-expanded="false">
+      <!-- 第 2 格：全部（點擊顯示 全部 與動態級數分類 選單） -->
+      <button type="button" class="nav-tile nav-level-tile lv-all active" id="nav-level-btn" onclick="onLevelMenuBtnClick(event)" title="全部" aria-label="全部" aria-expanded="false">
         <span class="nav-tile-badge" id="count-level-badge">0</span>
         <span class="nav-tile-icon">📋</span>
-        <span class="nav-tile-label" id="nav-level-label">全部</span>
       </button>
 
-      <!-- 黃框：重點 -->
-      <button type="button" class="nav-tile nav-star-tile" id="nav-star-btn" onclick="toggleStarFilter()">
+      <!-- 第 3 格：重點 -->
+      <button type="button" class="nav-tile nav-star-tile" id="nav-star-btn" onclick="toggleStarFilter()" title="重點" aria-label="重點">
         <span class="nav-tile-badge" id="count-star">0</span>
         <span class="nav-tile-icon">⭐</span>
-        <span class="nav-tile-label">重點</span>
       </button>
 
-      <!-- 藍框：字庫 -->
-      <button type="button" class="nav-tile nav-manage-tile" id="nav-manage-btn" onclick="switchTab('manage')">
+      <!-- 第 4 格：字庫 -->
+      <button type="button" class="nav-tile nav-manage-tile" id="nav-manage-btn" onclick="switchTab('manage')" title="字庫" aria-label="字庫">
         <span class="nav-tile-icon">💾</span>
-        <span class="nav-tile-label">字庫</span>
       </button>
     </div>
 
@@ -1994,7 +2017,7 @@
         <div class="flashcard" id="flashcard">
           <div class="card-face">
             <div class="card-top-actions">
-              <span class="badge badge-all" id="card-level">全部</span>
+              <span class="badge badge-mid" id="card-level">中級</span>
               <button class="star-btn" id="card-star-btn" onclick="toggleStar(event)" title="加入重點複習">★</button>
             </div>
             <div class="word-title" id="card-word">word</div>
@@ -2023,7 +2046,7 @@
   <section id="sec-quiz" class="section">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span class="badge badge-all" id="quiz-level-badge">全部</span>
+        <span class="badge badge-mid" id="quiz-level-badge">中級</span>
         <span style="font-weight:700; color:var(--text-sub);">得分：<span id="quiz-score" style="color:var(--primary);">0</span> / <span id="quiz-total">0</span></span>
       </div>
       <div style="text-align:center; padding: 10px 0;">
@@ -2039,7 +2062,7 @@
   <section id="sec-spell" class="section">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span class="badge badge-all" id="spell-level-badge">全部</span>
+        <span class="badge badge-mid" id="spell-level-badge">中級</span>
         <button class="speak-btn" style="padding:6px 14px; font-size:0.84rem;" onclick="speakWord(currentSpellWord && currentSpellWord.word)">🔊 聽發音提示</button>
       </div>
       <div style="text-align:center; padding: 12px 0;">
@@ -2061,9 +2084,9 @@
     <div class="panel">
       <h3 style="font-size:1.02rem;">📥 匯入完整 GEPT 單字表（支援 Excel / CSV / JSON）</h3>
       <p style="font-size:0.85rem; color:var(--text-sub);">
-        從 Excel 全選複製、或貼上原本的單字 JSON 陣列（或選擇檔案匯入），再按「覆蓋匯入全部」：
+        建議連同標題列 <strong>字彙 ｜ 詞類 ｜ 中文 ｜ 例句 ｜ 級數</strong> 從 Excel 全選複製貼上，系統會自動辨識欄位與動態級數（如 初級、中級、中高、雅思）：
       </p>
-      <textarea id="bulk-input" rows="4" placeholder="貼上 Excel 複製內容、文字表格或單字 JSON 陣列..."></textarea>
+      <textarea id="bulk-input" rows="4" placeholder="貼上 Excel 複製內容（字彙 / 詞類 / 中文 / 例句 / 級數）、CSV 或 JSON..."></textarea>
       <div class="controls">
         <button class="btn btn-outline" onclick="importBulk(false)">➕ 累加匯入</button>
         <button class="btn btn-primary" onclick="importBulk(true)">🔄 覆蓋匯入全部</button>
@@ -2077,16 +2100,13 @@
     <div class="panel">
       <h3 style="font-size:1.02rem;">➕ 新增單一單字</h3>
       <div class="add-word-grid">
-        <input type="text" id="add-word" placeholder="單字 (如: persist)">
-        <input type="text" id="add-pos" placeholder="詞性 (如: verb)">
-        <select id="add-level">
-          <option value="初級">初級</option>
-          <option value="中級" selected>中級</option>
-          <option value="高級">高級</option>
-        </select>
+        <input type="text" id="add-word" placeholder="字彙 (如: persist)">
+        <input type="text" id="add-pos" placeholder="詞類 (如: verb)">
+        <input type="text" id="add-level" list="level-datalist" placeholder="級數 (如: 中級、雅思)">
+        <datalist id="level-datalist"></datalist>
       </div>
-      <input type="text" id="add-meaning" placeholder="中文解釋 (如: 堅持)">
-      <input type="text" id="add-example" placeholder="英文例句 (選填)">
+      <input type="text" id="add-meaning" placeholder="中文 (如: 堅持)">
+      <input type="text" id="add-example" placeholder="例句 (選填)">
       <button class="btn btn-outline" onclick="addSingleWord()">加入單字庫</button>
     </div>
 
@@ -2205,8 +2225,6 @@
 
 <div class="toast" id="toast"></div>
 
- <!-- // *### 第 3 段 / 共 3 段（`<script>` 與 `</html>`）*/ -->
- 
 <script>
   // 若要固定預設 API 網址，請將 vocab_api.gs 部署後的 /exec 網址填入下方單引號中；
   // 留空亦可於網頁右上角雲端狀態按鈕視窗貼上儲存。
@@ -2217,8 +2235,6 @@
   const INDEX_KEY = "gept_vocab_index_v2";
   const THEME_KEY = "gept_vocab_theme";
   const ADMIN_PIN_KEY = "gept_vocab_admin_pin_v1";
-
-  const BASE_LEVEL_ORDER = ["初級", "中級", "高級"];
 
   const THEME_NAMES = {
     dark: "鐵灰",
@@ -2953,24 +2969,22 @@
     });
   }
 
-  /* ========= 動態級數管理 ========= */
+  /* ========= 動態級數管理（完全依據實際匯入資料自動產生） ========= */
   function getAvailableLevels() {
-    const found = new Set(BASE_LEVEL_ORDER);
+    const found = new Set();
     words.forEach(w => {
       const lv = String((w && w.level) || "").trim();
       if (lv) found.add(lv);
     });
-    const extras = Array.from(found)
-      .filter(lv => !BASE_LEVEL_ORDER.includes(lv))
-      .sort((a, b) => a.localeCompare(b, "zh-Hant"));
-    return [...BASE_LEVEL_ORDER, ...extras];
+    return Array.from(found);
   }
 
   function getLevelStyleKey(level) {
     if (level === "all") return "lv-all";
     if (level === "初級") return "lv-elem";
     if (level === "中級") return "lv-mid";
-    if (level === "高級") return "lv-adv";
+    if (level === "中高" || level === "中高級") return "lv-midhigh";
+    if (level === "高級" || level === "高階") return "lv-adv";
     return "lv-custom";
   }
 
@@ -2978,9 +2992,17 @@
     if (level === "all") return "badge-all";
     if (level === "初級") return "badge-elem";
     if (level === "中級") return "badge-mid";
-    if (level === "高級") return "badge-adv";
+    if (level === "中高" || level === "中高級") return "badge-midhigh";
+    if (level === "高級" || level === "高階") return "badge-adv";
     if (level === "star") return "badge-star";
-    return "badge-all";
+    return "badge-custom";
+  }
+
+  function syncWordLevelBadge(el, level) {
+    if (!el) return;
+    const text = String(level || "").trim() || "未分類";
+    el.textContent = text;
+    el.className = "badge " + getLevelBadgeClass(text);
   }
 
   function renderLevelSubmenu() {
@@ -2992,7 +3014,7 @@
       ...levels.map(lv => ({
         value: lv,
         label: lv,
-        count: words.filter(w => (w.level || "中級") === lv).length,
+        count: words.filter(w => (String(w.level || "").trim() || "未分類") === lv).length,
         cls: getLevelStyleKey(lv)
       }))
     ];
@@ -3012,43 +3034,36 @@
   }
 
   function syncAddLevelSelect() {
-    const select = document.getElementById("add-level");
-    if (!select) return;
-    const prev = select.value || "中級";
+    const dl = document.getElementById("level-datalist");
+    if (!dl) return;
     const levels = getAvailableLevels();
-    select.innerHTML = levels.map(lv => `<option value="${escapeHtml(lv)}">${escapeHtml(lv)}</option>`).join("");
-    select.value = levels.includes(prev) ? prev : levels[0];
+    dl.innerHTML = levels.map(lv => `<option value="${escapeHtml(lv)}"></option>`).join("");
   }
 
   function syncMainNavUI() {
     const cardBtn = document.getElementById("nav-card-btn");
     const cardIcon = document.getElementById("nav-card-icon");
-    const cardLabel = document.getElementById("nav-card-label");
     const levelBtn = document.getElementById("nav-level-btn");
-    const levelLabel = document.getElementById("nav-level-label");
     const levelBadge = document.getElementById("count-level-badge");
     const starBtn = document.getElementById("nav-star-btn");
     const manageBtn = document.getElementById("nav-manage-btn");
 
     const isStudyTab = currentTab === "card" || currentTab === "quiz" || currentTab === "spell";
+    const displayMode = isStudyTab ? currentTab : lastStudyTab;
+
     if (cardBtn) {
       cardBtn.classList.remove("mode-card", "mode-quiz", "mode-spell", "active");
-      cardBtn.classList.add("mode-" + (isStudyTab ? currentTab : lastStudyTab));
+      cardBtn.classList.add("mode-" + displayMode);
       if (isStudyTab) cardBtn.classList.add("active");
+      const modeName = displayMode === "quiz" ? "測驗" : (displayMode === "spell" ? "拼字" : "字卡");
+      cardBtn.title = modeName;
+      cardBtn.setAttribute("aria-label", modeName);
     }
 
-    const displayMode = isStudyTab ? currentTab : lastStudyTab;
-    if (cardIcon && cardLabel) {
-      if (displayMode === "quiz") {
-        cardIcon.textContent = "📝";
-        cardLabel.textContent = "測驗";
-      } else if (displayMode === "spell") {
-        cardIcon.textContent = "🔤";
-        cardLabel.textContent = "拼字";
-      } else {
-        cardIcon.textContent = "🅰️";
-        cardLabel.textContent = "字卡";
-      }
+    if (cardIcon) {
+      if (displayMode === "quiz") cardIcon.textContent = "📝";
+      else if (displayMode === "spell") cardIcon.textContent = "🔤";
+      else cardIcon.textContent = "🅰️";
     }
 
     ["card", "quiz", "spell"].forEach(t => {
@@ -3056,20 +3071,23 @@
       if (subEl) subEl.classList.toggle("active", currentTab === t);
     });
 
-    if (levelBtn && levelLabel && levelBadge) {
-      levelBtn.classList.remove("lv-all", "lv-elem", "lv-mid", "lv-adv", "lv-custom", "active");
+    if (levelBtn && levelBadge) {
+      levelBtn.classList.remove("lv-all", "lv-elem", "lv-mid", "lv-midhigh", "lv-adv", "lv-custom", "active");
       if (filterMode === "star") {
         levelBtn.classList.add("lv-all");
-        levelLabel.textContent = "全部";
+        levelBtn.title = "全部";
+        levelBtn.setAttribute("aria-label", "全部");
         levelBadge.textContent = words.length;
       } else if (filterMode === "all") {
         levelBtn.classList.add("lv-all", "active");
-        levelLabel.textContent = "全部";
+        levelBtn.title = "全部";
+        levelBtn.setAttribute("aria-label", "全部");
         levelBadge.textContent = words.length;
       } else {
         levelBtn.classList.add(getLevelStyleKey(filterMode), "active");
-        levelLabel.textContent = filterMode;
-        levelBadge.textContent = words.filter(w => (w.level || "中級") === filterMode).length;
+        levelBtn.title = filterMode;
+        levelBtn.setAttribute("aria-label", filterMode);
+        levelBadge.textContent = words.filter(w => (String(w.level || "").trim() || "未分類") === filterMode).length;
       }
     }
 
@@ -3101,21 +3119,8 @@
 
   function getActiveList() {
     if (filterMode === "star") return words.filter(w => w.starred);
-    if (filterMode !== "all") return words.filter(w => (w.level || "中級") === filterMode);
+    if (filterMode !== "all") return words.filter(w => (String(w.level || "").trim() || "未分類") === filterMode);
     return words;
-  }
-
-  function getFilterBadgeInfo() {
-    if (filterMode === "star") return { text: "⭐重點", cls: "badge-star" };
-    if (filterMode === "all") return { text: "全部", cls: "badge-all" };
-    return { text: filterMode, cls: getLevelBadgeClass(filterMode) };
-  }
-
-  function syncLevelBadge(el) {
-    if (!el) return;
-    const info = getFilterBadgeInfo();
-    el.textContent = info.text;
-    el.className = "badge " + info.cls;
   }
 
   function buildCardDeck(resetIndex = true) {
@@ -3155,7 +3160,7 @@
       alert("目前沒有標記「⭐ 星號」的單字！請先在單字卡右上角點擊星星標記。");
       return;
     }
-    if (mode !== "all" && mode !== "star" && words.filter(w => (w.level || "中級") === mode).length === 0) {
+    if (mode !== "all" && mode !== "star" && words.filter(w => (String(w.level || "").trim() || "未分類") === mode).length === 0) {
       alert(`目前單字庫中沒有「${mode}」的單字。`);
       return;
     }
@@ -3208,6 +3213,12 @@
     }
   }
 
+  function canSpeakExample(text) {
+    const t = String(text || "").trim();
+    if (!t || t.startsWith("=")) return false;
+    return /[a-zA-Z]{2,}/.test(t);
+  }
+
   function renderCard() {
     if (activeDeck.length === 0) {
       if (filterMode !== "all") {
@@ -3216,11 +3227,14 @@
       }
       buildCardDeck(true);
       if (activeDeck.length === 0) {
+        syncWordLevelBadge(document.getElementById("card-level"), "");
         document.getElementById("card-word").textContent = "尚無單字";
         document.getElementById("card-word-mini").textContent = "尚無單字";
         document.getElementById("card-pos").textContent = "";
         document.getElementById("card-pos-mini").textContent = "";
         document.getElementById("card-meaning").textContent = "請至「字庫」匯入或從雲端同步";
+        document.getElementById("card-example").style.display = "none";
+        document.getElementById("card-speak-ex-btn").style.display = "none";
         document.getElementById("card-counter").textContent = "0 / 0";
         document.getElementById("card-progress").style.width = "0%";
         return;
@@ -3233,7 +3247,7 @@
     const item = activeDeck[currentIndex];
     document.getElementById("flashcard").classList.remove("is-flipped");
 
-    syncLevelBadge(document.getElementById("card-level"));
+    syncWordLevelBadge(document.getElementById("card-level"), item.level);
     document.getElementById("card-word").textContent = item.word;
     document.getElementById("card-word-mini").textContent = item.word;
     document.getElementById("card-pos").textContent = item.pos || "";
@@ -3245,7 +3259,7 @@
     if (item.example && item.example.trim()) {
       exBox.textContent = item.example;
       exBox.style.display = "block";
-      exBtn.style.display = "inline-flex";
+      exBtn.style.display = canSpeakExample(item.example) ? "inline-flex" : "none";
     } else {
       exBox.style.display = "none";
       exBtn.style.display = "none";
@@ -3308,14 +3322,15 @@
     const list = getActiveList();
     const optionsEl = document.getElementById("quiz-options");
     document.getElementById("quiz-next-btn").style.display = "none";
-    syncLevelBadge(document.getElementById("quiz-level-badge"));
 
     if (words.length < 4 || list.length === 0) {
+      syncWordLevelBadge(document.getElementById("quiz-level-badge"), "");
       optionsEl.innerHTML = `<div class="empty-state">單字庫至少需要 4 個單字才能進行測驗！</div>`;
       return;
     }
 
     currentQuizWord = list[Math.floor(Math.random() * list.length)];
+    syncWordLevelBadge(document.getElementById("quiz-level-badge"), currentQuizWord.level);
     document.getElementById("quiz-word").textContent = currentQuizWord.word;
     document.getElementById("quiz-pos").textContent = currentQuizWord.pos || "";
 
@@ -3358,14 +3373,15 @@
 
   function loadSpell() {
     const list = getActiveList();
-    syncLevelBadge(document.getElementById("spell-level-badge"));
     if (list.length === 0) {
+      syncWordLevelBadge(document.getElementById("spell-level-badge"), "");
       document.getElementById("spell-meaning").textContent = "目前沒有可練習的單字";
       document.getElementById("spell-pos").textContent = "";
       document.getElementById("spell-hint").textContent = "";
       return;
     }
     currentSpellWord = list[Math.floor(Math.random() * list.length)];
+    syncWordLevelBadge(document.getElementById("spell-level-badge"), currentSpellWord.level);
 
     document.getElementById("spell-meaning").textContent = currentSpellWord.meaning;
     document.getElementById("spell-pos").textContent = currentSpellWord.pos || "";
@@ -3421,17 +3437,16 @@
     }
   });
 
-  // 行內合併欄位用：單字母詞性需有句點或括號（如 n. / v. / (a)），避免誤切 "go to a party"
+  /* ========= Excel / CSV / Markdown / JSON 匯入解析（主標題：字彙｜詞類｜中文｜例句｜級數） ========= */
   const POS_INLINE_TOKEN = "(?:(?:art|adv|adj|prep|conj|pron|verb|noun|aux|interj|number|num|determiner|det|inf|phrase|phr|abbr|vt|vi)\\.?(?:\\(aux\\.\\))?|(?:n|v|a|ad)\\.)";
   const POS_INLINE_REGEX = new RegExp("\\s+(?:\\(|\\[)?(" + POS_INLINE_TOKEN + "(?:\\s*\\/\\s*" + POS_INLINE_TOKEN + ")*)(?:\\)|\\])?(?:\\s+|(?=[\\u4e00-\\u9fff\\u3400-\\u4dbf]))", "i");
   const POS_PREFIX_REGEX = new RegExp("^(?:\\(|\\[)?(" + POS_INLINE_TOKEN + "(?:\\s*\\/\\s*" + POS_INLINE_TOKEN + ")*)(?:\\)|\\])?(?:\\s+|(?=[\\u4e00-\\u9fff\\u3400-\\u4dbf]))(.+)$", "i");
 
-  // 獨立詞性欄位用：整格都是詞性縮寫
   const POS_CELL_TOKEN = "(?:(?:art|adv|adj|prep|conj|pron|verb|noun|aux|interj|number|num|determiner|det|inf|phrase|phr|abbr|vt|vi|ad|n|v|a)\\.?(?:\\(aux\\.\\))?)";
   const POS_ONLY_REGEX = new RegExp("^(?:\\(|\\[)?(" + POS_CELL_TOKEN + "(?:\\s*\\/\\s*" + POS_CELL_TOKEN + ")*)(?:\\)|\\])?$", "i");
 
   const ZH_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf]/;
-  const HEADER_CELL_REGEX = /^(#|no\.?|編號|序號|單字|英文|英文單字|字彙|word|vocab|vocabulary|詞性|pos|part of speech|中文|解釋|中文解釋|字義|翻譯|meaning|definition|級數|等級|難度|level|例句|example|備註|note|音標|kk|ipa|phonetic)$/i;
+  const HEADER_CELL_REGEX = /^(#|no\.?|編號|序號|字彙|單字|英文|英文單字|word|vocab|vocabulary|詞類|詞性|pos|part of speech|中文|解釋|中文解釋|字義|翻譯|meaning|definition|例句|註解|備註|說明|補充|example|note|remark|級數|等級|難度|level|音標|kk|ipa|phonetic)$/i;
 
   function containsChinese(s) {
     return ZH_REGEX.test(String(s || ""));
@@ -3443,13 +3458,6 @@
       t = t.slice(1, -1).replace(/""/g, '"').trim();
     }
     return t;
-  }
-
-  function extractLevel(s) {
-    const clean = stripOuterQuotes(s);
-    if (!clean) return "";
-    const m = clean.match(/^(初級|中高級|中級|高級|高階)(?:\s*[-_]?\s*(?:L\d+|\([^)]*\)))?$/i);
-    return m ? m[1] : "";
   }
 
   function isPosCell(s) {
@@ -3466,12 +3474,24 @@
 
   function isHeaderRow(cols) {
     if (!cols || cols.length === 0) return true;
-    // 若任一欄是標準詞性值，代表是真實單字（如 level | noun | 等級），不是表頭
-    if (cols.some(c => /^(noun|verb|adj\.?|adv\.?|prep\.?|conj\.?|pron\.?|n\.|v\.|vt\.|vi\.)$/i.test(stripOuterQuotes(c)))) {
+    if (cols.some(c => /^(noun|verb|adj\.?|adv\.?|prep\.?|conj\.?|pron\.?|art\.?|n\.|v\.|vt\.|vi\.)$/i.test(stripOuterQuotes(c)))) {
       return false;
     }
     const headerHits = cols.filter(c => HEADER_CELL_REGEX.test(stripOuterQuotes(c))).length;
     return headerHits >= 2 || (cols.length === 1 && /GEPT全民英檢/i.test(cols[0]));
+  }
+
+  function buildHeaderMap(cols) {
+    const map = { word: -1, pos: -1, meaning: -1, example: -1, level: -1 };
+    cols.forEach((raw, i) => {
+      const h = stripOuterQuotes(raw).toLowerCase();
+      if (/^(字彙|單字|英文|英文單字|word|vocab|vocabulary)$/.test(h)) map.word = i;
+      else if (/^(詞類|詞性|pos|part of speech)$/.test(h)) map.pos = i;
+      else if (/^(中文|解釋|中文解釋|字義|翻譯|meaning|definition)$/.test(h)) map.meaning = i;
+      else if (/^(例句|example|註解|備註|說明|補充|note|remark)$/.test(h)) map.example = i;
+      else if (/^(級數|等級|難度|level)$/.test(h)) map.level = i;
+    });
+    return (map.word !== -1 && map.meaning !== -1) ? map : null;
   }
 
   function parseCsvLine(line) {
@@ -3522,7 +3542,7 @@
 
     if (!word || !meaning) return null;
 
-    const trailLv = meaning.match(/\s*(初級|中高級|中級|高級|高階)(?:\s*L\d+)?\s*$/i);
+    const trailLv = meaning.match(/\s*(初級|中高級|中高|中級|高級|高階)(?:\s*L\d+)?\s*$/i);
     if (trailLv) {
       level = trailLv[1];
       meaning = meaning.slice(0, trailLv.index).trim();
@@ -3542,18 +3562,21 @@
   }
 
   function assignRemainingCols(remaining, item) {
-    remaining.forEach(raw => {
-      const c = stripOuterQuotes(raw);
-      if (!c || isPhoneticCell(c)) return;
-      const lv = extractLevel(c);
-      if (lv) {
-        if (!item.level) item.level = lv;
-        return;
-      }
-      if (!item.level && c.length <= 8 && /(級|GEPT|TOEIC|TOEFL|IELTS|多益|托福|雅思)/i.test(c) && !/[，。！？、；]/.test(c)) {
-        item.level = c;
-        return;
-      }
+    const nonEmpty = remaining.map(stripOuterQuotes).filter(c => c && !isPhoneticCell(c));
+    if (nonEmpty.length === 0) return;
+
+    const last = nonEmpty[nonEmpty.length - 1];
+    const lastLooksLikeLevel =
+      last.length <= 10 &&
+      !/[，。！？、；=.]/.test(last) &&
+      (nonEmpty.length >= 2 || /級|高|初|中|雅思|多益|托福|IELTS|TOEIC|TOEFL|GEPT/i.test(last) || !/\s/.test(last));
+
+    if (!item.level && lastLooksLikeLevel) {
+      item.level = last;
+      nonEmpty.pop();
+    }
+
+    nonEmpty.forEach(c => {
       item.example = item.example ? (item.example + " " + c) : c;
     });
   }
@@ -3573,8 +3596,8 @@
               word: String(w.word).trim(),
               pos: String(w.pos || "").trim(),
               meaning: String(w.meaning).trim(),
-              level: String(w.level || "").trim() || "中級",
-              example: String(w.example || "").trim(),
+              level: String(w.level || "").trim() || "未分類",
+              example: String(w.example || w.note || "").trim(),
               starred: Boolean(w.starred)
             }));
         }
@@ -3587,6 +3610,7 @@
     const lines = String(rawText || "").replace(/^\uFEFF/, "").split(/\r?\n/);
     const parsed = [];
     const baseId = Date.now();
+    let headerMap = null;
 
     lines.forEach((rawLine, idx) => {
       let line = rawLine.replace(/\u3000/g, " ").trimEnd();
@@ -3604,76 +3628,79 @@
         cols = [stripOuterQuotes(line)];
       }
 
-      // 去掉前後空白欄（避免 Excel 多選到空白列/欄）
-      while (cols.length > 0 && !cols[0]) cols.shift();
       while (cols.length > 0 && !cols[cols.length - 1]) cols.pop();
       if (cols.length === 0) return;
 
-      // 跳過表頭列
-      if (isHeaderRow(cols)) return;
-
-      // 若第一欄是純編號（如 1、2、3），略過
-      if (cols.length >= 2 && /^\d+\.?$/.test(cols[0])) {
-        cols.shift();
+      // 偵測標題列（字彙 | 詞類 | 中文 | 例句 | 級數），保留空欄索引精準對齊
+      if (isHeaderRow(cols)) {
+        const mapped = buildHeaderMap(cols);
+        if (mapped) headerMap = mapped;
+        return;
       }
-      if (cols.length === 0) return;
 
       let item = null;
 
-      if (cols.length === 1) {
-        item = parseCombinedField(cols[0]);
+      if (headerMap) {
+        const word = cols[headerMap.word] || "";
+        const meaning = cols[headerMap.meaning] || "";
+        if (!word || !meaning) return;
+        const rawLv = headerMap.level !== -1 ? stripOuterQuotes(cols[headerMap.level] || "") : "";
+        item = {
+          word,
+          pos: headerMap.pos !== -1 ? (cols[headerMap.pos] || "") : "",
+          meaning,
+          example: headerMap.example !== -1 ? (cols[headerMap.example] || "") : "",
+          level: rawLv || "未分類"
+        };
       } else {
-        // 情況 A：第一欄本身就是「單字 + 詞性 + 中文」合併欄位
-        const combined0 = parseCombinedField(cols[0]);
-        if (combined0 && (cols.length === 2 ? (extractLevel(cols[1]) || !containsChinese(cols[1])) : true)) {
-          item = combined0;
-          assignRemainingCols(cols.slice(1), item);
+        // 無標題列時的自動欄位辨識
+        while (cols.length > 0 && !cols[0]) cols.shift();
+        if (cols.length >= 2 && /^\d+\.?$/.test(cols[0])) cols.shift();
+        if (cols.length === 0) return;
+
+        if (cols.length === 1) {
+          item = parseCombinedField(cols[0]);
         } else {
-          // 情況 B：標準分欄格式（單字 | [音標] | 詞性 | 中文 | 級數 | 例句）
-          let word = cols[0];
-          let rest = cols.slice(1);
+          const combined0 = parseCombinedField(cols[0]);
+          if (combined0 && (cols.length === 2 ? !containsChinese(cols[1]) : true)) {
+            item = combined0;
+            assignRemainingCols(cols.slice(1), item);
+          } else {
+            let word = cols[0];
+            let rest = cols.slice(1);
+            if (rest.length >= 2 && isPhoneticCell(rest[0])) rest.shift();
 
-          // 略過音標欄（例如 /ˈæpəl/ 或 [ˈæpəl]）
-          if (rest.length >= 2 && isPhoneticCell(rest[0])) {
-            rest.shift();
-          }
+            let pos = "";
+            let meaning = "";
 
-          let pos = "";
-          let meaning = "";
-          let level = "";
-          let example = "";
-
-          if (rest.length >= 2 && isPosCell(rest[0])) {
-            // 單字 | 詞性 | 中文 | ...
-            pos = rest[0].replace(/^[(\[]|[)\]]$/g, "").trim();
-            meaning = rest[1];
-            rest = rest.slice(2);
-          } else if (rest.length >= 2 && containsChinese(rest[0])) {
-            // 單字 | 中文 | (詞性/級數/例句)
-            const pm = splitPosAndMeaning(rest[0]);
-            pos = pm.pos;
-            meaning = pm.meaning;
-            rest = rest.slice(1);
-            if (rest.length > 0 && isPosCell(rest[0]) && !pos) {
+            if (rest.length >= 2 && isPosCell(rest[0])) {
               pos = rest[0].replace(/^[(\[]|[)\]]$/g, "").trim();
-              rest.shift();
+              meaning = rest[1];
+              rest = rest.slice(2);
+            } else if (rest.length >= 2 && containsChinese(rest[0])) {
+              const pm = splitPosAndMeaning(rest[0]);
+              pos = pm.pos;
+              meaning = pm.meaning;
+              rest = rest.slice(1);
+              if (rest.length > 0 && isPosCell(rest[0]) && !pos) {
+                pos = rest[0].replace(/^[(\[]|[)\]]$/g, "").trim();
+                rest.shift();
+              }
+            } else if (rest.length >= 2 && containsChinese(rest[1]) && !containsChinese(rest[0])) {
+              pos = rest[0];
+              meaning = rest[1];
+              rest = rest.slice(2);
+            } else if (rest.length >= 1) {
+              const pm = splitPosAndMeaning(rest[0]);
+              pos = pm.pos;
+              meaning = pm.meaning;
+              rest = rest.slice(1);
             }
-          } else if (rest.length >= 2 && containsChinese(rest[1]) && !containsChinese(rest[0])) {
-            // 單字 | 自訂詞性 | 中文 | ...
-            pos = rest[0];
-            meaning = rest[1];
-            rest = rest.slice(2);
-          } else if (rest.length >= 1) {
-            // 單字 | 中文（或 單字 | 詞性+中文）
-            const pm = splitPosAndMeaning(rest[0]);
-            pos = pm.pos;
-            meaning = pm.meaning;
-            rest = rest.slice(1);
-          }
 
-          if (word && meaning) {
-            item = { word, pos, meaning, level, example };
-            assignRemainingCols(rest, item);
+            if (word && meaning) {
+              item = { word, pos, meaning, level: "", example: "" };
+              assignRemainingCols(rest, item);
+            }
           }
         }
       }
@@ -3685,7 +3712,7 @@
         word: item.word,
         pos: item.pos || "",
         meaning: item.meaning,
-        level: item.level || "中級",
+        level: item.level || "未分類",
         example: item.example || "",
         starred: false
       });
@@ -3693,6 +3720,8 @@
 
     return parsed;
   }
+
+  function importBulk(replaceAll) {
     const text = document.getElementById("bulk-input").value.trim();
     if (!text) {
       alert("請先貼上單字資料！");
@@ -3701,7 +3730,7 @@
 
     const parsed = parseImportedPayload(text);
     if (parsed.length === 0) {
-      alert("無法辨識格式，請確認內容是否為 Excel 複製、CSV 或有效的單字 JSON 格式。");
+      alert("無法辨識格式，請確認內容是否為 Excel 複製（建議包含「字彙 / 詞類 / 中文 / 例句 / 級數」標題列）、CSV 或有效的 JSON 格式。");
       return;
     }
 
@@ -3711,6 +3740,9 @@
       words = replaceAll ? parsed : [...parsed, ...words];
       document.getElementById("bulk-input").value = "";
       listPage = 1;
+      if (filterMode !== "all" && filterMode !== "star" && !getAvailableLevels().includes(filterMode)) {
+        filterMode = "all";
+      }
       buildCardDeck(true);
       saveWords();
       showToast(`✅ 成功匯入 ${parsed.length} 個單字`);
@@ -3732,12 +3764,12 @@
   function addSingleWord() {
     const word = document.getElementById("add-word").value.trim();
     const pos = document.getElementById("add-pos").value.trim();
-    const level = document.getElementById("add-level").value || "中級";
+    const level = document.getElementById("add-level").value.trim() || "未分類";
     const meaning = document.getElementById("add-meaning").value.trim();
     const example = document.getElementById("add-example").value.trim();
 
     if (!word || !meaning) {
-      alert("請至少填寫「英文單字」與「中文解釋」！");
+      alert("請至少填寫「字彙」與「中文」！");
       return;
     }
 
@@ -3817,7 +3849,7 @@
     }
 
     slice.forEach(w => {
-      const levelText = w.level || "中級";
+      const levelText = String(w.level || "").trim() || "未分類";
       const levelCls = getLevelBadgeClass(levelText);
       const div = document.createElement("div");
       div.className = "word-list-item";
