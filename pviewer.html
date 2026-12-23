@@ -1,70 +1,154 @@
 <!--前端html檔
-將**`1006行的 GAS_API_URL`** 改成你部署後端gs產生的exec網址。 
+將 GAS_API_URL 改成你部署後端gs產生的exec網址。
 -->
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="irongray" data-size="M">
+<html lang="zh-Hant" data-theme="dark" data-size="M">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" id="metaThemeColor" content="#1e293b">
     <title>PViewer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
-      /* ========= 4 款流行主題色系 ========= */
+      /* ========= template.html 4 款主題色系（鐵灰／紫灰／粉紫／摩卡） ========= */
+      /* 風格一：鐵灰（深色預設） */
       :root,
-      [data-theme="light"] {
-        color-scheme: light;
-        --bg-page: #FAFAFA;
-        --bg-card: #FFFFFF;
-        --bg-header: rgba(255, 255, 255, 0.9);
-        --bg-soft: #F4F4F5;
-        --bg-input: #FFFFFF;
-        --text-main: #18181B;
-        --text-sub: #71717A;
-        --border-light: #E4E4E7;
-        --viewer-left-bg: linear-gradient(135deg, #FDF2F8, #F5F3FF);
-        --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.06);
-      }
-      /* 預設：鐵灰色 */
-      [data-theme="irongray"] {
+      [data-theme="dark"] {
         color-scheme: dark;
-        --bg-page: #222428;
-        --bg-card: #2D3036;
-        --bg-header: rgba(34, 36, 40, 0.92);
-        --bg-soft: #3A3E46;
-        --bg-input: #222428;
-        --text-main: #F4F4F5;
-        --text-sub: #A1A1AA;
-        --border-light: #3F434D;
-        --viewer-left-bg: linear-gradient(135deg, #27292E, #332F44);
-        --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+        --bg: #0b1120;
+        --surface: #1e293b;
+        --surface-alt: #0f172a;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --btn-bg: #334155;
+        --btn-hover: #475569;
+        --btn-bottom: #0f172a;
+        --sync-btn-bottom: #0f172a;
+        --sync-on-color: #10b981;
+        --sync-ing-color: #f59e0b;
+        --sync-off-color: #fb7185;
+        --current-dot-bg: #1e293b;
+        --current-dot-border: #64748b;
+        --meta-bg: #1e293b;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+        /* PViewer 對應變數 */
+        --bg-page: var(--bg);
+        --bg-card: var(--surface);
+        --bg-header: rgba(30, 41, 59, 0.92);
+        --bg-soft: var(--surface-alt);
+        --bg-input: var(--surface-alt);
+        --text-main: var(--text);
+        --text-sub: var(--text-muted);
+        --border-light: var(--border);
+        --shadow-card: var(--shadow);
       }
-      [data-theme="blush"] {
-        color-scheme: light;
-        --bg-page: #FFF0F5;
-        --bg-card: #FFFFFF;
-        --bg-header: rgba(255, 240, 245, 0.9);
-        --bg-soft: #FCE7F3;
-        --bg-input: #FFFFFF;
-        --text-main: #3B1224;
-        --text-sub: #9D4E73;
-        --border-light: #FBCFE8;
-        --viewer-left-bg: linear-gradient(135deg, #FCE7F3, #FFF1F2);
-        --shadow-card: 0 10px 24px rgba(236, 72, 153, 0.1);
+
+      /* 風格二：紫灰（深色模式） */
+      [data-theme="mauve"] {
+        color-scheme: dark;
+        --bg: #15121b;
+        --surface: #241f2d;
+        --surface-alt: #1b1722;
+        --text: #f5f2f8;
+        --text-muted: #a69bb5;
+        --border: #3c344a;
+        --primary: #9b7bb8;
+        --primary-hover: #8665a3;
+        --btn-bg: #362e42;
+        --btn-hover: #473d56;
+        --btn-bottom: #14101c;
+        --sync-btn-bottom: #14101c;
+        --sync-on-color: #10b981;
+        --sync-ing-color: #f59e0b;
+        --sync-off-color: #fb7185;
+        --current-dot-bg: #241f2d;
+        --current-dot-border: #9b7bb8;
+        --meta-bg: #241f2d;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+        --bg-page: var(--bg);
+        --bg-card: var(--surface);
+        --bg-header: rgba(36, 31, 45, 0.92);
+        --bg-soft: var(--surface-alt);
+        --bg-input: var(--surface-alt);
+        --text-main: var(--text);
+        --text-sub: var(--text-muted);
+        --border-light: var(--border);
+        --shadow-card: var(--shadow);
       }
-      [data-theme="lavender"] {
+
+      /* 風格三：粉紫（柔和藕粉紫） */
+      [data-theme="pink_purple"] {
         color-scheme: light;
-        --bg-page: #F3E8FF;
-        --bg-card: #FFFFFF;
-        --bg-header: rgba(243, 232, 255, 0.9);
-        --bg-soft: #EDE9FE;
-        --bg-input: #FFFFFF;
-        --text-main: #2E1065;
-        --text-sub: #6D28D9;
-        --border-light: #DDD6FE;
-        --viewer-left-bg: linear-gradient(135deg, #EDE9FE, #FCE7F3);
-        --shadow-card: 0 10px 24px rgba(139, 92, 246, 0.12);
+        --bg: #d9c5d5;
+        --surface: #e7d7e4;
+        --surface-alt: #dcc8d8;
+        --text: #2c212a;
+        --text-muted: #665263;
+        --border: #cab0c5;
+        --primary: #8c5676;
+        --primary-hover: #774763;
+        --btn-bg: #dbc5d7;
+        --btn-hover: #ceb4c9;
+        --btn-bottom: #a98ba3;
+        --sync-btn-bottom: #a98ba3;
+        --sync-on-color: #059669;
+        --sync-ing-color: #d97706;
+        --sync-off-color: #e11d48;
+        --current-dot-bg: #d7b1cb;
+        --current-dot-border: #8c5676;
+        --meta-bg: #e7d7e4;
+        --shadow: 0 3px 12px rgba(56, 28, 50, 0.10);
+
+        --bg-page: var(--bg);
+        --bg-card: var(--surface);
+        --bg-header: rgba(231, 215, 228, 0.92);
+        --bg-soft: var(--surface-alt);
+        --bg-input: var(--surface-alt);
+        --text-main: var(--text);
+        --text-sub: var(--text-muted);
+        --border-light: var(--border);
+        --shadow-card: var(--shadow);
+      }
+
+      /* 風格四：摩卡（低明度醇厚） */
+      [data-theme="mocha"] {
+        color-scheme: light;
+        --bg: #dcd2cb;
+        --surface: #eae1da;
+        --surface-alt: #dfd4cc;
+        --text: #2e241f;
+        --text-muted: #685a53;
+        --border: #cec1b8;
+        --primary: #7d5a4a;
+        --primary-hover: #69493b;
+        --btn-bg: #ded3ca;
+        --btn-hover: #d1c4b9;
+        --btn-bottom: #aa988a;
+        --sync-btn-bottom: #aa988a;
+        --sync-on-color: #059669;
+        --sync-ing-color: #d97706;
+        --sync-off-color: #e11d48;
+        --current-dot-bg: #cfc0b4;
+        --current-dot-border: #7d5a4a;
+        --meta-bg: #eae1da;
+        --shadow: 0 3px 12px rgba(52, 38, 30, 0.08);
+
+        --bg-page: var(--bg);
+        --bg-card: var(--surface);
+        --bg-header: rgba(234, 225, 218, 0.92);
+        --bg-soft: var(--surface-alt);
+        --bg-input: var(--surface-alt);
+        --text-main: var(--text);
+        --text-sub: var(--text-muted);
+        --border-light: var(--border);
+        --shadow-card: var(--shadow);
       }
 
       :root {
@@ -84,7 +168,7 @@
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition: background-color 0.25s ease, color 0.25s ease;
       }
 
       /* ========= Header ========= */
@@ -101,174 +185,266 @@
       .header-inner {
         max-width: 1180px;
         margin: 0 auto;
-        padding: 10px 16px;
+        padding: 9px 16px;
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
       }
 
-      .brand { display: flex; align-items: center; gap: 10px; order: 1; cursor: pointer; min-width: 0; }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        min-width: 0;
+        flex-shrink: 1;
+      }
       .brand-icon {
-        width: 34px; height: 34px; border-radius: 10px;
+        width: 32px; height: 32px; border-radius: 10px;
         background: var(--ig-gradient);
         display: flex; align-items: center; justify-content: center;
-        color: white; font-weight: 800; font-size: 1.05rem; flex-shrink: 0;
+        color: white; font-weight: 800; font-size: 1rem; flex-shrink: 0;
         box-shadow: 0 4px 12px rgba(221, 42, 123, 0.28);
       }
       .brand-text { min-width: 0; }
       .brand-text h1 {
-        font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px;
+        font-size: 1.2rem; font-weight: 800; letter-spacing: -0.4px;
         background: var(--ig-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        white-space: nowrap;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .brand-text span {
         display: block; font-size: 0.68rem; color: var(--text-sub); font-weight: 600; margin-top: -2px;
         white-space: nowrap;
       }
 
-      .header-actions {
-        order: 2;
+      /* 標頭右側單列工具列：置頂 / 最愛 / ALL / S尺寸選單 / 4色卡 / 雲端連線 */
+      .header-toolbar {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 6px;
         flex-wrap: nowrap;
+        flex-shrink: 0;
         margin-left: auto;
       }
 
-      .cloud-badge {
-        background: var(--bg-soft);
-        border: 1px solid var(--border-light);
-        color: var(--text-main);
-        height: 30px;
-        padding: 0 11px;
-        border-radius: 99px;
-        font-size: 0.76rem;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: transform 0.15s;
-        white-space: nowrap;
-        font-family: inherit;
-      }
-      .cloud-badge:hover { transform: scale(1.03); }
-      .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; flex-shrink: 0; }
-      .cloud-dot.online { background: #10B981; box-shadow: 0 0 6px #10B981; }
-      .cloud-dot.syncing { background: #F59E0B; animation: pulse 1s infinite; }
-      .cloud-dot.error { background: #EF4444; }
-      @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
-
-      .size-switcher {
-        display: inline-flex;
-        align-items: center;
-        background: var(--bg-soft);
-        border: 1px solid var(--border-light);
-        border-radius: 99px;
-        height: 30px;
-        padding: 2px;
-        gap: 2px;
-        white-space: nowrap;
-      }
-      .size-btn {
-        border: none; background: transparent; color: var(--text-sub);
-        font-size: 0.74rem; font-weight: 800; padding: 0 8px; height: 24px;
-        border-radius: 99px; cursor: pointer; font-family: inherit;
-        display: inline-flex; align-items: center; justify-content: center;
-      }
-      .size-btn.active { background: var(--text-main); color: var(--bg-card); }
-
-      /* 置頂篩選鈕：圖釘放大 40%（20px），底圖寬高維持不變 */
-      .pin-filter-btn {
-        background: var(--bg-soft);
-        border: 1px solid var(--border-light);
-        color: #E11D48;
-        height: 30px;
-        padding: 0 6px;
-        border-radius: 99px;
+      .header-tool-btn {
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        padding: 0;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        border-bottom: 2px solid var(--btn-bottom);
+        background: var(--btn-bg);
+        color: var(--text);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        line-height: 1;
         white-space: nowrap;
-        transition: all 0.15s;
+        font-family: inherit;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+        transition: transform 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
       }
-      .pin-filter-btn .pin-svg { width: 20px; height: 20px; }
-      .pin-filter-btn:hover { transform: scale(1.06); }
+      .header-tool-btn:hover { transform: translateY(-1px) scale(1.06); }
+      .header-tool-btn:active { transform: translateY(1px) scale(0.95); }
+
+      /* 置頂篩選鈕 */
+      .pin-filter-btn { color: #E11D48; }
+      .pin-filter-btn .pin-svg { width: 18px; height: 18px; display: block; }
       .pin-filter-btn.active {
         background: #E11D48;
         color: #FFFFFF;
         border-color: #E11D48;
+        border-bottom-color: #9f1239;
         box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
       }
 
-      .fav-filter-btn {
-        background: var(--bg-soft);
-        border: 1px solid var(--border-light);
-        color: var(--text-main);
-        height: 30px;
-        padding: 0 9px;
-        border-radius: 99px;
-        font-size: 0.88rem;
-        line-height: 1;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        white-space: nowrap;
-        transition: all 0.15s;
-      }
-      .fav-filter-btn:hover { transform: scale(1.06); }
+      /* 最愛篩選鈕 */
+      .fav-filter-btn { font-size: 0.92rem; }
       .fav-filter-btn.active {
         background: var(--kpop-pink);
         color: #FFFFFF;
         border-color: var(--kpop-pink);
+        border-bottom-color: #be185d;
         box-shadow: 0 4px 12px rgba(255, 77, 148, 0.35);
       }
 
+      /* ALL 篩選鈕 */
       .all-filter-btn {
-        background: var(--bg-soft);
-        border: 1px solid var(--border-light);
+        font-family: 'JetBrains Mono', 'Plus Jakarta Sans', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
         color: var(--text-sub);
-        height: 30px;
-        padding: 0 10px;
-        border-radius: 99px;
-        font-size: 0.74rem;
+      }
+      .all-filter-btn.active {
+        background: var(--kpop-pink);
+        color: #FFFFFF;
+        border-color: var(--kpop-pink);
+        border-bottom-color: #be185d;
+        box-shadow: 0 4px 12px rgba(255, 77, 148, 0.32);
+      }
+
+      /* 縮圖尺寸選單（按鈕文字固定 S，點擊展開 S / M / L） */
+      .size-picker-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .size-picker-btn {
+        font-family: 'JetBrains Mono', 'Plus Jakarta Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .size-popover {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 120;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 8px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+        display: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+      }
+      .size-popover.open { display: flex; }
+      .size-option-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        padding: 0;
+        border: 1px solid var(--border);
+        background: var(--btn-bg);
+        color: var(--text);
+        font-family: 'JetBrains Mono', 'Plus Jakarta Sans', sans-serif;
+        font-size: 11.5px;
         font-weight: 800;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        white-space: nowrap;
-        font-family: inherit;
-        transition: all 0.15s;
+        transition: transform 0.14s, background 0.14s, border-color 0.14s;
       }
-      .all-filter-btn:hover { border-color: var(--kpop-pink); color: var(--text-main); }
-      .all-filter-btn.active {
+      .size-option-btn:hover { transform: scale(1.08); background: var(--btn-hover); }
+      .size-option-btn.active {
         background: var(--kpop-pink);
         color: #FFFFFF;
         border-color: var(--kpop-pink);
-        box-shadow: 0 4px 12px rgba(255, 77, 148, 0.28);
+        box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--kpop-pink);
       }
 
-      .theme-picker {
-        order: 3;
-        display: flex; align-items: center; gap: 6px;
-        background: var(--bg-soft); padding: 5px 9px; border-radius: 99px;
-        border: 1px solid var(--border-light);
+      /* ========= template.html 單一圓形色卡 + 純圓點展開膠囊 ========= */
+      .theme-picker-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .current-swatch-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--current-dot-bg);
+        border: 2px solid var(--current-dot-border);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+        display: block;
+        transition: background 0.2s, border-color 0.2s;
+      }
+      .theme-popover {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 120;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 7px 10px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+        display: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 9px;
+      }
+      .theme-popover.open { display: flex; }
+
+      .theme-dot-option {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        padding: 0;
+        border: 2px solid transparent;
         flex-shrink: 0;
+        cursor: pointer;
+        transition: transform 0.14s, box-shadow 0.14s;
       }
-      .theme-dot {
-        width: 18px; height: 18px; border-radius: 50%;
-        border: 2px solid rgba(128, 128, 128, 0.35);
-        cursor: pointer; transition: transform 0.15s;
+      .theme-dot-option.dot-dark { background: #1e293b; border-color: #64748b; }
+      .theme-dot-option.dot-mauve { background: #2e263b; border-color: #9b7bb8; }
+      .theme-dot-option.dot-pink_purple { background: #d7b1cb; border-color: #8c5676; }
+      .theme-dot-option.dot-mocha { background: #cfc0b4; border-color: #7d5a4a; }
+      .theme-dot-option:hover { transform: scale(1.1); }
+      .theme-dot-option.active {
+        transform: scale(1.14);
+        box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.8px var(--primary);
       }
-      .theme-dot:hover { transform: scale(1.15); }
-      .theme-dot.active {
-        border-color: var(--kpop-pink); transform: scale(1.15);
-        box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--kpop-pink);
+
+      /* ========= template.html 雲端連線狀態圓形按鈕 + 光暈效果 ========= */
+      .sync-circle-btn {
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+        min-height: 32px;
+        border-radius: 50%;
+        padding: 0;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        border-bottom: 2px solid var(--sync-btn-bottom);
+        background: var(--btn-bg);
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        font-family: 'JetBrains Mono', 'Plus Jakarta Sans', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+        transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .sync-circle-btn:hover { transform: translateY(-1px) scale(1.05); }
+      .sync-circle-btn:active { transform: translateY(1px) scale(0.95); }
+
+      .sync-circle-btn.is-on {
+        border-color: rgba(16, 185, 129, 0.72);
+        color: var(--sync-on-color);
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      }
+      .sync-circle-btn.is-sync {
+        font-size: 8.5px;
+        letter-spacing: -0.03em;
+        border-color: rgba(245, 158, 11, 0.78);
+        color: var(--sync-ing-color);
+        animation: pulseSync 1s infinite ease-in-out;
+      }
+      .sync-circle-btn.is-off {
+        border-color: rgba(244, 63, 94, 0.65);
+        color: var(--sync-off-color);
+        box-shadow: 0 0 8px rgba(244, 63, 94, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      }
+      @keyframes pulseSync {
+        0%, 100% { box-shadow: 0 0 4px rgba(245, 158, 11, 0.25); }
+        50% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.65); }
       }
 
       /* ========= Main & Controls ========= */
@@ -403,7 +579,6 @@
 
       .pin-svg { width: 20px; height: 20px; display: block; flex-shrink: 0; }
 
-      /* 卡片左上角圖釘：圖示放大 40%（21px），圓白底圖維持 26px */
       .poca-badges-top {
         position: absolute; top: 7px; left: 7px; right: 7px;
         display: flex; justify-content: space-between; align-items: center; z-index: 8;
@@ -716,7 +891,6 @@
         gap: 6px;
         font-family: inherit;
       }
-      /* 預覽下方置頂圖釘放大 40%（22px），底圖高度不變 */
       .deco-chip .pin-svg { width: 22px; height: 22px; margin: -2px 0; }
       .deco-chip:hover { border-color: var(--kpop-pink); }
       .deco-chip.active { background: var(--kpop-pink); color: #FFFFFF; border-color: var(--kpop-pink); }
@@ -782,25 +956,29 @@
       }
       .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-      /* ========= 手機版優化 (< 768px) ========= */
+      /* ========= 手機版優化 (< 768px)：維持單列標頭不換行 ========= */
       @media (max-width: 767px) {
-        .header-inner { padding: 8px 12px; gap: 8px 6px; }
-        .brand { order: 1; gap: 8px; flex: 1 1 auto; }
-        .brand-icon { width: 30px; height: 30px; font-size: 0.95rem; }
-        .brand-text h1 { font-size: 1.05rem; }
+        .header-inner { padding: 8px 12px; gap: 6px; }
+        .brand { gap: 6px; }
+        .brand-icon { width: 28px; height: 28px; font-size: 0.9rem; border-radius: 8px; }
+        .brand-text h1 { font-size: 1.04rem; }
         .brand-text span { display: none; }
 
-        .theme-picker { order: 2; margin-left: auto; padding: 4px 7px; gap: 5px; }
-        .theme-dot { width: 15px; height: 15px; }
-
-        .header-actions { order: 3; width: 100%; margin-left: 0; gap: 4px; }
-        .cloud-badge { height: 28px; padding: 0 8px; font-size: 0.72rem; }
-        .size-switcher { height: 28px; padding: 2px; gap: 1px; }
-        .size-btn { height: 22px; padding: 0 6px; font-size: 0.71rem; }
-        .pin-filter-btn { height: 28px; padding: 0 5.5px; margin-left: auto; }
-        .pin-filter-btn .pin-svg { width: 18px; height: 18px; }
-        .fav-filter-btn { height: 28px; padding: 0 8px; font-size: 0.82rem; }
-        .all-filter-btn { height: 28px; padding: 0 8px; font-size: 0.71rem; }
+        .header-toolbar { gap: 5px; }
+        .header-tool-btn,
+        .sync-circle-btn {
+          width: 30px;
+          min-width: 30px;
+          height: 30px;
+          min-height: 30px;
+        }
+        .pin-filter-btn .pin-svg { width: 17px; height: 17px; }
+        .fav-filter-btn { font-size: 0.86rem; }
+        .all-filter-btn { font-size: 9.5px; }
+        .size-picker-btn { font-size: 11px; }
+        .current-swatch-dot { width: 16px; height: 16px; }
+        .sync-circle-btn { font-size: 9.5px; }
+        .sync-circle-btn.is-sync { font-size: 8px; }
 
         .lightbox-stage { padding: 8px 26px 4px; }
         .stage-nav-btn { width: 34px; height: 34px; }
@@ -826,6 +1004,20 @@
         .deco-chip .pin-svg { width: 21px; height: 21px; margin: -2px 0; }
       }
 
+      @media (max-width: 360px) {
+        .header-inner { padding: 8px 10px; gap: 4px; }
+        .brand-icon { width: 26px; height: 26px; }
+        .brand-text h1 { font-size: 0.96rem; }
+        .header-toolbar { gap: 4px; }
+        .header-tool-btn,
+        .sync-circle-btn {
+          width: 28px;
+          min-width: 28px;
+          height: 28px;
+          min-height: 28px;
+        }
+      }
+
       /* ========= 手機版大/中/小 1/2/3 欄切換 ========= */
       @media (max-width: 600px) {
         main { padding: 12px 12px 30px; }
@@ -848,40 +1040,49 @@
         <div class="brand" id="brandHomeBtn" title="回到全部圖片">
           <div class="brand-icon">✦</div>
           <div class="brand-text">
-            <h1>POCA.VIEWER</h1>
+            <h1>PViewer</h1>
             <span>Supports cloud syncing</span>
           </div>
         </div>
 
-        <div class="header-actions">
-          <button class="cloud-badge" id="refreshBtn" type="button" title="重新同步 Google 雲端硬碟圖片與最愛/置頂狀態">
-            <span class="cloud-dot syncing" id="cloudDot"></span>
-            <span id="cloudStatusText">Sync</span>
-          </button>
-
-          <div class="size-switcher" id="sizeSwitcher" title="調整圖片縮圖顯示大小">
-            <button class="size-btn" type="button" data-size="S">S 小</button>
-            <button class="size-btn active" type="button" data-size="M">M 中</button>
-            <button class="size-btn" type="button" data-size="L">L 大</button>
-          </div>
-
-          <button class="pin-filter-btn" id="pinFilterBtn" type="button" title="只看已置頂圖片" aria-label="只看已置頂圖片">
-            <svg class="pin-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="header-toolbar">
+          <!-- 1. 綠框三選項移至標頭位置：置頂 / 最愛 / ALL -->
+          <button class="header-tool-btn pin-filter-btn" id="pinFilterBtn" type="button" title="只看已置頂圖片" aria-label="只看已置頂圖片">
+            <svg class="pin-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/>
               <polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/>
             </svg>
           </button>
 
-          <button class="fav-filter-btn" id="favFilterBtn" type="button" title="只看已收藏圖片">💖</button>
+          <button class="header-tool-btn fav-filter-btn" id="favFilterBtn" type="button" title="只看已收藏圖片" aria-label="只看已收藏圖片">💖</button>
 
-          <button class="all-filter-btn active" id="allFilterBtn" type="button" title="顯示全部圖片">ALL</button>
-        </div>
+          <button class="header-tool-btn all-filter-btn active" id="allFilterBtn" type="button" title="顯示全部圖片" aria-label="顯示全部圖片">ALL</button>
 
-        <div class="theme-picker" title="切換網頁底色">
-          <button class="theme-dot" type="button" data-theme="light" style="background:#FAFAFA;" title="純淨白"></button>
-          <button class="theme-dot active" type="button" data-theme="irongray" style="background:#27292E;" title="潮酷鐵灰色"></button>
-          <button class="theme-dot" type="button" data-theme="blush" style="background:#FBCFE8;" title="芭蕾奶油粉"></button>
-          <button class="theme-dot" type="button" data-theme="lavender" style="background:#DDD6FE;" title="夢幻薰衣草紫"></button>
+          <!-- 2. 縮圖尺寸切換（文字為 S，點擊展開 S/M/L 選單，位於 ALL 右側） -->
+          <div class="size-picker-wrap">
+            <button type="button" class="header-tool-btn size-picker-btn" id="btnSizePicker" title="調整圖片縮圖顯示大小" aria-label="調整圖片縮圖顯示大小" aria-expanded="false">S</button>
+            <div class="size-popover" id="sizePopover" role="menu" aria-label="選擇縮圖大小">
+              <button type="button" class="size-option-btn" data-size="S" role="menuitem" title="小縮圖">S</button>
+              <button type="button" class="size-option-btn active" data-size="M" role="menuitem" title="中縮圖">M</button>
+              <button type="button" class="size-option-btn" data-size="L" role="menuitem" title="大縮圖">L</button>
+            </div>
+          </div>
+
+          <!-- 3. template.html 4色卡主題系統（鐵灰／紫灰／粉紫／摩卡，位於 S 右邊） -->
+          <div class="theme-picker-wrap">
+            <button type="button" class="header-tool-btn theme-picker-btn" id="btnThemePicker" title="色卡" aria-label="色卡" aria-expanded="false">
+              <span class="current-swatch-dot" id="currentSwatchDot"></span>
+            </button>
+            <div class="theme-popover" id="themePopover" role="menu" aria-label="選擇介面風格">
+              <button type="button" class="theme-dot-option dot-dark active" id="opt_dark" data-theme="dark" role="menuitem" title="鐵灰" aria-label="鐵灰"></button>
+              <button type="button" class="theme-dot-option dot-mauve" id="opt_mauve" data-theme="mauve" role="menuitem" title="紫灰" aria-label="紫灰"></button>
+              <button type="button" class="theme-dot-option dot-pink_purple" id="opt_pink_purple" data-theme="pink_purple" role="menuitem" title="粉紫" aria-label="粉紫"></button>
+              <button type="button" class="theme-dot-option dot-mocha" id="opt_mocha" data-theme="mocha" role="menuitem" title="摩卡" aria-label="摩卡"></button>
+            </div>
+          </div>
+
+          <!-- 4. template.html syncStatusBtn 雲端連線按鈕與光暈（位於色卡右邊） -->
+          <button type="button" class="sync-circle-btn is-sync" id="syncStatusBtn" title="重新同步 Google 雲端硬碟圖片與最愛/置頂狀態" aria-label="雲端同步狀態">Sync</button>
         </div>
       </div>
     </header>
@@ -908,7 +1109,7 @@
     </main>
 
     <footer>
-      POCA.VIEWER · Google Drive Multi-Folder Online Image Viewer
+      PViewer · Google Drive Multi-Folder Online Image Viewer
     </footer>
 
     <!-- 回到最上面浮動按鈕 -->
@@ -946,7 +1147,7 @@
                 <img id="viewerImg" src="" alt="Image Preview">
               </div>
               <div class="poca-face poca-face-back">
-                <div class="back-logo">POCA.VIEWER ARCHIVE</div>
+                <div class="back-logo">PViewer ARCHIVE</div>
                 <div class="back-center">
                   <div class="back-autograph" id="backTitle">圖片名稱</div>
                   <div class="back-memo-wrap">
@@ -1014,7 +1215,18 @@
       var THEME_KEY = "pocaviewer_theme";
       var SIZE_KEY = "pocaviewer_size";
       var ADMIN_PIN_KEY = "pocaviewer_admin_pin";
-      var VALID_THEMES = ["light", "irongray", "blush", "lavender"];
+      var THEME_NAMES = {
+        dark: "鐵灰",
+        mauve: "紫灰",
+        pink_purple: "粉紫",
+        mocha: "摩卡"
+      };
+      var LEGACY_THEME_MAP = {
+        irongray: "dark",
+        lavender: "mauve",
+        blush: "pink_purple",
+        light: "mocha"
+      };
 
       var PIN_SVG_HTML =
         '<svg class="pin-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -1059,12 +1271,12 @@
       }
 
       function renderApiSetupPrompt(customMsg) {
-        setCloudState("error", "Off");
+        setSyncStatus("Off");
         var html =
           '<div class="state-box">' +
             '<h3>尚未設定後端 GAS API 網址 🔗</h3>' +
             '<p style="margin-top:8px;font-size:0.86rem;">' +
-              escapeHtml(customMsg || "請在 index.html 中設定 GAS_API_URL，或在下方直接貼上您的 Apps Script 網頁應用程式網址（/exec）。") +
+              escapeHtml(customMsg || "請在 PViewer.html 中設定 GAS_API_URL，或在下方直接貼上您的 Apps Script 網頁應用程式網址（/exec）。") +
             '</p>' +
             '<div class="api-config-box">' +
               '<input type="url" id="apiSetupInput" placeholder="https://script.google.com/macros/s/.../exec">' +
@@ -1150,11 +1362,25 @@
         t._timer = setTimeout(function() { t.classList.remove("show"); }, 2500);
       }
 
-      function setCloudState(state, text) {
-        var dot = document.getElementById("cloudDot");
-        var label = document.getElementById("cloudStatusText");
-        if (dot) dot.className = "cloud-dot " + state;
-        if (label) label.textContent = text;
+      /* ========= template.html syncStatusBtn 雲端連線按鈕狀態 ========= */
+      function setSyncStatus(status, customTitle) {
+        var btn = document.getElementById("syncStatusBtn");
+        if (!btn) return;
+        var normalized = String(status || "").toLowerCase();
+        btn.classList.remove("is-sync", "is-on", "is-off");
+        if (normalized === "on") {
+          btn.classList.add("is-on");
+          btn.textContent = "On";
+          btn.title = customTitle || "雲端同步已開啟（點擊立即重新同步）";
+        } else if (normalized === "sync") {
+          btn.classList.add("is-sync");
+          btn.textContent = "Sync";
+          btn.title = customTitle || "正在同步雲端資料...";
+        } else {
+          btn.classList.add("is-off");
+          btn.textContent = "Off";
+          btn.title = customTitle || "雲端同步離線或失敗（點擊重試）";
+        }
       }
 
       function escapeHtml(str) {
@@ -1222,24 +1448,83 @@
         return out;
       }
 
-      function applyTheme(theme) {
-        var safeTheme = VALID_THEMES.indexOf(theme) !== -1 ? theme : "irongray";
-        document.documentElement.setAttribute("data-theme", safeTheme);
-        try { localStorage.setItem(THEME_KEY, safeTheme); } catch (e) {}
-        var dots = document.querySelectorAll(".theme-dot");
-        for (var i = 0; i < dots.length; i++) {
-          dots[i].classList.toggle("active", dots[i].getAttribute("data-theme") === safeTheme);
+      /* ========= template.html 4 色卡主題系統 ========= */
+      function normalizeTheme(theme) {
+        if (theme && THEME_NAMES[theme]) return theme;
+        if (theme && LEGACY_THEME_MAP[theme]) return LEGACY_THEME_MAP[theme];
+        return "dark";
+      }
+
+      function getSavedTheme() {
+        try {
+          return normalizeTheme(localStorage.getItem(THEME_KEY));
+        } catch (e) {
+          return "dark";
         }
       }
 
+      function applyTheme(theme) {
+        var safeTheme = normalizeTheme(theme);
+        document.documentElement.setAttribute("data-theme", safeTheme);
+        try { localStorage.setItem(THEME_KEY, safeTheme); } catch (e) {}
+        Object.keys(THEME_NAMES).forEach(function(t) {
+          var el = document.getElementById("opt_" + t);
+          if (el) el.classList.toggle("active", t === safeTheme);
+        });
+        var metaTheme = document.getElementById("metaThemeColor");
+        if (metaTheme) {
+          var metaBg = getComputedStyle(document.documentElement).getPropertyValue("--meta-bg").trim();
+          metaTheme.setAttribute("content", metaBg || "#1e293b");
+        }
+      }
+
+      function toggleThemePopover(e) {
+        if (e) e.stopPropagation();
+        closeSizePopover();
+        var pop = document.getElementById("themePopover");
+        var btn = document.getElementById("btnThemePicker");
+        if (!pop || !btn) return;
+        var isOpen = pop.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
+
+      function closeThemePopover() {
+        var pop = document.getElementById("themePopover");
+        var btn = document.getElementById("btnThemePicker");
+        if (pop) pop.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
+      /* ========= 縮圖尺寸選單（按鈕文字維持 S，選單選項 S / M / L） ========= */
       function applySize(size) {
         var safeSize = (size === "S" || size === "M" || size === "L") ? size : "M";
         document.documentElement.setAttribute("data-size", safeSize);
         try { localStorage.setItem(SIZE_KEY, safeSize); } catch (e) {}
-        var btns = document.querySelectorAll(".size-btn");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.toggle("active", btns[i].getAttribute("data-size") === safeSize);
+        var opts = document.querySelectorAll(".size-option-btn");
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].classList.toggle("active", opts[i].getAttribute("data-size") === safeSize);
         }
+        var triggerBtn = document.getElementById("btnSizePicker");
+        if (triggerBtn) {
+          triggerBtn.title = "調整圖片縮圖顯示大小（目前：" + safeSize + "）";
+        }
+      }
+
+      function toggleSizePopover(e) {
+        if (e) e.stopPropagation();
+        closeThemePopover();
+        var pop = document.getElementById("sizePopover");
+        var btn = document.getElementById("btnSizePicker");
+        if (!pop || !btn) return;
+        var isOpen = pop.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
+
+      function closeSizePopover() {
+        var pop = document.getElementById("sizePopover");
+        var btn = document.getElementById("btnSizePicker");
+        if (pop) pop.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
       }
 
       function base64ToBlobUrl(base64Str, mimeType) {
@@ -1593,7 +1878,7 @@
 
         if (cachedDriveData) renderGallery(cachedDriveData);
         syncActiveViewerAfterRender(fileId);
-        setCloudState("syncing", "Sync");
+        setSyncStatus("sync");
 
         apiPost("updatemeta", {
           pin: pin,
@@ -1607,7 +1892,7 @@
               pinMap = prevPinMap;
               if (cachedDriveData) renderGallery(cachedDriveData);
               syncActiveViewerAfterRender(fileId);
-              setCloudState("online", "On");
+              setSyncStatus("On");
 
               if (res && res.needPin) {
                 savePinToDevice("");
@@ -1620,7 +1905,7 @@
 
             favMap = res.favs || {};
             pinMap = res.pins || {};
-            setCloudState("online", "On");
+            setSyncStatus("On");
             if (cachedDriveData) renderGallery(cachedDriveData);
             syncActiveViewerAfterRender(fileId);
 
@@ -1635,7 +1920,7 @@
             pinMap = prevPinMap;
             if (cachedDriveData) renderGallery(cachedDriveData);
             syncActiveViewerAfterRender(fileId);
-            setCloudState("error", "Off");
+            setSyncStatus("Off");
             showToast("⚠️ 同步失敗：" + (err && err.message ? err.message : String(err)));
           });
       }
@@ -1725,6 +2010,7 @@
         if (quickThumb) imgEl.src = quickThumb;
         loadingOverlay.classList.remove("hidden");
 
+        setSyncStatus("sync");
         apiGet("file", {
           file: file.name || "",
           folder: item.folderName || "",
@@ -1733,7 +2019,11 @@
           .then(function(data) {
             if (token !== activeImageToken) return;
             loadingOverlay.classList.add("hidden");
-            if (!data || !data.ok) return;
+            if (!data || !data.ok) {
+              setSyncStatus("Off");
+              return;
+            }
+            setSyncStatus("On");
 
             if (data.encoding === "base64" && data.content) {
               var blobUrl = base64ToBlobUrl(data.content, data.mimeType || "image/jpeg");
@@ -1747,6 +2037,7 @@
           .catch(function() {
             if (token !== activeImageToken) return;
             loadingOverlay.classList.add("hidden");
+            setSyncStatus("Off");
           });
       }
 
@@ -1763,6 +2054,7 @@
         loadingOverlay.classList.remove("hidden");
         modal.classList.add("open");
 
+        setSyncStatus("sync");
         apiGet("file", {
           file: fileName || "",
           folder: folderName || "",
@@ -1771,9 +2063,11 @@
           .then(function(data) {
             loadingOverlay.classList.add("hidden");
             if (!data || !data.ok) {
+              setSyncStatus("Off");
               showToast((data && data.errorMessage) || "無法載入圖片");
               return;
             }
+            setSyncStatus("On");
             var folderText = data.folder || folderName || "主資料夾";
             imgEl.onload = function() {
               if (imgEl.naturalWidth && imgEl.naturalHeight) {
@@ -1792,6 +2086,7 @@
           })
           .catch(function(err) {
             loadingOverlay.classList.add("hidden");
+            setSyncStatus("Off");
             showToast("載入失敗：" + (err && err.message ? err.message : String(err)));
           });
       }
@@ -1813,11 +2108,11 @@
           renderApiSetupPrompt();
           return;
         }
-        setCloudState("syncing", "Sync");
+        setSyncStatus("sync");
         apiGet("list", { folder: INITIAL_FOLDER })
           .then(function(data) {
             if (!data || !data.ok) {
-              setCloudState("error", "Off");
+              setSyncStatus("Off");
               document.getElementById("contentArea").innerHTML =
                 '<div class="state-box"><h3>' + escapeHtml((data && data.errorTitle) || "讀取失敗") + '</h3><p style="margin-top:8px;">' + escapeHtml((data && data.errorMessage) || "請檢查資料夾權限與 ID 設定。") + '</p></div>';
               return;
@@ -1830,7 +2125,7 @@
               favMap = data.meta.favs || {};
               pinMap = data.meta.pins || {};
             }
-            setCloudState("online", "On");
+            setSyncStatus("On");
             renderGallery(data);
           })
           .catch(function(err) {
@@ -1838,7 +2133,7 @@
               renderApiSetupPrompt();
               return;
             }
-            setCloudState("error", "Off");
+            setSyncStatus("Off");
             document.getElementById("contentArea").innerHTML =
               '<div class="state-box"><h3>無法連線至後端 GAS API</h3><p style="margin-top:8px;">' + escapeHtml(err && err.message ? err.message : String(err)) + '</p></div>';
           });
@@ -1846,19 +2141,39 @@
 
       /* ========= 事件初始化 ========= */
       function initEvents() {
-        var themeDots = document.querySelectorAll(".theme-dot");
+        // 4 色卡展開與切換
+        document.getElementById("btnThemePicker").addEventListener("click", toggleThemePopover);
+        var themeDots = document.querySelectorAll(".theme-dot-option");
         for (var i = 0; i < themeDots.length; i++) {
-          themeDots[i].addEventListener("click", function() {
-            applyTheme(this.getAttribute("data-theme"));
+          themeDots[i].addEventListener("click", function(e) {
+            e.stopPropagation();
+            var chosen = this.getAttribute("data-theme");
+            applyTheme(chosen);
+            closeThemePopover();
+            showToast("已切換為" + (THEME_NAMES[chosen] || "鐵灰") + "風格");
           });
         }
 
-        var sizeBtns = document.querySelectorAll(".size-btn");
-        for (var j = 0; j < sizeBtns.length; j++) {
-          sizeBtns[j].addEventListener("click", function() {
-            applySize(this.getAttribute("data-size"));
+        // 縮圖尺寸展開選單（按鈕文字 S -> 選單 S / M / L）
+        document.getElementById("btnSizePicker").addEventListener("click", toggleSizePopover);
+        var sizeOpts = document.querySelectorAll(".size-option-btn");
+        for (var j = 0; j < sizeOpts.length; j++) {
+          sizeOpts[j].addEventListener("click", function(e) {
+            e.stopPropagation();
+            var chosenSize = this.getAttribute("data-size");
+            applySize(chosenSize);
+            closeSizePopover();
+            showToast("縮圖顯示已切換為 " + chosenSize);
           });
         }
+
+        // 點擊頁面空白處關閉展開膠囊
+        document.addEventListener("click", function(e) {
+          var themeWrap = document.querySelector(".theme-picker-wrap");
+          if (themeWrap && !themeWrap.contains(e.target)) closeThemePopover();
+          var sizeWrap = document.querySelector(".size-picker-wrap");
+          if (sizeWrap && !sizeWrap.contains(e.target)) closeSizePopover();
+        });
 
         document.getElementById("brandHomeBtn").addEventListener("click", resetFilters);
 
@@ -1869,7 +2184,8 @@
           if (cachedDriveData) renderGallery(cachedDriveData);
         });
 
-        document.getElementById("refreshBtn").addEventListener("click", function() {
+        // 雲端狀態按鈕（syncStatusBtn）點擊重新同步
+        document.getElementById("syncStatusBtn").addEventListener("click", function() {
           fullImageCache = {};
           thumbFallbackCache = {};
           loadGalleryList();
@@ -1966,11 +2282,13 @@
           errEl.textContent = "";
           submitBtn.disabled = true;
           submitBtn.textContent = "驗證中...";
+          setSyncStatus("sync");
 
           apiPost("verifypin", { pin: inputPin })
             .then(function(res) {
               submitBtn.disabled = false;
               submitBtn.textContent = "驗證並同步";
+              setSyncStatus("On");
               if (!res || !res.ok) {
                 errEl.textContent = (res && res.errorMessage) || "管理密碼錯誤，請再試一次。";
                 return;
@@ -1985,12 +2303,17 @@
             .catch(function(err) {
               submitBtn.disabled = false;
               submitBtn.textContent = "驗證並同步";
+              setSyncStatus("Off");
               errEl.textContent = "驗證失敗：" + (err && err.message ? err.message : String(err));
             });
         });
 
         // 鍵盤快捷鍵（Esc / 左 / 右）
         document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape") {
+            closeThemePopover();
+            closeSizePopover();
+          }
           var pinOpen = document.getElementById("pinModal").classList.contains("open");
           if (pinOpen) {
             if (e.key === "Escape") closePinModal();
@@ -2005,11 +2328,7 @@
       }
 
       function startApp() {
-        try {
-          applyTheme(localStorage.getItem(THEME_KEY) || "irongray");
-        } catch (e) {
-          applyTheme("irongray");
-        }
+        applyTheme(getSavedTheme());
         try {
           applySize(localStorage.getItem(SIZE_KEY) || "M");
         } catch (e) {
