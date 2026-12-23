@@ -711,7 +711,8 @@
       border-bottom-color: #1e40af;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 15px rgba(37, 99, 235, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
-    }    
+    }
+
     .nav-card-tile.mode-quiz.active {
       background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
       color: #ffffff;
@@ -1283,15 +1284,24 @@
     }
 
     .word-title {
-      font-size: clamp(2rem, 7vw, 3.6rem);
+      font-size: clamp(1.85rem, 6vw, 2.4rem);
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 6px;
       word-break: break-word;
     }
 
+    /* 字卡英文單字：強制單行，超出時由 JS 自動縮至最適大小 */
+    #card-word {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      word-break: normal;
+      line-height: 1.18;
+    }
+
     .word-pos {
-      font-size: 1.2rem;
+      font-size: 1rem;
       color: var(--text-muted);
       font-style: italic;
       margin-bottom: 16px;
@@ -1335,7 +1345,7 @@
     }
 
     .meaning-text {
-      font-size: clamp(1.8rem, 8vw, 2.2rem);
+      font-size: clamp(1.35rem, 4.8vw, 1.7rem);
       font-weight: 700;
       color: var(--primary);
       word-break: break-word;
@@ -1919,7 +1929,13 @@
     }
   </style>
 </head>
+```
 
+---
+
+### 第 2 段 / 共 3 段（`<body>` 頁面結構與 Modals）
+
+```html
 <body class="fit-screen-tab is-card-tab">
 
 <div class="container">
@@ -2223,7 +2239,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
+```
 
+---
+
+### 第 3 段 / 共 3 段（`<script>` 與 `</html>`）
+
+```html
 <script>
   // 若要固定預設 API 網址，請將 vocab_api.gs 部署後的 /exec 網址填入下方單引號中；
   // 留空亦可於網頁右上角雲端狀態按鈕視窗貼上儲存。
@@ -2327,6 +2349,7 @@
   let quizScore = 0;
   let quizTotal = 0;
   let currentSpellWord = null;
+  let cardWordResizeRaf = 0;
 
   function escapeHtml(str) {
     if (!str) return "";
@@ -3218,6 +3241,29 @@
     return /[a-zA-Z]{2,}/.test(t);
   }
 
+  function fitCardWord() {
+    const el = document.getElementById("card-word");
+    if (!el) return;
+
+    // 還原成 CSS 設定的最大字體大小
+    el.style.fontSize = "";
+    const maxPx = parseFloat(getComputedStyle(el).fontSize) || 38;
+    const minPx = 14;
+    const availWidth = el.clientWidth - 2; // 留 2px 緩衝避免邊緣裁切
+
+    if (availWidth <= 0 || el.scrollWidth <= availWidth) return;
+
+    // 依寬度比例估算最適大小，再微調至剛好單行放得下
+    let fitted = Math.floor(maxPx * (availWidth / el.scrollWidth) * 0.99);
+    fitted = Math.max(minPx, Math.min(maxPx, fitted));
+    el.style.fontSize = fitted + "px";
+
+    while (el.scrollWidth > availWidth && fitted > minPx) {
+      fitted -= 1;
+      el.style.fontSize = fitted + "px";
+    }
+  }
+
   function renderCard() {
     if (activeDeck.length === 0) {
       if (filterMode !== "all") {
@@ -3228,6 +3274,7 @@
       if (activeDeck.length === 0) {
         syncWordLevelBadge(document.getElementById("card-level"), "");
         document.getElementById("card-word").textContent = "尚無單字";
+        fitCardWord();
         document.getElementById("card-word-mini").textContent = "尚無單字";
         document.getElementById("card-pos").textContent = "";
         document.getElementById("card-pos-mini").textContent = "";
@@ -3248,6 +3295,7 @@
 
     syncWordLevelBadge(document.getElementById("card-level"), item.level);
     document.getElementById("card-word").textContent = item.word;
+    fitCardWord();
     document.getElementById("card-word-mini").textContent = item.word;
     document.getElementById("card-pos").textContent = item.pos || "";
     document.getElementById("card-pos-mini").textContent = item.pos || "";
@@ -3924,6 +3972,20 @@
       toggleStar();
     }
   });
+
+  window.addEventListener("resize", () => {
+    if (cardWordResizeRaf) cancelAnimationFrame(cardWordResizeRaf);
+    cardWordResizeRaf = requestAnimationFrame(() => {
+      cardWordResizeRaf = 0;
+      if (currentTab === "card") fitCardWord();
+    });
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (currentTab === "card") fitCardWord();
+    });
+  }
 
   initTheme();
   updateCounts();
