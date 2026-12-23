@@ -3231,25 +3231,36 @@
 
   function fitCardWord() {
     const el = document.getElementById("card-word");
-    if (!el) return;
+    const parent = el && el.parentElement;
+    if (!el || !parent) return;
 
     // 還原成 CSS 設定的最大字體大小
     el.style.fontSize = "";
     const maxPx = parseFloat(getComputedStyle(el).fontSize) || 38;
-    const minPx = 14;
-    const availWidth = el.clientWidth - 2; // 留 2px 緩衝避免邊緣裁切
+    const minPx = 16;
 
-    if (availWidth <= 0 || el.scrollWidth <= availWidth) return;
+    // 計算左右箭頭之間的實際可用寬度
+    const pcs = getComputedStyle(parent);
+    const availWidth = parent.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) - 4;
+    if (availWidth <= 0 || !el.textContent.trim()) return;
 
-    // 依寬度比例估算最適大小，再微調至剛好單行放得下
-    let fitted = Math.floor(maxPx * (availWidth / el.scrollWidth) * 0.99);
-    fitted = Math.max(minPx, Math.min(maxPx, fitted));
-    el.style.fontSize = fitted + "px";
+    // 暫時讓元素貼合文字真實寬度，避免被 width:100% 誤判為超出
+    el.style.width = "auto";
+    el.style.maxWidth = "none";
 
-    while (el.scrollWidth > availWidth && fitted > minPx) {
-      fitted -= 1;
+    if (el.scrollWidth > availWidth) {
+      let fitted = Math.floor(maxPx * (availWidth / el.scrollWidth));
+      fitted = Math.max(minPx, Math.min(maxPx, fitted));
       el.style.fontSize = fitted + "px";
+
+      while (el.scrollWidth > availWidth && fitted > minPx) {
+        fitted -= 1;
+        el.style.fontSize = fitted + "px";
+      }
     }
+
+    el.style.width = "";
+    el.style.maxWidth = "";
   }
 
   function renderCard() {
