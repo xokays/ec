@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonts viewer</title>
+  <style>
+    :root {
+      --ui-bg: #f8fafc;
+      --ui-panel: #ffffff;
+      --ui-border: #e2e8f0;
+      --ui-text: #1e293b;
+      --ui-muted: #64748b;
+      --ui-accent: #3b82f6;
+      --ui-accent-soft: #eff6ff;
+      --ui-input-bg: #ffffff;
+      --ui-btn-bg: #f1f5f9;
+      --ui-btn-hover: #e2e8f0;
+      --ui-pill-bg: rgba(255, 255, 255, 0.88);
+      --ui-pill-text: #1e293b;
+      --sync-btn-bottom: #cbd5e1;
+      --sync-on-color: #059669;
+      --sync-ing-color: #d97706;
+      --sync-off-color: #e11d48;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --ok-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-border: #fde047;
+      --warn-text: #854d0e;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --err-text: #991b1b;
+    }
+
+    [data-theme="dark"] {
+      --ui-bg: #0f172a;
+      --ui-panel: #1e293b;
+      --ui-border: #334155;
+      --ui-text: #f1f5f9;
+      --ui-muted: #94a3b8;
+      --ui-accent: #60a5fa;
+      --ui-accent-soft: rgba(59, 130, 246, 0.2);
+      --ui-input-bg: #0f172a;
+      --ui-btn-bg: #334155;
+      --ui-btn-hover: #475569;
+      --ui-pill-bg: rgba(30, 41, 59, 0.88);
+      --ui-pill-text: #f1f5f9;
+      --sync-btn-bottom: #0f172a;
+      --sync-on-color: #10b981;
+      --sync-ing-color: #f59e0b;
+      --sync-off-color: #fb7185;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: rgba(74, 222, 128, 0.45);
+      --ok-text: #86efac;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-border: rgba(251, 191, 36, 0.45);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --err-border: rgba(248, 113, 113, 0.45);
+      --err-text: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--ui-text);
+      background-color: var(--ui-bg);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    @keyframes pulseSync {
+      0%, 100% { box-shadow: 0 0 4px rgba(245, 158, 11, 0.25); }
+      50% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.65); }
+    }
+
+    /* 左側控制面板 */
+    .sidebar {
+      width: 370px;
+      min-width: 320px;
+      background-color: var(--ui-panel);
+      border-right: 1px solid var(--ui-border);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .header {
+      border-bottom: 1px solid var(--ui-border);
+      padding-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      flex: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--ui-btn-bg);
+      color: var(--ui-text);
+      border: 1px solid var(--ui-border);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      background: var(--ui-btn-hover);
+    }
+
+    /* 比照 vocab_index.html 右上角雲端連線狀態圓形按鈕 + 光暈 */
+    .sync-circle-btn {
+      width: 32px;
+      min-width: 32px;
+      height: 32px;
+      min-height: 32px;
+      border-radius: 50%;
+      padding: 0;
+      flex: none;
+      border: 1px solid var(--ui-border);
+      border-bottom: 2px solid var(--sync-btn-bottom);
+      background: var(--ui-btn-bg);
+      color: var(--ui-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sync-circle-btn:hover { transform: translateY(-1px) scale(1.05); background: var(--ui-btn-hover); }
+    .sync-circle-btn:active { transform: translateY(1px) scale(0.95); }
+
+    .sync-circle-btn.is-on {
+      border-color: rgba(16, 185, 129, 0.72);
+      color: var(--sync-on-color);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .sync-circle-btn.is-sync {
+      font-size: 8.5px;
+      letter-spacing: -0.03em;
+      border-color: rgba(245, 158, 11, 0.78);
+      color: var(--sync-ing-color);
+      animation: pulseSync 1s infinite ease-in-out;
+    }
+
+    .sync-circle-btn.is-off {
+      border-color: rgba(244, 63, 94, 0.65);
+      color: var(--sync-off-color);
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      gap: 8px;
+    }
+
+    .control-link {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ui-accent);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      flex: none;
+    }
+
+    .control-link:hover:not(:disabled) {
+      text-decoration: underline;
+      background: none;
+    }
+
+    .control-link:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .value-badge {
+      font-family: monospace;
+      font-size: 0.8rem;
+      background: var(--ui-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--ui-border);
+      color: var(--ui-text);
+    }
+
+    select, input[type="text"], input[type="url"], input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--ui-border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--ui-text);
+      background: var(--ui-input-bg);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="url"]:focus, input[type="number"]:focus {
+      border-color: var(--ui-accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ui-accent);
+      cursor: pointer;
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+    }
+
+    .input-with-btn input {
+      flex: 1;
+    }
+
+    .btn-primary {
+      flex: none;
+      background: var(--ui-accent);
+      color: #fff;
+      border-color: var(--ui-accent);
+      padding: 8px 14px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(0.92);
+      background: var(--ui-accent);
+    }
+
+    .btn-danger {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.95);
+      background: var(--err-bg);
+    }
+
+    .font-status {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--ui-bg);
+      color: var(--ui-muted);
+      border: 1px solid var(--ui-border);
+      display: none;
+    }
+
+    .font-status.loading { display: block; color: #0369a1; background: #e0f2fe; border-color: #bae6fd; }
+    .font-status.success { display: block; color: var(--ok-text); background: var(--ok-bg); border-color: var(--ok-border); }
+    .font-status.error { display: block; color: var(--err-text); background: var(--err-bg); border-color: var(--err-border); }
+
+    [data-theme="dark"] .font-status.loading { color: #7dd3fc; background: rgba(14, 165, 233, 0.15); border-color: rgba(14, 165, 233, 0.35); }
+
+    /* Google Font 歷史比對清單 */
+    .history-box {
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .history-empty {
+      font-size: 0.76rem;
+      color: var(--ui-muted);
+    }
+
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .history-chip {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--ui-panel);
+      color: var(--ui-text);
+      border: 1px solid var(--ui-border);
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .history-chip:active {
+      cursor: grabbing;
+    }
+
+    .history-chip:hover {
+      border-color: var(--ui-accent);
+      background: var(--ui-btn-hover);
+    }
+
+    .history-chip.active {
+      background: var(--ui-accent-soft);
+      color: var(--ui-accent);
+      border-color: var(--ui-accent);
+      font-weight: 700;
+    }
+
+    .history-chip.dragging {
+      opacity: 0.4;
+    }
+
+    .history-chip.drag-over {
+      border-style: dashed;
+      border-color: var(--ui-accent);
+      transform: scale(1.06);
+    }
+
+    .history-chip-del {
+      font-size: 0.85rem;
+      line-height: 1;
+      opacity: 0.55;
+      padding: 0 2px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .history-chip-del:hover {
+      opacity: 1;
+      color: #ef4444;
+    }
+
+    /* 顏色選擇器組合 */
+    .color-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: 1px solid var(--ui-border);
+      width: 42px;
+      height: 36px;
+      border-radius: 6px;
+      padding: 2px;
+      cursor: pointer;
+      background: var(--ui-input-bg);
+      flex-shrink: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 4px;
+    }
+
+    /* 快速色票 */
+    .swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch:hover {
+      transform: scale(1.15);
+    }
+
+    /* 按鈕樣式 */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      padding: 7px 12px;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-btn-bg);
+      color: var(--ui-text);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex: 1;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--ui-btn-hover);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 對比度資訊卡 */
+    .contrast-box {
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .contrast-score {
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+
+    .wcag-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .wcag-pass { background: #dcfce7; color: #166534; }
+    .wcag-warn { background: #fef9c3; color: #854d0e; }
+    .wcag-fail { background: #fee2e2; color: #991b1b; }
+
+    /* 雲端同步設定 Modal（比照 vocab_index.html） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow: hidden;
+      background: var(--ui-panel);
+      color: var(--ui-text);
+      border: 1px solid var(--ui-border);
+      border-radius: 16px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--ui-border);
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--ui-border);
+      background: var(--ui-bg);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-footer button {
+      flex: none;
+      min-width: 86px;
+    }
+
+    .cloud-card {
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cloud-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cloud-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-panel);
+      color: var(--ui-muted);
+    }
+
+    .cloud-status-pill.connected {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .cloud-status-pill.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .cloud-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cloud-actions-grid button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 8px;
+      font-size: 0.82rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ui-text);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--ui-accent);
+      cursor: pointer;
+    }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 200;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* 右側預覽區 */
+    .preview-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: #0f172a;
+      transition: background-color 0.15s ease;
+      overflow-y: auto;
+    }
+
+    .preview-toolbar {
+      position: sticky;
+      top: 0;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      background: rgba(128, 128, 128, 0.08);
+      backdrop-filter: blur(6px);
+      font-size: 0.8rem;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preset-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-pill {
+      flex: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ui-pill-bg);
+      color: var(--ui-pill-text);
+      border: 1px solid var(--ui-border);
+      font-size: 0.75rem;
+    }
+
+    .preset-pill:hover {
+      background: var(--ui-panel);
+    }
+
+    .preview-content {
+      flex: 1;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #editableText {
+      width: 100%;
+      max-width: 960px;
+      outline: none;
+      word-break: break-word;
+      white-space: pre-wrap;
+      transition: color 0.15s ease;
+      border: 1px dashed transparent;
+      padding: 16px;
+      border-radius: 8px;
+      color: #f1f5f9;
+    }
+
+    #editableText:hover, #editableText:focus {
+      border-color: rgba(128, 128, 128, 0.35);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--ui-border);
+      }
+      .preview-area {
+        min-height: 55vh;
+      }
+      .preview-content {
+        padding: 24px 16px;
+      }
+      .cloud-actions-grid {
+        grid-template-columns: 1fr;
+      }
+      .cloud-actions-grid button {
+        flex-direction: row;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 左側設定面板 -->
+  <aside class="sidebar">
+    <div class="header">
+      <h1>Fonts viewer</h1>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" title="切換操作介面深/淺色模式">☀️ 淺色</button>
+        <button type="button" class="sync-circle-btn is-off" id="syncStatusBtn" title="雲端同步狀態（點擊開啟設定）" aria-label="雲端同步狀態">Off</button>
+      </div>
+    </div>
+
+    <!-- 字體選擇 -->
+    <div class="control-group">
+      <div class="control-header">
+        <label for="fontSelect">選擇字體</label>
+        <a href="https://fonts.google.com/" target="_blank" rel="noopener" class="control-link">瀏覽 Google Fonts ↗</a>
+      </div>
+      <select id="fontSelect">
+        <optgroup label="自訂輸入">
+          <option value="custom-gf" selected>🌐 自訂輸入 Google Font 名稱...</option>
+          <option value="custom-local">💻 自訂輸入電腦本機字體...</option>
+        </optgroup>
+        <optgroup label="Google Fonts 繁體中文精選 (需網路)">
+          <option value="gf:Noto Sans TC|300;400;500;700;900">Noto Sans TC (思源黑體)</option>
+          <option value="gf:Noto Serif TC|300;400;500;700;900">Noto Serif TC (思源宋體)</option>
+          <option value="gf:LXGW WenKai TC|300;400;700">LXGW WenKai TC (霞鶩文楷)</option>
+          <option value="gf:Iansui|400">Iansui (芫荽體 - 繁中楷書)</option>
+          <option value="gf:Chocolate Classical Sans|400">Chocolate Classical Sans (朱古力黑體)</option>
+          <option value="gf:Cactus Classical Serif|400">Cactus Classical Serif (仙人掌明體)</option>
+          <option value="gf:Zen Maru Gothic|300;400;500;700;900">Zen Maru Gothic (圓體)</option>
+        </optgroup>
+        <optgroup label="Google Fonts 英文 / 程式碼精選 (需網路)">
+          <option value="gf:Inter|300;400;500;700;900">Inter (現代介面無襯線)</option>
+          <option value="gf:Playfair Display|400;500;700;900">Playfair Display (優雅襯線)</option>
+          <option value="gf:JetBrains Mono|300;400;500;700">JetBrains Mono (等寬程式碼)</option>
+          <option value="gf:Pacifico|400">Pacifico (手寫草書)</option>
+        </optgroup>
+        <optgroup label="系統內建字體 (無襯線 / 襯線 / 楷體)">
+          <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>微軟正黑體 / 蘋方黑體 (系統預設)</option>
+          <option value='"PingFang TC", "Heiti TC", sans-serif'>PingFang TC (蘋方體 - macOS)</option>
+          <option value='"Microsoft JhengHei", sans-serif'>Microsoft JhengHei (微軟正黑體)</option>
+          <option value='"PMingLiU", "MingLiU", serif'>新細明體 / 細明體</option>
+          <option value='"BiauKai", "DFKai-SB", "KaiTi", serif'>標楷體 (DFKai-SB / BiauKai)</option>
+          <option value='Arial, Helvetica, sans-serif'>Arial / Helvetica</option>
+          <option value='Georgia, "Times New Roman", serif'>Georgia / Times New Roman</option>
+          <option value='"Consolas", "Monaco", monospace'>Consolas / Monaco</option>
+        </optgroup>
+      </select>
+
+      <!-- 自訂 Google Font 輸入區 -->
+      <div id="customGfBox">
+        <div class="input-with-btn">
+          <input type="text" id="customGfInput" placeholder="例: Roboto, Poppins, Noto Sans JP">
+          <button type="button" class="btn-primary" id="loadGfBtn">載入</button>
+        </div>
+      </div>
+
+      <!-- 自訂本機字體輸入區 -->
+      <input type="text" id="customLocalInput" placeholder="輸入電腦已安裝字體名稱，如: GenYoGothic TW" style="display: none;">
+
+      <!-- 載入狀態提示 -->
+      <div id="fontStatus" class="font-status"></div>
+
+      <!-- Google Font 歷史清單 (快速比對 + 拖曳排序 + 本機匯出/匯入) -->
+      <div id="historyBox" class="history-box">
+        <div class="control-header">
+          <span style="font-size: 0.78rem; color: var(--ui-muted);">已載入字體 (拖曳排序)</span>
+          <div class="history-actions">
+            <button type="button" class="control-link" id="importHistoryBtn" title="匯入本機 JSON 檔案">匯入</button>
+            <button type="button" class="control-link" id="exportHistoryBtn" title="下載為本機 JSON 檔案">匯出</button>
+            <button type="button" class="control-link" id="clearHistoryBtn" title="清空所有紀錄">清除</button>
+          </div>
+        </div>
+        <div class="history-chips" id="historyChips"></div>
+        <input type="file" id="importHistoryInput" accept=".json,application/json" style="display: none;">
+      </div>
+    </div>
+
+    <!-- 字體大小 -->
+    <div class="control-group">
+      <div class="control-header">
+        <label for="fontSizeRange">字體大小 (Size)</label>
+        <span class="value-badge" id="fontSizeVal">32px</span>
+      </div>
+      <input type="range" id="fontSizeRange" min="12" max="120" value="32">
+    </div>
+
+    <!-- 字重與行距 -->
+    <div class="control-group">
+      <div class="control-header">
+        <label for="fontWeightSelect">字重 (Weight)</label>
+      </div>
+      <select id="fontWeightSelect">
+        <option value="300">300 - 細體 (Light)</option>
+        <option value="400" selected>400 - 標準 (Normal)</option>
+        <option value="500">500 - 中等 (Medium)</option>
+        <option value="700">700 - 粗體 (Bold)</option>
+        <option value="900">900 - 特粗 (Black)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <div class="control-header">
+        <label for="lineHeightRange">行距 (Line Height)</label>
+        <span class="value-badge" id="lineHeightVal">1.5</span>
+      </div>
+      <input type="range" id="lineHeightRange" min="1.0" max="2.5" step="0.1" value="1.5">
+    </div>
+
+    <div class="control-group">
+      <div class="control-header">
+        <label>對齊方式 (Align)</label>
+      </div>
+      <div class="btn-row">
+        <button type="button" onclick="setAlign('left')">靠左</button>
+        <button type="button" onclick="setAlign('center')">置中</button>
+        <button type="button" onclick="setAlign('right')">靠右</button>
+      </div>
+    </div>
+
+    <!-- 文字顏色 -->
+    <div class="control-group">
+      <div class="control-header">
+        <label for="textColorHex">文字顏色</label>
+      </div>
+      <div class="color-row">
+        <input type="color" id="textColorPicker" value="#f1f5f9">
+        <input type="text" id="textColorHex" value="#f1f5f9" maxlength="7">
+      </div>
+      <div class="swatches" id="textSwatches">
+        <div class="swatch" style="background:#f1f5f9" data-color="#f1f5f9" title="淺岩白 (深色預設)"></div>
+        <div class="swatch" style="background:#ffffff" data-color="#ffffff" title="純白"></div>
+        <div class="swatch" style="background:#94a3b8" data-color="#94a3b8" title="柔灰"></div>
+        <div class="swatch" style="background:#1e293b" data-color="#1e293b" title="深岩灰"></div>
+        <div class="swatch" style="background:#000000" data-color="#000000" title="純黑"></div>
+        <div class="swatch" style="background:#f87171" data-color="#f87171" title="亮紅"></div>
+        <div class="swatch" style="background:#60a5fa" data-color="#60a5fa" title="亮藍"></div>
+        <div class="swatch" style="background:#34d399" data-color="#34d399" title="亮綠"></div>
+        <div class="swatch" style="background:#fbbf24" data-color="#fbbf24" title="琥珀黃"></div>
+      </div>
+    </div>
+
+    <!-- 背景顏色 -->
+    <div class="control-group">
+      <div class="control-header">
+        <label for="bgColorHex">背景顏色</label>
+      </div>
+      <div class="color-row">
+        <input type="color" id="bgColorPicker" value="#0f172a">
+        <input type="text" id="bgColorHex" value="#0f172a" maxlength="7">
+      </div>
+      <div class="swatches" id="bgSwatches">
+        <div class="swatch" style="background:#0f172a" data-color="#0f172a" title="深夜藍灰 (深色預設)"></div>
+        <div class="swatch" style="background:#1e293b" data-color="#1e293b" title="深藍灰"></div>
+        <div class="swatch" style="background:#000000" data-color="#000000" title="純黑"></div>
+        <div class="swatch" style="background:#14532d" data-color="#14532d" title="黑板綠"></div>
+        <div class="swatch" style="background:#1e1b4b" data-color="#1e1b4b" title="深夜紫藍"></div>
+        <div class="swatch" style="background:#ffffff" data-color="#ffffff" title="純白"></div>
+        <div class="swatch" style="background:#f8f5ec" data-color="#f8f5ec" title="米白紙張"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="swapColorsBtn">⇄ 對調文字與背景色</button>
+      <button type="button" id="resetBtn">↺ 重設</button>
+    </div>
+
+    <!-- WCAG 對比度提示 -->
+    <div class="contrast-box" title="WCAG 網頁親和力對比度標準：一般文字建議達 4.5:1 (AA) 以上">
+      <span>色彩對比度：</span>
+      <div>
+        <span class="contrast-score" id="contrastRatio">16.3:1</span>
+        <span class="wcag-badge wcag-pass" id="wcagBadge">AAA 極佳</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右側即時預覽區 -->
+  <main class="preview-area" id="previewArea">
+    <div class="preview-toolbar">
+      <div class="preset-pills">
+        <button class="preset-pill" onclick="setSampleText('mixed')">中英混排</button>
+        <button class="preset-pill" onclick="setSampleText('zh')">繁體中文段落</button>
+        <button class="preset-pill" onclick="setSampleText('en')">英文 Pangram</button>
+        <button class="preset-pill" onclick="setSampleText('code')">數字與符號</button>
+      </div>
+    </div>
+
+    <div class="preview-content">
+      <div id="editableText" contenteditable="true" spellcheck="false">天地玄黃，宇宙洪荒。
+The quick brown fox jumps over the lazy dog.
+2026 年字體與配色測試 — 1234567890 !@#$%</div>
+    </div>
+  </main>
+
+  <!-- 雲端同步功能頁 (比照 vocab_index.html) -->
+  <div class="modal-backdrop" id="cloudModal" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="cloudModalTitle">☁️ Google 雲端字體庫同步</h2>
+        <button type="button" class="modal-close" id="closeCloudModalBtn" title="關閉">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- API 網址設定卡 -->
+        <div class="cloud-card">
+          <div style="font-size: 0.88rem; font-weight: 700;">🔗 Google Apps Script API 網址</div>
+          <div class="input-with-btn" style="flex-wrap: wrap;">
+            <input type="url" id="gasApiUrlInput" style="flex: 1; min-width: 180px;" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+            <button type="button" class="btn-primary" id="btnSaveGasUrl">儲存並連線</button>
+            <button type="button" class="btn-danger" id="btnResetGasApiUrl" style="flex: none; display: none;">清除自訂</button>
+          </div>
+        </div>
+
+        <!-- 雲端狀態卡 -->
+        <div class="cloud-card">
+          <div class="cloud-status-row">
+            <strong id="cloudFileTitle" style="font-size: 0.92rem;">📁 font_viewer.json</strong>
+            <span class="cloud-status-pill" id="cloudStatusPill">尚未設定</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--ui-muted); line-height: 1.6;">
+            本機最後更新：<span id="localUpdatedLabel">--</span>（共 <span id="localCountLabel">0</span> 筆）<br>
+            雲端最後同步：<span id="cloudMetaLabel">尚未同步</span>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="autoSyncCheck" checked>
+            <span>歷史清單異動時自動連線儲存到雲端</span>
+          </label>
+        </div>
+
+        <!-- 同步操作卡 -->
+        <div class="cloud-card">
+          <strong style="font-size: 0.88rem;">📦 同步與檢視</strong>
+          <div class="cloud-actions-grid">
+            <button type="button" class="btn-primary" id="btnCloudUpload">
+              <span>☁️⬆️ 上傳覆蓋雲端</span>
+              <span style="font-size: 0.72rem; opacity: 0.88;">以本機為準</span>
+            </button>
+            <button type="button" id="btnCloudDownload">
+              <span>☁️⬇️ 從雲端重載</span>
+              <span style="font-size: 0.72rem; color: var(--ui-muted);">以雲端為準</span>
+            </button>
+            <button type="button" id="btnCloudMerge">
+              <span>🔀 智慧合併</span>
+              <span style="font-size: 0.72rem; color: var(--ui-muted);">保留兩邊字體</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="footerCloseCloudBtn">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ▼ 若要固定預設 API 網址，請將 font_viewer.gs 部署後的 /exec 網址填入下方引號中；
+    //   留空亦可於網頁右上角 On/Sync/Off 按鈕視窗貼上儲存，或透過網址 ?api=... 帶入。
+    const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbycWIZ55UOo5sIcvTWnvtkGJlr-L8mJRhcjk62CLb4CBs63K_L_Dm8cy90UMJiEJ_nd/exec";
+
+    const GAS_URL_KEY = "ft_gas_url_v1";
+    const HISTORY_STATE_KEY = "ft_gf_history_state_v2";
+    const LEGACY_HISTORY_KEY = "ft_gf_history";
+    const THEME_KEY = "ft_ui_theme";
+    const AUTO_SYNC_KEY = "ft_auto_sync_v1";
+
+    // DOM 元素
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const syncStatusBtn = document.getElementById("syncStatusBtn");
+    const cloudModal = document.getElementById("cloudModal");
+    const closeCloudModalBtn = document.getElementById("closeCloudModalBtn");
+    const footerCloseCloudBtn = document.getElementById("footerCloseCloudBtn");
+
+    const gasApiUrlInput = document.getElementById("gasApiUrlInput");
+    const btnSaveGasUrl = document.getElementById("btnSaveGasUrl");
+    const btnResetGasApiUrl = document.getElementById("btnResetGasApiUrl");
+    const cloudFileTitle = document.getElementById("cloudFileTitle");
+    const cloudStatusPill = document.getElementById("cloudStatusPill");
+    const localUpdatedLabel = document.getElementById("localUpdatedLabel");
+    const localCountLabel = document.getElementById("localCountLabel");
+    const cloudMetaLabel = document.getElementById("cloudMetaLabel");
+    const autoSyncCheck = document.getElementById("autoSyncCheck");
+    const btnCloudUpload = document.getElementById("btnCloudUpload");
+    const btnCloudDownload = document.getElementById("btnCloudDownload");
+    const btnCloudMerge = document.getElementById("btnCloudMerge");
+
+    const fontSelect = document.getElementById("fontSelect");
+    const customGfBox = document.getElementById("customGfBox");
+    const customGfInput = document.getElementById("customGfInput");
+    const loadGfBtn = document.getElementById("loadGfBtn");
+    const customLocalInput = document.getElementById("customLocalInput");
+    const fontStatus = document.getElementById("fontStatus");
+    const historyChips = document.getElementById("historyChips");
+    const importHistoryBtn = document.getElementById("importHistoryBtn");
+    const exportHistoryBtn = document.getElementById("exportHistoryBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const importHistoryInput = document.getElementById("importHistoryInput");
+
+    const fontSizeRange = document.getElementById("fontSizeRange");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    const fontWeightSelect = document.getElementById("fontWeightSelect");
+    const lineHeightRange = document.getElementById("lineHeightRange");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+
+    const textColorPicker = document.getElementById("textColorPicker");
+    const textColorHex = document.getElementById("textColorHex");
+    const bgColorPicker = document.getElementById("bgColorPicker");
+    const bgColorHex = document.getElementById("bgColorHex");
+
+    const previewArea = document.getElementById("previewArea");
+    const editableText = document.getElementById("editableText");
+    const swapColorsBtn = document.getElementById("swapColorsBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const contrastRatioEl = document.getElementById("contrastRatio");
+    const wcagBadgeEl = document.getElementById("wcagBadge");
+
+    // 支援網址列 ?api=https://script.google.com/macros/... 自動寫入
+    (function initGasUrlFromQuery_() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const apiParam = (params.get("api") || "").trim();
+        if (apiParam && /^https:\/\/script\.google\.com\/macros\//i.test(apiParam)) {
+          localStorage.setItem(GAS_URL_KEY, apiParam);
+        }
+      } catch (e) {}
+    })();
+
+    // 安全的 localStorage 讀寫
+    function saveStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function getCustomGasApiUrl() {
+      try { return (localStorage.getItem(GAS_URL_KEY) || "").trim(); } catch (e) { return ""; }
+    }
+
+    function getGasApiUrl() {
+      return getCustomGasApiUrl() || String(DEFAULT_GAS_API_URL || "").trim();
+    }
+
+    function isCloudConfigured() {
+      return Boolean(getGasApiUrl());
+    }
+
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+    function formatDateTime(ts) {
+      if (!ts) return "--";
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return "--";
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) +
+        " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.classList.remove("show"); }, 2300);
+    }
+
+    // 讀取本機歷史紀錄（相容舊版格式）
+    function loadLocalHistoryState() {
+      try {
+        const rawV2 = localStorage.getItem(HISTORY_STATE_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (parsed && Array.isArray(parsed.history)) {
+            return {
+              updatedAt: Number(parsed.updatedAt) || 0,
+              history: normalizeHistoryList(parsed.history)
+            };
+          }
+        }
+        const rawLegacy = localStorage.getItem(LEGACY_HISTORY_KEY);
+        if (rawLegacy) {
+          const legacyArr = JSON.parse(rawLegacy);
+          if (Array.isArray(legacyArr)) {
+            return { updatedAt: 0, history: normalizeHistoryList(legacyArr) };
+          }
+        }
+      } catch (e) {}
+      return { updatedAt: 0, history: [] };
+    }
+
+    const loadedGoogleFonts = new Set();
+    let localMeta = loadLocalHistoryState();
+    let gfHistory = localMeta.history;
+    let localUpdatedAt = localMeta.updatedAt;
+    let activeGfName = "";
+    let draggedIndex = null;
+
+    const cloudRuntime = {
+      connected: false,
+      syncState: "idle", // idle | syncing | synced | error
+      fileName: "font_viewer.json",
+      cloudModifiedTime: null,
+      autoSyncTimer: null
+    };
+
+    // === 1. 深色模式切換 ===
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggleBtn.textContent = "☀️ 淺色";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggleBtn.textContent = "🌙 深色";
+      }
+      saveStorage(THEME_KEY, theme);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+
+    // === 2. 右上角 On / Sync / Off 狀態按鈕 & Modal ===
+    function setSyncStatus(status, customTitle) {
+      const mode = String(status || "off").toLowerCase();
+      syncStatusBtn.classList.remove("is-sync", "is-on", "is-off");
+      if (mode === "on") {
+        syncStatusBtn.classList.add("is-on");
+        syncStatusBtn.textContent = "On";
+        syncStatusBtn.title = customTitle || "雲端同步已連線（點擊開啟同步設定）";
+      } else if (mode === "sync") {
+        syncStatusBtn.classList.add("is-sync");
+        syncStatusBtn.textContent = "Sync";
+        syncStatusBtn.title = customTitle || "正在同步雲端資料...";
+      } else {
+        syncStatusBtn.classList.add("is-off");
+        syncStatusBtn.textContent = "Off";
+        syncStatusBtn.title = customTitle || "雲端同步離線或尚未設定（點擊開啟設定）";
+      }
+    }
+
+    function openCloudModal() {
+      updateCloudStatusUI();
+      gasApiUrlInput.value = getGasApiUrl();
+      cloudModal.classList.add("open");
+    }
+
+    function closeCloudModal() {
+      cloudModal.classList.remove("open");
+    }
+
+    syncStatusBtn.addEventListener("click", openCloudModal);
+    closeCloudModalBtn.addEventListener("click", closeCloudModal);
+    footerCloseCloudBtn.addEventListener("click", closeCloudModal);
+    cloudModal.addEventListener("click", (e) => {
+      if (e.target === cloudModal) closeCloudModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && cloudModal.classList.contains("open")) {
+        closeCloudModal();
+      }
+    });
+
+    function updateCloudStatusUI() {
+      const configured = isCloudConfigured();
+      const hasCustomUrl = Boolean(getCustomGasApiUrl());
+
+      btnResetGasApiUrl.style.display = hasCustomUrl ? "inline-flex" : "none";
+      localUpdatedLabel.textContent = localUpdatedAt ? formatDateTime(localUpdatedAt) : "尚未本機修改";
+      localCountLabel.textContent = gfHistory.length;
+      cloudFileTitle.textContent = "📁 " + (cloudRuntime.fileName || "font_viewer.json");
+      cloudMetaLabel.textContent = cloudRuntime.cloudModifiedTime ? formatDateTime(cloudRuntime.cloudModifiedTime) : "尚未同步";
+
+      if (!configured) {
+        setSyncStatus("Off", "尚未設定 Google Apps Script API 網址");
+      } else if (cloudRuntime.syncState === "syncing") {
+        setSyncStatus("sync", "正在同步雲端資料...");
+      } else if (cloudRuntime.syncState === "error") {
+        setSyncStatus("Off", "雲端同步失敗（點擊重試或檢查設定）");
+      } else if (cloudRuntime.connected) {
+        setSyncStatus("On", "雲端已連線（" + (cloudRuntime.fileName || "font_viewer.json") + "）");
+      } else {
+        setSyncStatus("Off", "尚未連線至雲端");
+      }
+
+      cloudStatusPill.className = "cloud-status-pill";
+      if (!configured) {
+        cloudStatusPill.classList.add("warning");
+        cloudStatusPill.textContent = "尚未設定 API 網址";
+      } else if (cloudRuntime.syncState === "error") {
+        cloudStatusPill.classList.add("warning");
+        cloudStatusPill.textContent = "同步失敗";
+      } else if (cloudRuntime.syncState === "syncing") {
+        cloudStatusPill.classList.add("connected");
+        cloudStatusPill.textContent = "同步中...";
+      } else if (cloudRuntime.connected) {
+        cloudStatusPill.classList.add("connected");
+        cloudStatusPill.textContent = "已連線";
+      } else {
+        cloudStatusPill.textContent = "尚未載入";
+      }
+
+      const disableActions = !configured || cloudRuntime.syncState === "syncing";
+      btnCloudUpload.disabled = disableActions;
+      btnCloudDownload.disabled = disableActions;
+      btnCloudMerge.disabled = disableActions;
+    }
+
+    // === 3. GAS 雲端 API 呼叫（比照 vocab_index.html：text/plain + redirect: follow + _t 防快取） ===
+    function callGasGet() {
+      const apiUrl = getGasApiUrl();
+      if (!apiUrl) return Promise.reject(new Error("尚未設定 Google Apps Script API 網址"));
+      const sep = apiUrl.indexOf("?") === -1 ? "?" : "&";
+      return fetch(apiUrl + sep + "_t=" + Date.now(), {
+        method: "GET",
+        redirect: "follow"
+      }).then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      });
+    }
+
+    function callGasPost(dataList) {
+      const apiUrl = getGasApiUrl();
+      if (!apiUrl) return Promise.reject(new Error("尚未設定 Google Apps Script API 網址"));
+      return fetch(apiUrl, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save",
+          data: dataList,
+          updatedAt: new Date(localUpdatedAt || Date.now()).toISOString()
+        })
+      }).then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      });
+    }
+
+    btnSaveGasUrl.addEventListener("click", () => {
+      const val = gasApiUrlInput.value.trim();
+      if (!val) {
+        showToast("請輸入 GAS 部署的 /exec 網址");
+        return;
+      }
+      if (!/^https:\/\/script\.google\.com\/macros\//i.test(val)) {
+        showToast("網址格式應為 https://script.google.com/macros/...");
+        return;
+      }
+      try { localStorage.setItem(GAS_URL_KEY, val); } catch (e) {}
+      cloudRuntime.connected = false;
+      cloudRuntime.syncState = "idle";
+      updateCloudStatusUI();
+      loadFromCloud(false);
+    });
+
+    btnResetGasApiUrl.addEventListener("click", () => {
+      try { localStorage.removeItem(GAS_URL_KEY); } catch (e) {}
+      gasApiUrlInput.value = getGasApiUrl();
+      cloudRuntime.connected = false;
+      cloudRuntime.syncState = "idle";
+      updateCloudStatusUI();
+      if (isCloudConfigured()) {
+        loadFromCloud(false);
+      } else {
+        showToast("已清除自訂 API 網址（目前僅本機儲存）");
+      }
+    });
+
+    autoSyncCheck.checked = loadStorage(AUTO_SYNC_KEY, true);
+    autoSyncCheck.addEventListener("change", () => {
+      saveStorage(AUTO_SYNC_KEY, autoSyncCheck.checked);
+    });
+
+    function saveHistoryState(options = {}) {
+      if (!options.preserveUpdatedAt) {
+        localUpdatedAt = Date.now();
+      }
+      saveStorage(HISTORY_STATE_KEY, {
+        updatedAt: localUpdatedAt,
+        history: gfHistory
+      });
+      renderGfHistory();
+      if (!options.skipCloudSync) {
+        scheduleAutoCloudSync();
+      }
+      updateCloudStatusUI();
+    }
+
+    function applyCloudHistory(cloudList, cloudUpdatedAt) {
+      if (!Array.isArray(cloudList)) return;
+      const cleaned = normalizeHistoryList(cloudList);
+      if (cleaned.length === 0 && gfHistory.length > 0) {
+        showToast("☁️ 雲端檔案目前為空，可按「☁️⬆️ 上傳覆蓋雲端」同步本機清單");
+        return;
+      }
+      gfHistory = cleaned;
+      localUpdatedAt = Number(cloudUpdatedAt) || Date.now();
+      saveHistoryState({ preserveUpdatedAt: true, skipCloudSync: true });
+    }
+
+    function loadFromCloud(silent) {
+      if (!isCloudConfigured()) {
+        updateCloudStatusUI();
+        return Promise.resolve();
+      }
+      const reqStartedAt = Date.now();
+      cloudRuntime.syncState = "syncing";
+      updateCloudStatusUI();
+
+      return callGasGet()
+        .then(res => {
+          if (!res || res.ok === false) {
+            throw new Error((res && res.error) || "讀取雲端失敗");
+          }
+          const list = Array.isArray(res)
+            ? res
+            : (Array.isArray(res.data) ? res.data : (Array.isArray(res.history) ? res.history : null));
+
+          if (!list) {
+            throw new Error("雲端回傳格式不正確");
+          }
+
+          cloudRuntime.connected = true;
+          cloudRuntime.fileName = res.fileName || cloudRuntime.fileName;
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || res.updatedAt || Date.now();
+          cloudRuntime.syncState = "synced";
+
+          // 避免開機讀取期間若本機已有較新異動被覆蓋
+          if (!(silent && localUpdatedAt > reqStartedAt)) {
+            applyCloudHistory(list, res.updatedAt);
+          }
+
+          updateCloudStatusUI();
+          if (!silent) {
+            showToast(`☁️ 已從雲端同步 ${gfHistory.length} 筆字體`);
+          }
+          return res;
+        })
+        .catch(err => {
+          cloudRuntime.syncState = "error";
+          updateCloudStatusUI();
+          if (!silent) showToast("讀取失敗：" + (err && err.message ? err.message : String(err)));
+        });
+    }
+
+    function pushHistoryToCloud(showSuccessToast) {
+      if (!isCloudConfigured()) {
+        if (showSuccessToast) showToast("請先設定 Google Apps Script API 網址");
+        updateCloudStatusUI();
+        return Promise.resolve();
+      }
+
+      cloudRuntime.syncState = "syncing";
+      updateCloudStatusUI();
+
+      return callGasPost(gfHistory)
+        .then(res => {
+          if (!res || res.ok === false) {
+            throw new Error((res && res.error) || "寫入雲端失敗");
+          }
+          cloudRuntime.connected = true;
+          cloudRuntime.fileName = res.fileName || cloudRuntime.fileName;
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || res.updatedAt || Date.now();
+          cloudRuntime.syncState = "synced";
+          updateCloudStatusUI();
+          if (showSuccessToast) {
+            showToast(`☁️ 已同步 ${gfHistory.length} 筆字體至雲端`);
+          }
+        })
+        .catch(err => {
+          cloudRuntime.syncState = "error";
+          updateCloudStatusUI();
+          showToast("同步失敗：" + (err && err.message ? err.message : String(err)));
+        });
+    }
+
+    function scheduleAutoCloudSync(delayMs = 800) {
+      if (!autoSyncCheck.checked || !isCloudConfigured()) return;
+      clearTimeout(cloudRuntime.autoSyncTimer);
+      cloudRuntime.autoSyncTimer = setTimeout(() => {
+        pushHistoryToCloud(false);
+      }, delayMs);
+    }
+
+    btnCloudUpload.addEventListener("click", () => {
+      clearTimeout(cloudRuntime.autoSyncTimer);
+      pushHistoryToCloud(true);
+    });
+
+    btnCloudDownload.addEventListener("click", () => {
+      loadFromCloud(false);
+    });
+
+    btnCloudMerge.addEventListener("click", () => {
+      if (!isCloudConfigured()) {
+        showToast("請先設定 Google Apps Script API 網址");
+        return;
+      }
+      cloudRuntime.syncState = "syncing";
+      updateCloudStatusUI();
+
+      callGasGet()
+        .then(res => {
+          if (!res || res.ok === false) throw new Error((res && res.error) || "讀取雲端失敗");
+          const rawList = Array.isArray(res) ? res : (Array.isArray(res.data) ? res.data : []);
+          const cloudList = normalizeHistoryList(rawList);
+
+          // 聯集去重複：保留雲端原有順序，並補上本機新增的字體
+          const merged = normalizeHistoryList([...cloudList, ...gfHistory]);
+          gfHistory = merged;
+          saveHistoryState({ skipCloudSync: true });
+          return pushHistoryToCloud(true);
+        })
+        .catch(err => {
+          cloudRuntime.syncState = "error";
+          updateCloudStatusUI();
+          showToast("合併失敗：" + (err && err.message ? err.message : String(err)));
+        });
+    });
+
+    // === 4. 歷史清單整理、拖曳排序與本機匯出/匯入 ===
+    function normalizeHistoryList(arr) {
+      const result = [];
+      const seen = new Set();
+      arr.forEach(entry => {
+        let name = "";
+        let weights = "300;400;500;700;900";
+
+        if (typeof entry === "string") {
+          name = entry.trim().replace(/['"]/g, "");
+        } else if (entry && typeof entry === "object" && typeof entry.name === "string") {
+          name = entry.name.trim().replace(/['"]/g, "");
+          if (typeof entry.weights === "string" && entry.weights.trim()) {
+            weights = entry.weights.trim();
+          }
+        }
+
+        if (name && !seen.has(name.toLowerCase())) {
+          seen.add(name.toLowerCase());
+          result.push({ name, weights });
+        }
+      });
+      return result;
+    }
+
+    function addGfHistory(name, weights) {
+      const exists = gfHistory.some(item => item.name.toLowerCase() === name.toLowerCase());
+      if (!exists) {
+        gfHistory.push({ name, weights });
+        saveHistoryState();
+      } else {
+        renderGfHistory();
+      }
+    }
+
+    function removeGfHistory(name) {
+      gfHistory = gfHistory.filter(item => item.name !== name);
+      if (activeGfName === name) activeGfName = "";
+      saveHistoryState();
+    }
+
+    function renderGfHistory() {
+      historyChips.innerHTML = "";
+      const isEmpty = gfHistory.length === 0;
+      exportHistoryBtn.disabled = isEmpty;
+      clearHistoryBtn.disabled = isEmpty;
+
+      if (isEmpty) {
+        const emptyHint = document.createElement("span");
+        emptyHint.className = "history-empty";
+        emptyHint.textContent = "尚無字體紀錄，可於上方載入、匯入或從雲端同步";
+        historyChips.appendChild(emptyHint);
+        return;
+      }
+
+      gfHistory.forEach((item, index) => {
+        const chip = document.createElement("div");
+        chip.className = "history-chip" + (activeGfName.toLowerCase() === item.name.toLowerCase() ? " active" : "");
+        chip.title = `點擊切換至 ${item.name}（可拖曳排序）`;
+        chip.draggable = true;
+
+        const label = document.createElement("span");
+        label.textContent = item.name;
+
+        const delBtn = document.createElement("span");
+        delBtn.className = "history-chip-del";
+        delBtn.textContent = "×";
+        delBtn.title = "從清單移除";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeGfHistory(item.name);
+        });
+
+        chip.appendChild(label);
+        chip.appendChild(delBtn);
+
+        chip.addEventListener("click", () => {
+          selectGoogleFontFromHistory(item.name, item.weights);
+        });
+
+        // 拖曳排序事件
+        chip.addEventListener("dragstart", (e) => {
+          draggedIndex = index;
+          chip.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(index));
+        });
+
+        chip.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          if (draggedIndex !== null && draggedIndex !== index) {
+            chip.classList.add("drag-over");
+          }
+        });
+
+        chip.addEventListener("dragleave", () => {
+          chip.classList.remove("drag-over");
+        });
+
+        chip.addEventListener("drop", (e) => {
+          e.preventDefault();
+          chip.classList.remove("drag-over");
+          if (draggedIndex !== null && draggedIndex !== index) {
+            const [movedItem] = gfHistory.splice(draggedIndex, 1);
+            gfHistory.splice(index, 0, movedItem);
+            saveHistoryState();
+          }
+        });
+
+        chip.addEventListener("dragend", () => {
+          draggedIndex = null;
+          chip.classList.remove("dragging");
+          document.querySelectorAll(".history-chip").forEach(c => c.classList.remove("drag-over"));
+        });
+
+        historyChips.appendChild(chip);
+      });
+    }
+
+    function selectGoogleFontFromHistory(name, weights) {
+      const presetOption = Array.from(fontSelect.options).find(opt =>
+        opt.value.startsWith("gf:") && opt.value.slice(3).split("|")[0].toLowerCase() === name.toLowerCase()
+      );
+
+      if (presetOption) {
+        fontSelect.value = presetOption.value;
+        customGfBox.style.display = "none";
+      } else {
+        fontSelect.value = "custom-gf";
+        customGfBox.style.display = "block";
+        customGfInput.value = name;
+      }
+      customLocalInput.style.display = "none";
+      loadGoogleFont(name, weights);
+    }
+
+    // 匯出本機 JSON
+    exportHistoryBtn.addEventListener("click", () => {
+      if (gfHistory.length === 0) return;
+      const jsonStr = JSON.stringify(gfHistory, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = cloudRuntime.fileName || "font_viewer.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`✅ 已匯出 ${gfHistory.length} 筆字體紀錄`);
+    });
+
+    // 匯入本機 JSON
+    importHistoryBtn.addEventListener("click", () => {
+      importHistoryInput.click();
+    });
+
+    importHistoryInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.data) ? parsed.data : null);
+          if (!list) throw new Error("格式非陣列");
+
+          const incoming = normalizeHistoryList(list);
+          let addedCount = 0;
+          let skippedCount = 0;
+
+          incoming.forEach(item => {
+            const exists = gfHistory.some(h => h.name.toLowerCase() === item.name.toLowerCase());
+            if (!exists) {
+              gfHistory.push(item);
+              addedCount++;
+            } else {
+              skippedCount++;
+            }
+          });
+
+          if (addedCount === 0 && skippedCount === 0) {
+            setStatus("error", "❌ 檔案中沒有有效的字體資料。");
+            return;
+          }
+
+          if (addedCount > 0) {
+            saveHistoryState();
+          } else {
+            renderGfHistory();
+          }
+
+          if (skippedCount > 0) {
+            setStatus("success", `✅ 已匯入 ${addedCount} 筆字體（略過 ${skippedCount} 筆重複）`);
+          } else {
+            setStatus("success", `✅ 已成功匯入 ${addedCount} 筆字體紀錄`);
+          }
+        } catch (err) {
+          setStatus("error", "❌ 匯入失敗：請確認檔案為正確的 JSON 格式。");
+        } finally {
+          importHistoryInput.value = "";
+        }
+      };
+
+      reader.onerror = () => {
+        setStatus("error", "❌ 讀取檔案時發生錯誤。");
+        importHistoryInput.value = "";
+      };
+
+      reader.readAsText(file, "UTF-8");
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      gfHistory = [];
+      activeGfName = "";
+      setStatus("", "");
+      saveHistoryState({ skipCloudSync: true }); // 只清本機，不同步清空雲端
+      showToast("已清空本機清單（雲端尚未更動，重整可恢復），若不小心按新増了，就改按右上角「🔀 智慧合併」");
+    });
+
+    // === 預設測試文案 ===
+    const sampleTexts = {
+      mixed: `天地玄黃，宇宙洪荒。\nThe quick brown fox jumps over the lazy dog.\n2026 年字體與配色測試 — 1234567890 !@#$%`,
+      zh: `永和九年，歲在癸丑，暮春之初，會於會稽山陰之蘭亭，修禊事也。群賢畢至，少長咸集。此地有崇山峻嶺，茂林修竹，又有清流激湍，映帶左右。`,
+      en: `Sphinx of black quartz, judge my vow.\nPack my box with five dozen liquor jugs.\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz`,
+      code: `0123456789 | Il1 O0 | {} [] () <> / \\ \nconst contrast = (L1 + 0.05) / (L2 + 0.05);\nNT$ 1,280.00 — 99.9%`
+    };
+
+    function setSampleText(type) {
+      editableText.innerText = sampleTexts[type];
+    }
+
+    function setAlign(align) {
+      editableText.style.textAlign = align;
+    }
+
+    function setStatus(type, msg) {
+      if (!type) {
+        fontStatus.className = "font-status";
+        fontStatus.textContent = "";
+        return;
+      }
+      fontStatus.className = `font-status ${type}`;
+      fontStatus.textContent = msg;
+    }
+
+    // 動態載入 Google Font（含字重自動降級重試機制）
+    function loadGoogleFont(fontName, preferredWeights = "300;400;500;700;900") {
+      const cleanName = fontName.trim().replace(/['"]/g, "");
+      if (!cleanName) return;
+
+      activeGfName = cleanName;
+      editableText.style.fontFamily = `"${cleanName}", sans-serif`;
+      renderGfHistory();
+
+      if (loadedGoogleFonts.has(cleanName)) {
+        setStatus("success", `✅ 已套用 Google Font：${cleanName}`);
+        addGfHistory(cleanName, preferredWeights);
+        return;
+      }
+
+      const formattedFamily = encodeURIComponent(cleanName).replace(/%20/g, "+");
+      setStatus("loading", `⏳ 正在從 Google Fonts 載入「${cleanName}」...`);
+
+      const urlsToTry = [
+        preferredWeights ? `https://fonts.googleapis.com/css2?family=${formattedFamily}:wght@${preferredWeights}&display=swap` : null,
+        `https://fonts.googleapis.com/css2?family=${formattedFamily}:wght@400;700&display=swap`,
+        `https://fonts.googleapis.com/css2?family=${formattedFamily}&display=swap`
+      ].filter(Boolean);
+
+      const uniqueUrls = [...new Set(urlsToTry)];
+
+      function tryLoad(index) {
+        if (index >= uniqueUrls.length) {
+          setStatus("error", `❌ 找不到「${cleanName}」，請確認 Google Fonts 字體英文名稱是否正確。`);
+          return;
+        }
+
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = uniqueUrls[index];
+
+        link.onload = () => {
+          loadedGoogleFonts.add(cleanName);
+          addGfHistory(cleanName, preferredWeights);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+              setStatus("success", `✅ 已載入 Google Font：${cleanName}`);
+            });
+          } else {
+            setStatus("success", `✅ 已載入 Google Font：${cleanName}`);
+          }
+        };
+
+        link.onerror = () => {
+          link.remove();
+          tryLoad(index + 1);
+        };
+
+        document.head.appendChild(link);
+      }
+
+      tryLoad(0);
+    }
+
+    // 更新字體選擇
+    function handleFontChange() {
+      const val = fontSelect.value;
+      customGfBox.style.display = "none";
+      customLocalInput.style.display = "none";
+
+      if (val.startsWith("gf:")) {
+        const [name, weights] = val.slice(3).split("|");
+        loadGoogleFont(name, weights);
+      } else if (val === "custom-gf") {
+        customGfBox.style.display = "block";
+        setStatus("", "");
+        if (customGfInput.value.trim()) {
+          loadGoogleFont(customGfInput.value);
+        } else {
+          activeGfName = "";
+          renderGfHistory();
+          editableText.style.fontFamily = '"Microsoft JhengHei", "PingFang TC", sans-serif';
+        }
+      } else if (val === "custom-local") {
+        customLocalInput.style.display = "block";
+        setStatus("", "");
+        activeGfName = "";
+        renderGfHistory();
+        editableText.style.fontFamily = customLocalInput.value.trim() || "sans-serif";
+      } else {
+        setStatus("", "");
+        activeGfName = "";
+        renderGfHistory();
+        editableText.style.fontFamily = val;
+      }
+    }
+
+    // 更新其餘樣式
+    function updateStyles() {
+      const size = fontSizeRange.value + "px";
+      editableText.style.fontSize = size;
+      fontSizeVal.textContent = size;
+
+      editableText.style.fontWeight = fontWeightSelect.value;
+
+      editableText.style.lineHeight = lineHeightRange.value;
+      lineHeightVal.textContent = lineHeightRange.value;
+
+      const textCol = textColorPicker.value;
+      const bgCol = bgColorPicker.value;
+      editableText.style.color = textCol;
+      previewArea.style.backgroundColor = bgCol;
+
+      updateContrast(textCol, bgCol);
+    }
+
+    // 驗證與同步 Hex 顏色輸入
+    function isValidHex(hex) {
+      return /^#[0-9A-Fa-f]{6}$/.test(hex);
+    }
+
+    textColorPicker.addEventListener("input", (e) => {
+      textColorHex.value = e.target.value;
+      updateStyles();
+    });
+
+    textColorHex.addEventListener("input", (e) => {
+      let val = e.target.value.trim();
+      if (!val.startsWith("#") && val.length === 6) val = "#" + val;
+      if (isValidHex(val)) {
+        textColorPicker.value = val;
+        updateStyles();
+      }
+    });
+
+    bgColorPicker.addEventListener("input", (e) => {
+      bgColorHex.value = e.target.value;
+      updateStyles();
+    });
+
+    bgColorHex.addEventListener("input", (e) => {
+      let val = e.target.value.trim();
+      if (!val.startsWith("#") && val.length === 6) val = "#" + val;
+      if (isValidHex(val)) {
+        bgColorPicker.value = val;
+        updateStyles();
+      }
+    });
+
+    // 快速色票點擊
+    document.querySelectorAll("#textSwatches .swatch").forEach(el => {
+      el.addEventListener("click", () => {
+        const c = el.dataset.color;
+        textColorPicker.value = c;
+        textColorHex.value = c;
+        updateStyles();
+      });
+    });
+
+    document.querySelectorAll("#bgSwatches .swatch").forEach(el => {
+      el.addEventListener("click", () => {
+        const c = el.dataset.color;
+        bgColorPicker.value = c;
+        bgColorHex.value = c;
+        updateStyles();
+      });
+    });
+
+    // 對調文字與背景色
+    swapColorsBtn.addEventListener("click", () => {
+      const temp = textColorPicker.value;
+      textColorPicker.value = bgColorPicker.value;
+      textColorHex.value = bgColorPicker.value;
+      bgColorPicker.value = temp;
+      bgColorHex.value = temp;
+      updateStyles();
+    });
+
+    // 重設預覽樣式
+    resetBtn.addEventListener("click", () => {
+      fontSelect.value = "custom-gf";
+      customGfInput.value = "";
+      customLocalInput.value = "";
+      fontSizeRange.value = 32;
+      fontWeightSelect.value = "400";
+      lineHeightRange.value = 1.5;
+      textColorPicker.value = "#f1f5f9";
+      textColorHex.value = "#f1f5f9";
+      bgColorPicker.value = "#0f172a";
+      bgColorHex.value = "#0f172a";
+      editableText.style.textAlign = "left";
+      setSampleText("mixed");
+      handleFontChange();
+      updateStyles();
+    });
+
+    // 計算 WCAG 相對亮度與對比度
+    function getLuminance(hex) {
+      const rgb = [
+        parseInt(hex.slice(1, 3), 16) / 255,
+        parseInt(hex.slice(3, 5), 16) / 255,
+        parseInt(hex.slice(5, 7), 16) / 255
+      ].map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+
+    function updateContrast(hex1, hex2) {
+      const l1 = getLuminance(hex1);
+      const l2 = getLuminance(hex2);
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const rounded = ratio.toFixed(2);
+      contrastRatioEl.textContent = `${rounded}:1`;
+
+      wcagBadgeEl.className = "wcag-badge";
+      if (ratio >= 7) {
+        wcagBadgeEl.textContent = "AAA 極佳";
+        wcagBadgeEl.classList.add("wcag-pass");
+      } else if (ratio >= 4.5) {
+        wcagBadgeEl.textContent = "AA 良好";
+        wcagBadgeEl.classList.add("wcag-pass");
+      } else if (ratio >= 3) {
+        wcagBadgeEl.textContent = "僅大字合格";
+        wcagBadgeEl.classList.add("wcag-warn");
+      } else {
+        wcagBadgeEl.textContent = "對比不足";
+        wcagBadgeEl.classList.add("wcag-fail");
+      }
+    }
+
+    // 事件綁定
+    fontSelect.addEventListener("change", handleFontChange);
+
+    loadGfBtn.addEventListener("click", () => {
+      if (customGfInput.value.trim()) {
+        loadGoogleFont(customGfInput.value);
+      }
+    });
+
+    customGfInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && customGfInput.value.trim()) {
+        loadGoogleFont(customGfInput.value);
+      }
+    });
+
+    customLocalInput.addEventListener("input", () => {
+      if (fontSelect.value === "custom-local") {
+        editableText.style.fontFamily = customLocalInput.value.trim() || "sans-serif";
+      }
+    });
+
+    fontSizeRange.addEventListener("input", updateStyles);
+    fontWeightSelect.addEventListener("change", updateStyles);
+    lineHeightRange.addEventListener("input", updateStyles);
+
+    // 初始化
+    applyTheme(loadStorage(THEME_KEY, "dark"));
+    renderGfHistory();
+    handleFontChange();
+    updateStyles();
+    updateCloudStatusUI();
+
+    if (isCloudConfigured()) {
+      loadFromCloud(true);
+    }
+  </script>
+</body>
+</html>
