@@ -16,6 +16,7 @@
       --bg: #0b1120;
       --surface: #1e293b;
       --surface-alt: #0f172a;
+      --footer-bg: #162032;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: #334155;
@@ -25,6 +26,12 @@
       --danger: #f87171;
       --danger-bg: rgba(239, 68, 68, 0.18);
       --danger-bg-hover: rgba(239, 68, 68, 0.3);
+      --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-border: rgba(74, 222, 128, 0.55);
+      --ok-text: #86efac;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.55);
+      --warn-text: #fbbf24;
       --btn-bg: #334155;
       --btn-hover: #475569;
       --btn-active-bg: rgba(59, 130, 246, 0.25);
@@ -55,6 +62,7 @@
       --bg: #f5f4f0;
       --surface: #ffffff;
       --surface-alt: #efede8;
+      --footer-bg: #f8fafc;
       --text: #22252a;
       --text-muted: #6e737c;
       --border: #dfdcd4;
@@ -64,6 +72,12 @@
       --danger: #b94242;
       --danger-bg: #f8e4e4;
       --danger-bg-hover: #f1cfcf;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #047857;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #b45309;
       --btn-bg: #eceae4;
       --btn-hover: #e1ded6;
       --btn-active-bg: rgba(59, 110, 165, 0.14);
@@ -205,6 +219,11 @@
       color: var(--btn-active-text);
       border-color: rgba(59, 130, 246, 0.45);
     }
+    .grid-size-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
 
     .header-filter-btn {
       width: 32px;
@@ -276,7 +295,7 @@
       top: calc(100% + 8px);
       right: 0;
       z-index: 90;
-      min-width: 158px;
+      min-width: 150px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -286,6 +305,7 @@
       flex-direction: column;
       gap: 3px;
     }
+    .header-popover.compact { min-width: 78px; }
     .header-popover.open { display: flex; }
 
     .popover-item {
@@ -375,7 +395,7 @@
 
     /* ========= 主容器 ========= */
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 14px auto 0;
       padding: 0 16px;
     }
@@ -540,12 +560,15 @@
       background: var(--surface);
     }
 
-    /* ========= 雙欄圖片網格 ========= */
+    /* ========= 多尺寸圖片網格（L:2 / M:3 / S:5 並列 + 拖曳排序） ========= */
     .image-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+    .image-grid.grid-L { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .image-grid.grid-M { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .image-grid.grid-S { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 
     .image-card {
       position: relative;
@@ -554,10 +577,12 @@
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.15s ease;
       display: flex;
       flex-direction: column;
+      cursor: grab;
     }
+    .image-card:active { cursor: grabbing; }
     .image-card:hover { transform: translateY(-2px); }
     .image-card.is-faved {
       border-color: rgba(244, 114, 182, 0.72);
@@ -566,6 +591,9 @@
     .image-card.is-pinned {
       border-top: 2.5px solid rgba(251, 113, 133, 0.85);
     }
+    .image-card.is-dragging { opacity: 0.35; transform: scale(0.98); }
+    .image-card.drag-over-before { box-shadow: -4px 0 0 0 var(--primary), var(--shadow); }
+    .image-card.drag-over-after { box-shadow: 4px 0 0 0 var(--primary), var(--shadow); }
 
     .image-thumb-wrap {
       position: relative;
@@ -585,6 +613,7 @@
       object-fit: contain;
       display: block;
       transition: transform 0.25s ease;
+      -webkit-user-drag: none;
     }
     .image-card:hover .image-thumb-wrap img { transform: scale(1.015); }
 
@@ -618,6 +647,16 @@
     .item-circle-btn:active { transform: scale(0.92); }
     .item-circle-btn svg { width: 14.5px; height: 14.5px; display: block; }
 
+    .image-grid.grid-M .image-card-actions { top: 8px; right: 8px; gap: 5px; }
+    .image-grid.grid-M .item-circle-btn { width: 27px; height: 27px; min-width: 27px; }
+    .image-grid.grid-M .item-circle-btn svg { width: 13px; height: 13px; }
+
+    .image-grid.grid-S .image-card-actions { top: 6px; right: 6px; gap: 4px; }
+    .image-grid.grid-S .item-circle-btn { width: 23px; height: 23px; min-width: 23px; font-size: 11px; }
+    .image-grid.grid-S .item-circle-btn svg { width: 11.5px; height: 11.5px; }
+    .image-grid.grid-S .image-card-meta { padding: 7px 8px; min-height: 34px; gap: 6px; }
+    .image-grid.grid-S .image-note-text { font-size: 0.78rem; }
+
     .image-card.is-faved .item-fav-btn {
       border-color: rgba(244, 114, 182, 0.85);
       background: rgba(30, 41, 59, 0.86);
@@ -625,10 +664,6 @@
     .image-card.is-pinned .item-pin-btn {
       color: #fb7185;
       border-color: rgba(251, 113, 133, 0.78);
-    }
-    .item-edit-img-btn:hover {
-      border-color: rgba(56, 189, 248, 0.85);
-      color: #38bdf8;
     }
     .item-del-btn:hover {
       background: rgba(220, 38, 38, 0.86);
@@ -683,10 +718,7 @@
       white-space: nowrap;
       transition: background 0.15s;
     }
-    .image-link-pill:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .image-link-pill:hover { background: var(--primary); color: #ffffff; }
 
     .image-meta-empty {
       font-size: 0.8rem;
@@ -727,10 +759,7 @@
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
     }
-    .empty-board:hover {
-      border-color: var(--primary);
-      background: var(--surface-alt);
-    }
+    .empty-board:hover { border-color: var(--primary); background: var(--surface-alt); }
 
     /* ========= 返回最上層浮動按鈕 ========= */
     #btnBackToTop {
@@ -756,15 +785,8 @@
       transform: translateY(12px);
       transition: opacity 0.22s ease, transform 0.22s ease, background 0.16s ease;
     }
-    #btnBackToTop.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    #btnBackToTop:hover {
-      background: var(--btn-hover);
-      transform: translateY(-2px);
-    }
+    #btnBackToTop.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #btnBackToTop:hover { background: var(--btn-hover); transform: translateY(-2px); }
     #btnBackToTop:active { transform: scale(0.94); }
 
     /* ========= 全頁拖曳上傳遮罩 ========= */
@@ -831,7 +853,7 @@
     .capture-act-btn.ok { background: #2563eb; }
     .capture-act-btn.ok:hover { background: #1d4ed8; }
 
-    /* ========= 簡易圖片編輯器（畫圈 / 畫框 / 劃線 / 螢光筆 / 文字） ========= */
+    /* ========= 簡易圖片編輯器 ========= */
     .annotate-backdrop {
       position: fixed;
       inset: 0;
@@ -873,14 +895,14 @@
 
     .ann-tool-btn {
       height: 30px;
-      padding: 0 10px;
+      padding: 0 9px;
       border-radius: 7px;
       font-size: 0.8rem;
       font-weight: 600;
       color: #cbd5e1;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: background 0.14s, color 0.14s;
     }
     .ann-tool-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
@@ -935,7 +957,6 @@
     }
     #annotateCanvas.text-mode { cursor: text; }
 
-    /* 圖片編輯器浮動文字輸入框 */
     .ann-floating-text {
       position: fixed;
       z-index: 230;
@@ -1009,6 +1030,33 @@
       z-index: 3;
     }
 
+    .lightbox-topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-edit-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lb-edit-btn:hover {
+      background: rgba(59, 130, 246, 0.35);
+      border-color: rgba(96, 165, 250, 0.7);
+      color: #ffffff;
+    }
+    .lb-edit-btn svg { width: 14px; height: 14px; display: block; }
+
     .lightbox-counter {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
@@ -1064,7 +1112,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
       z-index: 3;
     }
@@ -1094,15 +1141,8 @@
       transition: background 0.15s;
     }
     .lb-btn:hover { background: rgba(255, 255, 255, 0.14); }
-    .lb-zoom-label {
-      min-width: 48px;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
 
-    /* ========= Modal 系統 ========= */
+    /* ========= Modal 系統 & 雲端同步視窗（比照 colors_index.html） ========= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1116,15 +1156,19 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
+      background: var(--meta-bg);
       color: var(--text);
-      border-radius: 16px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 400px;
+      max-width: 560px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
     }
+    .modal.compact { max-width: 400px; }
 
     .modal-header {
       padding: 14px 18px;
@@ -1132,16 +1176,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
+    .modal-header h2 { margin: 0; font-size: 1.06rem; font-weight: 700; }
 
     .modal-body {
       padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1150,57 +1192,63 @@
     .modal-footer {
       padding: 12px 18px;
       border-top: 1px solid var(--border);
+      background: var(--footer-bg);
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 10px;
     }
 
     .icon-btn {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-muted);
+      color: var(--text);
       background: var(--surface-alt);
       border: 1px solid var(--border);
+      font-weight: 700;
     }
-    .icon-btn:hover { color: var(--text); background: var(--btn-hover); }
+    .icon-btn:hover { background: var(--btn-hover); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       min-height: 38px;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
       background: var(--btn-bg);
       color: var(--text);
-      transition: background 0.15s, transform 0.1s;
+      transition: all 0.15s;
     }
-    .btn:hover { background: var(--btn-hover); }
-    .btn:active { transform: scale(0.96); }
+    .btn:hover:not(:disabled) { background: var(--btn-hover); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); }
-    .btn-danger:hover { background: var(--danger-bg-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: var(--btn-hover); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-bg-hover); }
 
     .form-control {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
       font-size: 0.94rem;
       font-family: inherit;
       background: var(--surface-alt);
       color: var(--text);
       resize: vertical;
+      outline: none;
     }
-    .form-control:focus { outline: none; border-color: var(--primary); }
+    .form-control:focus { border-color: var(--primary); }
 
     .field-label {
       font-size: 0.8rem;
@@ -1210,54 +1258,54 @@
       display: block;
     }
 
-    /* 5 位數 PIN 驗證 */
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 11px;
-      padding: 10px 0 4px;
-    }
-    .pin-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      transition: all 0.15s;
-    }
-    .pin-dot.filled {
-      background: var(--primary);
-      border-color: var(--primary);
-      transform: scale(1.1);
-    }
-    .pin-dots.shake { animation: pinShake 0.32s ease-in-out; }
-    @keyframes pinShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
-
-    .pin-keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .pin-key {
-      height: 46px;
-      border-radius: 10px;
+    .cloud-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cloud-status-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      transition: background 0.12s, transform 0.08s;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .pin-key:hover { background: var(--btn-hover); }
-    .pin-key:active { transform: scale(0.94); }
+    .cloud-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+    .cloud-status-pill.connected { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .cloud-status-pill.warning { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .cloud-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cloud-actions-grid .btn {
+      flex-direction: column;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .pin-error-text {
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 18px;
+    }
 
     .toast {
       position: fixed;
@@ -1276,6 +1324,9 @@
       z-index: 350;
       border: 1px solid rgba(255, 255, 255, 0.12);
       white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -1283,33 +1334,39 @@
     @media (max-width: 767px) {
       .container { padding: 0 12px; }
       .app-header { padding: calc(8px + env(safe-area-inset-top)) 10px 8px; }
-      .app-title-text { font-size: 1.02rem; }
-      .app-title svg { width: 23px; height: 23px; }
-      .toolbar { gap: 4px; }
+      .app-title-text { font-size: 0.98rem; }
+      .app-title svg { width: 22px; height: 22px; }
+      .toolbar { gap: 3px; }
       .toolbar-sep { margin: 0 1px; }
       .circle-icon-btn,
       .header-filter-btn,
       .sync-circle-btn {
-        width: 28px;
-        height: 28px;
-        min-width: 28px;
-        min-height: 28px;
-        font-size: 12px;
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        min-height: 26px;
+        font-size: 11px;
       }
-      .header-filter-btn.all-filter-btn { font-size: 8.5px; }
-      .sync-circle-btn { font-size: 9px; }
+      .grid-size-btn { font-size: 9.5px; }
+      .header-filter-btn.all-filter-btn { font-size: 8px; }
+      .sync-circle-btn { font-size: 8.5px; }
       .grade-tab { min-width: 68px; padding: 10px 8px; }
-      .image-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .lightbox-nav {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-      }
+      .image-grid.grid-L { grid-template-columns: 1fr; gap: 12px; }
+      .image-grid.grid-M { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .image-grid.grid-S { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .lightbox-nav { width: 36px; height: 36px; font-size: 18px; }
       .lightbox-nav.prev { left: 8px; }
       .lightbox-nav.next { right: 8px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal, .modal.compact {
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+      .cloud-actions-grid { grid-template-columns: 1fr; }
+      .cloud-actions-grid .btn { flex-direction: row; padding: 10px 12px; }
     }
   </style>
 </head>
@@ -1332,6 +1389,15 @@
     </div>
 
     <div class="toolbar">
+      <div class="menu-wrap" id="gridSizeMenuWrap">
+        <button type="button" class="circle-icon-btn grid-size-btn" id="gridSizeBtn" onclick="toggleHeaderMenu('gridSizePopover', event)" aria-label="圖片顯示尺寸">L</button>
+        <div class="header-popover compact" id="gridSizePopover">
+          <button type="button" class="popover-item" data-grid-size="L" onclick="setGridSize('L')"><span>L</span><span class="grid-size-check"></span></button>
+          <button type="button" class="popover-item" data-grid-size="M" onclick="setGridSize('M')"><span>M</span><span class="grid-size-check"></span></button>
+          <button type="button" class="popover-item" data-grid-size="S" onclick="setGridSize('S')"><span>S</span><span class="grid-size-check"></span></button>
+        </div>
+      </div>
+
       <button id="allFilterBtn" class="header-filter-btn all-filter-btn active" type="button" onclick="setFilterMode('all')" aria-label="全部">ALL</button>
       <button id="pinFilterBtn" class="header-filter-btn pin-filter-btn" type="button" onclick="setFilterMode('pin')" aria-label="已置頂">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1341,7 +1407,6 @@
       </button>
       <button id="favFilterBtn" class="header-filter-btn fav-filter-btn" type="button" onclick="setFilterMode('fav')" aria-label="最愛">💖</button>
 
-      <!-- 排序圖示 -->
       <div class="menu-wrap" id="sortMenuWrap">
         <button type="button" class="circle-icon-btn" id="sortMenuBtn" onclick="toggleHeaderMenu('sortPopover', event)" aria-label="圖片排序">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1350,15 +1415,15 @@
           </svg>
         </button>
         <div class="header-popover" id="sortPopover">
-          <button type="button" class="popover-item" data-sort="pin_newest" onclick="setSortMode('pin_newest')"><span>置頂優先 · 新→舊</span><span class="sort-check"></span></button>
-          <button type="button" class="popover-item" data-sort="pin_oldest" onclick="setSortMode('pin_oldest')"><span>置頂優先 · 舊→新</span><span class="sort-check"></span></button>
+          <button type="button" class="popover-item" data-sort="manual" onclick="setSortMode('manual')"><span>自訂順序</span><span class="sort-check"></span></button>
+          <button type="button" class="popover-item" data-sort="pin_newest" onclick="setSortMode('pin_newest')"><span>置頂 · 新→舊</span><span class="sort-check"></span></button>
+          <button type="button" class="popover-item" data-sort="pin_oldest" onclick="setSortMode('pin_oldest')"><span>置頂 · 舊→新</span><span class="sort-check"></span></button>
           <button type="button" class="popover-item" data-sort="newest" onclick="setSortMode('newest')"><span>時間 · 新→舊</span><span class="sort-check"></span></button>
           <button type="button" class="popover-item" data-sort="oldest" onclick="setSortMode('oldest')"><span>時間 · 舊→新</span><span class="sort-check"></span></button>
           <button type="button" class="popover-item" data-sort="fav_first" onclick="setSortMode('fav_first')"><span>最愛優先</span><span class="sort-check"></span></button>
         </div>
       </div>
 
-      <!-- + 選單：上傳圖片 / 區域截圖 / 編輯分類 -->
       <div class="menu-wrap" id="addMenuWrap">
         <button type="button" class="circle-icon-btn header-add-btn" id="addImageBtn" onclick="toggleHeaderMenu('addPopover', event)" aria-label="新增或管理">＋</button>
         <div class="header-popover" id="addPopover">
@@ -1398,7 +1463,7 @@
       <span class="toolbar-sep" aria-hidden="true"></span>
 
       <button type="button" class="circle-icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="切換深淺色模式"></button>
-      <button type="button" class="sync-circle-btn is-on" id="syncStatusBtn" onclick="handleSyncStatusClick()" aria-label="雲端同步狀態">On</button>
+      <button type="button" class="sync-circle-btn is-off" id="syncStatusBtn" onclick="openCloudModal()" title="雲端同步狀態（點擊開啟設定）" aria-label="雲端同步狀態">Off</button>
     </div>
   </header>
 
@@ -1409,7 +1474,7 @@
       <div class="sub-tabs-row" id="subTabsRow"></div>
     </section>
 
-    <section class="image-grid" id="imageGrid"></section>
+    <section class="image-grid grid-L" id="imageGrid"></section>
   </main>
 
   <button type="button" id="btnBackToTop" onclick="scrollToTop()" aria-label="返回最上層">↑</button>
@@ -1428,7 +1493,7 @@
     </div>
   </div>
 
-  <!-- ========= 簡易圖片編輯器（畫圈 / 畫框 / 劃線 / 螢光筆 / 文字） ========= -->
+  <!-- ========= 簡易圖片編輯器（從全版檢視器進入） ========= -->
   <div class="annotate-backdrop" id="annotateBackdrop">
     <div class="annotate-topbar">
       <div class="annotate-tools-group">
@@ -1452,6 +1517,10 @@
           <button type="button" class="ann-tool-btn" data-tool="text" onclick="setAnnTool('text')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
             <span>文字</span>
+          </button>
+          <button type="button" class="ann-tool-btn" data-tool="star" onclick="setAnnTool('star')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.2 17.9 20.9 12 17.7 6.1 20.9 7.3 14.2 2.4 9.5 9.1 8.6 12 2.5"/></svg>
+            <span>星星</span>
           </button>
         </div>
 
@@ -1494,11 +1563,20 @@
     </div>
   </div>
 
-  <!-- ========= 全版圖片檢視器 ========= -->
+  <!-- ========= 全版圖片檢視器（含編輯鈕，保留滾輪縮放） ========= -->
   <div class="lightbox-backdrop" id="lightboxBackdrop">
     <div class="lightbox-topbar">
       <span class="lightbox-counter" id="lbCounter">1 / 1</span>
-      <button type="button" class="icon-btn" onclick="closeLightbox()" aria-label="關閉">✕</button>
+      <div class="lightbox-topbar-actions">
+        <button type="button" class="lb-edit-btn" id="lbEditBtn" onclick="editCurrentLightboxImage()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>編輯</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="closeLightbox()" aria-label="關閉">✕</button>
+      </div>
     </div>
 
     <div class="lightbox-stage" id="lbStage">
@@ -1514,18 +1592,12 @@
         <button type="button" class="lb-btn" onclick="flipLightbox('x')" title="水平翻轉">⇄</button>
         <button type="button" class="lb-btn" onclick="flipLightbox('y')" title="垂直翻轉">⇅</button>
       </div>
-      <div class="lightbox-pill">
-        <button type="button" class="lb-btn" onclick="zoomLightbox(-0.25)" title="縮小">－</button>
-        <span class="lb-zoom-label" id="lbZoomLabel">100%</span>
-        <button type="button" class="lb-btn" onclick="zoomLightbox(0.25)" title="放大">＋</button>
-        <button type="button" class="lb-btn" onclick="resetLightboxTransform()" title="重設">1:1</button>
-      </div>
     </div>
   </div>
 
   <!-- ========= 分類／分頁名稱 Modal ========= -->
   <div class="modal-backdrop" id="tabNameModal">
-    <div class="modal">
+    <div class="modal compact">
       <div class="modal-header">
         <h2 id="tabNameModalTitle">新增分頁</h2>
         <button type="button" class="icon-btn" onclick="closeModal('tabNameModal')">✕</button>
@@ -1537,7 +1609,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('tabNameModal')">取消</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('tabNameModal')">取消</button>
         <button type="button" class="btn btn-primary" onclick="confirmTabNameModal()">確定</button>
       </div>
     </div>
@@ -1545,7 +1617,7 @@
 
   <!-- ========= 編輯圖片備註與連結 Modal ========= -->
   <div class="modal-backdrop" id="metaModal">
-    <div class="modal">
+    <div class="modal compact">
       <div class="modal-header">
         <h2>備註與連結</h2>
         <button type="button" class="icon-btn" onclick="closeModal('metaModal')">✕</button>
@@ -1565,7 +1637,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('metaModal')">取消</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('metaModal')">取消</button>
         <button type="button" class="btn btn-primary" onclick="saveImageMeta()">儲存</button>
       </div>
     </div>
@@ -1573,81 +1645,148 @@
 
   <!-- ========= 刪除確認 Modal ========= -->
   <div class="modal-backdrop" id="confirmModal">
-    <div class="modal">
+    <div class="modal compact">
       <div class="modal-header">
         <h2 id="confirmModalTitle">確認刪除</h2>
         <button type="button" class="icon-btn" onclick="closeModal('confirmModal')">✕</button>
       </div>
       <div class="modal-body" id="confirmModalText" style="font-size:0.92rem; color:var(--text-muted);"></div>
       <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('confirmModal')">取消</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('confirmModal')">取消</button>
         <button type="button" class="btn btn-danger" id="confirmModalOkBtn">刪除</button>
       </div>
     </div>
   </div>
 
-  <!-- ========= 5 位數 PIN 驗證 Modal ========= -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal" style="max-width:320px;">
+  <!-- ========= 雲端同步狀態 Modal（比照 colors_index.html 架構） ========= -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal">
       <div class="modal-header">
-        <h2>PIN 驗證</h2>
-        <button type="button" class="icon-btn" onclick="closeModal('pinModal')">✕</button>
+        <h2>☁️ Google 雲端筆記自動同步</h2>
+        <button type="button" class="icon-btn" onclick="closeModal('cloudModal')">✕</button>
       </div>
       <div class="modal-body">
-        <div class="pin-dots" id="pinDots">
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
+        <div class="cloud-card">
+          <div style="font-size:0.9rem; font-weight:700;">🔗 Google Apps Script API 網址</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="url" id="gasApiUrlInput" class="form-control mono" style="flex:1; min-width:190px; padding:9px 12px;" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+            <button type="button" class="btn btn-primary" style="padding:8px 14px; font-size:0.86rem;" onclick="saveGasApiUrlFromModal()">儲存並連線</button>
+            <button type="button" class="btn btn-danger" id="btnResetGasApiUrl" style="padding:8px 12px; font-size:0.86rem; display:none;" onclick="resetGasApiUrlFromModal()">清除自訂</button>
+          </div>
         </div>
-        <div class="pin-keypad">
-          <button type="button" class="pin-key" onclick="inputPinDigit('1')">1</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('2')">2</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('3')">3</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('4')">4</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('5')">5</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('6')">6</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('7')">7</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('8')">8</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('9')">9</button>
-          <button type="button" class="pin-key" onclick="clearPinInput()">C</button>
-          <button type="button" class="pin-key" onclick="inputPinDigit('0')">0</button>
-          <button type="button" class="pin-key" onclick="backspacePinInput()">⌫</button>
+
+        <div class="cloud-card">
+          <div class="cloud-status-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="cloudFileTitle" style="font-size:0.94rem;">📁 數學筆記_資料庫</strong>
+                <span class="cloud-status-pill" id="cloudStatusPill">未連線</span>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+                免密碼可瀏覽與查詢；新增、編輯或寫入雲端時會驗證管理密碼（每台裝置僅需輸入一次）
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary" id="btnVerifyPinInModal" style="padding:7px 12px; font-size:0.82rem;" onclick="promptManualPinVerify()">🔐 驗證密碼</button>
+              <button type="button" class="btn btn-danger" id="btnClearDevicePin" style="padding:7px 12px; font-size:0.82rem; display:none;" onclick="clearDevicePin()">登出密碼</button>
+            </div>
+          </div>
         </div>
+
+        <div class="cloud-card">
+          <div class="cloud-status-row">
+            <strong style="font-size:0.92rem;">📦 同步與檢視</strong>
+          </div>
+          <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
+            本機最後更新：<span id="localUpdatedLabel">--</span>（分類 <span id="localGradeCountLabel">0</span>／分頁 <span id="localTabCountLabel">0</span>／圖片 <span id="localImgCountLabel">0</span>）<br>
+            雲端檔案更新：<span id="cloudMetaLabel">尚未同步</span>
+          </div>
+          <div class="cloud-actions-grid">
+            <button type="button" class="btn btn-primary" id="btnCloudUpload" onclick="manualCloudUpload()">
+              <span>☁️⬆️ 上傳覆蓋雲端</span>
+              <span style="font-size:0.74rem; opacity:0.88;">需管理密碼</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="btnCloudDownload" onclick="manualCloudDownload()">
+              <span>☁️⬇️ 從雲端重載</span>
+              <span style="font-size:0.74rem; color:var(--text-muted);">免密碼同步最新</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="btnCloudMerge" onclick="manualCloudMerge()">
+              <span>🔀 智慧合併</span>
+              <span style="font-size:0.74rem; color:var(--text-muted);">保留雙方筆記</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('cloudModal')">關閉</button>
       </div>
     </div>
   </div>
 
-  <!-- ========= 雲端同步設定 Modal ========= -->
-  <div class="modal-backdrop" id="syncModal">
-    <div class="modal">
+  <!-- ========= 管理密碼驗證 Modal（比照 colors_index.html 架構） ========= -->
+  <div class="modal-backdrop" id="pinModal" style="z-index: 260;">
+    <div class="modal compact">
       <div class="modal-header">
-        <h2>雲端同步設定</h2>
-        <button type="button" class="icon-btn" onclick="closeModal('syncModal')">✕</button>
+        <h2>🔐 雲端同步密碼驗證</h2>
+        <button type="button" class="icon-btn" onclick="closePinModal()">✕</button>
       </div>
-      <div class="modal-body">
-        <div>
-          <label class="field-label" for="cloudEndpointInput">GAS 網頁應用程式 URL</label>
-          <input type="url" id="cloudEndpointInput" class="form-control mono" placeholder="https://script.google.com/macros/s/.../exec" />
+      <form id="pinForm">
+        <div class="modal-body">
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
+            請輸入管理密碼以同步筆記與圖片至雲端。此裝置驗證一次後將自動記住。
+          </p>
+          <input type="password" id="pinInput" class="form-control" placeholder="請輸入管理密碼" autocomplete="current-password">
+          <div class="pin-error-text" id="pinErrorMsg"></div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn" style="flex:1;" onclick="toggleSyncEnabledState()" id="toggleSyncBtn">停用同步</button>
-          <button type="button" class="btn" style="flex:1;" onclick="lockPinSession()">重設驗證</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">取消</button>
+          <button type="submit" class="btn btn-primary" id="pinSubmitBtn">驗證並執行</button>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" onclick="closeModal('syncModal')">關閉</button>
-        <button type="button" class="btn btn-primary" onclick="saveSyncSettingsAndSync()">儲存並同步</button>
-      </div>
+      </form>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
-
+<!-- SCRIPT_START -->
   <script>
-    /* ========= 預設 GAS 部署端點 EXEC ========= */
-    var DEFAULT_CLOUD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnD65HWXkP1IC1Nn4Ldu1FhD1ayNmqqjGoUHGRRgozTSGv7hI2ItbN9v4EC8pz729y/exec';
+    /* ========= 0. 雲端設定與常數（比照 colors_index.html） ========= */
+    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxnD65HWXkP1IC1Nn4Ldu1FhD1ayNmqqjGoUHGRRgozTSGv7hI2ItbN9v4EC8pz729y/exec';
+    var GAS_URL_KEY = 'gnote_gas_url_v1';
+    var ADMIN_PIN_KEY = 'gnote_admin_pin_v1';
+    var IS_GAS_HTML = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    (function initGasUrlFromQuery_() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var apiParam = (params.get('api') || '').trim();
+        if (apiParam && /^https:\/\/script\.google\.com\/macros\//i.test(apiParam)) {
+          localStorage.setItem(GAS_URL_KEY, apiParam);
+        }
+      } catch (e) {}
+    })();
+
+    function getCustomGasApiUrl() {
+      try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function getGasApiUrl() {
+      return getCustomGasApiUrl() || String(DEFAULT_GAS_API_URL || '').trim();
+    }
+
+    function isCloudConfigured() {
+      return Boolean(getGasApiUrl()) || Boolean(IS_GAS_HTML);
+    }
+
+    function getSavedPin() {
+      try { return localStorage.getItem(ADMIN_PIN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function savePinToDevice(pin) {
+      try {
+        if (pin) localStorage.setItem(ADMIN_PIN_KEY, pin);
+        else localStorage.removeItem(ADMIN_PIN_KEY);
+      } catch (e) {}
+    }
 
     /* ========= SVG 圖示 ========= */
     var PIN_SVG =
@@ -1659,12 +1798,6 @@
     var HEART_OUTLINE_SVG =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
-      '</svg>';
-
-    var EDIT_IMG_SVG =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M12 20h9"/>' +
-        '<path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>' +
       '</svg>';
 
     var DEFAULT_GRADES = [
@@ -1716,7 +1849,9 @@
       grades: DEFAULT_GRADES.map(function(g) { return Object.assign({}, g); }),
       activeGradeId: 'g2a',
       activeSubTabByGrade: { g2a: 'sub_default_42' },
-      sortMode: 'pin_newest',
+      sortMode: 'manual',
+      gridSize: 'L',
+      updatedAt: 0,
       subTabs: [
         { id: 'sub_default_42', gradeId: 'g2a', name: '4-2 知識點1', sortOrder: 1, createdAt: 1 }
       ],
@@ -1765,7 +1900,8 @@
           req.onsuccess = function() {
             if (req.result && req.result.subTabs) {
               appState = req.result;
-              if (!appState.sortMode) appState.sortMode = 'pin_newest';
+              if (!appState.sortMode) appState.sortMode = 'manual';
+              if (!appState.gridSize) appState.gridSize = 'L';
               ensureActiveGradeValid();
             }
             resolve();
@@ -1777,13 +1913,20 @@
           var raw = localStorage.getItem('note_album_fallback_v1');
           if (raw) {
             appState = JSON.parse(raw);
+            if (!appState.sortMode) appState.sortMode = 'manual';
+            if (!appState.gridSize) appState.gridSize = 'L';
             ensureActiveGradeValid();
           }
         } catch (e) {}
       });
     }
 
-    function saveAppState() {
+    function saveAppState(options) {
+      options = options || {};
+      if (!options.preserveUpdatedAt) {
+        appState.updatedAt = Date.now();
+      }
+      updateCloudStatusUI();
       return openDB().then(function(db) {
         return new Promise(function(resolve) {
           var tx = db.transaction(DB_STORE, 'readwrite');
@@ -1798,420 +1941,403 @@
       });
     }
 
-    /* ========= 3. 5 位數 PIN 驗證與 GAS 增量雲端同步 ========= */
-    var SYNC_META_KEY = 'note_album_sync_meta_v2';
-    var SESSION_PIN_KEY = 'note_album_session_pin_v2';
-    var FALLBACK_LOCAL_PIN = '55555';
+    /* ========= 3. 雲端同步、狀態鈕與密碼驗證（比照 colors_index.html 架構） ========= */
+    var pendingAuthCallback = null;
 
-    var syncConfig = {
-      enabled: true,
-      endpoint: DEFAULT_CLOUD_ENDPOINT
+    var cloudRuntime = {
+      connected: false,
+      requirePin: true,
+      syncState: 'idle',
+      fileName: '數學筆記_資料庫',
+      fileUrl: '',
+      cloudModifiedTime: null
     };
-    var sessionPin = '';
-    var pinBuffer = '';
-    var pinPendingCallback = null;
-    var pinChecking = false;
 
-    function loadSyncConfig() {
-      try {
-        var raw = localStorage.getItem(SYNC_META_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            syncConfig.enabled = parsed.enabled !== false;
-            syncConfig.endpoint = (parsed.endpoint && parsed.endpoint.trim()) ? parsed.endpoint.trim() : DEFAULT_CLOUD_ENDPOINT;
-          }
-        }
-        sessionPin = sessionStorage.getItem(SESSION_PIN_KEY) || '';
-      } catch (e) {}
-      setSyncStatus(syncConfig.enabled ? 'on' : 'off');
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    function formatDateTime(ts) {
+      if (!ts) return '--';
+      var d = new Date(ts);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+        ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
     }
 
-    function saveSyncConfig() {
-      try {
-        localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncConfig));
-      } catch (e) {}
-    }
-
-    function setSessionPin(pin) {
-      sessionPin = pin || '';
-      try {
-        if (sessionPin) sessionStorage.setItem(SESSION_PIN_KEY, sessionPin);
-        else sessionStorage.removeItem(SESSION_PIN_KEY);
-      } catch (e) {}
-    }
-
-    function setSyncStatus(status) {
+    function setSyncStatus(status, customTitle) {
       var btn = document.getElementById('syncStatusBtn');
       if (!btn) return;
+      var mode = String(status || 'off').toLowerCase();
       btn.classList.remove('is-sync', 'is-on', 'is-off');
-      if (status === 'on') {
+      if (mode === 'on') {
         btn.classList.add('is-on');
         btn.textContent = 'On';
-      } else if (status === 'sync') {
+        btn.title = customTitle || '雲端同步已連線（點擊開啟設定）';
+      } else if (mode === 'sync') {
         btn.classList.add('is-sync');
         btn.textContent = 'Sync';
+        btn.title = customTitle || '正在同步雲端資料...';
       } else {
         btn.classList.add('is-off');
         btn.textContent = 'Off';
+        btn.title = customTitle || '雲端同步離線或未設定（點擊開啟設定）';
       }
     }
 
-    function canAutoSyncCloud() {
-      return Boolean(syncConfig.enabled && syncConfig.endpoint && sessionPin);
-    }
-
-    function callGasApi(action, data, overridePin) {
-      if (!syncConfig.endpoint) return Promise.reject(new Error('未設定端點'));
-      var pinToSend = overridePin !== undefined ? overridePin : sessionPin;
-      var body = Object.assign({ action: action, pin: pinToSend }, data || {});
-
-      return fetch(syncConfig.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
+    function callGasGet(action, params) {
+      var apiUrl = getGasApiUrl();
+      if (!apiUrl) return Promise.reject(new Error('尚未設定 Google Apps Script API 網址'));
+      var sep = apiUrl.indexOf('?') === -1 ? '?' : '&';
+      var qs = 'action=' + encodeURIComponent(action) + '&_t=' + Date.now();
+      if (params) {
+        Object.keys(params).forEach(function(k) {
+          qs += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+        });
+      }
+      return fetch(apiUrl + sep + qs, {
+        method: 'GET',
+        redirect: 'follow'
       }).then(function(res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
-      }).then(function(json) {
-        if (!json || !json.ok) {
-          throw new Error((json && json.error) || '同步失敗');
-        }
-        return json;
       });
     }
 
-    function runCloudTask(promiseFn) {
-      if (!canAutoSyncCloud()) return Promise.resolve();
-      setSyncStatus('sync');
-      return promiseFn()
+    function callGasPost(action, data, overridePin) {
+      var apiUrl = getGasApiUrl();
+      if (!apiUrl) return Promise.reject(new Error('尚未設定 Google Apps Script API 網址'));
+      var pinToSend = overridePin !== undefined ? overridePin : getSavedPin();
+      var payload = Object.assign({ action: action, pin: pinToSend }, data || {});
+
+      return fetch(apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
+    }
+
+    function openPinModal(reasonMsg, callbackFn) {
+      if (!isCloudConfigured()) {
+        showToast('請先於雲端設定輸入 GAS API 網址');
+        openCloudModal();
+        return;
+      }
+      pendingAuthCallback = callbackFn || null;
+      document.getElementById('pinErrorMsg').textContent = reasonMsg || '';
+      document.getElementById('pinInput').value = '';
+      var submitBtn = document.getElementById('pinSubmitBtn');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '驗證並執行';
+      openModal('pinModal');
+      setTimeout(function() { document.getElementById('pinInput').focus(); }, 60);
+    }
+
+    function closePinModal(afterClosed) {
+      pendingAuthCallback = null;
+      closeModal('pinModal', afterClosed);
+    }
+
+    function withAdminAuth(actionFn) {
+      if (!isCloudConfigured()) {
+        actionFn();
+        return;
+      }
+      var savedPin = getSavedPin();
+      if (cloudRuntime.requirePin && !savedPin) {
+        openPinModal('', actionFn);
+        return;
+      }
+      actionFn();
+    }
+
+    function promptManualPinVerify() {
+      openPinModal('', function() {
+        updateCloudStatusUI();
+        showToast('✅ 管理密碼已驗證並記住於此裝置');
+      });
+    }
+
+    function clearDevicePin() {
+      savePinToDevice('');
+      updateCloudStatusUI();
+      showToast('已清除本機記憶的管理密碼，恢復為唯讀瀏覽');
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var inputPin = (document.getElementById('pinInput').value || '').trim();
+      var errEl = document.getElementById('pinErrorMsg');
+      var submitBtn = document.getElementById('pinSubmitBtn');
+
+      if (!inputPin) {
+        errEl.textContent = '請輸入管理密碼';
+        return;
+      }
+
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '驗證中...';
+      setSyncStatus('sync', '正在驗證管理密碼...');
+
+      callGasPost('verifyPin', {}, inputPin)
         .then(function(res) {
-          setSyncStatus(syncConfig.enabled ? 'on' : 'off');
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並執行';
+          if (!res || !res.ok) {
+            setSyncStatus(cloudRuntime.connected ? 'On' : 'Off');
+            errEl.textContent = (res && res.errorMessage) || '管理密碼錯誤，請再試一次。';
+            return;
+          }
+          if (typeof res.requirePin === 'boolean') {
+            cloudRuntime.requirePin = res.requirePin;
+          }
+          savePinToDevice(inputPin);
+          setSyncStatus('On');
+          var cb = pendingAuthCallback;
+          closePinModal(function() {
+            updateCloudStatusUI();
+            if (typeof cb === 'function') cb();
+          });
+        })
+        .catch(function(err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並執行';
+          setSyncStatus('Off', '驗證失敗：' + (err && err.message ? err.message : String(err)));
+          errEl.textContent = '驗證失敗：' + (err && err.message ? err.message : String(err));
+        });
+    });
+
+    function openCloudModal() {
+      updateCloudStatusUI();
+      var urlInput = document.getElementById('gasApiUrlInput');
+      if (urlInput) urlInput.value = getGasApiUrl();
+      openModal('cloudModal');
+    }
+
+    function saveGasApiUrlFromModal() {
+      var input = document.getElementById('gasApiUrlInput');
+      var val = (input ? input.value : '').trim();
+      if (!val) {
+        showToast('請輸入 GAS 部署的 /exec 網址');
+        return;
+      }
+      if (!/^https:\/\/script\.google\.com\/macros\//i.test(val)) {
+        showToast('網址格式應為 https://script.google.com/macros/...');
+        return;
+      }
+      try { localStorage.setItem(GAS_URL_KEY, val); } catch (e) {}
+      cloudRuntime.connected = false;
+      cloudRuntime.syncState = 'idle';
+      updateCloudStatusUI();
+      loadFromCloud(false);
+    }
+
+    function resetGasApiUrlFromModal() {
+      try { localStorage.removeItem(GAS_URL_KEY); } catch (e) {}
+      cloudRuntime.connected = false;
+      cloudRuntime.syncState = 'idle';
+      var urlInput = document.getElementById('gasApiUrlInput');
+      if (urlInput) urlInput.value = getGasApiUrl();
+      updateCloudStatusUI();
+      if (isCloudConfigured()) {
+        loadFromCloud(false);
+      } else {
+        setSyncStatus('Off', '尚未設定 Google Apps Script API 網址');
+        showToast('已清除自訂 API 網址（目前僅本機儲存）');
+      }
+    }
+
+    function updateCloudStatusUI() {
+      var configured = isCloudConfigured();
+      var hasCustomUrl = Boolean(getCustomGasApiUrl());
+      var connected = cloudRuntime.connected;
+      var hasPin = !cloudRuntime.requirePin || Boolean(getSavedPin());
+
+      var titleEl = document.getElementById('cloudFileTitle');
+      var pillEl = document.getElementById('cloudStatusPill');
+      var localLabel = document.getElementById('localUpdatedLabel');
+      var gCountEl = document.getElementById('localGradeCountLabel');
+      var tCountEl = document.getElementById('localTabCountLabel');
+      var iCountEl = document.getElementById('localImgCountLabel');
+      var cloudLabel = document.getElementById('cloudMetaLabel');
+      var verifyBtn = document.getElementById('btnVerifyPinInModal');
+      var clearBtn = document.getElementById('btnClearDevicePin');
+      var resetUrlBtn = document.getElementById('btnResetGasApiUrl');
+
+      if (resetUrlBtn) resetUrlBtn.style.display = hasCustomUrl ? 'inline-flex' : 'none';
+      if (localLabel) localLabel.textContent = appState.updatedAt ? formatDateTime(appState.updatedAt) : '尚未本機修改';
+      if (gCountEl) gCountEl.textContent = appState.grades.length;
+      if (tCountEl) tCountEl.textContent = appState.subTabs.length;
+      if (iCountEl) iCountEl.textContent = appState.images.length;
+
+      if (!configured) {
+        setSyncStatus('Off', '尚未設定 Google Apps Script API 網址');
+      } else if (cloudRuntime.syncState === 'syncing') {
+        setSyncStatus('sync', '正在同步雲端資料...');
+      } else if (cloudRuntime.syncState === 'error') {
+        setSyncStatus('Off', '雲端同步失敗（點擊重試或檢查設定）');
+      } else if (connected) {
+        setSyncStatus('On', hasPin ? '雲端已連線（管理員已驗證）' : '雲端已連線（無密碼唯讀瀏覽）');
+      } else {
+        setSyncStatus('Off', '尚未連線至雲端');
+      }
+
+      if (titleEl && pillEl) {
+        titleEl.textContent = '📁 ' + (cloudRuntime.fileName || '數學筆記_資料庫');
+        pillEl.className = 'cloud-status-pill';
+        if (!configured) {
+          pillEl.classList.add('warning');
+          pillEl.textContent = '尚未設定 API 網址';
+        } else if (cloudRuntime.syncState === 'error') {
+          pillEl.classList.add('warning');
+          pillEl.textContent = '同步失敗';
+        } else if (cloudRuntime.syncState === 'syncing') {
+          pillEl.classList.add('connected');
+          pillEl.textContent = '同步中...';
+        } else if (connected) {
+          pillEl.classList.add('connected');
+          pillEl.textContent = hasPin ? '管理員已驗證' : '無密碼唯讀瀏覽';
+        } else {
+          pillEl.textContent = '尚未載入';
+        }
+      }
+
+      if (verifyBtn && clearBtn) {
+        if (!configured || !cloudRuntime.requirePin) {
+          verifyBtn.style.display = 'none';
+          clearBtn.style.display = 'none';
+        } else if (hasPin) {
+          verifyBtn.style.display = 'none';
+          clearBtn.style.display = 'inline-flex';
+        } else {
+          verifyBtn.style.display = 'inline-flex';
+          clearBtn.style.display = 'none';
+        }
+      }
+
+      if (cloudLabel) {
+        cloudLabel.textContent = cloudRuntime.cloudModifiedTime ? formatDateTime(cloudRuntime.cloudModifiedTime) : '尚未同步';
+      }
+
+      ['btnCloudUpload', 'btnCloudDownload', 'btnCloudMerge'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.disabled = !configured || cloudRuntime.syncState === 'syncing';
+      });
+    }
+
+    function runCloudWrite(action, data, silentOnNoPin) {
+      if (!isCloudConfigured()) return Promise.resolve();
+      var pin = getSavedPin();
+      if (cloudRuntime.requirePin && !pin) {
+        if (silentOnNoPin) return Promise.resolve();
+        return new Promise(function(resolve) {
+          openPinModal('', function() {
+            runCloudWrite(action, data, false).then(resolve);
+          });
+        });
+      }
+
+      cloudRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+
+      return callGasPost(action, data, pin)
+        .then(function(res) {
+          if (!res || !res.ok) {
+            if (res && res.needPin) {
+              savePinToDevice('');
+              cloudRuntime.syncState = 'idle';
+              updateCloudStatusUI();
+              openPinModal(res.error || '管理密碼錯誤，請重新輸入。', function() {
+                runCloudWrite(action, data, false);
+              });
+              return res;
+            }
+            throw new Error((res && res.error) || '寫入雲端失敗');
+          }
+          cloudRuntime.connected = true;
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || res.updatedAt || Date.now();
+          cloudRuntime.syncState = 'synced';
+          updateCloudStatusUI();
           return res;
         })
         .catch(function(err) {
-          setSyncStatus('off');
-          showToast(err && err.message ? err.message : '雲端同步失敗');
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          showToast('同步失敗：' + (err && err.message ? err.message : String(err)));
         });
     }
 
-    function requirePinVerification(onSuccess) {
-      if (sessionPin) {
-        if (onSuccess) onSuccess();
-        return;
-      }
-      pinPendingCallback = onSuccess || null;
-      pinBuffer = '';
-      renderPinDots();
-      openModal('pinModal');
-    }
-
-    function handleSyncStatusClick() {
-      requirePinVerification(function() {
-        openSyncSettingsModal();
-      });
-    }
-
-    function inputPinDigit(d) {
-      if (pinChecking || pinBuffer.length >= 5) return;
-      pinBuffer += d;
-      renderPinDots();
-      if (pinBuffer.length === 5) {
-        setTimeout(verifyPinBuffer, 80);
-      }
-    }
-
-    function backspacePinInput() {
-      if (pinChecking) return;
-      pinBuffer = pinBuffer.slice(0, -1);
-      renderPinDots();
-    }
-
-    function clearPinInput() {
-      if (pinChecking) return;
-      pinBuffer = '';
-      renderPinDots();
-    }
-
-    function renderPinDots() {
-      var dots = document.querySelectorAll('#pinDots .pin-dot');
-      dots.forEach(function(dot, idx) {
-        dot.classList.toggle('filled', idx < pinBuffer.length);
-      });
-    }
-
-    function shakePinError(msg) {
-      var dotsWrap = document.getElementById('pinDots');
-      dotsWrap.classList.remove('shake');
-      void dotsWrap.offsetWidth;
-      dotsWrap.classList.add('shake');
-      pinBuffer = '';
-      renderPinDots();
-      showToast(msg || 'PIN 錯誤');
-    }
-
-    function verifyPinBuffer() {
-      var candidate = pinBuffer;
-      if (syncConfig.endpoint) {
-        pinChecking = true;
-        setSyncStatus('sync');
-        callGasApi('verifyAndPull', {}, candidate)
-          .then(function(res) {
-            pinChecking = false;
-            setSessionPin(candidate);
-            closeModal('pinModal');
-            setSyncStatus(syncConfig.enabled ? 'on' : 'off');
-            var cb = pinPendingCallback;
-            pinPendingCallback = null;
-            mergeAndSyncWithCloudResponse(res).then(function() {
-              if (cb) cb();
-            });
-          })
-          .catch(function(err) {
-            pinChecking = false;
-            setSyncStatus('off');
-            shakePinError(err && err.message ? err.message : 'PIN 錯誤');
-          });
-      } else {
-        if (candidate === FALLBACK_LOCAL_PIN) {
-          setSessionPin(candidate);
-          closeModal('pinModal');
-          var cb = pinPendingCallback;
-          pinPendingCallback = null;
-          if (cb) cb();
-        } else {
-          shakePinError('PIN 錯誤');
-        }
-      }
-    }
-
-    function openSyncSettingsModal() {
-      document.getElementById('cloudEndpointInput').value = syncConfig.endpoint || '';
-      document.getElementById('toggleSyncBtn').textContent = syncConfig.enabled ? '停用同步' : '啟用同步';
-      openModal('syncModal');
-    }
-
-    function toggleSyncEnabledState() {
-      syncConfig.enabled = !syncConfig.enabled;
-      saveSyncConfig();
-      document.getElementById('toggleSyncBtn').textContent = syncConfig.enabled ? '停用同步' : '啟用同步';
-      setSyncStatus(syncConfig.enabled ? 'on' : 'off');
-      showToast(syncConfig.enabled ? '已開啟同步' : '已關閉同步');
-    }
-
-    function lockPinSession() {
-      setSessionPin('');
-      closeModal('syncModal');
-      showToast('已重設驗證');
-    }
-
-    function saveSyncSettingsAndSync() {
-      var endpoint = document.getElementById('cloudEndpointInput').value.trim();
-      syncConfig.endpoint = endpoint;
-      saveSyncConfig();
-      closeModal('syncModal');
-      if (!syncConfig.enabled) {
-        setSyncStatus('off');
-        return;
-      }
-      if (!syncConfig.endpoint) {
-        setSyncStatus('on');
-        showToast('已儲存設定');
-        return;
-      }
-      fullTwoWaySync();
-    }
-
-    function fullTwoWaySync() {
-      if (!syncConfig.endpoint || !sessionPin) return;
-      setSyncStatus('sync');
-      callGasApi('verifyAndPull', {})
-        .then(function(res) {
-          return mergeAndSyncWithCloudResponse(res);
-        })
-        .then(function() {
-          setSyncStatus(syncConfig.enabled ? 'on' : 'off');
-          showToast('雲端同步完成');
-        })
-        .catch(function(err) {
-          setSyncStatus('off');
-          showToast(err && err.message ? err.message : '雲端同步失敗');
+    function downloadMissingImagesFromCloud(imagesToFetch) {
+      var chain = Promise.resolve();
+      imagesToFetch.forEach(function(im) {
+        chain = chain.then(function() {
+          return callGasGet('img', { fileId: im.driveFileId }).then(function(r) {
+            if (r && r.ok && r.dataUrl) im.dataUrl = r.dataUrl;
+          }).catch(function() {});
         });
+      });
+      return chain;
     }
 
-    function mergeAndSyncWithCloudResponse(res) {
+    function applyCloudListResponse(res, isManual) {
       var cloudGrades = Array.isArray(res.grades) ? res.grades : [];
       var cloudTabs = Array.isArray(res.tabs) ? res.tabs : [];
       var cloudImages = Array.isArray(res.images) ? res.images : [];
 
-      var gradesToPush = [];
-      if (cloudGrades.length === 0) {
-        gradesToPush = appState.grades.slice();
-      } else {
-        var cloudGradeMap = {};
-        cloudGrades.forEach(function(g) { cloudGradeMap[g.id] = g; });
+      var cloudIsEmpty = cloudGrades.length === 0 && cloudTabs.length === 0 && cloudImages.length === 0;
+      var localHasImages = appState.images.length > 0;
 
-        var mergedGrades = cloudGrades.map(function(cg) {
+      if (cloudIsEmpty && localHasImages && !isManual) {
+        showToast('☁️ 雲端資料庫目前為空，可按「☁️⬆️ 上傳覆蓋雲端」同步本機筆記');
+        return Promise.resolve();
+      }
+      if (cloudIsEmpty && !isManual) return Promise.resolve();
+
+      var localImgCache = {};
+      appState.images.forEach(function(im) {
+        if (im.dataUrl) localImgCache[im.id] = { driveFileId: im.driveFileId || '', dataUrl: im.dataUrl };
+      });
+
+      if (cloudGrades.length > 0) {
+        appState.grades = cloudGrades.map(function(cg) {
           return {
-            id: cg.id,
-            name: cg.name,
-            sortOrder: cg.sortOrder,
-            driveFolderId: cg.driveFolderId || '',
-            createdAt: cg.createdAt || Date.now(),
-            synced: true
+            id: cg.id, name: cg.name, sortOrder: cg.sortOrder,
+            driveFolderId: cg.driveFolderId || '', createdAt: cg.createdAt || Date.now(), synced: true
           };
         });
-
-        appState.grades.forEach(function(lg) {
-          if (!cloudGradeMap[lg.id] && !lg.synced && String(lg.id).indexOf('grd_') === 0) {
-            mergedGrades.push(lg);
-            gradesToPush.push(lg);
-          }
-        });
-        appState.grades = mergedGrades;
       }
       ensureActiveGradeValid();
 
-      var cloudTabMap = {};
-      cloudTabs.forEach(function(t) { cloudTabMap[t.id] = t; });
-
-      var tabsToPush = [];
-      if (cloudTabs.length === 0) {
-        tabsToPush = appState.subTabs.slice();
-      } else {
-        var mergedTabs = cloudTabs.map(function(ct) {
-          return {
-            id: ct.id,
-            gradeId: ct.gradeId,
-            name: ct.name,
-            sortOrder: ct.sortOrder,
-            driveFolderId: ct.driveFolderId || '',
-            createdAt: ct.createdAt || Date.now(),
-            synced: true
-          };
-        });
-        appState.subTabs.forEach(function(lt) {
-          if (!cloudTabMap[lt.id] && !lt.synced && String(lt.id).indexOf('sub_') === 0 && lt.id !== 'sub_default_42') {
-            mergedTabs.push(lt);
-            tabsToPush.push(lt);
-          }
-        });
-        appState.subTabs = mergedTabs;
-      }
-
-      var localImgMap = {};
-      appState.images.forEach(function(im) { localImgMap[im.id] = im; });
-      var cloudImgMap = {};
-      cloudImages.forEach(function(im) { cloudImgMap[im.id] = im; });
+      appState.subTabs = cloudTabs.map(function(ct) {
+        return {
+          id: ct.id, gradeId: ct.gradeId, name: ct.name, sortOrder: ct.sortOrder,
+          driveFolderId: ct.driveFolderId || '', createdAt: ct.createdAt || Date.now(), synced: true
+        };
+      });
 
       var imagesToDownload = [];
-      cloudImages.forEach(function(ci) {
-        var existing = localImgMap[ci.id];
-        if (!existing) {
-          var placeholder = {
-            id: ci.id,
-            subTabId: ci.subTabId,
-            driveFileId: ci.driveFileId,
-            driveUrl: ci.driveUrl,
-            dataUrl: '',
-            note: ci.note || '',
-            link: ci.link || '',
-            linkTitle: ci.linkTitle || '',
-            pinnedAt: ci.pinnedAt || 0,
-            fav: !!ci.fav,
-            createdAt: ci.createdAt || Date.now(),
-            updatedAt: ci.updatedAt || ci.createdAt || Date.now(),
-            synced: true
-          };
-          appState.images.push(placeholder);
-          if (ci.driveFileId) imagesToDownload.push(placeholder);
-        } else {
-          existing.synced = true;
-          var cloudUpdated = Number(ci.updatedAt) || 0;
-          var localUpdated = Number(existing.updatedAt) || 0;
-          if (cloudUpdated >= localUpdated) {
-            existing.note = ci.note || '';
-            existing.link = ci.link || '';
-            existing.linkTitle = ci.linkTitle || '';
-            existing.pinnedAt = ci.pinnedAt || 0;
-            existing.fav = !!ci.fav;
-            existing.driveUrl = ci.driveUrl || existing.driveUrl || '';
-            if (ci.driveFileId && (!existing.dataUrl || ci.driveFileId !== existing.driveFileId)) {
-              existing.driveFileId = ci.driveFileId;
-              imagesToDownload.push(existing);
-            }
-            existing.updatedAt = cloudUpdated;
-          }
-        }
+      appState.images = cloudImages.map(function(ci) {
+        var cached = localImgCache[ci.id];
+        var sameFile = cached && (!ci.driveFileId || cached.driveFileId === ci.driveFileId);
+        var item = {
+          id: ci.id, subTabId: ci.subTabId,
+          driveFileId: ci.driveFileId || '', driveUrl: ci.driveUrl || '',
+          dataUrl: sameFile ? cached.dataUrl : '',
+          note: ci.note || '', link: ci.link || '', linkTitle: ci.linkTitle || '',
+          pinnedAt: Number(ci.pinnedAt) || 0, fav: !!ci.fav,
+          createdAt: Number(ci.createdAt) || Date.now(),
+          updatedAt: Number(ci.updatedAt) || Number(ci.createdAt) || Date.now(),
+          sortOrder: Number(ci.sortOrder) || 0, synced: true
+        };
+        if (!item.dataUrl && item.driveFileId) imagesToDownload.push(item);
+        return item;
       });
 
-      var imagesToPush = appState.images.filter(function(li) {
-        return !cloudImgMap[li.id] && li.dataUrl;
-      });
-
-      var chain = Promise.resolve();
-
-      gradesToPush.forEach(function(g, idx) {
-        chain = chain.then(function() {
-          return callGasApi('upsertGrade', {
-            grade: Object.assign({ sortOrder: idx + 1 }, g)
-          }).then(function(r) {
-            g.synced = true;
-            if (r.driveFolderId) g.driveFolderId = r.driveFolderId;
-          });
-        });
-      });
-
-      tabsToPush.forEach(function(t, idx) {
-        chain = chain.then(function() {
-          return callGasApi('upsertTab', {
-            tab: Object.assign({ sortOrder: idx + 1 }, t),
-            gradeName: getGradeNameById(t.gradeId)
-          }).then(function(r) {
-            t.synced = true;
-            if (r.driveFolderId) t.driveFolderId = r.driveFolderId;
-          });
-        });
-      });
-
-      imagesToPush.forEach(function(im) {
-        chain = chain.then(function() {
-          var tab = appState.subTabs.find(function(t) { return t.id === im.subTabId; });
-          var gid = tab ? tab.gradeId : appState.activeGradeId;
-          return callGasApi('uploadImage', {
-            image: {
-              id: im.id,
-              subTabId: im.subTabId,
-              gradeId: gid,
-              gradeName: getGradeNameById(gid),
-              tabName: tab ? tab.name : '1-1',
-              dataUrl: im.dataUrl,
-              note: im.note || '',
-              link: im.link || '',
-              linkTitle: im.linkTitle || '',
-              pinnedAt: im.pinnedAt || 0,
-              fav: !!im.fav,
-              createdAt: im.createdAt || Date.now(),
-              updatedAt: im.updatedAt || Date.now()
-            }
-          }).then(function(r) {
-            im.synced = true;
-            im.driveFileId = r.driveFileId || '';
-            im.driveUrl = r.driveUrl || '';
-          });
-        });
-      });
-
-      imagesToDownload.forEach(function(im) {
-        chain = chain.then(function() {
-          return callGasApi('getImageData', { driveFileId: im.driveFileId }).then(function(r) {
-            if (r.dataUrl) im.dataUrl = r.dataUrl;
-          });
-        });
-      });
-
-      return chain.then(function() {
-        return saveAppState();
+      appState.updatedAt = Number(res.updatedAt) || Date.now();
+      return downloadMissingImagesFromCloud(imagesToDownload).then(function() {
+        return saveAppState({ preserveUpdatedAt: true });
       }).then(function() {
         renderGradeTabs();
         renderSubTabs();
@@ -2219,9 +2345,284 @@
       });
     }
 
+    function loadFromCloud(silent) {
+      if (!isCloudConfigured()) {
+        setSyncStatus('Off', '尚未設定 Google Apps Script API 網址');
+        updateCloudStatusUI();
+        return Promise.resolve();
+      }
+      cloudRuntime.syncState = 'syncing';
+      updateCloudStatusUI();
+
+      return callGasGet('list')
+        .then(function(res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || '讀取雲端失敗');
+          cloudRuntime.connected = true;
+          cloudRuntime.requirePin = typeof res.requirePin === 'boolean' ? res.requirePin : cloudRuntime.requirePin;
+          cloudRuntime.fileName = res.fileName || cloudRuntime.fileName;
+          cloudRuntime.fileUrl = res.fileUrl || '';
+          cloudRuntime.cloudModifiedTime = res.modifiedTime || res.updatedAt || null;
+          cloudRuntime.syncState = 'synced';
+          updateCloudStatusUI();
+
+          return applyCloudListResponse(res, !silent).then(function() {
+            updateCloudStatusUI();
+            if (!silent) showToast('☁️ 已從雲端同步（圖片 ' + appState.images.length + ' 張）');
+          });
+        })
+        .catch(function(err) {
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          if (!silent) showToast('讀取失敗：' + (err && err.message ? err.message : String(err)));
+        });
+    }
+
+    function manualCloudDownload() {
+      loadFromCloud(false);
+    }
+
+    function manualCloudUpload() {
+      withAdminAuth(function() {
+        cloudRuntime.syncState = 'syncing';
+        updateCloudStatusUI();
+        var pin = getSavedPin();
+        var chain = Promise.resolve();
+
+        appState.grades.forEach(function(g, idx) {
+          chain = chain.then(function() {
+            return callGasPost('upsertGrade', { grade: Object.assign({ sortOrder: idx + 1 }, g) }, pin).then(function(r) {
+              if (!r || !r.ok) throw new Error((r && r.error) || '分類同步失敗');
+              g.synced = true;
+              if (r.driveFolderId) g.driveFolderId = r.driveFolderId;
+            });
+          });
+        });
+
+        appState.subTabs.forEach(function(t, idx) {
+          chain = chain.then(function() {
+            return callGasPost('upsertTab', {
+              tab: Object.assign({ sortOrder: idx + 1 }, t),
+              gradeName: getGradeNameById(t.gradeId)
+            }, pin).then(function(r) {
+              if (!r || !r.ok) throw new Error((r && r.error) || '分頁同步失敗');
+              t.synced = true;
+              if (r.driveFolderId) t.driveFolderId = r.driveFolderId;
+            });
+          });
+        });
+
+        appState.images.forEach(function(im) {
+          chain = chain.then(function() {
+            var tab = appState.subTabs.find(function(t) { return t.id === im.subTabId; });
+            var gid = tab ? tab.gradeId : appState.activeGradeId;
+            var uploadPayload = {
+              image: {
+                id: im.id, subTabId: im.subTabId, gradeId: gid,
+                gradeName: getGradeNameById(gid), tabName: tab ? tab.name : '1-1',
+                dataUrl: im.dataUrl, note: im.note || '', link: im.link || '', linkTitle: im.linkTitle || '',
+                pinnedAt: im.pinnedAt || 0, fav: !!im.fav,
+                createdAt: im.createdAt || Date.now(), updatedAt: im.updatedAt || Date.now(),
+                sortOrder: im.sortOrder || 0
+              }
+            };
+            if (!im.driveFileId && im.dataUrl) {
+              return callGasPost('uploadImage', uploadPayload, pin).then(function(r) {
+                if (!r || !r.ok) throw new Error((r && r.error) || '上傳圖片失敗');
+                im.synced = true;
+                im.driveFileId = r.driveFileId || '';
+                im.driveUrl = r.driveUrl || '';
+              });
+            }
+            return callGasPost('updateImageMeta', {
+              image: {
+                id: im.id, note: im.note || '', link: im.link || '', linkTitle: im.linkTitle || '',
+                pinnedAt: im.pinnedAt || 0, fav: !!im.fav, updatedAt: im.updatedAt || Date.now()
+              }
+            }, pin).then(function(r) {
+              if (!r || !r.ok) {
+                if (im.dataUrl) {
+                  return callGasPost('uploadImage', uploadPayload, pin).then(function(r2) {
+                    if (r2 && r2.ok) {
+                      im.driveFileId = r2.driveFileId || '';
+                      im.driveUrl = r2.driveUrl || '';
+                    }
+                  });
+                }
+              }
+            });
+          });
+        });
+
+        chain = chain.then(function() {
+          return callGasPost('pruneSnapshot', {
+            keepGradeIds: appState.grades.map(function(g) { return g.id; }),
+            keepTabIds: appState.subTabs.map(function(t) { return t.id; }),
+            keepImageIds: appState.images.map(function(im) { return im.id; })
+          }, pin);
+        });
+
+        chain.then(function(res) {
+          cloudRuntime.connected = true;
+          cloudRuntime.cloudModifiedTime = (res && res.modifiedTime) || Date.now();
+          cloudRuntime.syncState = 'synced';
+          saveAppState({ preserveUpdatedAt: true });
+          updateCloudStatusUI();
+          showToast('☁️ 已上傳覆蓋雲端（圖片 ' + appState.images.length + ' 張）');
+        }).catch(function(err) {
+          cloudRuntime.syncState = 'error';
+          updateCloudStatusUI();
+          showToast('上傳失敗：' + (err && err.message ? err.message : String(err)));
+        });
+      });
+    }
+
+    function manualCloudMerge() {
+      withAdminAuth(function() {
+        cloudRuntime.syncState = 'syncing';
+        updateCloudStatusUI();
+        var pin = getSavedPin();
+
+        callGasGet('list')
+          .then(function(res) {
+            if (!res || !res.ok) throw new Error((res && res.error) || '讀取雲端失敗');
+
+            var cloudGrades = Array.isArray(res.grades) ? res.grades : [];
+            var cloudTabs = Array.isArray(res.tabs) ? res.tabs : [];
+            var cloudImages = Array.isArray(res.images) ? res.images : [];
+
+            var gradeMap = {};
+            appState.grades.forEach(function(g) { gradeMap[g.id] = g; });
+            var gradesToPush = [];
+            cloudGrades.forEach(function(cg) {
+              if (!gradeMap[cg.id]) {
+                appState.grades.push({
+                  id: cg.id, name: cg.name, sortOrder: cg.sortOrder,
+                  driveFolderId: cg.driveFolderId || '', createdAt: cg.createdAt || Date.now(), synced: true
+                });
+              }
+            });
+            var cloudGSet = {};
+            cloudGrades.forEach(function(cg) { cloudGSet[cg.id] = true; });
+            appState.grades.forEach(function(lg) { if (!cloudGSet[lg.id]) gradesToPush.push(lg); });
+
+            var tabMap = {};
+            appState.subTabs.forEach(function(t) { tabMap[t.id] = t; });
+            var tabsToPush = [];
+            cloudTabs.forEach(function(ct) {
+              if (!tabMap[ct.id]) {
+                appState.subTabs.push({
+                  id: ct.id, gradeId: ct.gradeId, name: ct.name, sortOrder: ct.sortOrder,
+                  driveFolderId: ct.driveFolderId || '', createdAt: ct.createdAt || Date.now(), synced: true
+                });
+              }
+            });
+            var cloudTSet = {};
+            cloudTabs.forEach(function(ct) { cloudTSet[ct.id] = true; });
+            appState.subTabs.forEach(function(lt) { if (!cloudTSet[lt.id]) tabsToPush.push(lt); });
+
+            var imgMap = {};
+            appState.images.forEach(function(im) { imgMap[im.id] = im; });
+            var cloudISet = {};
+            cloudImages.forEach(function(ci) { cloudISet[ci.id] = true; });
+            var imagesToDownload = [];
+
+            cloudImages.forEach(function(ci) {
+              var existing = imgMap[ci.id];
+              if (!existing) {
+                var added = {
+                  id: ci.id, subTabId: ci.subTabId,
+                  driveFileId: ci.driveFileId || '', driveUrl: ci.driveUrl || '', dataUrl: '',
+                  note: ci.note || '', link: ci.link || '', linkTitle: ci.linkTitle || '',
+                  pinnedAt: Number(ci.pinnedAt) || 0, fav: !!ci.fav,
+                  createdAt: Number(ci.createdAt) || Date.now(),
+                  updatedAt: Number(ci.updatedAt) || Number(ci.createdAt) || Date.now(),
+                  sortOrder: Number(ci.sortOrder) || 0, synced: true
+                };
+                appState.images.push(added);
+                if (added.driveFileId) imagesToDownload.push(added);
+              } else if ((Number(ci.updatedAt) || 0) > (Number(existing.updatedAt) || 0)) {
+                existing.note = ci.note || '';
+                existing.link = ci.link || '';
+                existing.linkTitle = ci.linkTitle || '';
+                existing.pinnedAt = Number(ci.pinnedAt) || 0;
+                existing.fav = !!ci.fav;
+                existing.updatedAt = Number(ci.updatedAt) || existing.updatedAt;
+                if (ci.driveFileId && ci.driveFileId !== existing.driveFileId) {
+                  existing.driveFileId = ci.driveFileId;
+                  imagesToDownload.push(existing);
+                }
+              }
+            });
+
+            var imagesToPush = appState.images.filter(function(im) { return !cloudISet[im.id] && im.dataUrl; });
+            var chain = Promise.resolve();
+
+            gradesToPush.forEach(function(g, idx) {
+              chain = chain.then(function() {
+                return callGasPost('upsertGrade', { grade: Object.assign({ sortOrder: idx + 1 }, g) }, pin).then(function(r) {
+                  if (r && r.driveFolderId) g.driveFolderId = r.driveFolderId;
+                });
+              });
+            });
+
+            tabsToPush.forEach(function(t, idx) {
+              chain = chain.then(function() {
+                return callGasPost('upsertTab', {
+                  tab: Object.assign({ sortOrder: idx + 1 }, t),
+                  gradeName: getGradeNameById(t.gradeId)
+                }, pin).then(function(r) {
+                  if (r && r.driveFolderId) t.driveFolderId = r.driveFolderId;
+                });
+              });
+            });
+
+            imagesToPush.forEach(function(im) {
+              chain = chain.then(function() {
+                var tab = appState.subTabs.find(function(t) { return t.id === im.subTabId; });
+                var gid = tab ? tab.gradeId : appState.activeGradeId;
+                return callGasPost('uploadImage', {
+                  image: {
+                    id: im.id, subTabId: im.subTabId, gradeId: gid,
+                    gradeName: getGradeNameById(gid), tabName: tab ? tab.name : '1-1',
+                    dataUrl: im.dataUrl, note: im.note || '', link: im.link || '', linkTitle: im.linkTitle || '',
+                    pinnedAt: im.pinnedAt || 0, fav: !!im.fav,
+                    createdAt: im.createdAt || Date.now(), updatedAt: im.updatedAt || Date.now(),
+                    sortOrder: im.sortOrder || 0
+                  }
+                }, pin).then(function(r) {
+                  if (r && r.driveFileId) im.driveFileId = r.driveFileId;
+                  if (r && r.driveUrl) im.driveUrl = r.driveUrl;
+                });
+              });
+            });
+
+            return chain.then(function() {
+              return downloadMissingImagesFromCloud(imagesToDownload);
+            });
+          })
+          .then(function() {
+            cloudRuntime.connected = true;
+            cloudRuntime.cloudModifiedTime = Date.now();
+            cloudRuntime.syncState = 'synced';
+            saveAppState();
+            renderGradeTabs();
+            renderSubTabs();
+            renderImageGrid();
+            updateCloudStatusUI();
+            showToast('🔀 已智慧合併雲端與本機筆記');
+          })
+          .catch(function(err) {
+            cloudRuntime.syncState = 'error';
+            updateCloudStatusUI();
+            showToast('合併失敗：' + (err && err.message ? err.message : String(err)));
+          });
+      });
+    }
+
     /* ========= 4. 兩層動態分頁管理 + 「編輯分類」模式 ========= */
     var draggedGradeId = null;
     var draggedSubTabId = null;
+    var draggedImageId = null;
 
     function syncEditCategoriesUI() {
       var shell = document.getElementById('tabsShell');
@@ -2237,9 +2638,7 @@
 
     function toggleEditCategoriesMode(forceState) {
       isEditCategoriesMode = typeof forceState === 'boolean' ? forceState : !isEditCategoriesMode;
-      if (isEditCategoriesMode) {
-        isSubTabsOpen = true;
-      }
+      if (isEditCategoriesMode) isSubTabsOpen = true;
       syncEditCategoriesUI();
       renderGradeTabs();
       renderSubTabs();
@@ -2298,12 +2697,10 @@
             e.dataTransfer.setData('text/plain', draggedGradeId);
           }
         });
-
         el.addEventListener('dragend', function() {
           draggedGradeId = null;
           clearGradeDragStyles();
         });
-
         el.addEventListener('dragover', function(e) {
           if (!isEditCategoriesMode || !draggedGradeId) return;
           var targetId = el.getAttribute('data-grade-id');
@@ -2314,11 +2711,9 @@
           clearGradeDropIndicators();
           el.classList.add(isLeft ? 'drag-over-left' : 'drag-over-right');
         });
-
         el.addEventListener('dragleave', function() {
           el.classList.remove('drag-over-left', 'drag-over-right');
         });
-
         el.addEventListener('drop', function(e) {
           if (!isEditCategoriesMode || !draggedGradeId) return;
           e.preventDefault();
@@ -2349,22 +2744,21 @@
     }
 
     function reorderGrades(sourceId, targetId, insertBefore) {
-      var list = appState.grades.slice();
-      var srcIdx = list.findIndex(function(g) { return g.id === sourceId; });
-      if (srcIdx === -1) return;
-      var moved = list.splice(srcIdx, 1)[0];
-      var dstIdx = list.findIndex(function(g) { return g.id === targetId; });
-      if (dstIdx === -1) list.push(moved);
-      else list.splice(insertBefore ? dstIdx : dstIdx + 1, 0, moved);
+      withAdminAuth(function() {
+        var list = appState.grades.slice();
+        var srcIdx = list.findIndex(function(g) { return g.id === sourceId; });
+        if (srcIdx === -1) return;
+        var moved = list.splice(srcIdx, 1)[0];
+        var dstIdx = list.findIndex(function(g) { return g.id === targetId; });
+        if (dstIdx === -1) list.push(moved);
+        else list.splice(insertBefore ? dstIdx : dstIdx + 1, 0, moved);
 
-      list.forEach(function(g, idx) { g.sortOrder = idx + 1; });
-      appState.grades = list;
-      saveAppState();
-      renderGradeTabs();
+        list.forEach(function(g, idx) { g.sortOrder = idx + 1; });
+        appState.grades = list;
+        saveAppState();
+        renderGradeTabs();
 
-      var orderedIds = list.map(function(g) { return g.id; });
-      runCloudTask(function() {
-        return callGasApi('reorderGrades', { orderedIds: orderedIds });
+        runCloudWrite('reorderGrades', { orderedIds: list.map(function(g) { return g.id; }) }, false);
       });
     }
 
@@ -2374,7 +2768,7 @@
       } else {
         appState.activeGradeId = gradeId;
         isSubTabsOpen = true;
-        saveAppState();
+        saveAppState({ preserveUpdatedAt: true });
       }
       renderGradeTabs();
       renderSubTabs();
@@ -2417,12 +2811,10 @@
             e.dataTransfer.setData('text/plain', draggedSubTabId);
           }
         });
-
         chip.addEventListener('dragend', function() {
           draggedSubTabId = null;
           clearSubTabDragStyles();
         });
-
         chip.addEventListener('dragover', function(e) {
           if (!isEditCategoriesMode || !draggedSubTabId) return;
           var targetId = chip.getAttribute('data-subtab-id');
@@ -2433,11 +2825,9 @@
           clearSubTabDropIndicators();
           chip.classList.add(isLeft ? 'drag-over-left' : 'drag-over-right');
         });
-
         chip.addEventListener('dragleave', function() {
           chip.classList.remove('drag-over-left', 'drag-over-right');
         });
-
         chip.addEventListener('drop', function(e) {
           if (!isEditCategoriesMode || !draggedSubTabId) return;
           e.preventDefault();
@@ -2468,31 +2858,30 @@
     }
 
     function reorderSubTabsInActiveGrade(sourceId, targetId, insertBefore) {
-      var gradeId = appState.activeGradeId;
-      var gradeTabs = appState.subTabs.filter(function(t) { return t.gradeId === gradeId; });
-      var otherTabs = appState.subTabs.filter(function(t) { return t.gradeId !== gradeId; });
+      withAdminAuth(function() {
+        var gradeId = appState.activeGradeId;
+        var gradeTabs = appState.subTabs.filter(function(t) { return t.gradeId === gradeId; });
+        var otherTabs = appState.subTabs.filter(function(t) { return t.gradeId !== gradeId; });
 
-      var srcIdx = gradeTabs.findIndex(function(t) { return t.id === sourceId; });
-      if (srcIdx === -1) return;
-      var moved = gradeTabs.splice(srcIdx, 1)[0];
+        var srcIdx = gradeTabs.findIndex(function(t) { return t.id === sourceId; });
+        if (srcIdx === -1) return;
+        var moved = gradeTabs.splice(srcIdx, 1)[0];
 
-      var dstIdx = gradeTabs.findIndex(function(t) { return t.id === targetId; });
-      if (dstIdx === -1) gradeTabs.push(moved);
-      else gradeTabs.splice(insertBefore ? dstIdx : dstIdx + 1, 0, moved);
+        var dstIdx = gradeTabs.findIndex(function(t) { return t.id === targetId; });
+        if (dstIdx === -1) gradeTabs.push(moved);
+        else gradeTabs.splice(insertBefore ? dstIdx : dstIdx + 1, 0, moved);
 
-      appState.subTabs = otherTabs.concat(gradeTabs);
-      saveAppState();
-      renderSubTabs();
+        appState.subTabs = otherTabs.concat(gradeTabs);
+        saveAppState();
+        renderSubTabs();
 
-      var orderedIds = gradeTabs.map(function(t) { return t.id; });
-      runCloudTask(function() {
-        return callGasApi('reorderTabs', { gradeId: gradeId, orderedIds: orderedIds });
+        runCloudWrite('reorderTabs', { gradeId: gradeId, orderedIds: gradeTabs.map(function(t) { return t.id; }) }, false);
       });
     }
 
     function selectSubTab(subTabId) {
       appState.activeSubTabByGrade[appState.activeGradeId] = subTabId;
-      saveAppState();
+      saveAppState({ preserveUpdatedAt: true });
       renderSubTabs();
       renderImageGrid();
     }
@@ -2548,74 +2937,68 @@
       var name = document.getElementById('tabNameModalInput').value.trim();
       if (!name) return;
 
-      if (tabModalContext.kind === 'grade') {
-        var targetGrade = null;
-        if (tabModalContext.targetId) {
-          targetGrade = appState.grades.find(function(g) { return g.id === tabModalContext.targetId; });
-          if (targetGrade) targetGrade.name = name;
-        } else {
-          var newGId = 'grd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-          targetGrade = {
-            id: newGId,
-            name: name,
-            sortOrder: appState.grades.length + 1,
-            createdAt: Date.now()
-          };
-          appState.grades.push(targetGrade);
-          appState.activeGradeId = newGId;
-          isSubTabsOpen = true;
-        }
-        closeModal('tabNameModal');
-        saveAppState();
-        renderGradeTabs();
-        renderSubTabs();
-        renderImageGrid();
+      withAdminAuth(function() {
+        if (tabModalContext.kind === 'grade') {
+          var targetGrade = null;
+          if (tabModalContext.targetId) {
+            targetGrade = appState.grades.find(function(g) { return g.id === tabModalContext.targetId; });
+            if (targetGrade) targetGrade.name = name;
+          } else {
+            var newGId = 'grd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+            targetGrade = { id: newGId, name: name, sortOrder: appState.grades.length + 1, createdAt: Date.now() };
+            appState.grades.push(targetGrade);
+            appState.activeGradeId = newGId;
+            isSubTabsOpen = true;
+          }
+          closeModal('tabNameModal');
+          saveAppState();
+          renderGradeTabs();
+          renderSubTabs();
+          renderImageGrid();
 
-        if (targetGrade) {
-          runCloudTask(function() {
-            return callGasApi('upsertGrade', { grade: targetGrade }).then(function(r) {
-              targetGrade.synced = true;
-              if (r.driveFolderId) targetGrade.driveFolderId = r.driveFolderId;
-              saveAppState();
+          if (targetGrade) {
+            runCloudWrite('upsertGrade', { grade: targetGrade }, false).then(function(r) {
+              if (r && r.driveFolderId) {
+                targetGrade.synced = true;
+                targetGrade.driveFolderId = r.driveFolderId;
+                saveAppState({ preserveUpdatedAt: true });
+              }
             });
-          });
-        }
-      } else {
-        var targetTab = null;
-        if (tabModalContext.targetId) {
-          targetTab = appState.subTabs.find(function(t) { return t.id === tabModalContext.targetId; });
-          if (targetTab) targetTab.name = name;
+          }
         } else {
-          var newTId = 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-          targetTab = {
-            id: newTId,
-            gradeId: appState.activeGradeId,
-            name: name,
-            sortOrder: getGradeSubTabs(appState.activeGradeId).length + 1,
-            createdAt: Date.now()
-          };
-          appState.subTabs.push(targetTab);
-          appState.activeSubTabByGrade[appState.activeGradeId] = newTId;
-          isSubTabsOpen = true;
-        }
-        closeModal('tabNameModal');
-        saveAppState();
-        renderSubTabs();
-        renderImageGrid();
+          var targetTab = null;
+          if (tabModalContext.targetId) {
+            targetTab = appState.subTabs.find(function(t) { return t.id === tabModalContext.targetId; });
+            if (targetTab) targetTab.name = name;
+          } else {
+            var newTId = 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            targetTab = {
+              id: newTId, gradeId: appState.activeGradeId, name: name,
+              sortOrder: getGradeSubTabs(appState.activeGradeId).length + 1, createdAt: Date.now()
+            };
+            appState.subTabs.push(targetTab);
+            appState.activeSubTabByGrade[appState.activeGradeId] = newTId;
+            isSubTabsOpen = true;
+          }
+          closeModal('tabNameModal');
+          saveAppState();
+          renderSubTabs();
+          renderImageGrid();
 
-        if (targetTab) {
-          runCloudTask(function() {
-            return callGasApi('upsertTab', {
+          if (targetTab) {
+            runCloudWrite('upsertTab', {
               tab: targetTab,
               gradeName: getGradeNameById(targetTab.gradeId)
-            }).then(function(r) {
-              targetTab.synced = true;
-              if (r.driveFolderId) targetTab.driveFolderId = r.driveFolderId;
-              saveAppState();
+            }, false).then(function(r) {
+              if (r && r.driveFolderId) {
+                targetTab.synced = true;
+                targetTab.driveFolderId = r.driveFolderId;
+                saveAppState({ preserveUpdatedAt: true });
+              }
             });
-          });
+          }
         }
-      }
+      });
     }
 
     function askDeleteGrade(gradeId) {
@@ -2626,21 +3009,18 @@
       var g = appState.grades.find(function(x) { return x.id === gradeId; });
       if (!g) return;
       openConfirmModal('刪除分類', '確定刪除「' + g.name + '」及其所有分頁與圖片？', function() {
-        var removedTabs = {};
-        appState.subTabs.forEach(function(t) {
-          if (t.gradeId === gradeId) removedTabs[t.id] = true;
-        });
-        appState.grades = appState.grades.filter(function(x) { return x.id !== gradeId; });
-        appState.subTabs = appState.subTabs.filter(function(t) { return t.gradeId !== gradeId; });
-        appState.images = appState.images.filter(function(im) { return !removedTabs[im.subTabId]; });
-        ensureActiveGradeValid();
-        saveAppState();
-        renderGradeTabs();
-        renderSubTabs();
-        renderImageGrid();
-
-        runCloudTask(function() {
-          return callGasApi('deleteGrade', { gradeId: gradeId });
+        withAdminAuth(function() {
+          var removedTabs = {};
+          appState.subTabs.forEach(function(t) { if (t.gradeId === gradeId) removedTabs[t.id] = true; });
+          appState.grades = appState.grades.filter(function(x) { return x.id !== gradeId; });
+          appState.subTabs = appState.subTabs.filter(function(t) { return t.gradeId !== gradeId; });
+          appState.images = appState.images.filter(function(im) { return !removedTabs[im.subTabId]; });
+          ensureActiveGradeValid();
+          saveAppState();
+          renderGradeTabs();
+          renderSubTabs();
+          renderImageGrid();
+          runCloudWrite('deleteGrade', { gradeId: gradeId }, false);
         });
       });
     }
@@ -2649,18 +3029,44 @@
       var tab = appState.subTabs.find(function(t) { return t.id === subTabId; });
       if (!tab) return;
       openConfirmModal('刪除分頁', '確定刪除「' + tab.name + '」及其圖片？', function() {
-        appState.subTabs = appState.subTabs.filter(function(t) { return t.id !== subTabId; });
-        appState.images = appState.images.filter(function(img) { return img.subTabId !== subTabId; });
-        saveAppState();
-        renderSubTabs();
-        renderImageGrid();
-        runCloudTask(function() {
-          return callGasApi('deleteTab', { tabId: subTabId });
+        withAdminAuth(function() {
+          appState.subTabs = appState.subTabs.filter(function(t) { return t.id !== subTabId; });
+          appState.images = appState.images.filter(function(img) { return img.subTabId !== subTabId; });
+          saveAppState();
+          renderSubTabs();
+          renderImageGrid();
+          runCloudWrite('deleteTab', { tabId: subTabId }, false);
         });
       });
     }
 
-    /* ========= 5. 排序 / 篩選 / 置頂 / 最愛 / 備註連結 / 圖片渲染 ========= */
+    /* ========= 5. L/M/S 排版 / 排序 / 篩選 / 拖曳圖片排序 / 備註連結 ========= */
+    function syncGridSizeUI() {
+      var size = (appState.gridSize === 'M' || appState.gridSize === 'S') ? appState.gridSize : 'L';
+      var btn = document.getElementById('gridSizeBtn');
+      if (btn) btn.textContent = size;
+
+      var grid = document.getElementById('imageGrid');
+      if (grid) {
+        grid.classList.remove('grid-L', 'grid-M', 'grid-S');
+        grid.classList.add('grid-' + size);
+      }
+
+      document.querySelectorAll('#gridSizePopover .popover-item').forEach(function(item) {
+        var isMatch = item.getAttribute('data-grid-size') === size;
+        item.classList.toggle('active', isMatch);
+        var checkEl = item.querySelector('.grid-size-check');
+        if (checkEl) checkEl.textContent = isMatch ? '✓' : '';
+      });
+    }
+
+    function setGridSize(size) {
+      appState.gridSize = (size === 'M' || size === 'S') ? size : 'L';
+      closeAllHeaderMenus();
+      syncGridSizeUI();
+      saveAppState({ preserveUpdatedAt: true });
+    }
+
     function syncFilterUI() {
       document.getElementById('pinFilterBtn').classList.toggle('active', filterPinOnly);
       document.getElementById('favFilterBtn').classList.toggle('active', filterFavOnly);
@@ -2668,7 +3074,7 @@
     }
 
     function syncSortUI() {
-      var mode = appState.sortMode || 'pin_newest';
+      var mode = appState.sortMode || 'manual';
       document.querySelectorAll('#sortPopover .popover-item').forEach(function(item) {
         var isMatch = item.getAttribute('data-sort') === mode;
         item.classList.toggle('active', isMatch);
@@ -2676,14 +3082,14 @@
         if (checkEl) checkEl.textContent = isMatch ? '✓' : '';
       });
       var sortBtn = document.getElementById('sortMenuBtn');
-      if (sortBtn) sortBtn.classList.toggle('is-active-tool', mode !== 'pin_newest');
+      if (sortBtn) sortBtn.classList.toggle('is-active-tool', mode !== 'manual');
     }
 
     function setSortMode(mode) {
       appState.sortMode = mode;
       closeAllHeaderMenus();
       syncSortUI();
-      saveAppState();
+      saveAppState({ preserveUpdatedAt: true });
       renderImageGrid();
     }
 
@@ -2702,7 +3108,7 @@
       var subTabId = getActiveSubTabId();
       if (!subTabId) return [];
       var list = appState.images.filter(function(img) { return img.subTabId === subTabId; });
-      var mode = appState.sortMode || 'pin_newest';
+      var mode = appState.sortMode || 'manual';
 
       list.sort(function(a, b) {
         var ap = Number(a.pinnedAt) || 0;
@@ -2710,6 +3116,16 @@
         var ac = Number(a.createdAt) || 0;
         var bc = Number(b.createdAt) || 0;
 
+        if (mode === 'manual') {
+          var as = Number(a.sortOrder) || 0;
+          var bs = Number(b.sortOrder) || 0;
+          if (as !== bs) {
+            if (as === 0) return 1;
+            if (bs === 0) return -1;
+            return as - bs;
+          }
+          return bc - ac;
+        }
         if (mode === 'newest') return bc - ac;
         if (mode === 'oldest') return ac - bc;
 
@@ -2740,6 +3156,7 @@
     }
 
     function renderImageGrid() {
+      syncGridSizeUI();
       var grid = document.getElementById('imageGrid');
       var subTabId = getActiveSubTabId();
       var filtered = getCurrentTabImages(true);
@@ -2768,9 +3185,7 @@
         var metaInner = '';
         if (noteText || linkHref) {
           metaInner = '<div class="image-meta-content">';
-          if (noteText) {
-            metaInner += '<div class="image-note-text">' + escapeHtml(noteText) + '</div>';
-          }
+          if (noteText) metaInner += '<div class="image-note-text">' + escapeHtml(noteText) + '</div>';
           if (linkHref) {
             metaInner += '<a class="image-link-pill" href="' + escapeHtml(linkHref) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🔗 ' + escapeHtml(linkLabel) + '</a>';
           }
@@ -2780,13 +3195,12 @@
         }
 
         var thumbBody = img.dataUrl
-          ? '<img src="' + img.dataUrl + '" alt="" loading="lazy" />'
+          ? '<img src="' + img.dataUrl + '" alt="" loading="lazy" draggable="false" />'
           : '<span style="font-size:0.82rem;color:var(--text-muted);">載入中...</span>';
 
         return (
-          '<article class="' + cls + '">' +
+          '<article class="' + cls + '" draggable="true" data-image-id="' + img.id + '">' +
             '<div class="image-card-actions">' +
-              '<button type="button" class="item-circle-btn item-edit-img-btn" onclick="event.stopPropagation(); openAnnotateModal(\'' + img.id + '\')" aria-label="編輯圖片">' + EDIT_IMG_SVG + '</button>' +
               '<button type="button" class="item-circle-btn item-fav-btn" onclick="event.stopPropagation(); toggleImageFav(\'' + img.id + '\')" aria-label="最愛">' + favIcon + '</button>' +
               '<button type="button" class="item-circle-btn item-pin-btn" onclick="event.stopPropagation(); toggleImagePin(\'' + img.id + '\')" aria-label="置頂">' + PIN_SVG + '</button>' +
               '<button type="button" class="item-circle-btn item-del-btn" onclick="event.stopPropagation(); askDeleteImage(\'' + img.id + '\')" aria-label="刪除">✕</button>' +
@@ -2801,53 +3215,145 @@
           '</article>'
         );
       }).join('');
+
+      bindImageCardDragEvents();
     }
 
-    function syncImageMetaCloud(img) {
-      runCloudTask(function() {
-        return callGasApi('updateImageMeta', {
-          image: {
-            id: img.id,
-            note: img.note || '',
-            link: img.link || '',
-            linkTitle: img.linkTitle || '',
-            pinnedAt: img.pinnedAt || 0,
-            fav: !!img.fav,
-            updatedAt: img.updatedAt || Date.now()
+    function bindImageCardDragEvents() {
+      var cards = document.querySelectorAll('#imageGrid .image-card');
+      cards.forEach(function(card) {
+        card.addEventListener('dragstart', function(e) {
+          if (e.target.closest('button, a, input, textarea')) {
+            e.preventDefault();
+            return;
           }
+          draggedImageId = card.getAttribute('data-image-id');
+          card.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggedImageId);
+          }
+        });
+
+        card.addEventListener('dragend', function() {
+          draggedImageId = null;
+          clearImageCardDragStyles();
+        });
+
+        card.addEventListener('dragover', function(e) {
+          if (!draggedImageId) return;
+          var targetId = card.getAttribute('data-image-id');
+          if (targetId === draggedImageId) return;
+          e.preventDefault();
+          var rect = card.getBoundingClientRect();
+          var isBefore = (e.clientX - rect.left) < rect.width / 2;
+          clearImageCardDropIndicators();
+          card.classList.add(isBefore ? 'drag-over-before' : 'drag-over-after');
+        });
+
+        card.addEventListener('dragleave', function() {
+          card.classList.remove('drag-over-before', 'drag-over-after');
+        });
+
+        card.addEventListener('drop', function(e) {
+          if (!draggedImageId) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var targetId = card.getAttribute('data-image-id');
+          if (!targetId || targetId === draggedImageId) {
+            clearImageCardDragStyles();
+            return;
+          }
+          var rect = card.getBoundingClientRect();
+          var insertBefore = (e.clientX - rect.left) < rect.width / 2;
+          reorderImagesInActiveSubTab(draggedImageId, targetId, insertBefore);
+          clearImageCardDragStyles();
         });
       });
     }
 
+    function clearImageCardDropIndicators() {
+      document.querySelectorAll('#imageGrid .image-card').forEach(function(c) {
+        c.classList.remove('drag-over-before', 'drag-over-after');
+      });
+    }
+
+    function clearImageCardDragStyles() {
+      document.querySelectorAll('#imageGrid .image-card').forEach(function(c) {
+        c.classList.remove('is-dragging', 'drag-over-before', 'drag-over-after');
+      });
+    }
+
+    function reorderImagesInActiveSubTab(sourceId, targetId, insertBefore) {
+      withAdminAuth(function() {
+        var subTabId = getActiveSubTabId();
+        if (!subTabId) return;
+
+        var allInTab = getCurrentTabImages(false);
+        var srcIdx = allInTab.findIndex(function(x) { return x.id === sourceId; });
+        if (srcIdx === -1) return;
+        var moved = allInTab.splice(srcIdx, 1)[0];
+
+        var dstIdx = allInTab.findIndex(function(x) { return x.id === targetId; });
+        if (dstIdx === -1) allInTab.push(moved);
+        else allInTab.splice(insertBefore ? dstIdx : dstIdx + 1, 0, moved);
+
+        allInTab.forEach(function(im, idx) { im.sortOrder = idx + 1; });
+
+        if (appState.sortMode !== 'manual') {
+          appState.sortMode = 'manual';
+          syncSortUI();
+          showToast('已切換為自訂順序');
+        }
+        saveAppState();
+        renderImageGrid();
+
+        runCloudWrite('reorderImages', { subTabId: subTabId, orderedIds: allInTab.map(function(im) { return im.id; }) }, false);
+      });
+    }
+
+    function syncImageMetaCloud(img) {
+      runCloudWrite('updateImageMeta', {
+        image: {
+          id: img.id, note: img.note || '', link: img.link || '', linkTitle: img.linkTitle || '',
+          pinnedAt: img.pinnedAt || 0, fav: !!img.fav, updatedAt: img.updatedAt || Date.now()
+        }
+      }, false);
+    }
+
     function toggleImagePin(id) {
-      var img = appState.images.find(function(x) { return x.id === id; });
-      if (!img) return;
-      img.pinnedAt = (Number(img.pinnedAt) > 0) ? 0 : Date.now();
-      img.updatedAt = Date.now();
-      saveAppState();
-      renderImageGrid();
-      syncImageMetaCloud(img);
+      withAdminAuth(function() {
+        var img = appState.images.find(function(x) { return x.id === id; });
+        if (!img) return;
+        img.pinnedAt = (Number(img.pinnedAt) > 0) ? 0 : Date.now();
+        img.updatedAt = Date.now();
+        saveAppState();
+        renderImageGrid();
+        syncImageMetaCloud(img);
+      });
     }
 
     function toggleImageFav(id) {
-      var img = appState.images.find(function(x) { return x.id === id; });
-      if (!img) return;
-      img.fav = !img.fav;
-      img.updatedAt = Date.now();
-      saveAppState();
-      renderImageGrid();
-      syncImageMetaCloud(img);
+      withAdminAuth(function() {
+        var img = appState.images.find(function(x) { return x.id === id; });
+        if (!img) return;
+        img.fav = !img.fav;
+        img.updatedAt = Date.now();
+        saveAppState();
+        renderImageGrid();
+        syncImageMetaCloud(img);
+      });
     }
 
     function askDeleteImage(id) {
       openConfirmModal('刪除圖片', '確定刪除此圖片？', function() {
-        var target = appState.images.find(function(x) { return x.id === id; });
-        var driveFileId = target ? (target.driveFileId || '') : '';
-        appState.images = appState.images.filter(function(x) { return x.id !== id; });
-        saveAppState();
-        renderImageGrid();
-        runCloudTask(function() {
-          return callGasApi('deleteImage', { imageId: id, driveFileId: driveFileId });
+        withAdminAuth(function() {
+          var target = appState.images.find(function(x) { return x.id === id; });
+          var driveFileId = target ? (target.driveFileId || '') : '';
+          appState.images = appState.images.filter(function(x) { return x.id !== id; });
+          saveAppState();
+          renderImageGrid();
+          runCloudWrite('deleteImage', { imageId: id, driveFileId: driveFileId }, false);
         });
       });
     }
@@ -2868,14 +3374,16 @@
     function saveImageMeta() {
       var img = appState.images.find(function(x) { return x.id === editingMetaImageId; });
       if (!img) return;
-      img.note = document.getElementById('metaNoteInput').value.trim();
-      img.link = document.getElementById('metaLinkInput').value.trim();
-      img.linkTitle = document.getElementById('metaLinkTitleInput').value.trim();
-      img.updatedAt = Date.now();
-      closeModal('metaModal');
-      saveAppState();
-      renderImageGrid();
-      syncImageMetaCloud(img);
+      withAdminAuth(function() {
+        img.note = document.getElementById('metaNoteInput').value.trim();
+        img.link = document.getElementById('metaLinkInput').value.trim();
+        img.linkTitle = document.getElementById('metaLinkTitleInput').value.trim();
+        img.updatedAt = Date.now();
+        closeModal('metaModal');
+        saveAppState();
+        renderImageGrid();
+        syncImageMetaCloud(img);
+      });
     }
 
     /* ========= 6. 標頭 Popover & 圖片匯入（上傳 / 拖曳 / Ctrl+V） ========= */
@@ -2902,74 +3410,66 @@
       var subTabId = getActiveSubTabId();
       if (subTabId) return subTabId;
       var newId = 'sub_' + Date.now();
-      var newTab = {
-        id: newId,
-        gradeId: appState.activeGradeId,
-        name: '1-1',
-        sortOrder: 1,
-        createdAt: Date.now()
-      };
-      appState.subTabs.push(newTab);
+      appState.subTabs.push({
+        id: newId, gradeId: appState.activeGradeId, name: '1-1', sortOrder: 1, createdAt: Date.now()
+      });
       appState.activeSubTabByGrade[appState.activeGradeId] = newId;
       renderSubTabs();
       return newId;
     }
 
+    function getNextSortOrderForTab(subTabId) {
+      var maxOrder = 0;
+      appState.images.forEach(function(im) {
+        if (im.subTabId === subTabId && (Number(im.sortOrder) || 0) > maxOrder) {
+          maxOrder = Number(im.sortOrder);
+        }
+      });
+      return maxOrder + 1;
+    }
+
     function uploadNewImagesToCloud(newImgs) {
-      if (!canAutoSyncCloud() || !newImgs || newImgs.length === 0) return;
-      runCloudTask(function() {
-        var chain = Promise.resolve();
-        newImgs.forEach(function(im) {
-          chain = chain.then(function() {
-            var tab = appState.subTabs.find(function(t) { return t.id === im.subTabId; });
-            var gid = tab ? tab.gradeId : appState.activeGradeId;
-            return callGasApi('uploadImage', {
-              image: {
-                id: im.id,
-                subTabId: im.subTabId,
-                gradeId: gid,
-                gradeName: getGradeNameById(gid),
-                tabName: tab ? tab.name : '1-1',
-                dataUrl: im.dataUrl,
-                note: im.note || '',
-                link: im.link || '',
-                linkTitle: im.linkTitle || '',
-                pinnedAt: im.pinnedAt || 0,
-                fav: !!im.fav,
-                createdAt: im.createdAt,
-                updatedAt: im.updatedAt
-              }
-            }).then(function(r) {
+      if (!isCloudConfigured() || !newImgs || newImgs.length === 0) return;
+      var chain = Promise.resolve();
+      newImgs.forEach(function(im) {
+        chain = chain.then(function() {
+          var tab = appState.subTabs.find(function(t) { return t.id === im.subTabId; });
+          var gid = tab ? tab.gradeId : appState.activeGradeId;
+          return runCloudWrite('uploadImage', {
+            image: {
+              id: im.id, subTabId: im.subTabId, gradeId: gid,
+              gradeName: getGradeNameById(gid), tabName: tab ? tab.name : '1-1',
+              dataUrl: im.dataUrl, note: im.note || '', link: im.link || '', linkTitle: im.linkTitle || '',
+              pinnedAt: im.pinnedAt || 0, fav: !!im.fav,
+              createdAt: im.createdAt, updatedAt: im.updatedAt, sortOrder: im.sortOrder || 0
+            }
+          }, false).then(function(r) {
+            if (r && r.ok) {
               im.synced = true;
               im.driveFileId = r.driveFileId || '';
               im.driveUrl = r.driveUrl || '';
-              saveAppState();
-            });
+              saveAppState({ preserveUpdatedAt: true });
+            }
           });
         });
-        return chain;
       });
     }
 
     function pushNewImageDataUrl(dataUrl) {
-      var subTabId = ensureActiveSubTabForUpload();
-      var now = Date.now();
-      var newImg = {
-        id: 'img_' + now + '_' + Math.random().toString(36).slice(2, 6),
-        subTabId: subTabId,
-        dataUrl: dataUrl,
-        note: '',
-        link: '',
-        linkTitle: '',
-        pinnedAt: 0,
-        fav: false,
-        createdAt: now,
-        updatedAt: now
-      };
-      appState.images.push(newImg);
-      saveAppState();
-      renderImageGrid();
-      uploadNewImagesToCloud([newImg]);
+      withAdminAuth(function() {
+        var subTabId = ensureActiveSubTabForUpload();
+        var now = Date.now();
+        var newImg = {
+          id: 'img_' + now + '_' + Math.random().toString(36).slice(2, 6),
+          subTabId: subTabId, dataUrl: dataUrl, note: '', link: '', linkTitle: '',
+          pinnedAt: 0, fav: false, createdAt: now, updatedAt: now,
+          sortOrder: getNextSortOrderForTab(subTabId)
+        };
+        appState.images.push(newImg);
+        saveAppState();
+        renderImageGrid();
+        uploadNewImagesToCloud([newImg]);
+      });
     }
 
     function readAndCompressImage(file) {
@@ -2982,15 +3482,13 @@
           var img = new Image();
           img.onload = function() {
             var maxDim = 2200;
-            var w = img.width;
-            var h = img.height;
+            var w = img.width, h = img.height;
             if (w <= maxDim && h <= maxDim) return resolve(rawUrl);
             var scale = Math.min(maxDim / w, maxDim / h);
             var canvas = document.createElement('canvas');
             canvas.width = Math.round(w * scale);
             canvas.height = Math.round(h * scale);
-            var ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', 0.88));
           };
           img.onerror = function() { resolve(rawUrl); };
@@ -3007,30 +3505,27 @@
       });
       if (files.length === 0) return;
 
-      var subTabId = ensureActiveSubTabForUpload();
-      Promise.all(files.map(readAndCompressImage)).then(function(dataUrls) {
-        var now = Date.now();
-        var added = [];
-        dataUrls.forEach(function(url, idx) {
-          var item = {
-            id: 'img_' + now + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
-            subTabId: subTabId,
-            dataUrl: url,
-            note: '',
-            link: '',
-            linkTitle: '',
-            pinnedAt: 0,
-            fav: false,
-            createdAt: now + idx,
-            updatedAt: now + idx
-          };
-          appState.images.push(item);
-          added.push(item);
+      withAdminAuth(function() {
+        var subTabId = ensureActiveSubTabForUpload();
+        var baseOrder = getNextSortOrderForTab(subTabId);
+        Promise.all(files.map(readAndCompressImage)).then(function(dataUrls) {
+          var now = Date.now();
+          var added = [];
+          dataUrls.forEach(function(url, idx) {
+            var item = {
+              id: 'img_' + now + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+              subTabId: subTabId, dataUrl: url, note: '', link: '', linkTitle: '',
+              pinnedAt: 0, fav: false, createdAt: now + idx, updatedAt: now + idx,
+              sortOrder: baseOrder + idx
+            };
+            appState.images.push(item);
+            added.push(item);
+          });
+          saveAppState();
+          renderImageGrid();
+          showToast('已加入 ' + dataUrls.length + ' 張圖片');
+          uploadNewImagesToCloud(added);
         });
-        saveAppState();
-        renderImageGrid();
-        showToast('已加入 ' + dataUrls.length + ' 張圖片');
-        uploadNewImagesToCloud(added);
       });
     }
 
@@ -3041,28 +3536,26 @@
 
     var dragDepth = 0;
     document.addEventListener('dragenter', function(e) {
-      if (draggedSubTabId || draggedGradeId) return;
+      if (draggedSubTabId || draggedGradeId || draggedImageId) return;
       if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) {
         dragDepth++;
         document.getElementById('dragOverlay').classList.add('active');
       }
     });
     document.addEventListener('dragleave', function() {
-      if (draggedSubTabId || draggedGradeId) return;
+      if (draggedSubTabId || draggedGradeId || draggedImageId) return;
       dragDepth = Math.max(0, dragDepth - 1);
       if (dragDepth === 0) document.getElementById('dragOverlay').classList.remove('active');
     });
     document.addEventListener('dragover', function(e) {
-      if (!draggedSubTabId && !draggedGradeId) e.preventDefault();
+      if (!draggedSubTabId && !draggedGradeId && !draggedImageId) e.preventDefault();
     });
     document.addEventListener('drop', function(e) {
-      if (draggedSubTabId || draggedGradeId) return;
+      if (draggedSubTabId || draggedGradeId || draggedImageId) return;
       e.preventDefault();
       dragDepth = 0;
       document.getElementById('dragOverlay').classList.remove('active');
-      if (e.dataTransfer && e.dataTransfer.files) {
-        handleIncomingFiles(e.dataTransfer.files);
-      }
+      if (e.dataTransfer && e.dataTransfer.files) handleIncomingFiles(e.dataTransfer.files);
     });
 
     document.addEventListener('paste', function(e) {
@@ -3342,7 +3835,7 @@
       if (capRect && capRect.w >= 8 && capRect.h >= 8) confirmRegionCrop();
     });
 
-    /* ========= 8. 簡易圖片編輯器（畫圈 / 畫框 / 劃線 / 螢光筆 / 文字） ========= */
+    /* ========= 8. 簡易圖片編輯器（畫圈 / 畫框 / 劃線 / 螢光筆 / 文字 / 星星） ========= */
     var annBackdrop = document.getElementById('annotateBackdrop');
     var annCanvas = document.getElementById('annotateCanvas');
     var annStage = document.getElementById('annotateStage');
@@ -3353,6 +3846,7 @@
     var annImageId = null;
     var annBaseImg = null;
     var annItems = [];
+    var annUndoStack = [];
     var annRedoStack = [];
     var annActiveItem = null;
     var annDrawing = false;
@@ -3360,16 +3854,38 @@
     var annColor = '#ef4444';
     var annSize = 6;
     var annDisplayScale = 1;
+
     var annPendingTextPos = null;
+    var annEditingTextIdx = -1;
+    var annSelectedTextIndex = -1;
+    var annTextDragMode = null;
+    var annTextDragOffset = { x: 0, y: 0 };
+    var annPreDragSnapshot = null;
+    var annTextDragChanged = false;
+    var annLastTapTime = 0;
+    var annLastTapIndex = -1;
+
+    function cloneAnnItems(list) {
+      return JSON.parse(JSON.stringify(list || []));
+    }
+
+    function pushAnnSnapshot(snapshot) {
+      annUndoStack.push(snapshot || cloneAnnItems(annItems));
+      if (annUndoStack.length > 50) annUndoStack.shift();
+      annRedoStack = [];
+    }
 
     function openAnnotateModal(imageId) {
       var item = appState.images.find(function(x) { return x.id === imageId; });
       if (!item || !item.dataUrl) return;
       annImageId = imageId;
       annItems = [];
+      annUndoStack = [];
       annRedoStack = [];
       annActiveItem = null;
       annDrawing = false;
+      annSelectedTextIndex = -1;
+      annTextDragMode = null;
       cancelAnnText();
 
       var img = new Image();
@@ -3390,12 +3906,16 @@
       annImageId = null;
       annDrawing = false;
       annActiveItem = null;
+      annSelectedTextIndex = -1;
+      annTextDragMode = null;
       syncBodyModalClass();
     }
 
     function setAnnTool(tool) {
       if (annTool === 'text' && tool !== 'text') {
         commitAnnText();
+        annSelectedTextIndex = -1;
+        drawAnnotateCanvas();
       }
       annTool = tool;
       annCanvas.classList.toggle('text-mode', tool === 'text');
@@ -3412,6 +3932,11 @@
       if (annFloatingWrap.classList.contains('open')) {
         annFloatingTextarea.style.color = color === '#111827' ? '#f8fafc' : color;
       }
+      if (annTool === 'text' && annSelectedTextIndex >= 0 && annItems[annSelectedTextIndex]) {
+        pushAnnSnapshot();
+        annItems[annSelectedTextIndex].color = color;
+        drawAnnotateCanvas();
+      }
     }
 
     function setAnnSize(size) {
@@ -3419,68 +3944,103 @@
       document.querySelectorAll('.ann-size-btn').forEach(function(b) {
         b.classList.toggle('active', Number(b.getAttribute('data-size')) === size);
       });
+      if (annTool === 'text' && annSelectedTextIndex >= 0 && annItems[annSelectedTextIndex] && annBaseImg) {
+        pushAnnSnapshot();
+        var strokeScale = Math.max(1, annBaseImg.naturalWidth / 900);
+        var basePx = size === 3 ? 22 : (size === 6 ? 32 : 46);
+        annItems[annSelectedTextIndex].fontSize = basePx * strokeScale;
+        drawAnnotateCanvas();
+      }
     }
 
     function annUndo() {
       cancelAnnText();
-      if (annItems.length === 0) return;
-      annRedoStack.push(annItems.pop());
+      if (annUndoStack.length === 0) return;
+      annRedoStack.push(cloneAnnItems(annItems));
+      annItems = annUndoStack.pop();
+      annSelectedTextIndex = -1;
       drawAnnotateCanvas();
     }
 
     function annRedo() {
       cancelAnnText();
       if (annRedoStack.length === 0) return;
-      annItems.push(annRedoStack.pop());
+      annUndoStack.push(cloneAnnItems(annItems));
+      annItems = annRedoStack.pop();
+      annSelectedTextIndex = -1;
       drawAnnotateCanvas();
     }
 
     function annClearAll() {
       cancelAnnText();
       if (annItems.length === 0) return;
+      pushAnnSnapshot();
       annItems = [];
-      annRedoStack = [];
+      annSelectedTextIndex = -1;
       drawAnnotateCanvas();
     }
 
-    function openAnnFloatingText(clientX, clientY, nativePt) {
+    function openAnnFloatingText(clientX, clientY, nativePt, editIndex) {
+      annEditingTextIdx = (typeof editIndex === 'number') ? editIndex : -1;
       annPendingTextPos = nativePt;
-      annFloatingTextarea.value = '';
-      annFloatingTextarea.style.color = annColor === '#111827' ? '#f8fafc' : annColor;
+      if (annEditingTextIdx >= 0 && annItems[annEditingTextIdx]) {
+        annFloatingTextarea.value = annItems[annEditingTextIdx].text || '';
+        var c = annItems[annEditingTextIdx].color || annColor;
+        annFloatingTextarea.style.color = c === '#111827' ? '#f8fafc' : c;
+      } else {
+        annFloatingTextarea.value = '';
+        annFloatingTextarea.style.color = annColor === '#111827' ? '#f8fafc' : annColor;
+      }
 
       var left = Math.min(window.innerWidth - 295, Math.max(12, clientX));
       var top = Math.min(window.innerHeight - 100, Math.max(64, clientY));
       annFloatingWrap.style.left = left + 'px';
       annFloatingWrap.style.top = top + 'px';
       annFloatingWrap.classList.add('open');
-      setTimeout(function() { annFloatingTextarea.focus(); }, 20);
+      setTimeout(function() {
+        annFloatingTextarea.focus();
+        annFloatingTextarea.select();
+      }, 20);
     }
 
     function commitAnnText() {
-      if (!annFloatingWrap.classList.contains('open') || !annPendingTextPos || !annBaseImg) return;
+      if (!annFloatingWrap.classList.contains('open') || !annBaseImg) return;
       var text = annFloatingTextarea.value.replace(/\r/g, '').trim();
       annFloatingWrap.classList.remove('open');
-      if (text) {
+
+      if (annEditingTextIdx >= 0 && annItems[annEditingTextIdx]) {
+        if (text) {
+          if (text !== annItems[annEditingTextIdx].text) {
+            pushAnnSnapshot();
+            annItems[annEditingTextIdx].text = text;
+          }
+          annSelectedTextIndex = annEditingTextIdx;
+        } else {
+          pushAnnSnapshot();
+          annItems.splice(annEditingTextIdx, 1);
+          annSelectedTextIndex = -1;
+        }
+        drawAnnotateCanvas();
+      } else if (text && annPendingTextPos) {
+        pushAnnSnapshot();
         var strokeScale = Math.max(1, annBaseImg.naturalWidth / 900);
         var basePx = annSize === 3 ? 22 : (annSize === 6 ? 32 : 46);
         annItems.push({
-          type: 'text',
-          text: text,
-          color: annColor,
-          fontSize: basePx * strokeScale,
-          x: annPendingTextPos.x,
-          y: annPendingTextPos.y
+          type: 'text', text: text, color: annColor,
+          fontSize: basePx * strokeScale, x: annPendingTextPos.x, y: annPendingTextPos.y
         });
-        annRedoStack = [];
+        annSelectedTextIndex = annItems.length - 1;
         drawAnnotateCanvas();
       }
       annPendingTextPos = null;
+      annEditingTextIdx = -1;
     }
 
     function cancelAnnText() {
       annFloatingWrap.classList.remove('open');
       annFloatingTextarea.value = '';
       annPendingTextPos = null;
+      annEditingTextIdx = -1;
     }
 
     annFloatingTextarea.addEventListener('keydown', function(e) {
@@ -3511,6 +4071,95 @@
       annCanvas.width = Math.round(cssW * dpr);
       annCanvas.height = Math.round(cssH * dpr);
       annCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function measureTextItemNative(ctx, item) {
+      var fSize = item.fontSize;
+      ctx.save();
+      ctx.font = '700 ' + fSize + 'px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+      var lines = String(item.text || '').split('\n');
+      var maxW = fSize;
+      for (var i = 0; i < lines.length; i++) {
+        var w = ctx.measureText(lines[i]).width;
+        if (w > maxW) maxW = w;
+      }
+      ctx.restore();
+      return {
+        x: item.x, y: item.y, w: maxW,
+        h: Math.max(fSize * 1.25, lines.length * fSize * 1.25)
+      };
+    }
+
+    function getSelectedTextHandleCoords(item) {
+      var box = measureTextItemNative(annCtx, item);
+      var pad = 6 / annDisplayScale;
+      var x = box.x - pad;
+      var y = box.y - pad;
+      var w = box.w + pad * 2;
+      var h = box.h + pad * 2;
+      return {
+        box: { x: x, y: y, w: w, h: h },
+        delCenter: { x: x + w, y: y },
+        resizeCenter: { x: x + w, y: y + h }
+      };
+    }
+
+    function drawSelectedTextOverlay(item) {
+      var info = getSelectedTextHandleCoords(item);
+      var bx = info.box.x * annDisplayScale;
+      var by = info.box.y * annDisplayScale;
+      var bw = info.box.w * annDisplayScale;
+      var bh = info.box.h * annDisplayScale;
+
+      annCtx.save();
+      annCtx.strokeStyle = '#38bdf8';
+      annCtx.lineWidth = 1.5;
+      annCtx.setLineDash([4, 3]);
+      annCtx.strokeRect(bx, by, bw, bh);
+      annCtx.setLineDash([]);
+
+      var dx = info.delCenter.x * annDisplayScale;
+      var dy = info.delCenter.y * annDisplayScale;
+      annCtx.fillStyle = '#ef4444';
+      annCtx.beginPath();
+      annCtx.arc(dx, dy, 9, 0, Math.PI * 2);
+      annCtx.fill();
+      annCtx.strokeStyle = '#ffffff';
+      annCtx.lineWidth = 1.6;
+      annCtx.beginPath();
+      annCtx.moveTo(dx - 3.2, dy - 3.2);
+      annCtx.lineTo(dx + 3.2, dy + 3.2);
+      annCtx.moveTo(dx + 3.2, dy - 3.2);
+      annCtx.lineTo(dx - 3.2, dy + 3.2);
+      annCtx.stroke();
+
+      var rx = info.resizeCenter.x * annDisplayScale;
+      var ry = info.resizeCenter.y * annDisplayScale;
+      annCtx.fillStyle = '#38bdf8';
+      annCtx.strokeStyle = '#ffffff';
+      annCtx.lineWidth = 1.5;
+      annCtx.beginPath();
+      annCtx.arc(rx, ry, 8, 0, Math.PI * 2);
+      annCtx.fill();
+      annCtx.stroke();
+      annCtx.restore();
+    }
+
+    function drawStarShape(ctx, cx, cy, outerR, innerR) {
+      var spikes = 5;
+      var rot = -Math.PI / 2;
+      var step = Math.PI / spikes;
+      ctx.beginPath();
+      for (var i = 0; i < spikes * 2; i++) {
+        var r = (i % 2 === 0) ? outerR : innerR;
+        var x = cx + Math.cos(rot) * r;
+        var y = cy + Math.sin(rot) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.stroke();
     }
 
     function renderAnnotationItem(ctx, item, scaleFactor) {
@@ -3553,10 +4202,11 @@
         var x2 = item.x2 * scaleFactor;
         var y2 = item.y2 * scaleFactor;
 
-        ctx.beginPath();
         if (item.type === 'rect') {
+          ctx.beginPath();
           ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
         } else if (item.type === 'line') {
+          ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
           ctx.stroke();
@@ -3566,8 +4216,16 @@
           var rx = Math.abs(x2 - x1) / 2;
           var ry = Math.abs(y2 - y1) / 2;
           if (rx > 0.5 && ry > 0.5) {
+            ctx.beginPath();
             ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
             ctx.stroke();
+          }
+        } else if (item.type === 'star') {
+          var sx = (x1 + x2) / 2;
+          var sy = (y1 + y2) / 2;
+          var outerR = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) / 2;
+          if (outerR > 1) {
+            drawStarShape(ctx, sx, sy, outerR, outerR * 0.42);
           }
         }
       }
@@ -3583,6 +4241,10 @@
 
       annItems.forEach(function(item) { renderAnnotationItem(annCtx, item, annDisplayScale); });
       if (annActiveItem) renderAnnotationItem(annCtx, annActiveItem, annDisplayScale);
+
+      if (annTool === 'text' && annSelectedTextIndex >= 0 && annItems[annSelectedTextIndex] && annItems[annSelectedTextIndex].type === 'text') {
+        drawSelectedTextOverlay(annItems[annSelectedTextIndex]);
+      }
     }
 
     function getCanvasNativeCoords(e) {
@@ -3595,6 +4257,18 @@
       };
     }
 
+    function hitTestTextItem(pt) {
+      for (var i = annItems.length - 1; i >= 0; i--) {
+        if (annItems[i].type !== 'text') continue;
+        var b = measureTextItemNative(annCtx, annItems[i]);
+        var pad = 8 / annDisplayScale;
+        if (pt.x >= b.x - pad && pt.x <= b.x + b.w + pad && pt.y >= b.y - pad && pt.y <= b.y + b.h + pad) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
     annCanvas.addEventListener('pointerdown', function(e) {
       if (!annBaseImg || e.button !== 0) return;
       e.preventDefault();
@@ -3604,7 +4278,53 @@
         if (annFloatingWrap.classList.contains('open')) {
           commitAnnText();
         }
-        openAnnFloatingText(e.clientX, e.clientY, pt);
+
+        if (annSelectedTextIndex >= 0 && annItems[annSelectedTextIndex] && annItems[annSelectedTextIndex].type === 'text') {
+          var hInfo = getSelectedTextHandleCoords(annItems[annSelectedTextIndex]);
+          var hitR = 14 / annDisplayScale;
+
+          if (Math.hypot(pt.x - hInfo.delCenter.x, pt.y - hInfo.delCenter.y) <= hitR) {
+            pushAnnSnapshot();
+            annItems.splice(annSelectedTextIndex, 1);
+            annSelectedTextIndex = -1;
+            drawAnnotateCanvas();
+            return;
+          }
+          if (Math.hypot(pt.x - hInfo.resizeCenter.x, pt.y - hInfo.resizeCenter.y) <= hitR) {
+            annPreDragSnapshot = cloneAnnItems(annItems);
+            annTextDragMode = 'resize';
+            annTextDragChanged = false;
+            annCanvas.setPointerCapture(e.pointerId);
+            return;
+          }
+        }
+
+        var hitIdx = hitTestTextItem(pt);
+        if (hitIdx >= 0) {
+          var now = Date.now();
+          if (hitIdx === annLastTapIndex && (now - annLastTapTime) < 340) {
+            annLastTapTime = 0;
+            annLastTapIndex = -1;
+            annSelectedTextIndex = hitIdx;
+            drawAnnotateCanvas();
+            openAnnFloatingText(e.clientX, e.clientY, pt, hitIdx);
+            return;
+          }
+          annLastTapTime = now;
+          annLastTapIndex = hitIdx;
+          annSelectedTextIndex = hitIdx;
+          annPreDragSnapshot = cloneAnnItems(annItems);
+          annTextDragMode = 'move';
+          annTextDragChanged = false;
+          annTextDragOffset = { x: pt.x - annItems[hitIdx].x, y: pt.y - annItems[hitIdx].y };
+          annCanvas.setPointerCapture(e.pointerId);
+          drawAnnotateCanvas();
+          return;
+        }
+
+        annSelectedTextIndex = -1;
+        drawAnnotateCanvas();
+        openAnnFloatingText(e.clientX, e.clientY, pt, -1);
         return;
       }
 
@@ -3622,12 +4342,29 @@
     });
 
     annCanvas.addEventListener('pointermove', function(e) {
+      if (annTool === 'text' && annTextDragMode && annSelectedTextIndex >= 0 && annItems[annSelectedTextIndex]) {
+        var ptText = getCanvasNativeCoords(e);
+        var item = annItems[annSelectedTextIndex];
+        if (annTextDragMode === 'move') {
+          item.x = Math.max(0, Math.min(annBaseImg.naturalWidth - 20, ptText.x - annTextDragOffset.x));
+          item.y = Math.max(0, Math.min(annBaseImg.naturalHeight - 20, ptText.y - annTextDragOffset.y));
+          annTextDragChanged = true;
+        } else if (annTextDragMode === 'resize') {
+          var dy = Math.max(16, ptText.y - item.y);
+          var linesCount = Math.max(1, String(item.text || '').split('\n').length);
+          item.fontSize = Math.max(12, Math.min(260, dy / (linesCount * 1.25)));
+          annTextDragChanged = true;
+        }
+        drawAnnotateCanvas();
+        return;
+      }
+
       if (!annDrawing || !annActiveItem) return;
       var pt = getCanvasNativeCoords(e);
       if (annActiveItem.type === 'highlight') {
         annActiveItem.points.push(pt);
       } else {
-        if (e.shiftKey && (annActiveItem.type === 'circle' || annActiveItem.type === 'rect')) {
+        if (e.shiftKey && (annActiveItem.type === 'circle' || annActiveItem.type === 'rect' || annActiveItem.type === 'star')) {
           var dx = pt.x - annActiveItem.x1;
           var dy = pt.y - annActiveItem.y1;
           var side = Math.max(Math.abs(dx), Math.abs(dy));
@@ -3642,6 +4379,16 @@
     });
 
     function finishAnnStroke() {
+      if (annTextDragMode) {
+        if (annTextDragChanged && annPreDragSnapshot) {
+          pushAnnSnapshot(annPreDragSnapshot);
+        }
+        annTextDragMode = null;
+        annPreDragSnapshot = null;
+        annTextDragChanged = false;
+        return;
+      }
+
       if (!annDrawing || !annActiveItem) return;
       annDrawing = false;
       var valid = false;
@@ -3652,8 +4399,8 @@
         valid = dist >= 4;
       }
       if (valid) {
+        pushAnnSnapshot();
         annItems.push(annActiveItem);
-        annRedoStack = [];
       }
       annActiveItem = null;
       drawAnnotateCanvas();
@@ -3675,54 +4422,55 @@
         return;
       }
 
-      var out = document.createElement('canvas');
-      out.width = annBaseImg.naturalWidth;
-      out.height = annBaseImg.naturalHeight;
-      var octx = out.getContext('2d');
-      octx.drawImage(annBaseImg, 0, 0);
-      annItems.forEach(function(item) { renderAnnotationItem(octx, item, 1); });
+      withAdminAuth(function() {
+        var out = document.createElement('canvas');
+        out.width = annBaseImg.naturalWidth;
+        out.height = annBaseImg.naturalHeight;
+        var octx = out.getContext('2d');
+        octx.drawImage(annBaseImg, 0, 0);
+        annItems.forEach(function(item) { renderAnnotationItem(octx, item, 1); });
 
-      var nextUrl = (out.width * out.height > 2000000)
-        ? out.toDataURL('image/jpeg', 0.9)
-        : out.toDataURL('image/png');
+        var nextUrl = (out.width * out.height > 2000000)
+          ? out.toDataURL('image/jpeg', 0.9)
+          : out.toDataURL('image/png');
 
-      target.dataUrl = nextUrl;
-      target.updatedAt = Date.now();
-      closeAnnotateModal();
-      saveAppState();
-      renderImageGrid();
-      showToast('已儲存圖片標記');
+        target.dataUrl = nextUrl;
+        target.updatedAt = Date.now();
+        closeAnnotateModal();
+        saveAppState();
+        renderImageGrid();
 
-      var tab = appState.subTabs.find(function(t) { return t.id === target.subTabId; });
-      var gid = tab ? tab.gradeId : appState.activeGradeId;
-      runCloudTask(function() {
-        return callGasApi('updateImageData', {
+        if (document.getElementById('lightboxBackdrop').classList.contains('open') &&
+            lbList[lbIndex] && lbList[lbIndex].id === target.id) {
+          lbList[lbIndex].dataUrl = nextUrl;
+          document.getElementById('lbImage').src = nextUrl;
+        }
+        showToast('已儲存圖片標記');
+
+        var tab = appState.subTabs.find(function(t) { return t.id === target.subTabId; });
+        var gid = tab ? tab.gradeId : appState.activeGradeId;
+        runCloudWrite('updateImageData', {
           image: {
-            id: target.id,
-            subTabId: target.subTabId,
-            gradeId: gid,
-            gradeName: getGradeNameById(gid),
-            tabName: tab ? tab.name : '1-1',
-            driveFileId: target.driveFileId || '',
-            dataUrl: target.dataUrl,
-            note: target.note || '',
-            link: target.link || '',
-            linkTitle: target.linkTitle || '',
-            pinnedAt: target.pinnedAt || 0,
-            fav: !!target.fav,
-            createdAt: target.createdAt,
-            updatedAt: target.updatedAt
+            id: target.id, subTabId: target.subTabId, gradeId: gid,
+            gradeName: getGradeNameById(gid), tabName: tab ? tab.name : '1-1',
+            driveFileId: target.driveFileId || '', dataUrl: target.dataUrl,
+            note: target.note || '', link: target.link || '', linkTitle: target.linkTitle || '',
+            pinnedAt: target.pinnedAt || 0, fav: !!target.fav,
+            createdAt: target.createdAt, updatedAt: target.updatedAt,
+            sortOrder: target.sortOrder || 0
           }
-        }).then(function(r) {
-          target.synced = true;
-          target.driveFileId = r.driveFileId || target.driveFileId;
-          target.driveUrl = r.driveUrl || target.driveUrl;
-          saveAppState();
+        }, false).then(function(r) {
+          if (r && r.ok) {
+            target.synced = true;
+            target.driveFileId = r.driveFileId || target.driveFileId;
+            target.driveUrl = r.driveUrl || target.driveUrl;
+            saveAppState({ preserveUpdatedAt: true });
+          }
         });
       });
     }
 
-    /* ========= 9. 全版圖片檢視器（可翻轉、滾輪縮放、拖曳平移） ========= */
+    /* ========= 9. 全版圖片檢視器（含編輯進入點、旋轉翻轉、滾輪縮放、拖曳平移） ========= */
     var lbList = [];
     var lbIndex = 0;
     var lbScale = 1;
@@ -3744,6 +4492,12 @@
       renderLightbox();
       document.getElementById('lightboxBackdrop').classList.add('open');
       document.body.classList.add('has-open-modal');
+    }
+
+    function editCurrentLightboxImage() {
+      var item = lbList[lbIndex];
+      if (!item) return;
+      openAnnotateModal(item.id);
     }
 
     function closeLightbox() {
@@ -3770,12 +4524,12 @@
 
     function applyLightboxTransform() {
       var img = document.getElementById('lbImage');
+      if (!img) return;
       img.style.transform =
         'translate3d(' + lbPanX + 'px, ' + lbPanY + 'px, 0) ' +
         'scale(' + lbScale + ') ' +
         'rotate(' + lbRotate + 'deg) ' +
         'scaleX(' + lbFlipX + ') scaleY(' + lbFlipY + ')';
-      document.getElementById('lbZoomLabel').textContent = Math.round(lbScale * 100) + '%';
     }
 
     function rotateLightbox(deg) { lbRotate += deg; applyLightboxTransform(); }
@@ -3861,16 +4615,25 @@
       document.body.classList.add('has-open-modal');
     }
 
-    function closeModal(id) {
+    function closeModal(id, afterClosed) {
       var el = document.getElementById(id);
-      if (!el) return;
+      if (!el) {
+        if (typeof afterClosed === 'function') afterClosed();
+        return;
+      }
+      var active = document.activeElement;
+      if (active && el.contains(active) && typeof active.blur === 'function') active.blur();
       el.classList.remove('open');
       syncBodyModalClass();
+      if (typeof afterClosed === 'function') afterClosed();
     }
 
     document.querySelectorAll('.modal-backdrop').forEach(function(el) {
       el.addEventListener('click', function(e) {
-        if (e.target === el) closeModal(el.id);
+        if (e.target === el) {
+          if (el.id === 'pinModal') closePinModal();
+          else closeModal(el.id);
+        }
       });
     });
 
@@ -3895,9 +4658,7 @@
 
     document.addEventListener('keydown', function(e) {
       if (document.getElementById('pinModal').classList.contains('open')) {
-        if (e.key >= '0' && e.key <= '9') { e.preventDefault(); inputPinDigit(e.key); }
-        else if (e.key === 'Backspace') { e.preventDefault(); backspacePinInput(); }
-        else if (e.key === 'Escape') { closeModal('pinModal'); }
+        if (e.key === 'Escape') closePinModal();
         return;
       }
 
@@ -3910,7 +4671,13 @@
       if (annBackdrop.classList.contains('open')) {
         if (annFloatingWrap.classList.contains('open')) return;
         if (e.key === 'Escape') closeAnnotateModal();
-        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        else if ((e.key === 'Delete' || e.key === 'Backspace') && annTool === 'text' && annSelectedTextIndex >= 0) {
+          e.preventDefault();
+          pushAnnSnapshot();
+          annItems.splice(annSelectedTextIndex, 1);
+          annSelectedTextIndex = -1;
+          drawAnnotateCanvas();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
           e.preventDefault();
           if (e.shiftKey) annRedo();
           else annUndo();
@@ -3960,16 +4727,19 @@
 
     /* ========= 初始化 ========= */
     applyTheme(getSavedTheme());
-    loadSyncConfig();
     loadAppState().then(function() {
       renderGradeTabs();
       renderSubTabs();
+      syncGridSizeUI();
       syncFilterUI();
       syncSortUI();
       renderImageGrid();
       updateBackToTopVisibility();
-      if (canAutoSyncCloud()) {
-        fullTwoWaySync();
+      updateCloudStatusUI();
+      if (isCloudConfigured()) {
+        loadFromCloud(true);
+      } else {
+        setSyncStatus('Off', '尚未設定 Google Apps Script API 網址');
       }
     });
   </script>
