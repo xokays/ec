@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#1e293b" />
+  <title>Post-it</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+    /* ========= 1. 鐵灰（深色預設 · 月亮對應此色卡） ========= */
+    :root, [data-theme="dark"] {
+      --bg: #0b1120; --surface: #1e293b; --surface-alt: #0f172a; --footer-bg: #162032;
+      --text: #f8fafc; --text-muted: #94a3b8; --border: #334155; --border-soft: rgba(148,163,184,0.16);
+      --primary: #3b82f6; --primary-hover: #2563eb; --danger: #f87171; --danger-bg: rgba(239,68,68,0.18);
+      --ok-bg: rgba(34,197,94,0.18); --ok-border: rgba(74,222,128,0.55); --ok-text: #86efac;
+      --warn-bg: rgba(245,158,11,0.18); --warn-border: rgba(251,191,36,0.55); --warn-text: #fbbf24;
+      --btn-bg: #334155; --btn-hover: #475569; --btn-active-bg: rgba(59,130,246,0.25); --btn-active-text: #93c5fd;
+      --btn-bottom: #0f172a; --sync-on: #10b981; --sync-ing: #f59e0b; --sync-off: #fb7185;
+      --filter-active-bg: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      --filter-active-bottom: rgba(12,74,110,0.85); --filter-active-shadow: rgba(2,132,199,0.45);
+      --icon-stroke: #e2e8f0; --icon-body: #253247; --icon-accent: #5b7394;
+      --title-grad: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%);
+      --title-filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+      --header-shadow: 0 2px 10px rgba(0,0,0,0.18); --shadow: 0 6px 20px rgba(0,0,0,0.38);
+      --meta-bg: #1e293b; --radius: 14px;
+    }
+
+    /* ========= 2. 紫灰（深色模式） ========= */
+    [data-theme="mauve"] {
+      --bg: #15121b; --surface: #241f2d; --surface-alt: #1b1722; --footer-bg: #1f1a27;
+      --text: #f5f2f8; --text-muted: #a69bb5; --border: #3c344a; --border-soft: rgba(166,155,181,0.16);
+      --primary: #9b7bb8; --primary-hover: #8665a3; --danger: #f87171; --danger-bg: rgba(239,68,68,0.18);
+      --ok-bg: rgba(34,197,94,0.18); --ok-border: rgba(74,222,128,0.55); --ok-text: #86efac;
+      --warn-bg: rgba(245,158,11,0.18); --warn-border: rgba(251,191,36,0.55); --warn-text: #fbbf24;
+      --btn-bg: #362e42; --btn-hover: #473d56; --btn-active-bg: rgba(155,123,184,0.28); --btn-active-text: #d8c6ea;
+      --btn-bottom: #14101c; --sync-on: #10b981; --sync-ing: #f59e0b; --sync-off: #fb7185;
+      --filter-active-bg: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+      --filter-active-bottom: #4c1d95; --filter-active-shadow: rgba(124,58,237,0.44);
+      --icon-stroke: #dfd3eb; --icon-body: #3d324d; --icon-accent: #7f6a99;
+      --title-grad: linear-gradient(135deg, #ffffff 0%, #e2e8f0 58%, #f5d0fe 100%);
+      --title-filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+      --header-shadow: 0 2px 10px rgba(0,0,0,0.18); --shadow: 0 6px 20px rgba(0,0,0,0.42);
+      --meta-bg: #241f2d; --radius: 14px;
+    }
+
+    /* ========= 3. 粉紫（柔和藕粉紫 · 太陽對應此色卡） ========= */
+    [data-theme="pink_purple"] {
+      --bg: #d9c5d5; --surface: #e7d7e4; --surface-alt: #dcc8d8; --footer-bg: #e2cfde;
+      --text: #2c212a; --text-muted: #665263; --border: #cab0c5; --border-soft: rgba(44,33,42,0.1);
+      --primary: #8c5676; --primary-hover: #774763; --danger: #953d4c; --danger-bg: #e9cbd1;
+      --ok-bg: #d0dfd7; --ok-border: #76a78d; --ok-text: #2d513e;
+      --warn-bg: #e6d5c1; --warn-border: #c59b6d; --warn-text: #744920;
+      --btn-bg: #dbc5d7; --btn-hover: #ceb4c9; --btn-active-bg: #e0c4d9; --btn-active-text: #653753;
+      --btn-bottom: #a98ba3; --sync-on: #059669; --sync-ing: #d97706; --sync-off: #e11d48;
+      --filter-active-bg: linear-gradient(135deg, #9d6386 0%, #774763 100%);
+      --filter-active-bottom: #522d43; --filter-active-shadow: rgba(119,71,99,0.36);
+      --icon-stroke: #784b27; --icon-body: #f5ebdf; --icon-accent: #dccab6;
+      --title-grad: linear-gradient(135deg, #2c212a 0%, #653753 58%, #8c5676 100%);
+      --title-filter: none;
+      --header-shadow: 0 2px 10px rgba(56,28,50,0.06); --shadow: 0 4px 14px rgba(56,28,50,0.10);
+      --meta-bg: #e7d7e4; --radius: 14px;
+    }
+
+    /* ========= 4. 摩卡（低明度醇厚淺色） ========= */
+    [data-theme="mocha"] {
+      --bg: #dcd2cb; --surface: #eae1da; --surface-alt: #dfd4cc; --footer-bg: #e5dbd4;
+      --text: #2e241f; --text-muted: #685a53; --border: #cec1b8; --border-soft: rgba(46,36,31,0.1);
+      --primary: #7d5a4a; --primary-hover: #69493b; --danger: #94443f; --danger-bg: #ebd3d0;
+      --ok-bg: #d6e2d8; --ok-border: #7ea386; --ok-text: #2f5139;
+      --warn-bg: #eadbc7; --warn-border: #c59b6d; --warn-text: #754b20;
+      --btn-bg: #ded3ca; --btn-hover: #d1c4b9; --btn-active-bg: #e2d5cc; --btn-active-text: #5d3f31;
+      --btn-bottom: #aa988a; --sync-on: #059669; --sync-ing: #d97706; --sync-off: #e11d48;
+      --filter-active-bg: linear-gradient(135deg, #8e6856 0%, #69493b 100%);
+      --filter-active-bottom: #4b3228; --filter-active-shadow: rgba(105,73,59,0.36);
+      --icon-stroke: #7b4f2b; --icon-body: #f6ede0; --icon-accent: #dfd0be;
+      --title-grad: linear-gradient(135deg, #2e241f 0%, #5d3f31 60%, #7d5a4a 100%);
+      --title-filter: none;
+      --header-shadow: 0 2px 10px rgba(0,0,0,0.05); --shadow: 0 4px 14px rgba(52,38,30,0.08);
+      --meta-bg: #eae1da; --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom)); transition: background .22s, color .22s;
+    }
+    body.has-open-modal { overflow: hidden; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; user-select: none; touch-action: manipulation; }
+
+    /* ========= 頂部標頭 ========= */
+    .app-header {
+      position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--header-shadow);
+    }
+    .app-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .app-title svg { width: 27px; height: 27px; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22)); }
+    .app-title-text {
+      font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: var(--title-filter);
+    }
+    .toolbar { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .toolbar-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+
+    .circle-btn, .filter-btn, .sync-circle-btn, .palette-btn {
+      width: 32px; height: 32px; min-width: 32px; border-radius: 50%; padding: 0; flex-shrink: 0;
+      border: 1px solid var(--border); border-bottom: 2px solid var(--btn-bottom);
+      background: var(--btn-bg); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12), inset 0 1px 1px rgba(255,255,255,0.16);
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .18s;
+    }
+    .palette-dot-preview {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 1.6px solid var(--text-muted);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
+      transition: background .2s, border-color .2s;
+    }
+    .circle-btn:hover, .filter-btn:hover, .sync-circle-btn:hover, .palette-btn:hover { transform: translateY(-1px) scale(1.06); background: var(--btn-hover); }
+    .circle-btn:active, .filter-btn:active, .sync-circle-btn:active, .palette-btn:active { transform: translateY(1px) scale(0.94); }
+    .circle-btn svg { width: 18px; height: 18px; display: block; }
+    .circle-btn.is-active { background: var(--btn-active-bg); color: var(--btn-active-text); border-color: var(--primary); }
+
+    .filter-btn.all-btn { font-family: 'JetBrains Mono', sans-serif; font-size: 9.5px; font-weight: 700; }
+    .filter-btn.pin-btn { color: #ef4444; }
+    .filter-btn.pin-btn svg { width: 16px; height: 16px; display: block; }
+    .filter-btn.active {
+      background: var(--filter-active-bg); color: #fff; border-color: rgba(255,255,255,0.4);
+      border-bottom-color: var(--filter-active-bottom);
+      box-shadow: 0 4px 12px var(--filter-active-shadow), inset 0 1px 2px rgba(255,255,255,0.6);
+    }
+    .filter-btn.pin-btn.active { color: #ef4444; }
+    .filter-btn.pin-btn.active svg { filter: drop-shadow(0 0 2px rgba(255,255,255,0.85)); }
+
+    .add-btn { font-size: 18px; font-weight: 600; color: var(--btn-active-text); background: var(--btn-active-bg); border-color: var(--primary); }
+    .add-btn:hover { background: var(--primary); color: #fff; }
+
+    .sync-circle-btn { font-family: 'JetBrains Mono', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: -0.02em; }
+    .sync-circle-btn.is-on { border-color: rgba(16,185,129,0.72); color: var(--sync-on); box-shadow: 0 0 10px rgba(16,185,129,0.28); }
+    .sync-circle-btn.is-sync { font-size: 8.5px; border-color: rgba(245,158,11,0.78); color: var(--sync-ing); animation: pulseSync 1s infinite; }
+    .sync-circle-btn.is-off { border-color: rgba(244,63,94,0.65); color: var(--sync-off); box-shadow: 0 0 8px rgba(244,63,94,0.18); }
+    @keyframes pulseSync { 0%,100%{box-shadow:0 0 4px rgba(245,158,11,.25)} 50%{box-shadow:0 0 12px rgba(245,158,11,.65)} }
+
+    /* Popover 選單 */
+    .menu-wrap { position: relative; display: inline-flex; align-items: center; }
+    .header-popover {
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 90; min-width: 152px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28); display: none; flex-direction: column; gap: 3px;
+    }
+    .header-popover.open { display: flex; }
+    .popover-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+      padding: 7px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; text-align: left;
+    }
+    .popover-item:hover { background: var(--btn-hover); }
+    .popover-item.active { background: var(--btn-active-bg); color: var(--btn-active-text); }
+
+    .header-popover.pill-popover, .note-color-popover {
+      min-width: auto; width: max-content; flex-direction: row; align-items: center;
+      gap: 7px; padding: 6px 8px; border-radius: 999px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.34), inset 0 1px 1px rgba(255,255,255,0.08);
+    }
+    .header-popover.pill-popover.center-pop { right: auto; left: 50%; transform: translateX(-50%); }
+    .pill-size-btn {
+      width: 30px; height: 30px; border-radius: 50%; padding: 0;
+      font-family: 'JetBrains Mono', sans-serif; font-size: 11px; font-weight: 700;
+      background: var(--btn-bg); color: var(--text); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform .15s cubic-bezier(.34,1.56,.64,1), background .15s, box-shadow .15s;
+    }
+    .pill-size-btn:hover { transform: scale(1.08); background: var(--btn-hover); }
+    .pill-size-btn.active {
+      background: var(--filter-active-bg); color: #fff; border-color: rgba(255,255,255,0.55);
+      box-shadow: 0 0 0 2px var(--surface-alt), 0 0 0 3.6px var(--primary);
+    }
+
+    .pill-theme-dot, .title-color-dot {
+      width: 24px; height: 24px; border-radius: 50%; padding: 0; flex-shrink: 0;
+      border: 1.5px solid rgba(148,163,184,0.45);
+      transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s;
+    }
+    .pill-theme-dot:hover, .title-color-dot:hover { transform: scale(1.1); }
+    .pill-theme-dot.active, .title-color-dot.active {
+      box-shadow: 0 0 0 2px var(--surface-alt), 0 0 0 3.8px var(--primary);
+    }
+
+    /* ========= 主容器與全寬搜尋列 ========= */
+    .container { max-width: 1120px; margin: 14px auto 0; padding: 0 16px; }
+
+    .search-bar-wrap {
+      width: 100%; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 6px 10px 6px 12px; box-shadow: var(--shadow);
+      transition: border-color .18s, box-shadow .18s, background .18s;
+    }
+    .search-bar-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--btn-active-bg), var(--shadow); }
+    .search-icon { width: 18px; height: 18px; flex-shrink: 0; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+    .search-icon svg { width: 17px; height: 17px; display: block; }
+    .search-input {
+      flex: 1; min-width: 0; width: 100%; border: none; background: transparent; color: var(--text);
+      font-family: inherit; font-size: 0.92rem; font-weight: 500; padding: 4px 0; outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); opacity: 0.78; }
+    .search-clear-btn {
+      width: 26px; height: 26px; min-width: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--btn-bg); border: 1px solid var(--border); border-bottom: 2px solid var(--btn-bottom);
+      color: var(--text-muted); font-size: 12px; font-weight: 700; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transform: scale(0.85);
+      transition: opacity .15s, transform .15s cubic-bezier(.34,1.56,.64,1), background .15s, color .15s;
+    }
+    .search-clear-btn.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
+    .search-clear-btn:hover { background: var(--btn-hover); color: var(--text); transform: scale(1.06); }
+    .search-clear-btn:active { transform: scale(0.92); }
+
+    /* ========= 便條紙區 ========= */
+    .items-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+    .items-grid.grid-L { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .items-grid.grid-M { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .items-grid.grid-S { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+
+    .item-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px; box-shadow: var(--shadow); cursor: grab; display: flex; flex-direction: column; gap: 8px;
+      transition: transform .15s, border-color .15s, opacity .15s, box-shadow .15s;
+      position: relative;
+    }
+    .item-card:hover { transform: translateY(-2px); }
+    .item-card:focus-within { border-color: var(--primary); }
+    .item-card.has-color-pop { z-index: 40; }
+    .item-card.is-faved { border-color: rgba(244,114,182,0.72); box-shadow: 0 0 12px rgba(244,114,182,0.22); }
+    .item-card.is-pinned { border-top: 3px solid rgba(251,113,133,0.9); }
+    .item-card.is-dragging { opacity: 0.35; }
+    .item-card.drag-over-before { box-shadow: -4px 0 0 0 var(--primary), var(--shadow); }
+    .item-card.drag-over-after { box-shadow: 4px 0 0 0 var(--primary), var(--shadow); }
+
+    .item-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin: -13px -13px 0; padding: 10px 13px 8px;
+      border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+      border-bottom: 1px dashed var(--border-soft);
+      transition: background .18s, border-color .18s;
+    }
+    .item-card[data-tcolor="yellow"] .item-head { background: rgba(234, 179, 8, 0.28); border-bottom-color: rgba(234, 179, 8, 0.36); }
+    .item-card[data-tcolor="pink"]   .item-head { background: rgba(244, 114, 182, 0.26); border-bottom-color: rgba(244, 114, 182, 0.34); }
+    .item-card[data-tcolor="blue"]   .item-head { background: rgba(56, 189, 248, 0.25); border-bottom-color: rgba(56, 189, 248, 0.34); }
+    .item-card[data-tcolor="green"]  .item-head { background: rgba(52, 211, 153, 0.24); border-bottom-color: rgba(52, 211, 153, 0.32); }
+    .item-card[data-tcolor="purple"] .item-head { background: rgba(167, 139, 250, 0.26); border-bottom-color: rgba(167, 139, 250, 0.34); }
+    .item-card[data-tcolor="orange"] .item-head { background: rgba(251, 146, 60, 0.27); border-bottom-color: rgba(251, 146, 60, 0.34); }
+
+    .note-title-input {
+      flex: 1; min-width: 0; width: 100%; border: 1px solid transparent; border-radius: 7px;
+      background: transparent; color: var(--text); font-family: inherit; font-size: 0.96rem; font-weight: 700;
+      padding: 3px 6px; margin-left: -6px; outline: none; transition: background .15s, border-color .15s;
+    }
+    .note-title-input:hover { background: var(--border-soft); }
+    .note-title-input:focus { background: var(--surface-alt); border-color: var(--primary); }
+    .note-title-input::placeholder { color: var(--text-muted); font-weight: 500; opacity: 0.7; }
+
+    .item-actions { display: inline-flex; gap: 4px; flex-shrink: 0; align-items: center; }
+    .mini-circle-btn {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--surface-alt); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted);
+      transition: background .15s, transform .15s, color .15s;
+    }
+    .mini-circle-btn:hover { background: var(--btn-hover); color: var(--text); transform: scale(1.06); }
+    .mini-circle-btn svg { width: 13px; height: 13px; display: block; }
+    .mini-circle-btn.mini-pin svg { width: 18.2px; height: 18.2px; }
+    .item-card.is-pinned .mini-pin { color: #ef4444; border-color: rgba(239,68,68,0.45); }
+    .item-card.is-faved .mini-fav { border-color: rgba(244,114,182,0.75); }
+
+    .mini-color-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-muted); display: block; background: transparent; }
+    .note-color-wrap { position: relative; display: inline-flex; align-items: center; }
+    .note-color-popover { position: absolute; top: calc(100% + 6px); right: 0; z-index: 95; display: none; gap: 6px; padding: 5px 7px; }
+    .note-color-popover.open { display: flex; }
+    .note-color-popover .title-color-dot { width: 20px; height: 20px; }
+
+    .note-content-input {
+      width: 100%; min-height: 112px; border: 1px solid transparent; border-radius: 9px;
+      background: transparent; color: var(--text); font-family: inherit; font-size: 0.88rem; line-height: 1.58;
+      padding: 6px 8px; margin: 0 -2px; outline: none; resize: vertical; overflow-y: auto;
+      transition: background .15s, border-color .15s;
+    }
+    .note-content-input:hover { background: var(--border-soft); }
+    .note-content-input:focus { background: var(--surface-alt); border-color: var(--border); }
+    .note-content-input::placeholder { color: var(--text-muted); opacity: 0.65; }
+
+    .note-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.72rem; color: var(--text-muted); padding-top: 2px; }
+
+    .items-grid.grid-M .note-content-input { min-height: 92px; font-size: 0.84rem; }
+    .items-grid.grid-S .item-card { padding: 9px; gap: 5px; }
+    .items-grid.grid-S .item-head { flex-wrap: wrap; gap: 4px; margin: -9px -9px 0; padding: 7px 9px 6px; }
+    .items-grid.grid-S .note-title-input { font-size: 0.84rem; }
+    .items-grid.grid-S .note-content-input { min-height: 70px; font-size: 0.78rem; padding: 4px 5px; }
+    .items-grid.grid-S .mini-circle-btn { width: 22px; height: 22px; font-size: 10px; }
+    .items-grid.grid-S .mini-circle-btn svg { width: 11px; height: 11px; }
+    .items-grid.grid-S .mini-circle-btn.mini-pin svg { width: 15.4px; height: 15.4px; }
+    .items-grid.grid-S .mini-color-dot { width: 10px; height: 10px; }
+    .items-grid.grid-S .note-footer { font-size: 0.66rem; }
+
+    .empty-notes {
+      grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+      padding: 38px 18px; text-align: center; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+
+    /* ========= 返回最上層浮動按鈕 ========= */
+    .back-to-top-btn {
+      position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 80;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border); border-bottom: 3px solid var(--btn-bottom);
+      background: var(--surface); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow), inset 0 1px 1px rgba(255,255,255,0.18);
+      opacity: 0; pointer-events: none; transform: translateY(14px) scale(0.9);
+      transition: opacity .22s ease, transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, border-color .18s;
+    }
+    .back-to-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .back-to-top-btn:hover { background: var(--btn-hover); border-color: var(--primary); transform: translateY(-2px) scale(1.06); }
+    .back-to-top-btn:active { transform: translateY(1px) scale(0.94); }
+    .back-to-top-btn svg { width: 21px; height: 21px; display: block; }
+    body.has-open-modal .back-to-top-btn { opacity: 0; pointer-events: none; }
+
+    /* ========= Modal & 雲端同步視窗 ========= */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--meta-bg); color: var(--text); border-radius: 20px; width: 100%; max-width: 540px;
+      max-height: 90dvh; display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 22px 52px rgba(0,0,0,0.45);
+    }
+    .modal.compact { max-width: 390px; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h2 { margin: 0; font-size: 1.04rem; font-weight: 700; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--footer-bg); display: flex; justify-content: flex-end; gap: 8px; }
+    .icon-btn { width: 32px; height: 32px; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; min-height: 36px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; background: var(--btn-bg); color: var(--text); }
+    .btn:hover:not(:disabled) { background: var(--btn-hover); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .form-label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; display: block; }
+    .form-control { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; background: var(--surface-alt); color: var(--text); outline: none; }
+    .form-control:focus { border-color: var(--primary); }
+    textarea.form-control { min-height: 190px; resize: vertical; line-height: 1.6; }
+    .modal-color-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .cloud-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .cloud-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cloud-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); }
+    .cloud-pill.connected { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .cloud-pill.warning { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .cloud-actions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    .cloud-actions .btn { flex-direction: column; line-height: 1.3; padding: 9px 6px; font-size: 0.82rem; }
+    .pin-err { color: var(--danger); font-size: 0.84rem; font-weight: 700; min-height: 16px; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: #111827; color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all .22s; z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 767px) {
+      .toolbar { gap: 3px; }
+      .circle-btn, .filter-btn, .sync-circle-btn, .palette-btn { width: 27px; height: 27px; min-width: 27px; }
+      .palette-dot-preview { width: 12px; height: 12px; }
+      .items-grid.grid-L { grid-template-columns: 1fr; }
+      .items-grid.grid-M { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .items-grid.grid-S { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .cloud-actions { grid-template-columns: 1fr; }
+      .cloud-actions .btn { flex-direction: row; }
+      .back-to-top-btn { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 38px; height: 38px; }
+      .back-to-top-btn svg { width: 19px; height: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========= 頂部標頭 ========= -->
+  <header class="app-header">
+    <div class="app-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5.4 3.4 L18.6 3.4 Q20.4 3.5 20.4 5.4 L20.4 14.4 L14.4 20.4 L5.4 20.4 Q3.6 20.3 3.6 18.6 L3.6 5.4 Q3.6 3.5 5.4 3.4 Z" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linejoin="round"/>
+        <rect x="6.8" y="6.3" width="10.4" height="2.4" rx="1.1" fill="var(--icon-stroke)"/>
+        <rect x="6.8" y="10.6" width="8.2" height="1.7" rx="0.85" fill="var(--icon-stroke)"/>
+        <rect x="6.8" y="14.4" width="4.8" height="1.7" rx="0.85" fill="var(--icon-accent)"/>
+        <path d="M14.4 20.4 L14.4 15.6 Q14.4 14.4 15.6 14.4 L20.4 14.4 Z" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="2.0" stroke-linejoin="round"/>
+      </svg>
+      <span class="app-title-text">Post-it</span>
+    </div>
+
+    <div class="toolbar">
+      <!-- L/M/S 排版切換 -->
+      <div class="menu-wrap">
+        <button type="button" class="circle-btn" id="gridSizeBtn" onclick="toggleMenu('gridSizePopover', event)" title="排版尺寸"></button>
+        <div class="header-popover pill-popover center-pop" id="gridSizePopover">
+          <button type="button" class="pill-size-btn" data-size="S" onclick="setGridSize('S')">S</button>
+          <button type="button" class="pill-size-btn" data-size="M" onclick="setGridSize('M')">M</button>
+          <button type="button" class="pill-size-btn" data-size="L" onclick="setGridSize('L')">L</button>
+        </div>
+      </div>
+
+      <!-- ALL / 置頂 / 最愛篩選 -->
+      <button id="allFilterBtn" class="filter-btn all-btn active" type="button" onclick="setFilter('all')">ALL</button>
+      <button id="pinFilterBtn" class="filter-btn pin-btn" type="button" onclick="setFilter('pin')" title="只看置頂">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/><polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/></svg>
+      </button>
+      <button id="favFilterBtn" class="filter-btn" type="button" onclick="setFilter('fav')" title="只看最愛">💖</button>
+
+      <!-- 排序選單 -->
+      <div class="menu-wrap">
+        <button type="button" class="circle-btn" id="sortBtn" onclick="toggleMenu('sortPopover', event)" title="排序">
+          <svg viewBox="0 0 24 24" style="width:15px;height:15px;" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M8 5l-3 3M8 5l3 3"/><path d="M16 19V5M16 19l-3-3M16 19l3-3"/></svg>
+        </button>
+        <div class="header-popover" id="sortPopover">
+          <button type="button" class="popover-item" data-sort="manual" onclick="setSort('manual')"><span>自訂順序</span><span class="chk"></span></button>
+          <button type="button" class="popover-item" data-sort="pin_newest" onclick="setSort('pin_newest')"><span>置頂 · 新→舊</span><span class="chk"></span></button>
+          <button type="button" class="popover-item" data-sort="pin_oldest" onclick="setSort('pin_oldest')"><span>置頂 · 舊→新</span><span class="chk"></span></button>
+          <button type="button" class="popover-item" data-sort="newest" onclick="setSort('newest')"><span>時間 · 新→舊</span><span class="chk"></span></button>
+          <button type="button" class="popover-item" data-sort="oldest" onclick="setSort('oldest')"><span>時間 · 舊→新</span><span class="chk"></span></button>
+          <button type="button" class="popover-item" data-sort="fav_first" onclick="setSort('fav_first')"><span>最愛優先</span><span class="chk"></span></button>
+        </div>
+      </div>
+
+      <!-- + 功能選單 -->
+      <div class="menu-wrap">
+        <button type="button" class="circle-btn add-btn" id="addBtn" onclick="toggleMenu('addPopover', event)" title="新增便條紙">＋</button>
+        <div class="header-popover" id="addPopover">
+          <button type="button" class="popover-item" onclick="closeMenus(); addNote(true);"><span>＋ 快速新增便條</span></button>
+          <button type="button" class="popover-item" onclick="closeMenus(); openNewNoteModal();"><span>✎ 視窗新增便條</span></button>
+        </div>
+      </div>
+
+      <span class="toolbar-sep"></span>
+
+      <!-- 4色卡選單 -->
+      <div class="menu-wrap">
+        <button type="button" class="palette-btn" id="themePaletteBtn" onclick="toggleMenu('themePopover', event)" title="色卡" aria-label="色卡">
+          <span class="palette-dot-preview" id="paletteDotPreview"></span>
+        </button>
+        <div class="header-popover pill-popover" id="themePopover">
+          <button type="button" class="pill-theme-dot" data-t="dark" style="background:#1e293b; border-color:#475569;" onclick="setTheme('dark'); closeMenus();" aria-label="鐵灰"></button>
+          <button type="button" class="pill-theme-dot" data-t="mauve" style="background:#2e263b; border-color:#8665a3;" onclick="setTheme('mauve'); closeMenus();" aria-label="紫灰"></button>
+          <button type="button" class="pill-theme-dot" data-t="pink_purple" style="background:#d7b1cb; border-color:#9d6386;" onclick="setTheme('pink_purple'); closeMenus();" aria-label="粉紫"></button>
+          <button type="button" class="pill-theme-dot" data-t="mocha" style="background:#cfc0b4; border-color:#8e6856;" onclick="setTheme('mocha'); closeMenus();" aria-label="摩卡"></button>
+        </div>
+      </div>
+
+      <!-- 月亮(鐵灰) / 太陽(粉紫) 切換 -->
+      <button type="button" class="circle-btn" id="themeToggleBtn" onclick="toggleThemeQuick()" title="切換深淺色（鐵灰／粉紫）"></button>
+
+      <!-- 雲端同步狀態鈕 On / Sync / Off -->
+      <button type="button" class="sync-circle-btn is-off" id="syncStatusBtn" onclick="openCloudModal()" title="雲端同步">Off</button>
+    </div>
+  </header>
+
+  <!-- ========= 搜尋列與便條紙區塊 ========= -->
+  <main class="container">
+    <div class="search-bar-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="6.5" fill="var(--icon-body)" stroke="var(--icon-stroke)"/>
+          <path d="M16 16l4.2 4.2" stroke="var(--icon-stroke)"/>
+        </svg>
+      </span>
+      <input type="text" id="searchInput" class="search-input" placeholder="搜尋便條標題或內容..." aria-label="搜尋便條紙" autocomplete="off" />
+      <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()" title="清除搜尋" aria-label="清除搜尋">✕</button>
+    </div>
+
+    <section class="items-grid grid-L" id="itemsGrid"></section>
+  </main>
+
+  <!-- ========= 返回最上層浮動按鈕 ========= -->
+  <button type="button" id="btnBackToTop" class="back-to-top-btn" onclick="scrollToTop()" title="返回最上層" aria-label="返回最上層">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5.5 3.6 Q12 3.2 18.5 3.6 Q20.6 3.9 20.5 6.2 L20.1 17.8 Q20 20.1 17.8 20.4 Q12 20.8 6.2 20.4 Q4 20.1 3.9 17.8 L3.5 6.2 Q3.4 3.9 5.5 3.6 Z" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.0" stroke-linejoin="round"/>
+      <path d="M12 16.5V8.2M8.2 11.6L12 7.8l3.8 3.8" fill="none" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- ========= 便條紙放大編輯視窗 ========= -->
+  <div class="modal-backdrop" id="noteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="noteModalTitle">📝 編輯便條紙</h2>
+        <button type="button" class="icon-btn" onclick="closeModal('noteModal')">✕</button>
+      </div>
+      <form id="noteModalForm">
+        <div class="modal-body">
+          <div>
+            <span class="form-label">標題底色（點擊已選色可恢復預設）</span>
+            <div class="modal-color-row" id="noteModalColorRow"></div>
+          </div>
+          <div>
+            <label class="form-label" for="noteModalTitleInput">標題</label>
+            <input type="text" id="noteModalTitleInput" class="form-control" placeholder="輸入便條標題..." />
+          </div>
+          <div>
+            <label class="form-label" for="noteModalContentInput">內容</label>
+            <textarea id="noteModalContentInput" class="form-control" placeholder="輸入便條內容..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('noteModal')">取消</button>
+          <button type="submit" class="btn btn-primary">儲存便條</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========= 雲端同步狀態 Modal ========= -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>☁️ Google 雲端自動同步</h2>
+        <button type="button" class="icon-btn" onclick="closeModal('cloudModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cloud-card">
+          <div style="font-size:.88rem; font-weight:700;">🔗 Google Apps Script API 網址</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="url" id="gasApiUrlInput" class="form-control mono" style="flex:1; min-width:180px;" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" class="btn btn-primary" onclick="saveGasUrl()">儲存並連線</button>
+            <button type="button" class="btn btn-danger" id="btnResetGasUrl" style="display:none;" onclick="resetGasUrl()">清除自訂</button>
+          </div>
+        </div>
+
+        <div class="cloud-card">
+          <div style="font-size:.88rem; font-weight:700;">📄 指定檔案 ID（<span class="mono">post-it_meta_ID</span> · 選填）</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="metaFileIdInput" class="form-control mono" style="flex:1; min-width:180px;" placeholder="留空則自動使用資料夾內 post-it_meta.json" />
+            <button type="button" class="btn btn-primary" onclick="saveMetaFileId()">套用 ID</button>
+            <button type="button" class="btn btn-danger" id="btnResetMetaId" style="display:none;" onclick="resetMetaFileId()">清除</button>
+          </div>
+          <div style="font-size:.76rem; color:var(--text-muted);">
+            預設資料夾 ID：<span class="mono">1PEaAFw60_k2E2X_fTfymGMaUn90_fDSc</span>
+          </div>
+        </div>
+
+        <div class="cloud-card">
+          <div class="cloud-status-row">
+            <div>
+              <strong id="cloudFileTitle" style="font-size:.9rem;">📁 post-it_meta.json</strong>
+              <span class="cloud-pill" id="cloudStatusPill">未連線</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-primary" id="btnVerifyPin" onclick="promptManualPin()">🔐 驗證密碼</button>
+              <button type="button" class="btn btn-danger" id="btnClearPin" style="display:none;" onclick="clearDevicePin()">登出密碼</button>
+            </div>
+          </div>
+          <div style="font-size:.78rem; color:var(--text-muted);">
+            目前目標檔案 ID：<span class="mono" id="cloudFileIdLabel">--</span><br>
+            免密碼可瀏覽；已驗證管理密碼時，任何修改將於 1.2 秒後自動同步至雲端。
+          </div>
+        </div>
+
+        <div class="cloud-card">
+          <div style="font-size:.8rem; color:var(--text-muted);">
+            本機更新：<span id="localTimeLabel">--</span>（共 <span id="localCountLabel">0</span> 筆）<br>
+            雲端更新：<span id="cloudTimeLabel">尚未同步</span>
+          </div>
+          <div class="cloud-actions">
+            <button type="button" class="btn btn-primary" onclick="manualCloudUpload()"><span>☁️⬆️ 上傳覆蓋</span></button>
+            <button type="button" class="btn btn-outline" onclick="manualCloudDownload()"><span>☁️⬇️ 雲端重載</span></button>
+            <button type="button" class="btn btn-outline" onclick="manualCloudMerge()"><span>🔀 智慧合併</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('cloudModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= 管理密碼驗證 Modal ========= -->
+  <div class="modal-backdrop" id="pinModal" style="z-index:200;">
+    <div class="modal compact">
+      <div class="modal-header">
+        <h2>🔐 雲端同步密碼驗證</h2>
+        <button type="button" class="icon-btn" onclick="closePinModal()">✕</button>
+      </div>
+      <form id="pinForm">
+        <div class="modal-body">
+          <input type="password" id="pinInput" class="form-control" placeholder="請輸入管理密碼" autocomplete="current-password" />
+          <div class="pin-err" id="pinErrorMsg"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closePinModal()">取消</button>
+          <button type="submit" class="btn btn-primary" id="pinSubmitBtn">驗證並執行</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ========= 0. 雲端設定常數 ========= */
+    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwSODLHHdNvDTa9nutW2K_TLFY2lxHl7CblY2Rj6FO9bpXLV2G06jHsqDT0x8puLa9Ljw/exec'; // 可預設填入部署後的 GAS /exec 網址
+    var DEFAULT_POST_IT_META_ID = ''; // 有填時優先直接讀取／寫入該指定 JSON 檔案 ID；留空 "" 改用資料夾內 post-it_meta.json
+    var DEFAULT_FOLDER_IDS = ['1PEaAFw60_k2E2X_fTfymGMaUn90_fDSc']; // 第 1 個有效資料夾 ID
+
+    var GAS_URL_KEY = 'app_tpl_gas_url_v1';
+    var META_FILE_ID_KEY = 'app_tpl_post_it_meta_id_v1';
+    var ADMIN_PIN_KEY = 'app_tpl_admin_pin_v1';
+    var THEME_KEY = 'app_tpl_theme_v1';
+    var STATE_KEY = 'app_tpl_state_v1';
+
+    /* ========= 1. 標頭幾何風 SVG 圖示 ========= */
+    var GRID_SVGS = {
+      L: '<svg viewBox="0 0 24 24"><path d="M5.5 3.6 Q12 3.2 18.5 3.6 Q20.6 3.9 20.5 6.2 L20.1 17.8 Q20 20.1 17.8 20.4 Q12 20.8 6.2 20.4 Q4 20.1 3.9 17.8 L3.5 6.2 Q3.4 3.9 5.5 3.6 Z" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linejoin="round"/><rect x="6.8" y="6.8" width="4.2" height="10.4" rx="1.2" fill="var(--icon-stroke)"/><rect x="13.0" y="6.8" width="4.2" height="10.4" rx="1.2" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.3"/></svg>',
+      M: '<svg viewBox="0 0 24 24"><path d="M5.5 3.6 Q12 3.2 18.5 3.6 Q20.6 3.9 20.5 6.2 L20.1 17.8 Q20 20.1 17.8 20.4 Q12 20.8 6.2 20.4 Q4 20.1 3.9 17.8 L3.5 6.2 Q3.4 3.9 5.5 3.6 Z" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linejoin="round"/><rect x="6.0" y="7.0" width="2.8" height="10.0" rx="1.0" fill="var(--icon-stroke)"/><rect x="10.6" y="7.0" width="2.8" height="10.0" rx="1.0" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.2"/><rect x="15.2" y="7.0" width="2.8" height="10.0" rx="1.0" fill="var(--icon-stroke)"/></svg>',
+      S: '<svg viewBox="0 0 24 24"><path d="M5.5 3.6 Q12 3.2 18.5 3.6 Q20.6 3.9 20.5 6.2 L20.1 17.8 Q20 20.1 17.8 20.4 Q12 20.8 6.2 20.4 Q4 20.1 3.9 17.8 L3.5 6.2 Q3.4 3.9 5.5 3.6 Z" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linejoin="round"/><rect x="6.2" y="7.2" width="3.0" height="3.8" rx="1.0" fill="var(--icon-stroke)"/><rect x="10.5" y="7.2" width="3.0" height="3.8" rx="1.0" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.1"/><rect x="14.8" y="7.2" width="3.0" height="3.8" rx="1.0" fill="var(--icon-stroke)"/><rect x="6.2" y="13.0" width="3.0" height="3.8" rx="1.0" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.1"/><rect x="10.5" y="13.0" width="3.0" height="3.8" rx="1.0" fill="var(--icon-stroke)"/><rect x="14.8" y="13.0" width="3.0" height="3.8" rx="1.0" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.1"/></svg>'
+    };
+    var MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M18.6 14.8A7.2 7.2 0 0 1 9.2 5.4a7.4 7.4 0 1 0 9.4 9.4Z" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16.8" cy="6.8" r="1.4" fill="var(--icon-accent)" stroke="var(--icon-stroke)" stroke-width="1.2"/></svg>';
+    var SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="var(--icon-body)" stroke="var(--icon-stroke)" stroke-width="2.1"/><circle cx="12" cy="12" r="1.8" fill="var(--icon-accent)"/><g stroke="var(--icon-stroke)" stroke-width="2.1" stroke-linecap="round"><line x1="12" y1="3.2" x2="12" y2="5.0"/><line x1="12" y1="19.0" x2="12" y2="20.8"/><line x1="3.2" y1="12" x2="5.0" y2="12"/><line x1="19.0" y1="12" x2="20.8" y2="12"/><line x1="5.8" y1="5.8" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="18.2" y2="18.2"/><line x1="18.2" y1="5.8" x2="16.9" y2="7.1"/><line x1="7.1" y1="16.9" x2="5.8" y2="18.2"/></g></svg>';
+    var PIN_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 3 L21 10 L19.2 11.8 L17.6 10.2 L14.6 13.2 L16.2 14.8 L14.8 16.2 L7.8 9.2 L9.2 7.8 L10.8 9.4 L13.8 6.4 L12.2 4.8 Z"/><polygon fill="currentColor" points="10.4,11.8 12.2,13.6 3.8,20.2"/></svg>';
+
+    /* ========= 2. 4 色卡主題與深淺切換 ========= */
+    var VALID_THEMES = ['dark', 'mauve', 'pink_purple', 'mocha'];
+    var THEME_SWATCHES = { dark: '#1e293b', mauve: '#2e263b', pink_purple: '#d7b1cb', mocha: '#cfc0b4' };
+
+    var NOTE_TITLE_COLORS = [
+      { id: 'yellow', name: '鵝黃', hex: '#eab308' },
+      { id: 'pink',   name: '柔粉', hex: '#f472b6' },
+      { id: 'blue',   name: '晴藍', hex: '#38bdf8' },
+      { id: 'green',  name: '薄荷', hex: '#34d399' },
+      { id: 'purple', name: '薰紫', hex: '#a78bfa' },
+      { id: 'orange', name: '蜜桃', hex: '#fb923c' }
+    ];
+    var NOTE_COLOR_MAP = NOTE_TITLE_COLORS.reduce(function(acc, c) { acc[c.id] = c.hex; return acc; }, {});
+
+    function setTheme(theme) {
+      var t = VALID_THEMES.indexOf(theme) !== -1 ? theme : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      var isLight = (t === 'pink_purple' || t === 'mocha');
+      document.getElementById('themeToggleBtn').innerHTML = isLight ? SUN_SVG : MOON_SVG;
+
+      var dotPreview = document.getElementById('paletteDotPreview');
+      if (dotPreview) dotPreview.style.background = THEME_SWATCHES[t];
+
+      document.querySelectorAll('#themePopover .pill-theme-dot').forEach(function(el) {
+        el.classList.toggle('active', el.getAttribute('data-t') === t);
+      });
+
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--meta-bg').trim() || '#1e293b');
+    }
+
+    function toggleThemeQuick() {
+      var curr = document.documentElement.getAttribute('data-theme') || 'dark';
+      var isLight = (curr === 'pink_purple' || curr === 'mocha');
+      setTheme(isLight ? 'dark' : 'pink_purple');
+    }
+
+    /* ========= 3. 便條紙資料狀態、搜尋、即時編輯、篩選、排序與拖曳 ========= */
+    var nowInit = Date.now();
+    var state = {
+      gridSize: 'L', sortMode: 'manual', updatedAt: 0,
+      items: [
+        {
+          id: 'i1',
+          title: '📌 歡迎使用便條紙',
+          titleColor: 'yellow',
+          content: '可以直接點擊標題或內容區進行編輯，輸入後會自動儲存並同步至雲端。\n\n支援 6 款標題底色、置頂、最愛標記、L/M/S 排版切換、即時搜尋與拖曳排序。',
+          pinnedAt: nowInit,
+          fav: false,
+          createdAt: nowInit - 2000,
+          updatedAt: nowInit,
+          sortOrder: 1
+        },
+        {
+          id: 'i2',
+          title: '💡 待辦與靈感隨手記',
+          titleColor: 'blue',
+          content: '1. 點擊右上角「＋」可快速新增便條\n2. 點擊標題列彩色圓點可切換 6 款標題底色\n3. 設定 GAS 網址後即自動前後端同步',
+          pinnedAt: 0,
+          fav: true,
+          createdAt: nowInit - 1000,
+          updatedAt: nowInit - 1000,
+          sortOrder: 2
+        }
+      ]
+    };
+    var filterPin = false, filterFav = false, searchQuery = '', dragSrcId = null;
+    var saveDebounceTimer = null;
+    var editingModalNoteId = null;
+    var modalSelectedColor = '';
+
+    function normalizeItem(it, idx) {
+      return {
+        id: it.id || ('i_' + Date.now() + '_' + idx),
+        title: typeof it.title === 'string' ? it.title : '',
+        titleColor: NOTE_COLOR_MAP[it.titleColor] ? it.titleColor : '',
+        content: typeof it.content === 'string' ? it.content : '',
+        pinnedAt: Number(it.pinnedAt) || 0,
+        fav: Boolean(it.fav),
+        createdAt: Number(it.createdAt) || Date.now(),
+        updatedAt: Number(it.updatedAt) || Number(it.createdAt) || Date.now(),
+        sortOrder: Number(it.sortOrder) || (idx + 1)
+      };
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+          if (Array.isArray(state.items)) {
+            state.items = state.items.map(normalizeItem);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState(preserveTime, skipAutoSync) {
+      if (!preserveTime) state.updatedAt = Date.now();
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateCloudUI();
+      if (!preserveTime && !skipAutoSync) {
+        scheduleAutoCloudSync();
+      }
+    }
+
+    function scheduleSaveState() {
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(function() {
+        saveDebounceTimer = null;
+        saveState();
+      }, 350);
+    }
+
+    function flushSaveState() {
+      if (saveDebounceTimer) {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
+        saveState();
+      }
+    }
+
+    function setGridSize(sz) {
+      state.gridSize = (sz === 'M' || sz === 'S') ? sz : 'L';
+      closeMenus(); saveState(true, true); syncToolbarUI();
+      requestAnimationFrame(autoResizeAllTextareas);
+    }
+
+    function setFilter(mode) {
+      if (mode === 'pin') filterPin = !filterPin;
+      else if (mode === 'fav') filterFav = !filterFav;
+      else { filterPin = false; filterFav = false; }
+      syncToolbarUI(); renderItems();
+    }
+
+    function setSort(mode) {
+      state.sortMode = mode; closeMenus(); saveState(true, true); syncToolbarUI(); renderItems();
+    }
+
+    function updateSearchUI() {
+      var input = document.getElementById('searchInput');
+      var clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn && input) clearBtn.classList.toggle('visible', input.value.length > 0);
+    }
+
+    function clearSearch() {
+      var input = document.getElementById('searchInput');
+      searchQuery = '';
+      if (input) { input.value = ''; input.focus(); }
+      updateSearchUI();
+      renderItems();
+    }
+
+    function syncToolbarUI() {
+      var sz = state.gridSize || 'L';
+      document.getElementById('gridSizeBtn').innerHTML = GRID_SVGS[sz];
+      document.getElementById('itemsGrid').className = 'items-grid grid-' + sz;
+      document.querySelectorAll('#gridSizePopover .pill-size-btn').forEach(function(el) {
+        el.classList.toggle('active', el.getAttribute('data-size') === sz);
+      });
+
+      document.getElementById('pinFilterBtn').classList.toggle('active', filterPin);
+      document.getElementById('favFilterBtn').classList.toggle('active', filterFav);
+      document.getElementById('allFilterBtn').classList.toggle('active', !filterPin && !filterFav);
+
+      var sm = state.sortMode || 'manual';
+      document.getElementById('sortBtn').classList.toggle('is-active', sm !== 'manual');
+      document.querySelectorAll('#sortPopover .popover-item').forEach(function(el) {
+        var on = el.getAttribute('data-sort') === sm;
+        el.classList.toggle('active', on); el.querySelector('.chk').textContent = on ? '✓' : '';
+      });
+    }
+
+    function getSortedItems(applyFilter) {
+      var list = state.items.slice();
+      var sm = state.sortMode || 'manual';
+      list.sort(function(a, b) {
+        var ap = Number(a.pinnedAt) || 0, bp = Number(b.pinnedAt) || 0;
+        var ac = Number(a.createdAt) || 0, bc = Number(b.createdAt) || 0;
+        if (sm === 'manual') return (Number(a.sortOrder) || 9999) - (Number(b.sortOrder) || 9999) || bc - ac;
+        if (sm === 'newest') return bc - ac;
+        if (sm === 'oldest') return ac - bc;
+        if (sm === 'fav_first') return (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || bc - ac;
+        if ((ap > 0) !== (bp > 0)) return bp > 0 ? 1 : -1;
+        if (ap > 0 && bp > 0 && bp !== ap) return bp - ap;
+        return sm === 'pin_oldest' ? ac - bc : bc - ac;
+      });
+      if (!applyFilter) return list;
+
+      var q = searchQuery.trim().toLowerCase();
+      return list.filter(function(it) {
+        if (filterPin && !(Number(it.pinnedAt) > 0)) return false;
+        if (filterFav && !it.fav) return false;
+        if (q) {
+          var hay = ((it.title || '') + '\n' + (it.content || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function formatNoteTime(ts) {
+      if (!ts) return '';
+      var d = new Date(ts);
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      var hh = String(d.getHours()).padStart(2, '0');
+      var mm = String(d.getMinutes()).padStart(2, '0');
+      return m + '/' + day + ' ' + hh + ':' + mm;
+    }
+
+    function autoResizeTextarea(ta) {
+      if (!ta) return;
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(Math.max(ta.scrollHeight, 70), 340) + 'px';
+    }
+
+    function autoResizeAllTextareas() {
+      document.querySelectorAll('#itemsGrid .note-content-input').forEach(autoResizeTextarea);
+    }
+
+    function toggleNoteColorMenu(id, e) {
+      e.stopPropagation();
+      var pop = document.getElementById('ncp_' + id);
+      if (!pop) return;
+      var wasOpen = pop.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) {
+        pop.classList.add('open');
+        var card = pop.closest('.item-card');
+        if (card) card.classList.add('has-color-pop');
+      }
+    }
+
+    function setNoteTitleColor(id, colorId) {
+      withAdminAuth(function() {
+        var item = state.items.find(function(x) { return x.id === id; });
+        if (!item) return;
+        item.titleColor = (item.titleColor === colorId) ? '' : colorId;
+        item.updatedAt = Date.now();
+        closeMenus();
+        saveState();
+        renderItems();
+      });
+    }
+
+    function renderModalColorRow() {
+      var row = document.getElementById('noteModalColorRow');
+      if (!row) return;
+      row.innerHTML = NOTE_TITLE_COLORS.map(function(c) {
+        var on = modalSelectedColor === c.id ? ' active' : '';
+        return '<button type="button" class="title-color-dot' + on + '" style="background:' + c.hex + ';" title="' + c.name + '" aria-label="' + c.name + '" onclick="selectModalColor(\'' + c.id + '\')"></button>';
+      }).join('');
+    }
+
+    function selectModalColor(colorId) {
+      modalSelectedColor = (modalSelectedColor === colorId) ? '' : colorId;
+      renderModalColorRow();
+    }
+
+    function renderItems(focusId) {
+      var grid = document.getElementById('itemsGrid');
+      var list = getSortedItems(true);
+
+      if (!list.length) {
+        var q = searchQuery.trim();
+        var emptyText = q
+          ? '找不到符合「' + esc(q) + '」的便條紙'
+          : (filterPin || filterFav)
+            ? '目前篩選條件下沒有便條紙'
+            : '還沒有任何便條紙，點此新增一張吧';
+        var actionBtn = q
+          ? '<button type="button" class="btn btn-outline" onclick="clearSearch()">✕ 清除搜尋</button>'
+          : '<button type="button" class="btn btn-primary" onclick="addNote(true)">＋ 新增便條紙</button>';
+        grid.innerHTML =
+          '<div class="empty-notes">' +
+            '<div style="font-size:1.5rem;">' + (q ? '🔍' : '📝') + '</div>' +
+            '<div style="font-size:.9rem; font-weight:600;">' + emptyText + '</div>' +
+            actionBtn +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function(it) {
+        var cls = 'item-card' + (it.fav ? ' is-faved' : '') + (it.pinnedAt > 0 ? ' is-pinned' : '');
+        var colorAttr = it.titleColor ? ' data-tcolor="' + esc(it.titleColor) + '"' : '';
+        var dotBg = NOTE_COLOR_MAP[it.titleColor] || 'transparent';
+        var dotBorder = NOTE_COLOR_MAP[it.titleColor] ? 'rgba(255,255,255,0.65)' : 'var(--text-muted)';
+        var charLen = (it.content || '').length;
+
+        var colorDotsHtml = NOTE_TITLE_COLORS.map(function(c) {
+          var activeCls = it.titleColor === c.id ? ' active' : '';
+          return '<button type="button" class="title-color-dot' + activeCls + '" style="background:' + c.hex + ';" title="' + c.name + '" aria-label="' + c.name + '" onclick="setNoteTitleColor(\'' + esc(it.id) + '\', \'' + c.id + '\')"></button>';
+        }).join('');
+
+        return '<article class="' + cls + '" draggable="true" data-id="' + esc(it.id) + '"' + colorAttr + '>' +
+          '<div class="item-head">' +
+            '<input type="text" class="note-title-input" value="' + esc(it.title) + '" placeholder="便條標題..." aria-label="便條標題" />' +
+            '<div class="item-actions">' +
+              '<div class="note-color-wrap">' +
+                '<button type="button" class="mini-circle-btn mini-color-btn" onclick="toggleNoteColorMenu(\'' + esc(it.id) + '\', event)" title="設定標題底色"><span class="mini-color-dot" style="background:' + dotBg + '; border-color:' + dotBorder + ';"></span></button>' +
+                '<div class="note-color-popover" id="ncp_' + esc(it.id) + '">' + colorDotsHtml + '</div>' +
+              '</div>' +
+              '<button type="button" class="mini-circle-btn" onclick="openNoteModal(\'' + esc(it.id) + '\')" title="放大編輯">✎</button>' +
+              '<button type="button" class="mini-circle-btn mini-fav" onclick="toggleFav(\'' + esc(it.id) + '\')" title="最愛">' + (it.fav ? '💖' : '🤍') + '</button>' +
+              '<button type="button" class="mini-circle-btn mini-pin" onclick="togglePin(\'' + esc(it.id) + '\')" title="置頂">' + PIN_SVG + '</button>' +
+              '<button type="button" class="mini-circle-btn" onclick="delItem(\'' + esc(it.id) + '\')" title="刪除">✕</button>' +
+            '</div>' +
+          '</div>' +
+          '<textarea class="note-content-input" placeholder="輸入便條內容..." aria-label="便條內容">' + esc(it.content) + '</textarea>' +
+          '<div class="note-footer mono">' +
+            '<span class="note-time">' + formatNoteTime(it.updatedAt || it.createdAt) + '</span>' +
+            '<span class="note-count">' + charLen + ' 字</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      bindNoteEditors();
+      bindDrag();
+      autoResizeAllTextareas();
+
+      if (focusId) {
+        var target = grid.querySelector('.item-card[data-id="' + focusId + '"] .note-title-input');
+        if (target) { target.focus(); target.select(); }
+      }
+    }
+
+    function bindNoteEditors() {
+      document.querySelectorAll('#itemsGrid .item-card').forEach(function(card) {
+        var id = card.getAttribute('data-id');
+        var titleInput = card.querySelector('.note-title-input');
+        var contentInput = card.querySelector('.note-content-input');
+        var timeEl = card.querySelector('.note-time');
+        var countEl = card.querySelector('.note-count');
+
+        function ensureAuthBeforeEdit(el) {
+          if (getApiUrl() && cloud.requirePin && !getPin()) {
+            el.blur();
+            withAdminAuth(function() {
+              setTimeout(function() { el.focus(); }, 60);
+            });
+            return false;
+          }
+          return true;
+        }
+
+        function updateNoteField(field, val) {
+          var item = state.items.find(function(x) { return x.id === id; });
+          if (!item) return;
+          item[field] = val;
+          item.updatedAt = Date.now();
+          if (timeEl) timeEl.textContent = formatNoteTime(item.updatedAt);
+          if (field === 'content' && countEl) countEl.textContent = val.length + ' 字';
+          scheduleSaveState();
+        }
+
+        [titleInput, contentInput].forEach(function(el) {
+          el.addEventListener('mousedown', function() { card.setAttribute('draggable', 'false'); });
+          el.addEventListener('touchstart', function() { card.setAttribute('draggable', 'false'); }, { passive: true });
+          el.addEventListener('focus', function() {
+            card.setAttribute('draggable', 'false');
+            ensureAuthBeforeEdit(el);
+          });
+          el.addEventListener('blur', function() {
+            card.setAttribute('draggable', 'true');
+            flushSaveState();
+          });
+        });
+
+        titleInput.addEventListener('input', function() {
+          updateNoteField('title', titleInput.value);
+        });
+        contentInput.addEventListener('input', function() {
+          autoResizeTextarea(contentInput);
+          updateNoteField('content', contentInput.value);
+        });
+      });
+    }
+
+    function bindDrag() {
+      document.querySelectorAll('#itemsGrid .item-card').forEach(function(card) {
+        card.addEventListener('dragstart', function(e) {
+          if (e.target.closest('button, input, textarea, .note-color-wrap')) return e.preventDefault();
+          dragSrcId = card.getAttribute('data-id'); card.classList.add('is-dragging');
+        });
+        card.addEventListener('dragend', function() { dragSrcId = null; renderItems(); });
+        card.addEventListener('dragover', function(e) {
+          if (!dragSrcId || card.getAttribute('data-id') === dragSrcId) return;
+          e.preventDefault();
+          var before = (e.clientX - card.getBoundingClientRect().left) < card.offsetWidth / 2;
+          document.querySelectorAll('.item-card').forEach(function(c) { c.classList.remove('drag-over-before', 'drag-over-after'); });
+          card.classList.add(before ? 'drag-over-before' : 'drag-over-after');
+        });
+        card.addEventListener('drop', function(e) {
+          e.preventDefault();
+          var targetId = card.getAttribute('data-id');
+          if (!dragSrcId || targetId === dragSrcId) return;
+          var before = (e.clientX - card.getBoundingClientRect().left) < card.offsetWidth / 2;
+          withAdminAuth(function() {
+            var arr = getSortedItems(false);
+            var s = arr.findIndex(function(x) { return x.id === dragSrcId; });
+            var moved = arr.splice(s, 1)[0];
+            var d = arr.findIndex(function(x) { return x.id === targetId; });
+            arr.splice(before ? d : d + 1, 0, moved);
+            arr.forEach(function(x, i) { x.sortOrder = i + 1; });
+            state.sortMode = 'manual'; state.items = arr;
+            saveState(); syncToolbarUI(); renderItems();
+          });
+        });
+      });
+    }
+
+    function addNote(focusNew) {
+      withAdminAuth(function() {
+        if (searchQuery) clearSearch();
+        var now = Date.now();
+        var newId = 'i_' + now;
+        var minOrder = state.items.reduce(function(m, x) { return Math.min(m, Number(x.sortOrder) || 1); }, 1);
+        state.items.unshift({
+          id: newId,
+          title: '新便條 ' + (state.items.length + 1),
+          titleColor: '',
+          content: '',
+          pinnedAt: filterPin ? now : 0,
+          fav: filterFav,
+          createdAt: now,
+          updatedAt: now,
+          sortOrder: minOrder - 1
+        });
+        state.items.forEach(function(x, idx) { x.sortOrder = idx + 1; });
+        saveState();
+        renderItems(focusNew ? newId : null);
+      });
+    }
+
+    function openNewNoteModal() {
+      withAdminAuth(function() {
+        editingModalNoteId = null;
+        modalSelectedColor = '';
+        renderModalColorRow();
+        document.getElementById('noteModalTitle').textContent = '📝 新增便條紙';
+        document.getElementById('noteModalTitleInput').value = '';
+        document.getElementById('noteModalContentInput').value = '';
+        openModal('noteModal');
+        setTimeout(function() { document.getElementById('noteModalTitleInput').focus(); }, 60);
+      });
+    }
+
+    function openNoteModal(id) {
+      var item = state.items.find(function(x) { return x.id === id; });
+      if (!item) return;
+      withAdminAuth(function() {
+        editingModalNoteId = id;
+        modalSelectedColor = item.titleColor || '';
+        renderModalColorRow();
+        document.getElementById('noteModalTitle').textContent = '📝 編輯便條紙';
+        document.getElementById('noteModalTitleInput').value = item.title || '';
+        document.getElementById('noteModalContentInput').value = item.content || '';
+        openModal('noteModal');
+        setTimeout(function() { document.getElementById('noteModalContentInput').focus(); }, 60);
+      });
+    }
+
+    document.getElementById('noteModalForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var title = document.getElementById('noteModalTitleInput').value.trim();
+      var content = document.getElementById('noteModalContentInput').value;
+      if (!title && !content.trim()) return showToast('請至少輸入標題或內容');
+      var now = Date.now();
+      if (editingModalNoteId) {
+        var item = state.items.find(function(x) { return x.id === editingModalNoteId; });
+        if (item) {
+          item.title = title;
+          item.titleColor = modalSelectedColor;
+          item.content = content;
+          item.updatedAt = now;
+        }
+      } else {
+        state.items.unshift({
+          id: 'i_' + now,
+          title: title || '未命名便條',
+          titleColor: modalSelectedColor,
+          content: content,
+          pinnedAt: filterPin ? now : 0,
+          fav: filterFav,
+          createdAt: now,
+          updatedAt: now,
+          sortOrder: 0
+        });
+        state.items.forEach(function(x, idx) { x.sortOrder = idx + 1; });
+      }
+      saveState();
+      closeModal('noteModal');
+      renderItems();
+      showToast('已儲存便條紙');
+    });
+
+    function toggleFav(id) { withAdminAuth(function() { var x = state.items.find(function(i){return i.id===id}); if(x){x.fav=!x.fav; saveState(); renderItems();} }); }
+    function togglePin(id) { withAdminAuth(function() { var x = state.items.find(function(i){return i.id===id}); if(x){x.pinnedAt=x.pinnedAt>0?0:Date.now(); saveState(); renderItems();} }); }
+    function delItem(id) {
+      var x = state.items.find(function(i){ return i.id === id; });
+      if (!x) return;
+      if ((x.title.trim() || x.content.trim()) && !confirm('確定要刪除「' + (x.title || '未命名便條') + '」嗎？')) return;
+      withAdminAuth(function() {
+        state.items = state.items.filter(function(i){ return i.id !== id; });
+        saveState(); renderItems(); showToast('已刪除便條紙');
+      });
+    }
+
+    /* ========= 搜尋事件與返回最上層 ========= */
+    var searchInputEl = document.getElementById('searchInput');
+    searchInputEl.addEventListener('input', function() {
+      searchQuery = searchInputEl.value;
+      updateSearchUI();
+      renderItems();
+    });
+    searchInputEl.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && searchInputEl.value) {
+        e.preventDefault();
+        clearSearch();
+      }
+    });
+
+    function updateBackToTopVisibility() {
+      var btn = document.getElementById('btnBackToTop');
+      if (!btn) return;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      btn.classList.toggle('show', y > 180);
+    }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+
+    /* ========= 4. GAS 雲端前後端自動同步架構 ========= */
+    var cloud = {
+      connected: false,
+      requirePin: true,
+      state: 'idle',
+      time: null,
+      cloudUpdatedAt: 0,
+      fileId: '',
+      fileName: 'post-it_meta.json',
+      source: ''
+    };
+    var pendingAuthCb = null;
+    var autoSyncTimer = null;
+    var isSyncUploading = false;
+    var needsFollowUpUpload = false;
+
+    function getCustomUrl() { try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (e) { return ''; } }
+    function getApiUrl() { return getCustomUrl() || DEFAULT_GAS_API_URL; }
+    function getCustomMetaId() { try { return (localStorage.getItem(META_FILE_ID_KEY) || '').trim(); } catch (e) { return ''; } }
+    function getMetaFileId() { return getCustomMetaId() || DEFAULT_POST_IT_META_ID; }
+    function getPin() { try { return localStorage.getItem(ADMIN_PIN_KEY) || ''; } catch (e) { return ''; } }
+    function savePin(p) { try { p ? localStorage.setItem(ADMIN_PIN_KEY, p) : localStorage.removeItem(ADMIN_PIN_KEY); } catch (e) {} }
+
+    function setSyncBadge(mode) {
+      var b = document.getElementById('syncStatusBtn');
+      b.classList.remove('is-on', 'is-sync', 'is-off');
+      b.classList.add(mode === 'on' ? 'is-on' : mode === 'sync' ? 'is-sync' : 'is-off');
+      b.textContent = mode === 'on' ? 'On' : mode === 'sync' ? 'Sync' : 'Off';
+    }
+
+    function callGasGet(action) {
+      var u = getApiUrl(); if (!u) return Promise.reject(new Error('未設定 API 網址'));
+      var sep = u.indexOf('?') < 0 ? '?' : '&';
+      var params = [
+        'action=' + encodeURIComponent(action),
+        'metaFileId=' + encodeURIComponent(getMetaFileId()),
+        'folderIds=' + encodeURIComponent(DEFAULT_FOLDER_IDS.join(',')),
+        '_t=' + Date.now()
+      ];
+      return fetch(u + sep + params.join('&')).then(function(r) { return r.json(); });
+    }
+
+    function callGasPost(action, data, overridePin) {
+      var u = getApiUrl(); if (!u) return Promise.reject(new Error('未設定 API 網址'));
+      var payload = Object.assign({
+        action: action,
+        pin: overridePin !== undefined ? overridePin : getPin(),
+        metaFileId: getMetaFileId(),
+        folderIds: DEFAULT_FOLDER_IDS
+      }, data || {});
+      return fetch(u, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function(r) { return r.json(); });
+    }
+
+    function withAdminAuth(fn) {
+      if (!getApiUrl() || !cloud.requirePin || getPin()) return fn();
+      pendingAuthCb = fn;
+      document.getElementById('pinErrorMsg').textContent = '';
+      document.getElementById('pinInput').value = '';
+      openModal('pinModal');
+      setTimeout(function() { document.getElementById('pinInput').focus(); }, 50);
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var p = document.getElementById('pinInput').value.trim();
+      if (!p) return;
+      setSyncBadge('sync');
+      callGasPost('verifyPin', {}, p).then(function(res) {
+        if (!res || !res.ok) {
+          setSyncBadge(cloud.connected ? 'on' : 'off');
+          document.getElementById('pinErrorMsg').textContent = (res && res.errorMessage) || '密碼錯誤';
+          return;
+        }
+        savePin(p);
+        setSyncBadge('on');
+        var cb = pendingAuthCb;
+        closePinModal();
+        updateCloudUI();
+        if (cb) cb();
+      }).catch(function(err) {
+        setSyncBadge('off');
+        document.getElementById('pinErrorMsg').textContent = err.message;
+      });
+    });
+
+    function openCloudModal() {
+      updateCloudUI();
+      document.getElementById('gasApiUrlInput').value = getApiUrl();
+      document.getElementById('metaFileIdInput').value = getMetaFileId();
+      openModal('cloudModal');
+    }
+
+    function saveGasUrl() {
+      var v = document.getElementById('gasApiUrlInput').value.trim();
+      if (!/^https:\/\/script\.google\.com\/macros\//i.test(v)) return showToast('請輸入有效 GAS /exec 網址');
+      localStorage.setItem(GAS_URL_KEY, v);
+      loadFromCloud(false, true);
+    }
+    function resetGasUrl() {
+      localStorage.removeItem(GAS_URL_KEY);
+      document.getElementById('gasApiUrlInput').value = getApiUrl();
+      updateCloudUI();
+    }
+
+    function saveMetaFileId() {
+      var v = document.getElementById('metaFileIdInput').value.trim();
+      if (v) localStorage.setItem(META_FILE_ID_KEY, v);
+      else localStorage.removeItem(META_FILE_ID_KEY);
+      updateCloudUI();
+      if (getApiUrl()) loadFromCloud(false, true);
+      else showToast(v ? '已設定指定檔案 ID' : '已改為使用資料夾預設檔案');
+    }
+    function resetMetaFileId() {
+      localStorage.removeItem(META_FILE_ID_KEY);
+      document.getElementById('metaFileIdInput').value = DEFAULT_POST_IT_META_ID;
+      updateCloudUI();
+      if (getApiUrl()) loadFromCloud(false, true);
+    }
+
+    function promptManualPin() {
+      pendingAuthCb = function() {
+        updateCloudUI();
+        showToast('已驗證密碼，自動同步已啟用');
+        if (state.updatedAt > cloud.cloudUpdatedAt) scheduleAutoCloudSync(100);
+      };
+      openModal('pinModal');
+    }
+    function clearDevicePin() { savePin(''); updateCloudUI(); showToast('已登出密碼'); }
+
+    function applyCloudMetadata(res) {
+      cloud.connected = true;
+      cloud.state = 'synced';
+      cloud.requirePin = res.requirePin !== undefined ? Boolean(res.requirePin) : cloud.requirePin;
+      cloud.time = res.modifiedTime || Date.now();
+      cloud.cloudUpdatedAt = Number(res.updatedAt) || Number(res.modifiedTime) || 0;
+      cloud.fileId = res.fileId || '';
+      cloud.fileName = res.fileName || 'post-it_meta.json';
+      cloud.source = res.source || '';
+    }
+
+    function loadFromCloud(silent, forceOverwriteLocal) {
+      if (!getApiUrl()) return updateCloudUI();
+      cloud.state = 'syncing';
+      updateCloudUI();
+      return callGasGet('list').then(function(res) {
+        if (!res || !res.ok) throw new Error((res && (res.errorMessage || res.error)) || '讀取失敗');
+        applyCloudMetadata(res);
+
+        var cloudItems = Array.isArray(res.items) ? res.items.map(normalizeItem) : [];
+        var cloudTs = Number(res.updatedAt) || 0;
+        var localTs = Number(state.updatedAt) || 0;
+
+        // 雲端較新、本機尚未異動過、或使用者手動強制重載時套用雲端資料
+        if (forceOverwriteLocal || localTs === 0 || cloudTs >= localTs) {
+          state.items = cloudItems;
+          state.updatedAt = cloudTs || Date.now();
+          saveState(true, true);
+          renderItems();
+        } else if (!cloud.requirePin || getPin()) {
+          // 本機比雲端新且具備寫入權限，自動補同步上雲端
+          scheduleAutoCloudSync(250);
+        }
+
+        updateCloudUI();
+        if (!silent) showToast('☁️ 已從雲端同步（' + cloud.fileName + '）');
+      }).catch(function(err) {
+        cloud.state = 'error';
+        updateCloudUI();
+        if (!silent) showToast(err.message);
+      });
+    }
+
+    function scheduleAutoCloudSync(delayMs) {
+      if (!getApiUrl()) return;
+      if (cloud.requirePin && !getPin()) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(function() {
+        autoSyncTimer = null;
+        autoCloudUpload();
+      }, typeof delayMs === 'number' ? delayMs : 1200);
+    }
+
+    function autoCloudUpload() {
+      if (!getApiUrl() || (cloud.requirePin && !getPin())) return;
+      if (isSyncUploading) {
+        needsFollowUpUpload = true;
+        return;
+      }
+      isSyncUploading = true;
+      cloud.state = 'syncing';
+      updateCloudUI();
+
+      callGasPost('saveAll', { items: state.items, updatedAt: state.updatedAt }).then(function(res) {
+        if (!res || !res.ok) throw new Error((res && (res.errorMessage || res.error)) || '自動同步失敗');
+        applyCloudMetadata(res);
+        updateCloudUI();
+      }).catch(function(err) {
+        cloud.state = 'error';
+        updateCloudUI();
+        showToast('☁️ 自動同步失敗：' + err.message);
+      }).finally(function() {
+        isSyncUploading = false;
+        if (needsFollowUpUpload) {
+          needsFollowUpUpload = false;
+          autoCloudUpload();
+        }
+      });
+    }
+
+    function manualCloudDownload() { loadFromCloud(false, true); }
+
+    function manualCloudUpload() {
+      flushSaveState();
+      clearTimeout(autoSyncTimer);
+      withAdminAuth(function() {
+        cloud.state = 'syncing'; updateCloudUI();
+        callGasPost('saveAll', { items: state.items, updatedAt: state.updatedAt }).then(function(res) {
+          if (!res || !res.ok) throw new Error((res && (res.errorMessage || res.error)) || '上傳失敗');
+          applyCloudMetadata(res);
+          updateCloudUI();
+          showToast('☁️ 已上傳覆蓋雲端');
+        }).catch(function(err) {
+          cloud.state = 'error'; updateCloudUI(); showToast(err.message);
+        });
+      });
+    }
+
+    function manualCloudMerge() {
+      flushSaveState();
+      clearTimeout(autoSyncTimer);
+      withAdminAuth(function() {
+        cloud.state = 'syncing'; updateCloudUI();
+        callGasGet('list').then(function(res) {
+          if (!res || !res.ok) throw new Error((res && (res.errorMessage || res.error)) || '讀取失敗');
+          var map = {};
+          state.items.forEach(function(i) { map[i.id] = i; });
+          (res.items || []).forEach(function(ci) {
+            var norm = normalizeItem(ci, state.items.length);
+            if (!map[norm.id]) {
+              state.items.push(norm);
+            } else if ((norm.updatedAt || 0) > (map[norm.id].updatedAt || 0)) {
+              Object.assign(map[norm.id], norm);
+            }
+          });
+          saveState(false, true);
+          renderItems();
+          return manualCloudUpload();
+        }).catch(function(err) {
+          cloud.state = 'error'; updateCloudUI(); showToast(err.message);
+        });
+      });
+    }
+
+    function updateCloudUI() {
+      var hasUrl = Boolean(getApiUrl()), hasPin = !cloud.requirePin || Boolean(getPin());
+      setSyncBadge(!hasUrl || cloud.state === 'error' ? 'off' : cloud.state === 'syncing' ? 'sync' : cloud.connected ? 'on' : 'off');
+      document.getElementById('btnResetGasUrl').style.display = getCustomUrl() ? 'inline-flex' : 'none';
+      document.getElementById('btnResetMetaId').style.display = getCustomMetaId() ? 'inline-flex' : 'none';
+      document.getElementById('btnVerifyPin').style.display = (hasUrl && !hasPin) ? 'inline-flex' : 'none';
+      document.getElementById('btnClearPin').style.display = (hasUrl && hasPin) ? 'inline-flex' : 'none';
+      document.getElementById('cloudFileTitle').textContent = '📁 ' + (cloud.fileName || 'post-it_meta.json');
+      document.getElementById('cloudFileIdLabel').textContent = cloud.fileId || getMetaFileId() || '自動偵測中';
+      document.getElementById('localCountLabel').textContent = state.items.length;
+      document.getElementById('localTimeLabel').textContent = state.updatedAt ? new Date(state.updatedAt).toLocaleString() : '--';
+      document.getElementById('cloudTimeLabel').textContent = cloud.time ? new Date(cloud.time).toLocaleString() : '尚未同步';
+      var pill = document.getElementById('cloudStatusPill');
+      pill.className = 'cloud-pill' + (cloud.connected ? ' connected' : !hasUrl || cloud.state === 'error' ? ' warning' : '');
+      pill.textContent = !hasUrl
+        ? '未設定網址'
+        : cloud.state === 'syncing'
+          ? '同步中...'
+          : cloud.connected
+            ? (hasPin ? '自動同步已啟用' : '唯讀瀏覽')
+            : '未連線';
+    }
+
+    // 切回分頁時若未正在輸入，自動檢查雲端更新
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState !== 'visible' || !getApiUrl()) return;
+      if (saveDebounceTimer || autoSyncTimer || isSyncUploading) return;
+      var active = document.activeElement;
+      if (active && active.matches && active.matches('.note-title-input, .note-content-input')) return;
+      loadFromCloud(true, false);
+    });
+
+    /* ========= 5. 選單與視窗共用 ========= */
+    function toggleMenu(id, e) { e.stopPropagation(); var el = document.getElementById(id), on = el.classList.contains('open'); closeMenus(); if (!on) el.classList.add('open'); }
+    function closeMenus() {
+      document.querySelectorAll('.header-popover, .note-color-popover').forEach(function(p){ p.classList.remove('open'); });
+      document.querySelectorAll('.item-card.has-color-pop').forEach(function(c){ c.classList.remove('has-color-pop'); });
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); document.body.classList.add('has-open-modal'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.classList.toggle('has-open-modal', Boolean(document.querySelector('.modal-backdrop.open'))); }
+    function closePinModal() { pendingAuthCb = null; closeModal('pinModal'); }
+    function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function showToast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove('show'); }, 2000); }
+
+    document.addEventListener('click', function(e){ if (!e.target.closest('.menu-wrap, .note-color-wrap')) closeMenus(); });
+    document.querySelectorAll('.modal-backdrop').forEach(function(m){ m.addEventListener('click', function(e){ if (e.target === m) m.id === 'pinModal' ? closePinModal() : closeModal(m.id); }); });
+    window.addEventListener('beforeunload', function() {
+      flushSaveState();
+      if (autoSyncTimer && getApiUrl() && (!cloud.requirePin || getPin())) {
+        clearTimeout(autoSyncTimer);
+        autoCloudUpload();
+      }
+    });
+
+    /* ========= 初始化 ========= */
+    setTheme((function(){ try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch(e){ return 'dark'; } })());
+    loadState(); syncToolbarUI(); updateSearchUI(); renderItems(); updateCloudUI(); updateBackToTopVisibility();
+    if (getApiUrl()) loadFromCloud(true, false);
+  </script>
+</body>
+</html>
