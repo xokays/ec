@@ -516,7 +516,7 @@
     </div>
   </div>
 
-  <!-- ========= 雲端同步狀態 Modal ========= -->
+  <!-- ========= 雲端同步狀態 Modal（不顯示與傳遞任何資料夾或檔案 ID） ========= -->
   <div class="modal-backdrop" id="cloudModal">
     <div class="modal">
       <div class="modal-header">
@@ -534,18 +534,6 @@
         </div>
 
         <div class="cloud-card">
-          <div style="font-size:.88rem; font-weight:700;">📄 指定檔案 ID（<span class="mono">post-it_meta_ID</span> · 選填）</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="metaFileIdInput" class="form-control mono" style="flex:1; min-width:180px;" placeholder="留空則自動使用資料夾內 post-it_meta.json" />
-            <button type="button" class="btn btn-primary" onclick="saveMetaFileId()">套用 ID</button>
-            <button type="button" class="btn btn-danger" id="btnResetMetaId" style="display:none;" onclick="resetMetaFileId()">清除</button>
-          </div>
-          <div style="font-size:.76rem; color:var(--text-muted);">
-            預設資料夾 ID：<span class="mono">1PEaAFw60_k2E2X_fTfymGMaUn90_fDSc</span>
-          </div>
-        </div>
-
-        <div class="cloud-card">
           <div class="cloud-status-row">
             <div>
               <strong id="cloudFileTitle" style="font-size:.9rem;">📁 post-it_meta.json</strong>
@@ -557,7 +545,6 @@
             </div>
           </div>
           <div style="font-size:.78rem; color:var(--text-muted);">
-            目前目標檔案 ID：<span class="mono" id="cloudFileIdLabel">--</span><br>
             免密碼可瀏覽；已驗證管理密碼時，任何修改將於 1.2 秒後自動同步至雲端。
           </div>
         </div>
@@ -603,13 +590,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ========= 0. 雲端設定常數 ========= */
-    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwSODLHHdNvDTa9nutW2K_TLFY2lxHl7CblY2Rj6FO9bpXLV2G06jHsqDT0x8puLa9Ljw/exec'; // 可預設填入部署後的 GAS /exec 網址
-    var DEFAULT_POST_IT_META_ID = ''; // 有填時優先直接讀取／寫入該指定 JSON 檔案 ID；留空 "" 改用資料夾內 post-it_meta.json
-    var DEFAULT_FOLDER_IDS = ['1PEaAFw60_k2E2X_fTfymGMaUn90_fDSc']; // 第 1 個有效資料夾 ID
+    /* ========= 0. 雲端設定常數（不包含任何資料夾或檔案 ID） ========= */
+    var DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwSODLHHdNvDTa9nutW2K_TLFY2lxHl7CblY2Rj6FO9bpXLV2G06jHsqDT0x8puLa9Ljw/exec';
 
     var GAS_URL_KEY = 'app_tpl_gas_url_v1';
-    var META_FILE_ID_KEY = 'app_tpl_post_it_meta_id_v1';
     var ADMIN_PIN_KEY = 'app_tpl_admin_pin_v1';
     var THEME_KEY = 'app_tpl_theme_v1';
     var STATE_KEY = 'app_tpl_state_v1';
@@ -1158,16 +1142,14 @@
     function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
 
-    /* ========= 4. GAS 雲端前後端自動同步架構 ========= */
+    /* ========= 4. GAS 雲端前後端自動同步架構（封包零 ID 暴露） ========= */
     var cloud = {
       connected: false,
       requirePin: true,
       state: 'idle',
       time: null,
       cloudUpdatedAt: 0,
-      fileId: '',
-      fileName: 'post-it_meta.json',
-      source: ''
+      fileName: 'post-it_meta.json'
     };
     var pendingAuthCb = null;
     var autoSyncTimer = null;
@@ -1176,8 +1158,6 @@
 
     function getCustomUrl() { try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (e) { return ''; } }
     function getApiUrl() { return getCustomUrl() || DEFAULT_GAS_API_URL; }
-    function getCustomMetaId() { try { return (localStorage.getItem(META_FILE_ID_KEY) || '').trim(); } catch (e) { return ''; } }
-    function getMetaFileId() { return getCustomMetaId() || DEFAULT_POST_IT_META_ID; }
     function getPin() { try { return localStorage.getItem(ADMIN_PIN_KEY) || ''; } catch (e) { return ''; } }
     function savePin(p) { try { p ? localStorage.setItem(ADMIN_PIN_KEY, p) : localStorage.removeItem(ADMIN_PIN_KEY); } catch (e) {} }
 
@@ -1193,8 +1173,6 @@
       var sep = u.indexOf('?') < 0 ? '?' : '&';
       var params = [
         'action=' + encodeURIComponent(action),
-        'metaFileId=' + encodeURIComponent(getMetaFileId()),
-        'folderIds=' + encodeURIComponent(DEFAULT_FOLDER_IDS.join(',')),
         '_t=' + Date.now()
       ];
       return fetch(u + sep + params.join('&')).then(function(r) { return r.json(); });
@@ -1204,9 +1182,7 @@
       var u = getApiUrl(); if (!u) return Promise.reject(new Error('未設定 API 網址'));
       var payload = Object.assign({
         action: action,
-        pin: overridePin !== undefined ? overridePin : getPin(),
-        metaFileId: getMetaFileId(),
-        folderIds: DEFAULT_FOLDER_IDS
+        pin: overridePin !== undefined ? overridePin : getPin()
       }, data || {});
       return fetch(u, {
         method: 'POST',
@@ -1250,7 +1226,6 @@
     function openCloudModal() {
       updateCloudUI();
       document.getElementById('gasApiUrlInput').value = getApiUrl();
-      document.getElementById('metaFileIdInput').value = getMetaFileId();
       openModal('cloudModal');
     }
 
@@ -1266,28 +1241,16 @@
       updateCloudUI();
     }
 
-    function saveMetaFileId() {
-      var v = document.getElementById('metaFileIdInput').value.trim();
-      if (v) localStorage.setItem(META_FILE_ID_KEY, v);
-      else localStorage.removeItem(META_FILE_ID_KEY);
-      updateCloudUI();
-      if (getApiUrl()) loadFromCloud(false, true);
-      else showToast(v ? '已設定指定檔案 ID' : '已改為使用資料夾預設檔案');
-    }
-    function resetMetaFileId() {
-      localStorage.removeItem(META_FILE_ID_KEY);
-      document.getElementById('metaFileIdInput').value = DEFAULT_POST_IT_META_ID;
-      updateCloudUI();
-      if (getApiUrl()) loadFromCloud(false, true);
-    }
-
     function promptManualPin() {
       pendingAuthCb = function() {
         updateCloudUI();
         showToast('已驗證密碼，自動同步已啟用');
         if (state.updatedAt > cloud.cloudUpdatedAt) scheduleAutoCloudSync(100);
       };
+      document.getElementById('pinErrorMsg').textContent = '';
+      document.getElementById('pinInput').value = '';
       openModal('pinModal');
+      setTimeout(function() { document.getElementById('pinInput').focus(); }, 50);
     }
     function clearDevicePin() { savePin(''); updateCloudUI(); showToast('已登出密碼'); }
 
@@ -1297,9 +1260,7 @@
       cloud.requirePin = res.requirePin !== undefined ? Boolean(res.requirePin) : cloud.requirePin;
       cloud.time = res.modifiedTime || Date.now();
       cloud.cloudUpdatedAt = Number(res.updatedAt) || Number(res.modifiedTime) || 0;
-      cloud.fileId = res.fileId || '';
       cloud.fileName = res.fileName || 'post-it_meta.json';
-      cloud.source = res.source || '';
     }
 
     function loadFromCloud(silent, forceOverwriteLocal) {
@@ -1314,14 +1275,12 @@
         var cloudTs = Number(res.updatedAt) || 0;
         var localTs = Number(state.updatedAt) || 0;
 
-        // 雲端較新、本機尚未異動過、或使用者手動強制重載時套用雲端資料
         if (forceOverwriteLocal || localTs === 0 || cloudTs >= localTs) {
           state.items = cloudItems;
           state.updatedAt = cloudTs || Date.now();
           saveState(true, true);
           renderItems();
         } else if (!cloud.requirePin || getPin()) {
-          // 本機比雲端新且具備寫入權限，自動補同步上雲端
           scheduleAutoCloudSync(250);
         }
 
@@ -1419,11 +1378,9 @@
       var hasUrl = Boolean(getApiUrl()), hasPin = !cloud.requirePin || Boolean(getPin());
       setSyncBadge(!hasUrl || cloud.state === 'error' ? 'off' : cloud.state === 'syncing' ? 'sync' : cloud.connected ? 'on' : 'off');
       document.getElementById('btnResetGasUrl').style.display = getCustomUrl() ? 'inline-flex' : 'none';
-      document.getElementById('btnResetMetaId').style.display = getCustomMetaId() ? 'inline-flex' : 'none';
       document.getElementById('btnVerifyPin').style.display = (hasUrl && !hasPin) ? 'inline-flex' : 'none';
       document.getElementById('btnClearPin').style.display = (hasUrl && hasPin) ? 'inline-flex' : 'none';
       document.getElementById('cloudFileTitle').textContent = '📁 ' + (cloud.fileName || 'post-it_meta.json');
-      document.getElementById('cloudFileIdLabel').textContent = cloud.fileId || getMetaFileId() || '自動偵測中';
       document.getElementById('localCountLabel').textContent = state.items.length;
       document.getElementById('localTimeLabel').textContent = state.updatedAt ? new Date(state.updatedAt).toLocaleString() : '--';
       document.getElementById('cloudTimeLabel').textContent = cloud.time ? new Date(cloud.time).toLocaleString() : '尚未同步';
@@ -1438,7 +1395,6 @@
             : '未連線';
     }
 
-    // 切回分頁時若未正在輸入，自動檢查雲端更新
     document.addEventListener('visibilitychange', function() {
       if (document.visibilityState !== 'visible' || !getApiUrl()) return;
       if (saveDebounceTimer || autoSyncTimer || isSyncUploading) return;
