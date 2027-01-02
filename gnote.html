@@ -954,8 +954,13 @@
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
       cursor: crosshair;
       touch-action: none;
+      transform-origin: center center;
+      will-change: transform;
     }
     #annotateCanvas.text-mode { cursor: text; }
+    #annotateCanvas.pan-ready { cursor: grab; }
+    .annotate-stage.is-panning,
+    .annotate-stage.is-panning #annotateCanvas { cursor: grabbing; }
 
     .ann-floating-text {
       position: fixed;
@@ -1510,6 +1515,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"/></svg>
             <span>劃線</span>
           </button>
+          <button type="button" class="ann-tool-btn" data-tool="pen" onclick="setAnnTool('pen')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            <span>畫筆</span>
+          </button>
           <button type="button" class="ann-tool-btn" data-tool="highlight" onclick="setAnnTool('highlight')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
             <span>螢光筆</span>
@@ -1544,7 +1553,8 @@
           <button type="button" class="ann-tool-btn" onclick="annRedo()">↷ 重做</button>
           <button type="button" class="ann-tool-btn" onclick="annClearAll()">清除</button>
         </div>
-      </div>
+
+        </div>
 
       <div class="annotate-tools-group">
         <button type="button" class="btn" onclick="closeAnnotateModal()" style="min-height:34px; padding:6px 12px;">取消</button>
@@ -3835,7 +3845,7 @@
       if (capRect && capRect.w >= 8 && capRect.h >= 8) confirmRegionCrop();
     });
 
-    /* ========= 8. 簡易圖片編輯器（畫圈 / 畫框 / 劃線 / 螢光筆 / 文字 / 星星） ========= */
+    /* ========= 8. 簡易圖片編輯器（畫圈 / 畫框 / 劃線 / 畫筆 / 螢光筆 / 文字 / 星星 + 滾輪縮放） ========= */
     var annBackdrop = document.getElementById('annotateBackdrop');
     var annCanvas = document.getElementById('annotateCanvas');
     var annStage = document.getElementById('annotateStage');
@@ -3854,6 +3864,13 @@
     var annColor = '#ef4444';
     var annSize = 6;
     var annDisplayScale = 1;
+
+    var annZoom = 1;
+    var annPanX = 0;
+    var annPanY = 0;
+    var annPanning = false;
+    var annPanStart = { x: 0, y: 0 };
+    var annSpaceDown = false;
 
     var annPendingTextPos = null;
     var annEditingTextIdx = -1;
@@ -3875,6 +3892,37 @@
       annRedoStack = [];
     }
 
+    function applyAnnotateTransform() {
+      annCanvas.style.transform =
+        'translate3d(' + annPanX + 'px, ' + annPanY + 'px, 0) scale(' + annZoom + ')';
+    }
+
+    function updateAnnotateCursor() {
+      annStage.classList.toggle('is-panning', annPanning);
+      annCanvas.classList.toggle('pan-ready', annSpaceDown && !annPanning);
+    }
+
+    function zoomAnnotateBy(delta) {
+      if (!annBaseImg) return;
+      var next = Math.min(6, Math.max(0.5, Math.round((annZoom + delta) * 100) / 100));
+      if (Math.abs(next - 1) < 0.02) next = 1;
+      annZoom = next;
+      if (annZoom === 1) {
+        annPanX = 0;
+        annPanY = 0;
+      }
+      applyAnnotateTransform();
+      drawAnnotateCanvas();
+    }
+
+    function resetAnnotateZoom() {
+      annZoom = 1;
+      annPanX = 0;
+      annPanY = 0;
+      applyAnnotateTransform();
+      drawAnnotateCanvas();
+    }
+
     function openAnnotateModal(imageId) {
       var item = appState.images.find(function(x) { return x.id === imageId; });
       if (!item || !item.dataUrl) return;
@@ -3886,6 +3934,11 @@
       annDrawing = false;
       annSelectedTextIndex = -1;
       annTextDragMode = null;
+      annZoom = 1;
+      annPanX = 0;
+      annPanY = 0;
+      annPanning = false;
+      annSpaceDown = false;
       cancelAnnText();
 
       var img = new Image();
@@ -3895,6 +3948,7 @@
         document.body.classList.add('has-open-modal');
         resizeAnnotateCanvas();
         drawAnnotateCanvas();
+        updateAnnotateCursor();
       };
       img.src = item.dataUrl;
     }
@@ -3908,6 +3962,9 @@
       annActiveItem = null;
       annSelectedTextIndex = -1;
       annTextDragMode = null;
+      annPanning = false;
+      annSpaceDown = false;
+      updateAnnotateCursor();
       syncBodyModalClass();
     }
 
@@ -4065,12 +4122,15 @@
       var cssW = Math.round(annBaseImg.naturalWidth * scale);
       var cssH = Math.round(annBaseImg.naturalHeight * scale);
       var dpr = window.devicePixelRatio || 1;
+      var targetPixelW = Math.min(4096, Math.max(cssW * dpr, Math.min(annBaseImg.naturalWidth, cssW * dpr * 2.5)));
+      var bufferRatio = Math.min(targetPixelW / Math.max(1, cssW), 4096 / Math.max(1, cssH));
 
       annCanvas.style.width = cssW + 'px';
       annCanvas.style.height = cssH + 'px';
-      annCanvas.width = Math.round(cssW * dpr);
-      annCanvas.height = Math.round(cssH * dpr);
-      annCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      annCanvas.width = Math.round(cssW * bufferRatio);
+      annCanvas.height = Math.round(cssH * bufferRatio);
+      annCtx.setTransform(bufferRatio, 0, 0, bufferRatio, 0, 0);
+      applyAnnotateTransform();
     }
 
     function measureTextItemNative(ctx, item) {
@@ -4092,7 +4152,7 @@
 
     function getSelectedTextHandleCoords(item) {
       var box = measureTextItemNative(annCtx, item);
-      var pad = 6 / annDisplayScale;
+      var pad = 6 / (annDisplayScale * annZoom);
       var x = box.x - pad;
       var y = box.y - pad;
       var w = box.w + pad * 2;
@@ -4110,11 +4170,12 @@
       var by = info.box.y * annDisplayScale;
       var bw = info.box.w * annDisplayScale;
       var bh = info.box.h * annDisplayScale;
+      var invZ = 1 / annZoom;
 
       annCtx.save();
       annCtx.strokeStyle = '#38bdf8';
-      annCtx.lineWidth = 1.5;
-      annCtx.setLineDash([4, 3]);
+      annCtx.lineWidth = 1.5 * invZ;
+      annCtx.setLineDash([4 * invZ, 3 * invZ]);
       annCtx.strokeRect(bx, by, bw, bh);
       annCtx.setLineDash([]);
 
@@ -4122,24 +4183,24 @@
       var dy = info.delCenter.y * annDisplayScale;
       annCtx.fillStyle = '#ef4444';
       annCtx.beginPath();
-      annCtx.arc(dx, dy, 9, 0, Math.PI * 2);
+      annCtx.arc(dx, dy, 9 * invZ, 0, Math.PI * 2);
       annCtx.fill();
       annCtx.strokeStyle = '#ffffff';
-      annCtx.lineWidth = 1.6;
+      annCtx.lineWidth = 1.6 * invZ;
       annCtx.beginPath();
-      annCtx.moveTo(dx - 3.2, dy - 3.2);
-      annCtx.lineTo(dx + 3.2, dy + 3.2);
-      annCtx.moveTo(dx + 3.2, dy - 3.2);
-      annCtx.lineTo(dx - 3.2, dy + 3.2);
+      annCtx.moveTo(dx - 3.2 * invZ, dy - 3.2 * invZ);
+      annCtx.lineTo(dx + 3.2 * invZ, dy + 3.2 * invZ);
+      annCtx.moveTo(dx + 3.2 * invZ, dy - 3.2 * invZ);
+      annCtx.lineTo(dx - 3.2 * invZ, dy + 3.2 * invZ);
       annCtx.stroke();
 
       var rx = info.resizeCenter.x * annDisplayScale;
       var ry = info.resizeCenter.y * annDisplayScale;
       annCtx.fillStyle = '#38bdf8';
       annCtx.strokeStyle = '#ffffff';
-      annCtx.lineWidth = 1.5;
+      annCtx.lineWidth = 1.5 * invZ;
       annCtx.beginPath();
-      annCtx.arc(rx, ry, 8, 0, Math.PI * 2);
+      annCtx.arc(rx, ry, 8 * invZ, 0, Math.PI * 2);
       annCtx.fill();
       annCtx.stroke();
       annCtx.restore();
@@ -4181,6 +4242,31 @@
         var ty = item.y * scaleFactor;
         for (var li = 0; li < lines.length; li++) {
           ctx.fillText(lines[li], tx, ty + li * lineH);
+        }
+      } else if (item.type === 'pen') {
+        ctx.lineWidth = item.width * scaleFactor;
+        var penPts = item.points || [];
+        if (penPts.length === 1) {
+          ctx.beginPath();
+          ctx.moveTo(penPts[0].x * scaleFactor, penPts[0].y * scaleFactor);
+          ctx.lineTo(penPts[0].x * scaleFactor + 0.01, penPts[0].y * scaleFactor);
+          ctx.stroke();
+        } else if (penPts.length === 2) {
+          ctx.beginPath();
+          ctx.moveTo(penPts[0].x * scaleFactor, penPts[0].y * scaleFactor);
+          ctx.lineTo(penPts[1].x * scaleFactor, penPts[1].y * scaleFactor);
+          ctx.stroke();
+        } else if (penPts.length > 2) {
+          ctx.beginPath();
+          ctx.moveTo(penPts[0].x * scaleFactor, penPts[0].y * scaleFactor);
+          for (var pi = 1; pi < penPts.length - 1; pi++) {
+            var midX = ((penPts[pi].x + penPts[pi + 1].x) / 2) * scaleFactor;
+            var midY = ((penPts[pi].y + penPts[pi + 1].y) / 2) * scaleFactor;
+            ctx.quadraticCurveTo(penPts[pi].x * scaleFactor, penPts[pi].y * scaleFactor, midX, midY);
+          }
+          var lastPt = penPts[penPts.length - 1];
+          ctx.lineTo(lastPt.x * scaleFactor, lastPt.y * scaleFactor);
+          ctx.stroke();
         }
       } else if (item.type === 'highlight') {
         ctx.globalAlpha = 0.36;
@@ -4249,8 +4335,8 @@
 
     function getCanvasNativeCoords(e) {
       var rect = annCanvas.getBoundingClientRect();
-      var x = (e.clientX - rect.left) / annDisplayScale;
-      var y = (e.clientY - rect.top) / annDisplayScale;
+      var x = ((e.clientX - rect.left) / rect.width) * annBaseImg.naturalWidth;
+      var y = ((e.clientY - rect.top) / rect.height) * annBaseImg.naturalHeight;
       return {
         x: Math.max(0, Math.min(annBaseImg.naturalWidth, x)),
         y: Math.max(0, Math.min(annBaseImg.naturalHeight, y))
@@ -4261,7 +4347,7 @@
       for (var i = annItems.length - 1; i >= 0; i--) {
         if (annItems[i].type !== 'text') continue;
         var b = measureTextItemNative(annCtx, annItems[i]);
-        var pad = 8 / annDisplayScale;
+        var pad = 8 / (annDisplayScale * annZoom);
         if (pt.x >= b.x - pad && pt.x <= b.x + b.w + pad && pt.y >= b.y - pad && pt.y <= b.y + b.h + pad) {
           return i;
         }
@@ -4270,7 +4356,7 @@
     }
 
     annCanvas.addEventListener('pointerdown', function(e) {
-      if (!annBaseImg || e.button !== 0) return;
+      if (!annBaseImg || e.button !== 0 || annSpaceDown) return;
       e.preventDefault();
       var pt = getCanvasNativeCoords(e);
 
@@ -4281,7 +4367,7 @@
 
         if (annSelectedTextIndex >= 0 && annItems[annSelectedTextIndex] && annItems[annSelectedTextIndex].type === 'text') {
           var hInfo = getSelectedTextHandleCoords(annItems[annSelectedTextIndex]);
-          var hitR = 14 / annDisplayScale;
+          var hitR = 14 / (annDisplayScale * annZoom);
 
           if (Math.hypot(pt.x - hInfo.delCenter.x, pt.y - hInfo.delCenter.y) <= hitR) {
             pushAnnSnapshot();
@@ -4333,8 +4419,8 @@
       var strokeWidth = annSize * strokeScale;
 
       annDrawing = true;
-      if (annTool === 'highlight') {
-        annActiveItem = { type: 'highlight', color: annColor, width: strokeWidth, points: [pt] };
+      if (annTool === 'highlight' || annTool === 'pen') {
+        annActiveItem = { type: annTool, color: annColor, width: strokeWidth, points: [pt] };
       } else {
         annActiveItem = { type: annTool, color: annColor, width: strokeWidth, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
       }
@@ -4361,8 +4447,11 @@
 
       if (!annDrawing || !annActiveItem) return;
       var pt = getCanvasNativeCoords(e);
-      if (annActiveItem.type === 'highlight') {
-        annActiveItem.points.push(pt);
+      if (annActiveItem.type === 'highlight' || annActiveItem.type === 'pen') {
+        var last = annActiveItem.points[annActiveItem.points.length - 1];
+        if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) >= 1.2) {
+          annActiveItem.points.push(pt);
+        }
       } else {
         if (e.shiftKey && (annActiveItem.type === 'circle' || annActiveItem.type === 'rect' || annActiveItem.type === 'star')) {
           var dx = pt.x - annActiveItem.x1;
@@ -4392,7 +4481,7 @@
       if (!annDrawing || !annActiveItem) return;
       annDrawing = false;
       var valid = false;
-      if (annActiveItem.type === 'highlight') {
+      if (annActiveItem.type === 'highlight' || annActiveItem.type === 'pen') {
         valid = annActiveItem.points.length >= 1;
       } else {
         var dist = Math.hypot(annActiveItem.x2 - annActiveItem.x1, annActiveItem.y2 - annActiveItem.y1);
@@ -4408,6 +4497,61 @@
 
     annCanvas.addEventListener('pointerup', finishAnnStroke);
     annCanvas.addEventListener('pointercancel', finishAnnStroke);
+
+    annStage.addEventListener('wheel', function(e) {
+      if (!annBackdrop.classList.contains('open') || !annBaseImg) return;
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.15 : (1 / 1.15);
+      var nextZoom = Math.min(6, Math.max(0.5, annZoom * factor));
+      if (Math.abs(nextZoom - 1) < 0.02) nextZoom = 1;
+
+      var rect = annCanvas.getBoundingClientRect();
+      var originCenterX = rect.left + rect.width / 2 - annPanX;
+      var originCenterY = rect.top + rect.height / 2 - annPanY;
+      var dx = e.clientX - (originCenterX + annPanX);
+      var dy = e.clientY - (originCenterY + annPanY);
+      var ratio = nextZoom / annZoom;
+
+      annZoom = nextZoom;
+      annPanX = annPanX - dx * (ratio - 1);
+      annPanY = annPanY - dy * (ratio - 1);
+      if (annZoom === 1 && Math.abs(annPanX) < 12 && Math.abs(annPanY) < 12) {
+        annPanX = 0;
+        annPanY = 0;
+      }
+      applyAnnotateTransform();
+      drawAnnotateCanvas();
+    }, { passive: false });
+
+    annStage.addEventListener('contextmenu', function(e) {
+      if (annBackdrop.classList.contains('open')) e.preventDefault();
+    });
+
+    annStage.addEventListener('pointerdown', function(e) {
+      if (!annBackdrop.classList.contains('open') || !annBaseImg) return;
+      if (e.target.closest('#annFloatingTextWrap')) return;
+      if (e.button === 1 || e.button === 2 || (e.button === 0 && (annSpaceDown || e.target === annStage))) {
+        e.preventDefault();
+        annPanning = true;
+        annPanStart = { x: e.clientX - annPanX, y: e.clientY - annPanY };
+        updateAnnotateCursor();
+      }
+    });
+
+    window.addEventListener('pointermove', function(e) {
+      if (!annPanning) return;
+      annPanX = e.clientX - annPanStart.x;
+      annPanY = e.clientY - annPanStart.y;
+      applyAnnotateTransform();
+    });
+
+    function stopAnnPan() {
+      if (!annPanning) return;
+      annPanning = false;
+      updateAnnotateCursor();
+    }
+    window.addEventListener('pointerup', stopAnnPan);
+    window.addEventListener('pointercancel', stopAnnPan);
 
     function saveAnnotatedImage() {
       if (annFloatingWrap.classList.contains('open')) {
@@ -4670,7 +4814,14 @@
 
       if (annBackdrop.classList.contains('open')) {
         if (annFloatingWrap.classList.contains('open')) return;
-        if (e.key === 'Escape') closeAnnotateModal();
+        if (e.code === 'Space') {
+          e.preventDefault();
+          annSpaceDown = true;
+          updateAnnotateCursor();
+        } else if (e.key === 'Escape') closeAnnotateModal();
+        else if (e.key === '0') resetAnnotateZoom();
+        else if (e.key === '+' || e.key === '=') zoomAnnotateBy(0.25);
+        else if (e.key === '-') zoomAnnotateBy(-0.25);
         else if ((e.key === 'Delete' || e.key === 'Backspace') && annTool === 'text' && annSelectedTextIndex >= 0) {
           e.preventDefault();
           pushAnnSnapshot();
@@ -4704,6 +4855,13 @@
         } else if (isEditCategoriesMode) {
           toggleEditCategoriesMode(false);
         }
+      }
+    });
+
+    document.addEventListener('keyup', function(e) {
+      if (e.code === 'Space' && annSpaceDown) {
+        annSpaceDown = false;
+        updateAnnotateCursor();
       }
     });
 
